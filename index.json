@@ -23616,7 +23616,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "439a28cea55c394dab9b138a10d0a8fc350ec9ea3aef3aa7c665f39bf164401d"
+      "digest": "d18bbab12534ab940188488db9212b848c13cb4977c3b12452ddd20656bbeb5e"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -25013,9 +25013,9 @@
     {
       "targets": [
         {
-          "target": "src/game/jkx/jk3sp/ai/Force.inl:JediForceJK3",
+          "target": "src/game/jkx/jk3sp/ai/Force.inl:jkxJedi::JediForceJK3",
           "commit": "358aeedae32e",
-          "digest": "7859619bd8f8bff644f7ce8258ac066b247aa298118fe5cd602caa67bd296ff4"
+          "digest": "5fc1cb5e58e31916eb7f50a9fb39fbf49280cfbaf802d243e892274daf64ea79"
         }
       ],
       "kind": "decision",
@@ -25031,7 +25031,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Force.inl:UpdateJediForceJK3",
           "commit": "358aeedae32e",
-          "digest": "e6ba81b2f2e5bd179ad48cbe5a79436dbdbfd3f233a48f6151baa671aedbfe3c"
+          "digest": "22a4d3fb65292898aee080a99b0c09eda6d6825f3820a6e40eeebb10d5eac7ed"
         }
       ],
       "kind": "decision",
@@ -25574,7 +25574,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::TrySpecialJK3",
           "commit": "aafb2c142927",
-          "digest": "d16286fc99e405fe0c1b3acd87490bee315ad0aa0cff16dcaf591a75c7a87678"
+          "digest": "7eed9d02e89f3f95dc17f9c146cb905947e557560338f3e0a8344b2b6a0a7757"
         }
       ],
       "kind": "decision",
@@ -25654,7 +25654,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediTactics.h:JediPowerScaleJK3",
           "commit": "f7ed76bd2377",
-          "digest": "a1fe3a0b9a81859615f7ce45491981b8e6f2a06b7ae600ccacdadfd37908e6ef"
+          "digest": "954c4b088b900085b7e1df707d644a27a5effaba66409f3414d5ccd33137760d"
         }
       ],
       "kind": "decision",
@@ -36707,7 +36707,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::ReceiveForceThrow",
           "commit": "c92cd3f94a66",
-          "digest": "6390515c80484f19898c8494d830fe5aa4899aff4840f8693d40b426089681c0"
+          "digest": "9a9fcb24f538131e54f9e3d989d0c6b6eb02ac42ca866ffc9f880686d92ae62d"
         }
       ],
       "responsibility": "force.throw",
@@ -36873,7 +36873,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::StartForcePower",
           "commit": "28023321c200",
-          "digest": "3a2e14f78702d1f9deaa141f77d254346764139758f15aa875d84199e67d5c08"
+          "digest": "ba64997072d77b572c8b6f53f7092181dee26a7d940eecb4b1924420b7e6b89a"
         },
         {
           "target": "src/game/jkx/ai/JediTactics.h:JediCanStartChannel",
@@ -37022,17 +37022,17 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::TryForcePower",
           "commit": "f7ed76bd2377",
-          "digest": "4f5ea2bbfadacb36463b72f70e68ef45d2e201a19b6552993e361e9f9df0df28"
+          "digest": "bd9cd333c62b825ce00607f6ec829c2c5dba9cee831454d043de3e60904dba44"
         },
         {
           "target": "src/game/jkx/ai/JediTactics.h:JediInPowerRange",
           "commit": "888a7bc44fec",
-          "digest": "0d5e7d50db3536d537b9513530b5380114dd39a6a7e506b1c16e2cb82cbdd6b1"
+          "digest": "66032c2fa38bc55ce507e73fc233482793341e195a4edbcce841a5416edffabf"
         },
         {
           "target": "src/game/jkx/ai/JediTactics.h:JediRangedOpportunity",
           "commit": "888a7bc44fec",
-          "digest": "61c7443e18eec89612eab6aa468592b2c6a3883095d5219c9780330611fc85b5"
+          "digest": "a5c8178da229b41ef0d8c9f6d10f811a5bf47187827d21503d6a973d174f6235"
         }
       ],
       "responsibility": "jedi.power-choice",
@@ -41949,8 +41949,8 @@
       "target": "jedi.power-arbitration",
       "reference": "jkx-jedi-source-inventory.md#reverse-jedi-power-arbitration",
       "definitions": [
-        "src/game/jkx/jk3sp/ai/Force.inl:JediForceJK3",
         "src/game/jkx/jk3sp/ai/Force.inl:UpdateJediForceJK3",
+        "src/game/jkx/jk3sp/ai/Force.inl:jkxJedi::JediForceJK3",
         "src/game/jkx/jk3sp/ai/JediTactics.h:JediGripFacingJK3",
         "src/game/jkx/jk3sp/ai/JediTactics.h:JediPowerScaleJK3"
       ]
@@ -58205,6 +58205,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.mp-flight-stop",
         "npc.nav-graph",
         "npc.navigation-fire",
         "npc.navigation-jump",
@@ -58222,6 +58223,7 @@
         "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot",
+        "npc.walker-pursuit",
         "npc.wampa-attack",
         "npc.wampa-pain",
         "npc.wander",
@@ -58253,6 +58255,9 @@
       "force-g-m": [
         "force.lifecycle"
       ],
+      "force-n-s": [
+        "force.speed"
+      ],
       "combat": [
         "combat.campaign-team",
         "combat.corpse-damage",
@@ -58269,6 +58274,7 @@
         "weapon.disruptor"
       ],
       "jedi": [
+        "jedi.kata-choice",
         "jedi.parry-delay",
         "jedi.scepter-slam",
         "jedi.sith-recharge",
