@@ -486,7 +486,12 @@
           "status": {
             "decision": "implemented"
           },
-          "notes": "Staff and rifle distance selection, charge eligibility and actor target damage. Taunts and sniper relocation open."
+          "notes": "Staff and rifle distance selection, charge eligibility and actor target damage. Taunts and sniper relocation open.",
+          "gameplay": {
+            "decision": "recorded"
+          },
+          "revision": "6c1c8e937",
+          "evidence": "jkx-npc-source-inventory.md#n19-specialist-qualification"
         },
         "jk3mp": {
           "reconciliation": {
