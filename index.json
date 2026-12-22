@@ -35814,24 +35814,20 @@
     {
       "targets": [
         {
-          "target": "src/game/jkx/ai/Jedi.cpp:SpecialAttackPose",
-          "commit": "5fcbc9b2817c",
-          "digest": "83bd8a8f170172563dbef1c30ec80c895053094a295d88d02a95848af08d78f3"
-        },
-        {
-          "target": "src/game/jkx/ai/Jedi.cpp:SpecialOnlySaberPose",
-          "commit": "207c12aa4687",
-          "digest": "cb256e5687fe939caf78e6e3eeadd5fcaf2365543c878fa48d9241f1f2909e2b"
+          "target": "src/game/jkx/weapon/SaberOffense.h:SpecialAttackForVariant",
+          "commit": "c4de1cc65c54",
+          "digest": "4390843482074c793ddac78f1f44cd56cd359230d74cce97d49296b81ed6b607"
         }
       ],
       "responsibility": "jedi.busy",
       "variants": [
         "jk2sp",
-        "jk3sp"
+        "jk3sp",
+        "jk3mp"
       ],
       "kind": "support",
-      "caller": "SaberBlockAt",
-      "decision": "Classify active special saber attacks using retail move clips and extra pose identities before selecting a defense."
+      "caller": "SaberBlockAt and JediBlockAtJK3MP",
+      "decision": "J4 replaces SpecialAttackPose (5fcbc9b2817c) and SpecialOnlySaberPose (207c12aa4687) with the title-aware special attack predicate in both campaign and Academy server busy checks."
     },
     {
       "targets": [
@@ -58241,18 +58237,21 @@
         "player.support"
       ],
       "saber-a-f": [
+        "saber.bolt-guard",
         "saber.bounce",
         "saber.catch",
         "saber.direction",
         "saber.flip"
       ],
       "saber-g-m": [
+        "saber.lunge",
         "saber.missile-deflection"
       ],
       "force-g-m": [
         "force.lifecycle"
       ],
       "combat": [
+        "combat.campaign-team",
         "combat.corpse-damage",
         "combat.hit-region",
         "combat.radius",
@@ -58267,6 +58266,7 @@
         "weapon.disruptor"
       ],
       "jedi": [
+        "jedi.scepter-slam",
         "jedi.sith-recharge",
         "jedi.spawn",
         "jedi.special-phase"
@@ -58294,7 +58294,8 @@
         "force.trick"
       ],
       "weapon-g-m": [
-        "weapon.missile-impact"
+        "weapon.missile-impact",
+        "weapon.mp-jetpack"
       ],
       "weapon-n-s": [
         "weapon.powerup-expiry",
@@ -58307,6 +58308,7 @@
         "world.weapon-toss"
       ],
       "saber-n-s": [
+        "saber.recall",
         "saber.return",
         "saber.scripted-drop",
         "saber.special-pose"
