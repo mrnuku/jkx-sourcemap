@@ -58302,7 +58302,8 @@
         "world.panel-turret",
         "world.pendulum",
         "world.shader-remap",
-        "world.shield-station"
+        "world.shield-station",
+        "world.swept-triggers"
       ],
       "mission": [
         "mission.face-expression",
