@@ -23616,7 +23616,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "595e3def359765833570159d917b5d325a93dd7baad1ab95d8a57881524f0f55"
+      "digest": "edfd7b3cd3a1f8733daca4ae5afee06d7a30c3ba90ad7d8041e777cc9c825ce0"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -25537,7 +25537,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::InSpecialMoveJK3",
           "commit": "aafb2c142927",
-          "digest": "ab0f70a36bcae5ef30a06a7d4ba99c52b22174d8732c6b7c319f03e2438f5699"
+          "digest": "ea68bf55eadd1f23aee1d466114cfb889d23ef02c26b483f305ce3eb82669086"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::StartSpecialJK3",
@@ -25723,7 +25723,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Kothos.inl:jkxJedi::UpdateTwinsJK3",
           "commit": "522ec254680c",
-          "digest": "acb8fa6aee96b21fb7e1cf7576d830b7186280505e679bcafe065741b83dfb34"
+          "digest": "4be875ce674f0ba737dda221e306a1eac3323a1dc103f41d31280e3b029cde93"
         }
       ],
       "kind": "decision",
@@ -30938,7 +30938,7 @@
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:HeldController",
           "commit": "9659d1343c95",
-          "digest": "451e144fa08b36adf633bc705596f92e33447b347bae9e472d3c6768a602c2dc"
+          "digest": "db0b4f3419a39b68d287dfd22eec2962e9de5596e7116b60708e8519c5c2851d"
         },
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:jkxSaberMoveController::IsPaired",
@@ -31013,7 +31013,7 @@
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:PlayLockExertion",
           "commit": "00081a2cf2bf",
-          "digest": "e9652a2313f1693e38126330a85f8a282ca8bff714cb8ed4508e487e6946cb89"
+          "digest": "82a35a8187ee4e455266823d448daaf515ab5c2a2da31db066beb38205ab2377"
         },
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:PlayLockLossVoice",
@@ -36797,7 +36797,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::Restore",
           "commit": "991deebed6c5",
-          "digest": "94c12ac8e4bc8f3e97cca76f95d1bcb22b719f3e945aa4d8bdf1588fd1268573"
+          "digest": "f78e74bd5025ab9142659b81259f99c6d1de9617f3d810fdd4f7fa4e22cd90d6"
         },
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::Save",
@@ -36873,7 +36873,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::StartForcePower",
           "commit": "28023321c200",
-          "digest": "640e0244f69b8dfa5952a6aad9a29db0b9ac136bf0fa250cbcebf2470e5aff74"
+          "digest": "78deb05225faf73a5001c82d13d0b4dfb3eb5fa1cd9d1c2f7020d5f2c0b883e2"
         },
         {
           "target": "src/game/jkx/ai/JediTactics.h:JediCanStartChannel",
@@ -58196,6 +58196,7 @@
         "presentation.overlay-order"
       ],
       "npc": [
+        "npc.bolt-range",
         "npc.cinematic",
         "npc.confusion-speech",
         "npc.corpse-removal",
@@ -58252,13 +58253,15 @@
         "saber.flip"
       ],
       "saber-g-m": [
+        "saber.lock-pose",
         "saber.lock-release",
         "saber.lunge",
         "saber.missile-deflection"
       ],
       "force-g-m": [
         "force.initial",
-        "force.lifecycle"
+        "force.lifecycle",
+        "force.mp-validation"
       ],
       "force-n-s": [
         "force.speed"
@@ -58279,6 +58282,7 @@
         "weapon.disruptor"
       ],
       "jedi": [
+        "jedi.facing",
         "jedi.hunt",
         "jedi.kata-choice",
         "jedi.parry-delay",
