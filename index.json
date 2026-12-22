@@ -58329,6 +58329,7 @@
         "world.weapon-toss"
       ],
       "saber-n-s": [
+        "saber.profile-throw",
         "saber.ready-pose",
         "saber.recall",
         "saber.return",
