@@ -35843,7 +35843,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::UpdateWallRun",
           "commit": "07d8c3d784f5",
-          "digest": "30d1a4a39fac9302dfd47fc3d30f5d555be164431d0049cfb20d16297ebf73cf"
+          "digest": "4387d4c73551c4862749e4e67e2d44738d6dcef28f5f85920f45e2af605e5145"
         }
       ],
       "responsibility": "jedi.evade",
@@ -36418,7 +36418,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::JumpOffGroundActor",
           "commit": "c57666a5ca55",
-          "digest": "2851b1e5d16a93de91ed7ba91bdd7db66745be32702214ea5c20dd9508b4948d"
+          "digest": "4e677d5e879632cef64b258608039816ab22f4ddf3d9737260312a17fa65b113"
         },
         {
           "target": "src/game/jkx/ai/JediTactics.h:JediJumpOffDirection",
@@ -37456,9 +37456,9 @@
     {
       "targets": [
         {
-          "target": "src/game/jkx/ai/JediTactics.h:JediJumpFloorProbe",
+          "target": "src/game/jkx/ai/JediJumpPolicy.h:JediJumpFloorProbe",
           "commit": "a9c66a5050cc",
-          "digest": "89673e8ee66738c7cef7f63cf5ab30ffc52b75a27e9df19112bf4dc4f4572a9a"
+          "digest": "71b868f4cc3dc49f13a0469b7410002d1907f333244b4fdfa5569c218daa1715"
         }
       ],
       "responsibility": "jedi.flip-clearance",
@@ -37509,7 +37509,7 @@
         {
           "target": "src/game/jkx/ai/JediTactics.h:JediLateralCommand",
           "commit": "7ad653f3d943",
-          "digest": "c87149c7c0bedc14a1dea7ac3676811684065aa5fd744cca5d6795d22a3d9d74"
+          "digest": "d737216c8da50d8ef4d8e2290037009dd2423ea7587d9f71170a38eb6dd18ae7"
         }
       ],
       "responsibility": "jedi.strafe",
@@ -37760,7 +37760,7 @@
         {
           "target": "src/game/jkx/ai/JediTactics.h:JediTimerActive",
           "commit": "3a900a4de91a",
-          "digest": "14f429014ceac25104d4d72e3d6f31205d6fbf100cf6f763f67492c85b4fd469"
+          "digest": "a2757cedd7ce723211bf5cc74a51040b58af8f81f9d13dfa35918ebfc8b0c090"
         }
       ],
       "responsibility": "jedi.timers",
@@ -58225,6 +58225,7 @@
         "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot",
+        "npc.wampa-attack",
         "npc.wampa-pain",
         "npc.wander",
         "npc.weapon-recovery"
@@ -58254,6 +58255,7 @@
       "combat": [
         "combat.corpse-damage",
         "combat.hit-region",
+        "combat.radius",
         "combat.reattach"
       ],
       "weapon-a-f": [
