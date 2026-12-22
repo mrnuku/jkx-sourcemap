@@ -23270,7 +23270,7 @@
       "caller": "UpdateInfantryCombat",
       "decision": "Only a visible target with no assigned combat point can release the scout. Enemy-directed travel requires a firing cone and rifle shot. Position travel requires 100-unit proximity and delays attack and roam.",
       "proposal": true,
-      "digest": "f60287967ad48051dbcaa4124c324194a3369633016865801ce118bc7715b375"
+      "digest": "30331a98b3159b62e2d2e8e9482bc3a91dee50f810970e2fa36dc07ec9da11f5"
     },
     {
       "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::RecordPlayerOpponent",
@@ -39097,7 +39097,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:SniperFaceEnemyJK3",
           "commit": "c78e75408160",
-          "digest": "7c1a1d634472933db02f483f9ccf95a50cb1678d166b9f848469c70e53e1a570"
+          "digest": "5ea82a80389bc33a4ed49adc71437a7640fcb6493a5c5aa586e1ced8e3c9416b"
         }
       ],
       "responsibility": "npc.specialist-sniper",
@@ -58199,10 +58199,13 @@
         "presentation.overlay-order"
       ],
       "npc": [
+        "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.orders",
         "npc.pain",
         "npc.reactive-gaze",
+        "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot"
       ],
@@ -58248,6 +58251,7 @@
         "mission.location"
       ],
       "world-a-f": [
+        "world.arena-fall",
         "world.battery",
         "world.binary-mover",
         "world.ceiling-turret",
@@ -58261,6 +58265,7 @@
         "weapon.missile-impact"
       ],
       "weapon-n-s": [
+        "weapon.powerup-expiry",
         "weapon.presentation-definitions",
         "weapon.rolling-missile",
         "weapon.switch"
