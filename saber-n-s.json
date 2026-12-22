@@ -3844,7 +3844,7 @@
           "excluded": "Outcast uses fixed saber data without Academy .sab profile keywords."
         },
         "jk3sp": {
-          "reference": "jkx-saber-source-inventory.md#s0-hilt-configuration",
+          "reference": "jkx-saber-source-inventory.md#s0-academy-wrist-tags",
           "reconciliation": {
             "structure": {
               "result": "mixed",
@@ -3886,7 +3886,7 @@
             "game/wp_saberLoad.cpp:Saber_ParseNotInMP",
             "game/wp_saberLoad.cpp:Saber_ParseTwoHanded"
           ],
-          "notes": "Active two-handed or paired hilts restrict campaign casts. Stock definitions use no wrist mounts. The missing GLM cap socket blocks wrist attachment. See S0 for the rig check.",
+          "notes": "Active two-handed or paired hilts restrict campaign casts. Stock definitions use no wrist mounts. The native converter now exports both hand-cap triangles when present. Runtime pose and weapon attachment consumers remain open. See S0 Academy wrist tags.",
           "classification": "specialized",
           "status": {
             "rule": "partial"
@@ -3895,7 +3895,7 @@
           "decisionOwner": "JKX"
         },
         "jk3mp": {
-          "reference": "jkx-saber-source-inventory.md#s0-hilt-configuration",
+          "reference": "jkx-saber-source-inventory.md#s0-academy-wrist-tags",
           "reconciliation": {
             "structure": {
               "result": "mixed",
@@ -3937,7 +3937,7 @@
             "game/bg_saberLoad.c:Saber_ParseNotInMP",
             "game/bg_saberLoad.c:Saber_ParseTwoHanded"
           ],
-          "notes": "Arena checks both restriction lists when the primary saber is drawn. Stock definitions use no wrist mounts. The missing GLM cap socket blocks wrist attachment. See S0 for the rig check.",
+          "notes": "Arena checks both restriction lists when the primary saber is drawn. Stock definitions use no wrist mounts. The native converter now exports both hand-cap triangles when present. Runtime pose and weapon attachment consumers remain open. See S0 Academy wrist tags.",
           "classification": "specialized",
           "status": {
             "rule": "partial"
