@@ -691,7 +691,7 @@
           "status": {
             "decision": "implemented"
           },
-          "notes": "Heal pulses, exhaustion and protection. Yavin1b medium, both partners healed 1 to 60 in ten pulses. Beam presentation and special interruptions remain open."
+          "notes": "Heal pulses, exhaustion and protection. Yavin1b medium, both partners healed 1 to 60 in ten pulses. Beam presentation and special interruptions remain open. N19 checked the linked healing sequence through reload. See jkx-npc-source-inventory.md#n19-specialist-qualification."
         },
         "jk3mp": {
           "reconciliation": {
