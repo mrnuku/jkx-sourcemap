@@ -23440,7 +23440,7 @@
       "caller": "jkxStormtrooper::BobaUpdate",
       "decision": "Boba_FireFlameThrower traces from 40 units above the origin across 150 units. JKX throttles native hull sweeps to 100 ms, applies a 1 to 5 damage scale and pushes surviving actors. Retail armor and team flags need separate comparison.",
       "proposal": true,
-      "digest": "07c374eeea690a0ceaa33f2abd879fc7c704ac27f1e1185c69692ed0bd260410"
+      "digest": "a62d1c54e8f576ef1fab1cbad205d6dc51af6845e18f211190c3fc0bfd2fec75"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::BobaPoint",
@@ -23451,7 +23451,7 @@
       "commit": "2b66984a0a3d",
       "caller": "jkxStormtrooper::BobaTacticsSelect",
       "decision": "Boba_DoSniper and Boba_Respawn use different combat point purposes. JKX excludes the current perch during sniper reselection, tests native route and sight, and reserves the selected point. Reentry uses floor clearance and sampled enemy travel.",
-      "digest": "4b36cdd9c5427f035cc9bc8b907d86d9f6688c75a8c372607bfdfed674850175"
+      "digest": "ec180394b693c116cda17ea74cd84d8e99113487d31495967f0465aef7905eb5"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::BobaStopKnockdown",
@@ -23463,7 +23463,7 @@
       "caller": "jkxNPC::StaffKnockdown",
       "decision": "Boba_StopKnockdown distinguishes flight from grounded responses. JKX rejects knockdown during flight, preserves active evasion and restores the crouch hull if a selected roll cannot acquire its clip. Academy MP has separate NPC_AI_Jedi logic.",
       "proposal": true,
-      "digest": "2488c5e7897140192db36f93b703278b8752c6177ccc4ed8f4e3283a913a8c28"
+      "digest": "0b20d9cf6dc6d2aec32e8ba3726c490ec214b5e7bac0306adb09025abbfcdcaf"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::BobaTacticsSelect",
@@ -23474,7 +23474,7 @@
       "commit": "2b66984a0a3d",
       "caller": "jkxStormtrooper::BobaUpdate",
       "decision": "Boba_TacticsSelect prioritizes close flame, then a disruptor opportunity after losing sight, then ranged rockets. JKX requires owned equipment and a reserved perch for sniping, applies a 120 second sniper lockout and releases stale perch movement on weapon change.",
-      "digest": "b630d8f5012901d9006a2b49b286e4ce65dd581eba5f24ed8c404fa28ac2a88b"
+      "digest": "8d9510b02e9a5e9b946c98dcc18c84f99a6376b6474f5078061330363fcd939a"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::Event_BobaRespawn",
@@ -24983,7 +24983,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::BobaUpdate",
           "commit": "0ff0d321d28f",
-          "digest": "fec68470beca305b18804538f57d8cff4271350dbaf6b7b790dc0f6eb9ccb16c"
+          "digest": "3eadb9606862bd8c7ef8cfeb5f1590057e8ee89962b7b3efd07470c9d9a14bfa"
         }
       ],
       "kind": "decision",
@@ -24999,7 +24999,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::State_BobaFlame",
           "commit": "0ff0d321d28f",
-          "digest": "b240169cad491c70e73914a2593130133aa14e7b6913ebe49b76e8b4509d5c0c"
+          "digest": "cf3ff37741ece2901b87203a7565a5642b7a886fef5a52c905a87a6c3419a093"
         }
       ],
       "kind": "decision",
@@ -25221,12 +25221,12 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Infantry.h:JetJumpRange",
           "commit": "d54677cdcce9",
-          "digest": "f9c929f96faddce049daf257d5048faabb219f1df874e9f1249fde4a826588c8"
+          "digest": "093950f56d3621e8d703f4ebca27b3b331e5b276600eef90fadad229d7a4b1dd"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::CheckJetJump",
           "commit": "d54677cdcce9",
-          "digest": "8a000005e2c766dec9eed0369c6061f661728d975c2f661600711637fe37db39"
+          "digest": "869a1ced623358aa02db2fdeefafd31c95cb23b1a32cfe5408933d92903a9a40"
         }
       ],
       "kind": "decision",
@@ -25808,7 +25808,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::AdjustFlySpeed",
           "commit": "61b4a1e7fc1c",
-          "digest": "83deb49d418f4815fd627ea673dbe7deb4883609ea5239c44375057d4851bb24"
+          "digest": "a6e969fb3bd2f91e02ea5bdf73fc509a11c6a11fad3348249e496a561c556627"
         }
       ],
       "kind": "mixed",
@@ -25824,12 +25824,12 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::FlyStartJK3",
           "commit": "74952fda3e92",
-          "digest": "006961af26964bba235c2dab24280087a6c4fd3ef866fe5701fd326fe6a70ac5"
+          "digest": "2f66bac94ac17f8acbcde87aa79fb05f5ce163dfc785ae2be4853efe3d5fd2d6"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::FlyStopJK3",
           "commit": "74952fda3e92",
-          "digest": "cfd7b5e5926d34172bb44e3d6852c84db8377dc1f0948aa6bea6f9c478d8d968"
+          "digest": "8c27e0f51ccf1401f401d28fc2e8603d3e8a7d4c4d02f7d0ce37251384fe4d21"
         }
       ],
       "kind": "decision",
@@ -25845,7 +25845,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::RocketTrooperJK3",
           "commit": "74952fda3e92",
-          "digest": "651866ddae0bb69df2777bc8922409b164d879b1ce69e400799106dde2fc0623"
+          "digest": "125833adcec7d3ec2ef06dc0f19e135cb010d6d3eb0017540396acce7ea3add1"
         }
       ],
       "kind": "decision",
@@ -40036,7 +40036,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::CheckAction_RangedAttack",
           "commit": "e9256cb071a4",
-          "digest": "651854fd4a15da3188280fe3439dc3667060f3a96094a525534e835396e1bae5"
+          "digest": "b8451c5519178daa169752654c987b7b77dc8be83d2da70e25db9de443b7670c"
         }
       ],
       "responsibility": "npc.fire-lane",
@@ -40053,7 +40053,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::CheckActions",
           "commit": "0ff0d321d28f",
-          "digest": "17bca443297835ea6c127cad838331d7e3391ef9aedbb6f663e7337de9578c0d"
+          "digest": "ed3739b1710f17eaf453df6742afafa653859a61432aabf58f217f82bdc84435"
         }
       ],
       "responsibility": "npc.specialist-dispatch",
@@ -40114,7 +40114,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::Pain",
           "commit": "29e5efee058c",
-          "digest": "832341dbc8f920af1599110677f4ba401a751c56988f5ed2fbd1e24e07d5b4c3"
+          "digest": "6c1b291d20f27e9dcffb20dca79dcae2e7e77fe01fb1e0433be61239daa3dd2a"
         }
       ],
       "responsibility": "npc.pain",
@@ -40131,7 +40131,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::Think",
           "commit": "253b17a21eb0",
-          "digest": "d8adaae00237f7518abeddd57a36048a818eb91483ba32f6ebef55eb5caca299"
+          "digest": "9cbccd029d239c327733bcb224f9b520976eacc9186243f93f6a8ff336cbb767"
         }
       ],
       "responsibility": "npc.specialist-bounty",
@@ -58205,6 +58205,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.navigation-jump",
         "npc.nearest-node",
         "npc.noclip-order",
         "npc.node-proximity",
