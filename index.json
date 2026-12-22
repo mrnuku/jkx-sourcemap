@@ -35661,9 +35661,9 @@
           "digest": "d46708a78495fb9ae456e3632b0ed2e2b8d33e4c70f23424a1080eb90da74793"
         },
         {
-          "target": "src/game/jkx/ai/Jedi.cpp:PreferredChaseArc",
+          "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::PreferredChaseArc",
           "commit": "41352d5982dd",
-          "digest": "04c19bd9b896ec472bb6644b6be90a22cc976b44223719c547d2cebf93fbc68c"
+          "digest": "eb3f9112635ef14db55a94922e85bb037c019f5e599332cfd33d187210b9182f"
         }
       ],
       "responsibility": "jedi.flip-clearance",
@@ -58205,6 +58205,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.nearest-node",
         "npc.noclip-order",
         "npc.node-proximity",
         "npc.orders",
