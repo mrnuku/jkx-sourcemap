@@ -30285,7 +30285,7 @@
         {
           "target": "src/game/jkx/weapon/SaberBlade.h:ClearSaberBlade",
           "commit": "991deebed6c5",
-          "digest": "69c92d24fd6a2c219e364a71c613cb2ec1bb089bcb2cad8d15e8dca25666437f"
+          "digest": "ec6edc5bf01cb631dc0ae075a50b69e1cd67b7e16031cb3f9d84645456c96a3c"
         },
         {
           "target": "src/game/jkx/weapon/SaberBlade.h:ClearSaberLight",
@@ -30295,7 +30295,7 @@
         {
           "target": "src/game/jkx/weapon/SaberBlade.h:PresentSaberBlade",
           "commit": "f396a8b63bd5",
-          "digest": "cec3c924cef3acee840924879169c272cadbafaea92500a46b75d577ffb509cb"
+          "digest": "531f4ba7299cf33f3cbf455be55bb7cbcc41e834c7fe37cb08fd841132428034"
         },
         {
           "target": "src/game/jkx/weapon/SaberBlade.h:PresentSaberLight",

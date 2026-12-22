@@ -382,7 +382,7 @@
           "excluded": "Outcast uses a single fixed hilt outside Academy selectable hilt and secondary blade data."
         },
         "jk3sp": {
-          "reference": "jkx-saber-source-inventory.md#s9-menu-blade-parameters",
+          "reference": "jkx-saber-source-inventory.md#s9-independent-hand-and-blade-submission",
           "reconciliation": {
             "structure": {
               "result": "missing",
@@ -442,14 +442,14 @@
             "ui/ui_saber.cpp:UI_SaberSkinForSaber",
             "ui/ui_saber.cpp:UI_SaberTypeForSaber"
           ],
-          "notes": "Presentation owns the missing character and hilt editor host. Verify UI_SaberAttachToChar on a preview actor, style choices, and cancellation without modifying live equipment. Console selections and the mission summary have no preview scene. Native conversion now supplies hand triangles and legacy flash provenance. Presentation still owns the legal hilt chooser, animated menu actor and preview-world blade rendering. Check single, staff, dual and cancel. Menu-specific blade overrides, dimensions and visibility flags now survive native import.",
+          "notes": "Presentation owns the missing character and hilt editor host. Verify UI_SaberAttachToChar on a preview actor, style choices, and cancellation without modifying live equipment. Console selections and the mission summary have no preview scene. Native conversion now supplies hand triangles and legacy flash provenance. Presentation still owns the legal hilt chooser, animated menu actor and preview-world blade rendering. Check single, staff, dual and cancel. Menu-specific blade overrides, dimensions and visibility flags now survive native import. Both Academy menu callers need independent animator time and a private render world. Gameplay wrist tags and default beam submission remain unchanged in all applicable variants. No menu credit until active UI integration.",
           "classification": "unresolved",
           "status": {
             "rule": "missing"
           }
         },
         "jk3mp": {
-          "reference": "jkx-saber-source-inventory.md#s9-menu-blade-parameters",
+          "reference": "jkx-saber-source-inventory.md#s9-independent-hand-and-blade-submission",
           "reconciliation": {
             "structure": {
               "result": "missing",
@@ -505,7 +505,7 @@
             "ui/ui_saber.c:UI_SaberTypeForSaber",
             "ui/ui_saber.c:UI_SaberValidForPlayerInMP"
           ],
-          "notes": "Presentation owns the missing character and hilt editor host. Verify UI_SaberAttachToChar on a preview actor, style choices, and cancellation without modifying live equipment. Console selections and the mission summary have no preview scene. Native conversion now supplies hand triangles and legacy flash provenance. Presentation still owns the legal hilt chooser, animated menu actor and preview-world blade rendering. Check single, staff, dual and cancel. Menu-specific blade overrides, dimensions and visibility flags now survive native import.",
+          "notes": "Presentation owns the missing character and hilt editor host. Verify UI_SaberAttachToChar on a preview actor, style choices, and cancellation without modifying live equipment. Console selections and the mission summary have no preview scene. Native conversion now supplies hand triangles and legacy flash provenance. Presentation still owns the legal hilt chooser, animated menu actor and preview-world blade rendering. Check single, staff, dual and cancel. Menu-specific blade overrides, dimensions and visibility flags now survive native import. Both Academy menu callers need independent animator time and a private render world. Gameplay wrist tags and default beam submission remain unchanged in all applicable variants. No menu credit until active UI integration.",
           "classification": "unresolved",
           "status": {
             "rule": "missing"
