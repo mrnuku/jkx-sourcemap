@@ -33871,7 +33871,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::ReadBladeSocket",
           "commit": "fb587ebb5395",
-          "digest": "a65e4961c25cc329c0703283ada2d2e2b5855f451aa89fc4e25ff991e03a940a"
+          "digest": "c79947738de90a985c3e6e8b3f23f5ea35cb735f1f675c743e9d6135a51ddd52"
         },
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::TraceBlade",
@@ -35757,12 +35757,12 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:ReadHiltSocket",
           "commit": "991deebed6c5",
-          "digest": "836eca9500014abcaf6626196f63fc24cf96ead1cee6f311e86c2d0474afbadf"
+          "digest": "8d532778989a557aa25e77d1753feed934e7be9dffce7bd1d5596f7fd31f7e64"
         },
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::ReadBladeSocket",
           "commit": "4e99eeb16d9a",
-          "digest": "cfffcdf87a358b52dc3579edf4878324adacceea7dc1cc25b46ebf12fbd96995"
+          "digest": "6a996690419574ae7997f9a1beafcaf73f8bcf4a704e5ee8578f202d19695c49"
         }
       ],
       "responsibility": "saber.mount",
@@ -37005,7 +37005,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::TransferHeldHilt",
           "commit": "2818fa897571",
-          "digest": "8151cbb7f9c9c1f02ccf683621d93ac972673579b34f62d2e0210b40f75f4e35"
+          "digest": "b2e6c67c5fbdd23f2aeb17d802878f903969d8f2bdcd388fc8afc0169b060644"
         }
       ],
       "responsibility": "combat.detach",
@@ -37071,7 +37071,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::UpdateSecondBlade",
           "commit": "4e99eeb16d9a",
-          "digest": "f10c1e534751ede23892de3ae1695521664ed869d99ae01d5b2710bb8f4cc931"
+          "digest": "e739fa9adbb5a9415af90b0bd25ba0132da90a809ea5c03ada47a169ac1c566f"
         }
       ],
       "responsibility": "saber.blade-history",
@@ -58206,6 +58206,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.match-player-weapon",
         "npc.mine-monster-pain",
         "npc.mp-flight-stop",
         "npc.nav-graph",
