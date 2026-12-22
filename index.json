@@ -27320,7 +27320,7 @@
         {
           "target": "src/game/jkx/mp/ForceLoadout.inl:InitForcePowersMP",
           "commit": "f589e822e940",
-          "digest": "e0db3182454df24033cda95f822388d73a1605905bf10bb29ce2e419ab6a41c1"
+          "digest": "64a948231036d232ccd6595a0d010668b1a31775dad802e10d02d1d64bae5fb7"
         }
       ],
       "responsibility": "bots.roster",
