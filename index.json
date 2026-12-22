@@ -22009,7 +22009,7 @@
       "commit": "22410ad553a4",
       "caller": "jkxMount::AnimalDefault",
       "decision": "NPC_AnimalUpdateLeader uses separate join and leave distances. JKX keeps a valid previous unoccupied leader through 1000 units or seeks an unscripted leader within 800 using native live actor references.",
-      "digest": "6692adafe86b8b6f684895271a1e49d5c1261382a2e1776169a06e1c64059995"
+      "digest": "58861b9e814d8c2c31ec0ca30b7bef0dea90e1520b865bbf46f592d16139b9bc"
     },
     {
       "target": "src/game/jkx/jk3sp/vehicle/Movement.h:VehicleTurboReadyJK3",
@@ -29071,7 +29071,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Animal.inl:jkxMount::AnimalDefault",
           "commit": "22410ad553a4",
-          "digest": "3ecfc940ad2898e422d7cf8f3b9b10457093ac69f9428b9393ab92dfc18020da"
+          "digest": "b0bf2495ab41fdc84ddaac4b3cf0b4de8b809c45d60ec47310976ddd55d46dd1"
         },
         {
           "target": "src/game/jkx/jk3sp/vehicle/Movement.h:AnimalReaction",
