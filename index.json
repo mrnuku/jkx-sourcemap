@@ -23616,7 +23616,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "859ab59abd260343ce89df40b81b0d461c48824f6fce8cfba77753495dccace1"
+      "digest": "4d6abf00a00eaeba6b57e6488716958a5e5b72358f66e81fe413906a922c04ef"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -58288,6 +58288,7 @@
         "world.weapon-toss"
       ],
       "saber-n-s": [
+        "saber.scripted-drop",
         "saber.special-pose"
       ],
       "world-g-m": [
