@@ -37724,9 +37724,9 @@
     {
       "targets": [
         {
-          "target": "src/game/jkx/ai/JediTactics.h:JediTauntEvent",
+          "target": "src/game/jkx/ai/JediAggression.h:JediTauntEvent",
           "commit": "d09b7ff36d07",
-          "digest": "dce1620df194b1a685f6b29cc25951d060ed4838e1664a745632e74099ef56ae"
+          "digest": "a49b53e014155dddf898440221a2275b38a58dc9289366d25045ef1a87163206"
         }
       ],
       "responsibility": "jedi.taunt",
@@ -39335,7 +39335,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::OnEnemyChange",
           "commit": "c39ce55ee753",
-          "digest": "abf839a24c027e9d1a0599592b4f64d74ebb24220c9e012cfa6e622025c7792f"
+          "digest": "247737440c041191d6af59793234dc96afadd6481a7200f8fd17b3bf008f5ea2"
         }
       ],
       "responsibility": "npc.aim",
@@ -58263,6 +58263,7 @@
         "weapon.disruptor"
       ],
       "jedi": [
+        "jedi.sith-recharge",
         "jedi.spawn",
         "jedi.special-phase"
       ],
