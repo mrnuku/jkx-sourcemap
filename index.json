@@ -23404,7 +23404,7 @@
       "caller": "jkxSeeker::Think",
       "decision": "Seeker_FindEnemy ranks visible hostiles by horizontal distance. JKX reacquires within 1024 units using strict three-dimensional distance and a 500 ms search deadline. This can change the choice between elevated and level targets.",
       "proposal": true,
-      "digest": "2ba32bf0b64ededcc736bc8743133f6feb683276ead2f1232635dc436f06f191"
+      "digest": "b70fe98f2fd76502fdb3ab1f38084540398164aefda14581d5a47ba086eadb50"
     },
     {
       "target": "src/game/jkx/sp/ai/Seeker.cpp:jkxSeeker::Fire",
@@ -23416,7 +23416,7 @@
       "caller": "jkxSeeker::Think",
       "decision": "Seeker_Ranged and Seeker_Fire govern personal seeker shots. JKX starts a native projectile 15 units toward the target eye and spends one round with a 250 to 2500 ms delay only after successful creation. This excludes the separate MP device.",
       "proposal": true,
-      "digest": "4702ec7f3eb8a88e805215453ab05be5492972748e5e5a4ae3da9c2007fe9ce3"
+      "digest": "fa9ca87c3f66f6676f16fa6f82ff92e983a487d88b7b6a183424cdc8f4dde49b"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::AdjustHealthByDamage",
@@ -23509,7 +23509,7 @@
       "caller": "jkxMouseDroid::Think",
       "decision": "Mouse camera control replaces ordinary Droid_Patrol while a remoteForward command exists. JKX selects forward, reverse or idle gait, submits a native movement delta and touches triggers. Clearing remote control restores NPC think.",
       "proposal": true,
-      "digest": "50f56187cb455f053660a8d5da3ff5ec92815c3658034f459830966581848d64"
+      "digest": "d9e983a94163de38f15016a2412b2e22c2723779e78f171358ca8deba4e2cf01"
     },
     {
       "target": "src/game/jkx/ai/MouseDroid.cpp:jkxMouseDroid::OnDeath",
@@ -23533,7 +23533,7 @@
       "caller": "idGameLocal::RunFrame via Think",
       "decision": "G_CheckMovingLoopingSounds follows movement intent. JKX keeps the motor running for commanded travel against an obstruction, including reverse camera input. Spinning alone does not count as travel.",
       "proposal": true,
-      "digest": "27aa62bc0af3640ec204b5954557608522b8f7856d4152e969e82b8ec84acc99"
+      "digest": "43fe4c7153c7e071d4daa505e6e8967b920586f371ec8a074a2b4c9d333e1083"
     },
     {
       "target": "src/game/jkx/ai/ImperialProbe.cpp:jkxImperialProbe::AdjustFlySpeed",
@@ -23545,7 +23545,7 @@
       "caller": "idAI::FlyMove",
       "decision": "ImperialProbe_Patrol walk requests can be overridden by NPC_ApplyScriptFlags. JKX uses noWalk to choose scripted speed and adjusts vertical velocity toward marked navigation goals only. This is distinct from combat height maintenance.",
       "proposal": true,
-      "digest": "1aac361feb45ba3eaa74b926cc4fe805e4af87c20912e89a359881805cebb8c4"
+      "digest": "0dfa759a2419734934dba33d4539867bf62b52fb28fcd07109a4d522c657cbbd"
     },
     {
       "target": "src/game/jkx/ai/ImperialProbe.cpp:jkxImperialProbe::Damage",
@@ -23556,7 +23556,7 @@
       "commit": "34adb7d956d1",
       "caller": "jkxBoltProjectile::AltRadiusDamage",
       "decision": "G_Damage multiplies DEMP2 probe damage by five. JKX distinguishes radius pulses from direct hits while delegating damage so NPC_Probe_Pain drop checks receive the current damage mode. It restores earlier flags on return.",
-      "digest": "6ce6498206657aaed95b7b9532964560d3aeb0a9692cec7a05e6d00acd123970"
+      "digest": "8b0acce726445f86cad0065a453b35b436d21d48748e19a146fbd5bc755f08ae"
     },
     {
       "target": "src/game/jkx/ai/CeilingTurret.cpp:jkxCeilingTurret::Damage",
@@ -25861,7 +25861,7 @@
         {
           "target": "src/game/jkx/sp/ai/Seeker.cpp:jkxSeeker::Spawn",
           "commit": "c17f6d932ea0",
-          "digest": "53e0afe59cce0bcd06fccbb5a3d2e587557dbc0adcd5b166aaf88adede38ffcf"
+          "digest": "81d7836866f93e7c7039520f0728608004ce9a5323f5f790e1fbee41f4a343ec"
         }
       ],
       "kind": "support",
@@ -25877,7 +25877,7 @@
         {
           "target": "src/game/jkx/sp/ai/Seeker.cpp:jkxSeeker::Visible",
           "commit": "c17f6d932ea0",
-          "digest": "1441e2661974a76f74f9d469955ea95860aebbb930059f13c0cb3aabd537adc5"
+          "digest": "aa09e407cb8c38f2cdd5d3bccd9166a629abc2e45ff2bc3b55a97d029535319a"
         }
       ],
       "kind": "decision",
@@ -35473,7 +35473,7 @@
         {
           "target": "src/game/jkx/ai/GroundDroid.cpp:jkxGroundDroid::GroundSpeed",
           "commit": "4ab8c533ce3a",
-          "digest": "c4c19437101b8d3cb6fca67481fa813fdf448731c4f1dad5cae3715ecf93e508"
+          "digest": "6ec8300fda8346dc4cf25404b0ccbf78389834faa13300ef0fb1ac90f9f5a4c2"
         },
         {
           "target": "src/game/jkx/ai/GroundDroid.cpp:jkxGroundDroid::UpdateRunStatus",
@@ -35494,7 +35494,7 @@
         {
           "target": "src/game/jkx/ai/ImperialProbe.cpp:jkxImperialProbe::Chatter",
           "commit": "4c69f23cf369",
-          "digest": "86e735fe6138f4b850086c25be026951b1643b5ba7742e2b2fa17923878f1c72"
+          "digest": "6dbaa24bb3fdbb20fdd2a28c27bc2707f208e618a3297a0c0725c270e4014fe5"
         }
       ],
       "responsibility": "npc.probe-chatter",
@@ -35515,7 +35515,7 @@
         {
           "target": "src/game/jkx/ai/ImperialProbe.cpp:jkxImperialProbe::UsesProbeBehavior",
           "commit": "4c69f23cf369",
-          "digest": "7896d3afe5c1441e8861884257069b10e79a5830135924c7d1b16a711591a9d5"
+          "digest": "1653b87207c17c0479c2a80780f9a0c1ad377dd759fcebdb7e2f0233cc77e8a9"
         }
       ],
       "responsibility": "npc.probe-hunt",
@@ -35531,7 +35531,7 @@
         {
           "target": "src/game/jkx/ai/ImperialProbe.cpp:jkxImperialProbe::Drift",
           "commit": "34adb7d956d1",
-          "digest": "fd65ac8b0806130fdfceb7000fff0bfa330156b220911e9e76254ae99a282d2b"
+          "digest": "d1a702bd0758833ef3657f1ecb92dfbccdfa44be4a0effb700296786fc716d8f"
         },
         {
           "target": "src/game/jkx/ai/ImperialProbe.cpp:jkxImperialProbe::SetFlightClip",
@@ -35573,7 +35573,7 @@
         {
           "target": "src/game/jkx/ai/ImperialProbe.cpp:jkxImperialProbe::Spawn",
           "commit": "bf00c8484950",
-          "digest": "218dec6f7d9daebe5f4b1d48109f69fd66ef9cb60271be158aabd0abeb4af363"
+          "digest": "d6a107305cc02f9f6fa807c4eaf4a7fa97c09ba60b83a90d3da07960ede4229a"
         }
       ],
       "responsibility": "npc.probe-spawn",
@@ -35621,7 +35621,7 @@
         {
           "target": "src/game/jkx/ai/Interrogator.cpp:jkxInterrogator::Spawn",
           "commit": "8a9354174928",
-          "digest": "405b862819d47f7acd5a7d0c3fa85bdbb0bbb81e2fe47e0ad3647ee281ddde06"
+          "digest": "521df06afcc9c2e970cb0b8db5fc5ed6c27f170e79b6d90b98666cbecd0a3c6a"
         }
       ],
       "responsibility": "npc.interrogator",
@@ -37811,7 +37811,7 @@
         {
           "target": "src/game/jkx/ai/MouseDroid.cpp:jkxMouseDroid::Spawn",
           "commit": "8d649d1c3234",
-          "digest": "2325f1eb50d82837885f9a960af93810b310c1354142d2616906e8daacb54d8d"
+          "digest": "9b82f23035cc8f4209d20c15dbf970b979854541f4985a4e5e24e589afc3a15b"
         },
         {
           "target": "src/game/jkx/ai/MouseDroid.cpp:jkxMouseDroid::State_StaticPose",
@@ -39554,7 +39554,7 @@
         {
           "target": "src/game/jkx/ai/PortableSentry.cpp:jkxPortableSentry::Spawn",
           "commit": "8222b613e3f5",
-          "digest": "b7ab15085ba49fca69a0234f47a99c716f86d6baeaf8b6ada8c5d549089505e6"
+          "digest": "a2c1cc89d8fc464f5553972efe8c67f827c5d5191479293c57e79d5697f03c55"
         }
       ],
       "responsibility": "npc.portable-deploy",
@@ -39614,7 +39614,7 @@
         {
           "target": "src/game/jkx/ai/ProbeFlight.h:ProbeAdvances",
           "commit": "4c69f23cf369",
-          "digest": "2ec57fdfc9350f66a597eea7b3a3057cdf1042a28fc15018677ba13f927fc924"
+          "digest": "f8fa97ebbd84bc96369c413aeaff354d3e73895f7d06ad96612e1418f755c9d9"
         }
       ],
       "responsibility": "npc.probe-hunt",
@@ -39630,12 +39630,12 @@
         {
           "target": "src/game/jkx/ai/ProbeFlight.h:ProbeDecay",
           "commit": "4c69f23cf369",
-          "digest": "f45f6d4e3378f64248c0ff3ce3267f40eaa75f24655ff81830747635d767614c"
+          "digest": "e9be00b14e8b525af810a5a3d000dfeaea22ece657da9168211eda1fab22c724"
         },
         {
           "target": "src/game/jkx/ai/ProbeFlight.h:ProbeRouteHeight",
           "commit": "7866cb679776",
-          "digest": "7f65608136c0071d20f271844a1188a22dee7110980b25ef284007bfb028325e"
+          "digest": "6eb4764521b81f101b1375c674b0e245be1fe581e1b1ecde79e777a3ed6946d4"
         }
       ],
       "responsibility": "npc.probe-height",
@@ -39651,17 +39651,17 @@
         {
           "target": "src/game/jkx/ai/ProbeFlight.h:ProbeDelayMaximum",
           "commit": "7c56998cbddd",
-          "digest": "02bd43985c2caeb5f203ed08c130db9dee3ff52bc89d94414b5d30247bd62b33"
+          "digest": "27aa323b5504b6f8bb3c43d922160cbae13bce5d28e48dc255e0cc62f9feb7e1"
         },
         {
           "target": "src/game/jkx/ai/ProbeFlight.h:ProbeDelayMinimum",
           "commit": "7c56998cbddd",
-          "digest": "68a9fb0d323cc81fa6ae8edd4404b0f57cffb6c35d122cd0df88225b1f5fff16"
+          "digest": "af9f9c8a1142d7a32c6ce8e6535c94e37b7e51a027560238a6c9404f1ee1824b"
         },
         {
           "target": "src/game/jkx/ai/ProbeFlight.h:ProbeMayShoot",
           "commit": "7c56998cbddd",
-          "digest": "bd6651cd882bf9082a06fa5db4e65b6506780dea7ef2aa78c41a80e7da25c936"
+          "digest": "bd0b006e18387817fff7e3a724b945c9eca1748165b384b8da53fef444301e90"
         }
       ],
       "responsibility": "npc.probe-fire",
@@ -39751,7 +39751,7 @@
         {
           "target": "src/game/jkx/ai/Sentry.cpp:jkxSentry::Spawn",
           "commit": "43039e060af7",
-          "digest": "4481bd310b5616a9081a23953459ebcd3262b1d4d9f3960994f26cde2ddde1d4"
+          "digest": "0ff52893ad00267602a508c2cf26cd5a1c73db0493ba38e31db4022c9c5457a9"
         },
         {
           "target": "src/game/jkx/ai/Sentry.h:CheckActions",
