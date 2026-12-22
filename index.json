@@ -23295,7 +23295,7 @@
       "commit": "e63a82559ff3",
       "caller": "AttackDecide and TryAttack",
       "decision": "Counter eligibility stays within the knockaway through parry range. Academy consults FastParryJK3 and class plus rank. Outcast uses Tavion and ranked definition-name checks.",
-      "digest": "5673c21566a8d97d0ec3c2a92f4c005c9ba68f035cc52f65ce2435b5b0b70c49"
+      "digest": "075777a02744500378747b4933be72aefbcd2c7b41056fe4bf69d2de69cb38e4"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::PursuitSpeech",
@@ -25670,7 +25670,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediTactics.h:JediSaberStyleJK3",
           "commit": "4e99eeb16d9a",
-          "digest": "6478f000fe68f46eb2b9036afe2b635b93b29db4e451d5d69e66bea0102120a8"
+          "digest": "fc6d68396725446430f265c4cd9a9594f7c8ed7ba32dd1da5ceb3f8e795525b2"
         }
       ],
       "kind": "decision",
@@ -30471,7 +30471,7 @@
         {
           "target": "src/game/jkx/weapon/SaberBlade.h:SaberHiltSocket",
           "commit": "e79f71eaaf94",
-          "digest": "a3ba0e2d839fe0a91b1ae0c8c59ca8cdfbb52dd4f74243a9056099571a7fbc39"
+          "digest": "8f66489c2b41d3d0302759d7fd4a34ce9b6f784bb155f8871b11bcc8bfc47c8d"
         }
       ],
       "responsibility": "saber.mount",
@@ -31057,7 +31057,7 @@
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:SaberAllies",
           "commit": "e4b5b144c022",
-          "digest": "ee1898bf8df46f8ab722a6fc3aecf5edf979bb26d4f98fe3c0dcb1f0d5a8e85a"
+          "digest": "9fa637dfb246cf0aded7745ed1f97af5208ab43de126ba54df3ea04449e0af71"
         }
       ],
       "responsibility": "saber.contact",
@@ -31098,7 +31098,7 @@
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:SaberTraceRadius",
           "commit": "d53bc16658b7",
-          "digest": "8ad0e2c7be3f0625d1495655091a73beb5331bbf2f3e76b251b1c5038e0be7aa"
+          "digest": "53ac939d488e872d21e22f1c5a843c8ac2c626d3ae5e1d72a090adbc724783e4"
         }
       ],
       "responsibility": "saber.contact",
@@ -33854,7 +33854,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::ReadAttackingBlade",
           "commit": "9c3619b8ca05",
-          "digest": "a6cec59ece208246ad04015cc28d958e57695c189a9cbdd9152a17827f8a1a18"
+          "digest": "a1dbf8169eba97042fe3491928ccfb50e42b5539b1cebf6fda4fd51c76503e77"
         }
       ],
       "responsibility": "saber.blade-history",
@@ -36895,7 +36895,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::StartMove",
           "commit": "57a477781ee6",
-          "digest": "6add29366de7d2b6eb8cf03fbf38bed34ff6197ef6861359cb9e89f5c1c944e2"
+          "digest": "7788ba5cd04e50e110cccf409a9d9283abe70d6c5055ffead326076c6d060da9"
         },
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::StartPhase",
@@ -58214,6 +58214,7 @@
         "npc.orders",
         "npc.pain",
         "npc.reactive-gaze",
+        "npc.sleep-wake",
         "npc.sniper-obstruction",
         "npc.sniper-patrol",
         "npc.spawn-flags",
@@ -58237,9 +58238,11 @@
         "player.support"
       ],
       "saber-a-f": [
+        "saber.blade-length",
         "saber.bolt-guard",
         "saber.bounce",
         "saber.catch",
+        "saber.deflect",
         "saber.direction",
         "saber.flip"
       ],
@@ -58266,6 +58269,7 @@
         "weapon.disruptor"
       ],
       "jedi": [
+        "jedi.parry-delay",
         "jedi.scepter-slam",
         "jedi.sith-recharge",
         "jedi.spawn",
@@ -58308,6 +58312,7 @@
         "world.weapon-toss"
       ],
       "saber-n-s": [
+        "saber.ready-pose",
         "saber.recall",
         "saber.return",
         "saber.scripted-drop",
