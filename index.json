@@ -23333,7 +23333,7 @@
       "caller": "jkxHowler::Attack",
       "decision": "Howler_Howl excludes Howlers and limits difficulty-dependent damage to the inner half of a 128 or 256 unit radius. JKX measures to actor bounds centers and refreshes sonic pain near clip end. Player input and NPC attackDelay consume the hold independently of attack selection.",
       "proposal": true,
-      "digest": "1e4a438b7d4a3d49ae107d85c41aaaa8e1a7fccdfc807e1ddff1565267cbc6ee"
+      "digest": "7e1c92232aec2f8a0ee1c19f5462a06bd28ddcfb4a46030184d59910e840a0d5"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/Howler.cpp:jkxHowler::Pain",
@@ -23345,7 +23345,7 @@
       "caller": "idActor::Damage",
       "decision": "NPC_Howler_Pain distinguishes berserk immunity, low-health flight or berserk, retreat and running. JKX lets script ownership preempt an autonomous reaction and cancels attack, howl and movement before playing pain.",
       "proposal": true,
-      "digest": "b2918054a294a9a05d388d821132e4c5e4352f6f90bf9559a8d8e41db6ca42d1"
+      "digest": "6bad04bfcb6b3ef9ceb91f075dbca5b444fc16b00d036c04797634dc4bbdff59"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/Howler.cpp:jkxHowler::SpeakHowler",
@@ -23381,7 +23381,7 @@
       "caller": "jkxHowler::Attack",
       "decision": "Howler_TryDamage traces a forward bite or extends a tongue segment by 16 units. JKX uses the bounds center or Tongue01 and Tongue08, rejects same-species hits and requires both tongue joints. The dormant retail knockdown parameter is unused by these calls.",
       "proposal": true,
-      "digest": "c93e06425ef4768d0b9bde7c5c021df671803ed45225fcead1e6db4003545c05"
+      "digest": "e66f2fcf5c7e16a09671809b9fe91062b09469d384a33f20a77b40943439bd42"
     },
     {
       "target": "src/game/jkx/sp/ai/Seeker.cpp:SeekerPathToGoal",
@@ -25100,12 +25100,12 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Howler.cpp:jkxHowler::PlayPainSound",
           "commit": "19d36bdfae20",
-          "digest": "d196dd2d18824a081b8a2b76ba384668851b9703d9462f5837004da80f03e18f"
+          "digest": "ab206231d87865548b97958c26d45dc99591f539cd0befb44ecd18e2a2580298"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/Howler.cpp:jkxHowler::Think",
           "commit": "19d36bdfae20",
-          "digest": "35436a96340ea78336953256efcd2f413793f53c49737c3156619f585694b0f5"
+          "digest": "a2e18d8ac883c5972cd2e66bdd84bb7a598f3dc73366d8d7c650a335649f6bc2"
         }
       ],
       "kind": "decision",
@@ -58199,10 +58199,12 @@
         "presentation.overlay-order"
       ],
       "npc": [
+        "npc.danger-response",
         "npc.enemy-assignment",
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.noclip-order",
         "npc.node-proximity",
         "npc.orders",
         "npc.pain",
