@@ -23628,7 +23628,7 @@
       "commit": "3fca9b02af00",
       "caller": "Killed",
       "decision": "Shadowtrooper death uncloaks the actor and spawns title-qualified Force ammo. Independently, a flying saber transfers its motion and settled state to a loose hilt before flight cleanup.",
-      "digest": "e77170430e81d7212a24e77be41491532fe350c5863407f0eb5ff11491c17b65"
+      "digest": "4a4fe911072c6600076799c691bea10d3608e5b42bc9f9a4398f03638ae82a4e"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:PainOnLegsOnly",
@@ -25490,17 +25490,17 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::CultistDestroyer",
           "commit": "3fca9b02af00",
-          "digest": "e18eab8cb5b294d72c5582edb0bdcd3f64ca3fc0c647f31bfe2b2cd8e3649a06"
+          "digest": "f478ba085caad64833d036835c358ff5951fd6475fceffc1305d66a7745d30db"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::DestroyerAttackJK3",
           "commit": "3fca9b02af00",
-          "digest": "eed5c575466f98615bfb5364ad7c2d9784b1dfaa079dc9ada0b0db3fea21a9d1"
+          "digest": "5e7f97e61e5cd9b89110a0684b7086667be1638602b7dc8270c5a20b611b63b8"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/JediTactics.h:DestroyerCommitJK3",
           "commit": "3fca9b02af00",
-          "digest": "79c413b3168564bdf01cdb4b6ec560236b1ec9cc34430eb408f66abb5c934a70"
+          "digest": "987c519fde33e1632ab19d444f184a1a07ddf87a18de71705210293ca8e2223d"
         }
       ],
       "kind": "decision",
@@ -25516,7 +25516,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::DestroyerFinishJK3",
           "commit": "3fca9b02af00",
-          "digest": "93a081fadf7c939d4673256d3632490fe5428d80dbffcadb5b337b900eaa3fe9"
+          "digest": "133245650aab5bae959f0eacc80d06f13ec14c90c44a8ac710cdf0ad3fd90916"
         }
       ],
       "kind": "decision",
@@ -25622,7 +25622,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediTactics.h:JediHasOffhandJK3",
           "commit": "9efc343d36e8",
-          "digest": "29be5e84feb2f33cb876dedb6e2e3ac079bf58d06285bcaf15a1282da8c39e16"
+          "digest": "bbf9c2f4bd0ada94eab8aadb4389d65e3052c6bbae9c71b783d89b79f1ddab64"
         }
       ],
       "kind": "decision",
@@ -27201,7 +27201,7 @@
           "digest": "fa3befdd15d1b603fb329c73bf2085ab3396f3e2c32133ca52a8c500afccfe1a"
         },
         {
-          "target": "src/game/jkx/mp/Player.h:BeginReturn",
+          "target": "src/game/jkx/mp/FlightState.h:BeginReturn",
           "commit": "802191c94ea6",
           "digest": "8de5343372838b81a96647ef3bcdf34ef312dd9c257966f50ff9ade101fea71a"
         }
@@ -30865,7 +30865,7 @@
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:CollectHeldGuards",
           "commit": "2818fa897571",
-          "digest": "66516399433a516bde6668f88eca673674bb1461e8d52b11d74d2d3b8bca6651"
+          "digest": "3dd1857a3aed21cbe43117a8758732d37e8f76ad532c4a8390ef6750aae60fb3"
         },
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:GuardHit",
@@ -31057,7 +31057,7 @@
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:SaberAllies",
           "commit": "e4b5b144c022",
-          "digest": "9fa637dfb246cf0aded7745ed1f97af5208ab43de126ba54df3ea04449e0af71"
+          "digest": "d599bb4cb1f4427e84efc005785756067fce974367d2d703fae4ed9d4de35d1d"
         }
       ],
       "responsibility": "saber.contact",
@@ -36895,7 +36895,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::StartMove",
           "commit": "57a477781ee6",
-          "digest": "7788ba5cd04e50e110cccf409a9d9283abe70d6c5055ffead326076c6d060da9"
+          "digest": "ae922c82c36335d2fadef4418118fecc6cd19852f0750445c8a65587a8a3a045"
         },
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::StartPhase",
@@ -58223,6 +58223,7 @@
         "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot",
+        "npc.visibility",
         "npc.walker-pursuit",
         "npc.wampa-attack",
         "npc.wampa-pain",
@@ -58244,11 +58245,13 @@
         "saber.bolt-guard",
         "saber.bounce",
         "saber.catch",
+        "saber.dead-hilt",
         "saber.deflect",
         "saber.direction",
         "saber.flip"
       ],
       "saber-g-m": [
+        "saber.lock-release",
         "saber.lunge",
         "saber.missile-deflection"
       ],
@@ -58274,6 +58277,7 @@
         "weapon.disruptor"
       ],
       "jedi": [
+        "jedi.hunt",
         "jedi.kata-choice",
         "jedi.parry-delay",
         "jedi.scepter-slam",
@@ -58322,7 +58326,8 @@
         "saber.recall",
         "saber.return",
         "saber.scripted-drop",
-        "saber.special-pose"
+        "saber.special-pose",
+        "saber.style-persistence"
       ],
       "world-g-m": [
         "world.jump-pad",
