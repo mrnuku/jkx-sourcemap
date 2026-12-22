@@ -58248,6 +58248,9 @@
         "weapon.demp",
         "weapon.disruptor"
       ],
+      "jedi": [
+        "jedi.special-phase"
+      ],
       "world-n-s": [
         "world.panel-turret",
         "world.pendulum",
@@ -58288,6 +58291,7 @@
       "world-g-m": [
         "world.jump-pad",
         "world.level-defaults",
+        "world.lightning-strike",
         "world.loose-object"
       ]
     },
