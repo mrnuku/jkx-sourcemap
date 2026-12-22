@@ -25031,7 +25031,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Force.inl:UpdateJediForceJK3",
           "commit": "358aeedae32e",
-          "digest": "22a4d3fb65292898aee080a99b0c09eda6d6825f3820a6e40eeebb10d5eac7ed"
+          "digest": "42a463ab36ef82dd37c9e42305580cba0fc8b27e4aa0ac523ebb4df4dd9ec4d1"
         }
       ],
       "kind": "decision",
@@ -36206,7 +36206,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::UpdateBladeTravel",
           "commit": "2c808b33f7af",
-          "digest": "c8ca819db92768127b26ac5d570d1e9fecfe24d0eb6a9c82d536d677a68cb81b"
+          "digest": "693765b4816618cc6378064ce8e787f5dc83274bef14e6d0eb95e7658594a102"
         }
       ],
       "responsibility": "saber.blade",

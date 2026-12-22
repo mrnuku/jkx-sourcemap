@@ -685,7 +685,7 @@
           "excluded": "Bot commands do not run the NPC distance controller."
         },
         "jk3sp": {
-          "reference": "jkx-jedi-source-inventory.md#j6-force-and-saber-arbitration",
+          "reference": "jkx-jedi-source-inventory.md#j9-drain-and-committed-attacks",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -696,27 +696,30 @@
                   "src/game/jkx/sp/ai/JediPower.h:JediSuppressAttackSP",
                   "src/game/jkx/sp/ai/JediPower.h:JediRushGripSP",
                   "src/game/jkx/ai/Jedi.cpp:jkxJedi::BeginCloseDrainJK3",
-                  "src/game/jkx/sp/ai/JediPower.h:JediCanDrainCloseJK3"
+                  "src/game/jkx/sp/ai/JediPower.h:JediCanDrainCloseJK3",
+                  "src/game/jkx/jk3sp/ai/Force.inl:UpdateJediForceJK3",
+                  "src/game/jkx/jk3sp/ai/JediRecovery.h:JediDrainCommandJK3",
+                  "src/game/jkx/jk3sp/ai/Force.inl:JediDrainGrabJK3"
                 ]
               },
-              "notes": "Retain strong Grip before recovery. Academy checks Drain separately and can replace a close attack before a kick. Trace attackDelay and retained commands after interruption.",
-              "evidence": "jkx-jedi-source-inventory.md#j6-force-and-saber-arbitration"
+              "notes": "The JK3SP CombatDistance timer requests Drain. WeaponBusy defers new grabs and beams while an attack owns weapon time. Active channels still pulse and a paired grab defers queued kicks before weapon input. JK2 and arena dispatch are unchanged.",
+              "evidence": "jkx-jedi-source-inventory.md#j9-drain-and-committed-attacks"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Retain strong Grip before recovery. Academy checks Drain separately and can replace a close attack before a kick. Trace attackDelay and retained commands after interruption.",
-              "evidence": "jkx-jedi-source-inventory.md#j6-force-and-saber-arbitration"
+              "notes": "The JK3SP CombatDistance timer requests Drain. WeaponBusy defers new grabs and beams while an attack owns weapon time. Active channels still pulse and a paired grab defers queued kicks before weapon input. JK2 and arena dispatch are unchanged.",
+              "evidence": "jkx-jedi-source-inventory.md#j9-drain-and-committed-attacks"
             },
             "behavior": {
               "result": "matched",
-              "notes": "Retain strong Grip before recovery. Academy checks Drain separately and can replace a close attack before a kick. Trace attackDelay and retained commands after interruption.",
-              "evidence": "jkx-jedi-source-inventory.md#j6-force-and-saber-arbitration"
+              "notes": "The JK3SP CombatDistance timer requests Drain. WeaponBusy defers new grabs and beams while an attack owns weapon time. Active channels still pulse and a paired grab defers queued kicks before weapon input. JK2 and arena dispatch are unchanged.",
+              "evidence": "jkx-jedi-source-inventory.md#j9-drain-and-committed-attacks"
             }
           },
           "source": [
             "game/AI_Jedi.cpp:Jedi_CombatDistance"
           ],
-          "notes": "Retain strong Grip before recovery. Academy checks Drain separately and can replace a close attack before a kick. Trace attackDelay and retained commands after interruption.",
+          "notes": "The JK3SP CombatDistance timer requests Drain. WeaponBusy defers new grabs and beams while an attack owns weapon time. Active channels still pulse and a paired grab defers queued kicks before weapon input. JK2 and arena dispatch are unchanged.",
           "classification": "specialized",
           "status": {
             "rule": "implemented"
@@ -849,6 +852,39 @@
                 "notes": "Retain strong Grip before recovery. Academy checks Drain separately and can replace a close attack before a kick. Trace attackDelay and retained commands after interruption."
               },
               "descriptor": {"file":"src/game/jkx/sp/ai/JediPower.h","function":"jkx::JediCanDrainCloseJK3","usr":"c:@N@jkx@F@JediCanDrainCloseJK3#I#I#b#I#I#","kind":"Function","context":[],"line":22,"column":1,"endLine":24,"endColumn":2,"provisional":false,"fingerprint":"cfbc01f701c9b939ceddce67271007fb96e5a70d8b4899ae81713e11e6c7d5e0","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"dontFire","usr":""},{"kind":"DeclRef","name":"health","usr":""},{"kind":"DeclRef","name":"maximum","usr":""},{"kind":"DeclRef","name":"level","usr":""},{"kind":"DeclRef","name":"reserve","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3sp/ai/Force.inl:UpdateJediForceJK3",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "The JK3SP CombatDistance timer requests Drain. WeaponBusy defers new grabs and beams while an attack owns weapon time. Active channels still pulse and a paired grab defers queued kicks before weapon input. JK2 and arena dispatch are unchanged.",
+                "evidence": "jkx-jedi-source-inventory.md#j9-drain-and-committed-attacks"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3sp/ai/Force.inl","function":"UpdateJediForceJK3","usr":"c:Force.inl@F@UpdateJediForceJK3#&I#&1$@S@idVec3#b#b#","kind":"Function","context":[],"line":91,"column":1,"endLine":148,"endColumn":2,"provisional":false,"fingerprint":"38f0c78b22f612c32fc2ff56524a46f56c2178d78902eb59e690f307c1b00b96","structure":"28e9cba0a797e133b7a905d9110916e3c77d7248dcbe77a0f6d2246b6326ac7f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"allowed","usr":""},{"kind":"DeclRef","name":"allowed","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"remaining","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"HealStepSP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"DeclRef","name":"moving","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"maximum","usr":""},{"kind":"DeclRef","name":"step","usr":""},{"kind":"DeclRef","name":"Stop","usr":"c:@N@jkx"},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"step","usr":""},{"kind":"DeclRef","name":"Heal","usr":"c:@N@jkx"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"maximum","usr":""},{"kind":"DeclRef","name":"remaining","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"HealIntervalSP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"DeclRef","name":"self","usr":""},{"kind":"Member","name":"GetAnim","usr":"c:@S@idAnimator@F@GetAnim#*1C#1"},{"kind":"DeclRef","name":"rig","usr":""},{"kind":"Member","name":"GetAnim","usr":"c:@S@idAnimator@F@GetAnim#*1C#1"},{"kind":"DeclRef","name":"rig","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"stop","usr":""},{"kind":"Member","name":"AnimNum","usr":"c:@S@idAnimBlend@F@AnimNum#1"},{"kind":"Member","name":"CurrentAnim","usr":"c:@S@idAnimator@F@CurrentAnim#I#"},{"kind":"DeclRef","name":"rig","usr":""},{"kind":"DeclRef","name":"ANIMCHANNEL_TORSO","usr":"c:Anim.h@ANIMCHANNEL_TORSO"},{"kind":"DeclRef","name":"start","usr":""},{"kind":"Member","name":"PlayAnim","usr":"c:@S@idAnimator@F@PlayAnim#I#I#I#I#"},{"kind":"DeclRef","name":"rig","usr":""},{"kind":"DeclRef","name":"ANIMCHANNEL_TORSO","usr":"c:Anim.h@ANIMCHANNEL_TORSO"},{"kind":"DeclRef","name":"stop","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"AnimNum","usr":"c:@S@idAnimBlend@F@AnimNum#1"},{"kind":"Member","name":"CurrentAnim","usr":"c:@S@idAnimator@F@CurrentAnim#I#"},{"kind":"DeclRef","name":"rig","usr":""},{"kind":"DeclRef","name":"ANIMCHANNEL_LEGS","usr":"c:Anim.h@ANIMCHANNEL_LEGS"},{"kind":"DeclRef","name":"start","usr":""},{"kind":"Member","name":"PlayAnim","usr":"c:@S@idAnimator@F@PlayAnim#I#I#I#I#"},{"kind":"DeclRef","name":"rig","usr":""},{"kind":"DeclRef","name":"ANIMCHANNEL_LEGS","usr":"c:Anim.h@ANIMCHANNEL_LEGS"},{"kind":"DeclRef","name":"stop","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"JediDrainCommandJK3","usr":"c:@N@jkx"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"active","usr":""},{"kind":"DeclRef","name":"weaponBusy","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3sp/ai/JediRecovery.h:JediDrainCommandJK3",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "The JK3SP CombatDistance timer requests Drain. WeaponBusy defers new grabs and beams while an attack owns weapon time. Active channels still pulse and a paired grab defers queued kicks before weapon input. JK2 and arena dispatch are unchanged.",
+                "evidence": "jkx-jedi-source-inventory.md#j9-drain-and-committed-attacks"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3sp/ai/JediRecovery.h","function":"jkx::JediDrainCommandJK3","usr":"c:@N@jkx@F@JediDrainCommandJK3#b#b#b#","kind":"Function","context":[],"line":7,"column":1,"endLine":9,"endColumn":2,"provisional":false,"fingerprint":"17d5864a28653b200fc4cd9ecfdd41d477089bf20c6fa18fea2adf3978d4fb30","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"requested","usr":""},{"kind":"DeclRef","name":"active","usr":""},{"kind":"DeclRef","name":"weaponBusy","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3sp/ai/Force.inl:JediDrainGrabJK3",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "The JK3SP CombatDistance timer requests Drain. WeaponBusy defers new grabs and beams while an attack owns weapon time. Active channels still pulse and a paired grab defers queued kicks before weapon input. JK2 and arena dispatch are unchanged.",
+                "evidence": "jkx-jedi-source-inventory.md#j9-drain-and-committed-attacks"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3sp/ai/Force.inl","function":"JediDrainGrabJK3","usr":"c:Force.inl@F@JediDrainGrabJK3#&1$@S@idDict#","kind":"Function","context":[],"line":5,"column":1,"endLine":8,"endColumn":2,"provisional":false,"fingerprint":"e36a2dd88c3bb2e5927bab88fdea03ef39b3afab9233340e3d909b7866b6c6fa","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"DrainBlocksTriggerSP","usr":"c:@N@jkx"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""}]}
             }
           ],
           "jk2": [
