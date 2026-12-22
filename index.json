@@ -58209,6 +58209,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.nav-graph",
         "npc.navigation-fire",
         "npc.navigation-jump",
         "npc.nearest-node",
