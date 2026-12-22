@@ -22426,16 +22426,17 @@
       "digest": "171eb81e201838f63701b9794a9f3cf7f69f7df3a678b20e27d8dd2e3a813288"
     },
     {
-      "target": "src/game/jkx/jk3sp/script/Campaign.cpp:jkxCampaign::RecordPower",
+      "target": "src/game/jkx/sp/force/Powers.inl:jkx::RecordPower",
       "responsibility": "systems.force-use-stats",
       "variants": [
+        "jk2sp",
         "jk3sp"
       ],
-      "commit": "2f656ea6c93c",
+      "commit": "4245b704f5ee",
       "caller": "idPlayer::ForceHeal",
-      "decision": "Count named Force uses only for the Academy campaign local player. The tier statistics page reads forceUsed keys independently of equipped seconds and damage credited to weapons.",
+      "decision": "Credit accepted local player Force activations across both campaigns. Academy additionally credits long leaps and held jumps. Previous Academy-only owner at 2f656ea6c93c.",
       "proposal": true,
-      "digest": "e2ab70ac73512d55c518a8367229fbe12ca533912262bb14f00c2e821e29452a"
+      "digest": "c5587e02c041e9b0d8694a687afc8aadd9b3b1c6869b1e602640cad4f75c6f47"
     },
     {
       "target": "src/game/jkx/jk3sp/script/Campaign.cpp:jkxCampaign::Store",
@@ -24846,7 +24847,7 @@
         {
           "target": "src/game/jkx/jk3sp/Acrobatics.inl:LaunchJK3",
           "commit": "981fa72645f6",
-          "digest": "6434dbbfdafcef29623ccb6fe4facad75d8bea2d646da6fc16f5850cbd1846fe"
+          "digest": "dbf24fda9b2f82be83a0f25ad11ac1b5cbb2191ec1672940f9a8b9ff7fd717a4"
         }
       ],
       "kind": "decision",
@@ -33482,7 +33483,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:SpendSaberThrowForce",
           "commit": "33344ab0184e",
-          "digest": "c8eec5dd1a5b13659e2d32cad552d08a7a481b72529d8002bb2af2390da75de0"
+          "digest": "f1990c37eaf500bb2867f39a76c6c9f313231ce9007ad5924a6f2a2d0632afcb"
         }
       ],
       "responsibility": "saber.throw",
@@ -41814,7 +41815,7 @@
       "target": "systems.force-use-stats",
       "reference": "jkx-systems-source-inventory.md#reverse-systems-force-use-stats",
       "definitions": [
-        "src/game/jkx/jk3sp/script/Campaign.cpp:jkxCampaign::RecordPower"
+        "src/game/jkx/sp/force/Powers.inl:jkx::RecordPower"
       ]
     },
     "presentation.actor-wind": {
@@ -58195,6 +58196,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.npc-client-lifetime",
         "presentation.overlay-order"
       ],
       "npc": [
@@ -58266,6 +58268,7 @@
       "force-g-m": [
         "force.initial",
         "force.lifecycle",
+        "force.lightning-pose",
         "force.mp-validation"
       ],
       "force-n-s": [
@@ -58279,6 +58282,7 @@
         "combat.reattach"
       ],
       "weapon-a-f": [
+        "weapon.ammo-grant",
         "weapon.arena-filter",
         "weapon.armor-grant",
         "weapon.bot-laser",
