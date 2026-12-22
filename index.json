@@ -58195,10 +58195,12 @@
         "force.eligibility"
       ],
       "presentation": [
+        "presentation.display-input",
         "presentation.disruptor-beam",
         "presentation.overlay-order"
       ],
       "npc": [
+        "npc.cinematic",
         "npc.confusion-speech",
         "npc.corpse-removal",
         "npc.creature-profile",

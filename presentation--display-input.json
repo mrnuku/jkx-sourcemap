@@ -1,0 +1,238 @@
+{
+  "responsibilities": [
+    {
+      "id": "presentation.display-input",
+      "area": "presentation",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Route match display input"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-display-input",
+          "reconciliation": {
+            "structure": {
+              "result": "native",
+              "notes": "Native execution through MenuEvent.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-display-input",
+              "bindings": {
+                "ui/ui_main.cpp:_UI_KeyEvent": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::MenuEvent"
+                ],
+                "ui/ui_main.cpp:_UI_MouseEvent": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::MenuEvent"
+                ]
+              }
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Session_menu.cpp MenuEvent routes input to active menus including guiActive->HandleEvent. This is native event delivery, without the retail display-capture and owner-draw mapping.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-display-input"
+            },
+            "behavior": {
+              "result": "partial",
+              "notes": "Session_menu.cpp MenuEvent routes input to active menus including guiActive->HandleEvent. This is native event delivery, without the retail display-capture and owner-draw mapping.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-display-input"
+            }
+          },
+          "source": [
+            "ui/ui_main.cpp:_UI_KeyEvent",
+            "ui/ui_main.cpp:_UI_MouseEvent"
+          ],
+          "notes": "Session_menu.cpp MenuEvent routes input to active menus including guiActive->HandleEvent. This is native event delivery, without the retail display-capture and owner-draw mapping.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/framework/Session_menu.cpp:idSessionLocal::MenuEvent",
+          "decisionOwner": "Q4"
+        },
+        "jk2mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-display-input",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "idGameLocal::StartMenu hands match UI ownership to the MP menu. Key and pointer handling still depend on the active GUI.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-display-input"
+            }
+          },
+          "source": [
+            "cgame/cg_newDraw.c:CG_EventHandling",
+            "cgame/cg_newDraw.c:CG_HideTeamMenu",
+            "cgame/cg_newDraw.c:CG_KeyEvent",
+            "cgame/cg_newDraw.c:CG_MouseEvent"
+          ],
+          "notes": "CG_EventHandling - Change menu event ownership and route key or mouse data to active UI. idGameLocal::StartMenu hands match UI ownership to the MP menu. Key and pointer handling still depend on the active GUI.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/MultiplayerGame.cpp:idMultiplayerGame::StartMenu",
+          "decisionOwner": "Q4"
+        },
+        "jk3sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-display-input",
+          "reconciliation": {
+            "structure": {
+              "result": "native",
+              "notes": "Native execution through MenuEvent.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-display-input",
+              "bindings": {
+                "ui/ui_main.cpp:_UI_KeyEvent": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::MenuEvent"
+                ],
+                "ui/ui_main.cpp:_UI_MouseEvent": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::MenuEvent"
+                ]
+              }
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Session_menu.cpp MenuEvent routes input to active menus including guiActive->HandleEvent. This is native event delivery, without the retail display-capture and owner-draw mapping.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-display-input"
+            },
+            "behavior": {
+              "result": "partial",
+              "notes": "Session_menu.cpp MenuEvent routes input to active menus including guiActive->HandleEvent. This is native event delivery, without the retail display-capture and owner-draw mapping.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-display-input"
+            }
+          },
+          "source": [
+            "ui/ui_main.cpp:_UI_KeyEvent",
+            "ui/ui_main.cpp:_UI_MouseEvent"
+          ],
+          "notes": "Session_menu.cpp MenuEvent routes input to active menus including guiActive->HandleEvent. This is native event delivery, without the retail display-capture and owner-draw mapping.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/framework/Session_menu.cpp:idSessionLocal::MenuEvent",
+          "decisionOwner": "Q4"
+        },
+        "jk3mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-display-input",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "idGameLocal::StartMenu hands match UI ownership to the MP menu. Key and pointer handling still depend on the active GUI.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-display-input"
+            }
+          },
+          "source": [
+            "cgame/cg_main.c:_CG_MouseEvent",
+            "cgame/cg_newDraw.c:CG_EventHandling",
+            "cgame/cg_newDraw.c:CG_HideTeamMenu",
+            "cgame/cg_newDraw.c:CG_KeyEvent",
+            "cgame/cg_newDraw.c:CG_MouseEvent"
+          ],
+          "notes": "_CG_MouseEvent - Move the shared menu cursor and forward mouse deltas to the current display context. idGameLocal::StartMenu hands match UI ownership to the MP menu. Key and pointer handling still depend on the active GUI.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/MultiplayerGame.cpp:idMultiplayerGame::StartMenu",
+          "decisionOwner": "Q4"
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "display-input",
+          "id": "presentation.display-input.mp.owner1",
+          "mode": "mp",
+          "label": "Route match display input in idMultiplayerGame::StartMenu",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/game/MultiplayerGame.cpp:idMultiplayerGame::StartMenu",
+              "descriptor": {"file":"src/game/MultiplayerGame.cpp","function":"idMultiplayerGame::StartMenu","usr":"c:@S@idMultiplayerGame@F@StartMenu#","kind":"CXXMethod","context":[],"line":23189,"column":1,"endLine":23409,"endColumn":2,"provisional":false,"fingerprint":"8a199b2bc8b112ef09f9ea38e2acdc67f8ef842b13649fdc2f77bd04e729a852","structure":"da400e951c1ee5d7d4e8acf5099278f4284fd75b8907f119ecd8b3d555ecca02","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"dismissMenuPending","usr":"c:@S@idMultiplayerGame@FI@dismissMenuPending"},{"kind":"Member","name":"dismissMenuPending","usr":"c:@S@idMultiplayerGame@FI@dismissMenuPending"},{"kind":"Member","name":"DisableMenu","usr":"c:@S@idMultiplayerGame@F@DisableMenu#"},{"kind":"Member","name":"ClearPendingRefereePassword","usr":"c:@S@idMultiplayerGame@F@ClearPendingRefereePassword#"},{"kind":"Member","name":"Clear","usr":"c:@S@mpRefereeAuthChallenge@F@Clear#"},{"kind":"Member","name":"pendingRefereeChallenge","usr":"c:@S@idMultiplayerGame@FI@pendingRefereeChallenge"},{"kind":"Member","name":"pendingRefereeChallengeValid","usr":"c:@S@idMultiplayerGame@FI@pendingRefereeChallengeValid"},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"currentMenu","usr":"c:@S@idMultiplayerGame@FI@currentMenu"},{"kind":"Member","name":"currentMenu","usr":"c:@S@idMultiplayerGame@FI@currentMenu"},{"kind":"Member","name":"SetCVarBool","usr":"c:@S@idCVarSystem@F@SetCVarBool#*1C#b#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"SetJoinScreenSoftFocus","usr":"c:@S@idMultiplayerGame@F@SetJoinScreenSoftFocus#b#"},{"kind":"Member","name":"nextMenu","usr":"c:@S@idMultiplayerGame@FI@nextMenu"},{"kind":"Member","name":"currentMenu","usr":"c:@S@idMultiplayerGame@FI@currentMenu"},{"kind":"Member","name":"nextMenu","usr":"c:@S@idMultiplayerGame@FI@nextMenu"},{"kind":"Member","name":"currentMenu","usr":"c:@S@idMultiplayerGame@FI@currentMenu"},{"kind":"Member","name":"SetCVarBool","usr":"c:@S@idCVarSystem@F@SetCVarBool#*1C#b#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"currentMenu","usr":"c:@S@idMultiplayerGame@FI@currentMenu"},{"kind":"Member","name":"IsArenaCampaignMatch","usr":"c:@S@idMultiplayerGame@F@IsArenaCampaignMatch#1"},{"kind":"Member","name":"arenaPauseGui","usr":"c:@S@idMultiplayerGame@FI@arenaPauseGui"},{"kind":"Member","name":"currentMenu","usr":"c:@S@idMultiplayerGame@FI@currentMenu"},{"kind":"DeclRef","name":"MP_MENU_ARENA_PAUSE","usr":"c:MultiplayerGame.h@MP_MENU_ARENA_PAUSE"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"disableHud","usr":"c:@S@idPlayer@FI@disableHud"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"nextMenu","usr":"c:@S@idMultiplayerGame@FI@nextMenu"},{"kind":"Member","name":"currentMenu","usr":"c:@S@idMultiplayerGame@FI@currentMenu"},{"kind":"DeclRef","name":"MP_MENU_ARENA_PAUSE","usr":"c:MultiplayerGame.h@MP_MENU_ARENA_PAUSE"},{"kind":"Member","name":"PublishArenaPauseMenu","usr":"c:@S@idMultiplayerGame@F@PublishArenaPauseMenu#*$@S@idUserInterface#b#"},{"kind":"Member","name":"arenaPauseGui","usr":"c:@S@idMultiplayerGame@FI@arenaPauseGui"},{"kind":"Member","name":"StateChanged","usr":"c:@S@idUserInterface@F@StateChanged#I#b#"},{"kind":"Member","name":"arenaPauseGui","usr":"c:@S@idMultiplayerGame@FI@arenaPauseGui"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"Activate","usr":"c:@S@idUserInterface@F@Activate#b#I#"},{"kind":"Member","name":"arenaPauseGui","usr":"c:@S@idMultiplayerGame@FI@arenaPauseGui"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"arenaPauseGui","usr":"c:@S@idMultiplayerGame@FI@arenaPauseGui"},{"kind":"Member","name":"currentMenu","usr":"c:@S@idMultiplayerGame@FI@currentMenu"},{"kind":"Member","name":"clientMatchMenuProjectedViewRevision","usr":"c:@S@idMultiplayerGame@FI@clientMatchMenuProjectedViewRevision"},{"kind":"Member","name":"SetStateBool","usr":"c:@S@idUserInterface@F@SetStateBool#*1C#b#"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"joinScreenPending","usr":"c:@S@idMultiplayerGame@FI@joinScreenPending"},{"kind":"Member","name":"UpdateMainGui","usr":"c:@S@idMultiplayerGame@F@UpdateMainGui#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"Member","name":"kickVoteMapNames","usr":"c:@S@idMultiplayerGame@FI@kickVoteMapNames"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"kickVoteMap","usr":"c:@S@idMultiplayerGame@FI@kickVoteMap"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"numClients","usr":"c:@S@idGameLocal@FI@numClients"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"IsValidVotePlayerSlot","usr":"c:MultiplayerGame.cpp@F@IsValidVotePlayerSlot#I#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"kickList","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"kickList","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"kickList","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"userInfo","usr":"c:@S@idGameLocal@FI@userInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"kickVoteMap","usr":"c:@S@idMultiplayerGame@FI@kickVoteMap"},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"kickVoteMapIdentities","usr":"c:@S@idMultiplayerGame@FI@kickVoteMapIdentities"},{"kind":"DeclRef","name":"j","usr":""},{"kind":"Member","name":"GetSpawnId","usr":"c:@S@idGameLocal@F@GetSpawnId#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"entities","usr":"c:@S@idGameLocal@FI@entities"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"Member","name":"kickVoteMapNames","usr":"c:@S@idMultiplayerGame@FI@kickVoteMapNames"},{"kind":"DeclRef","name":"j","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"userInfo","usr":"c:@S@idGameLocal@FI@userInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"kickList","usr":""},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"Activate","usr":"c:@S@idUserInterface@F@Activate#b#I#"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"joinScreenPending","usr":"c:@S@idMultiplayerGame@FI@joinScreenPending"},{"kind":"Member","name":"HandleNamedEvent","usr":"c:@S@idUserInterface@F@HandleNamedEvent#*1C#"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"SetJoinScreenSoftFocus","usr":"c:@S@idMultiplayerGame@F@SetJoinScreenSoftFocus#b#"},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"DeclRef","name":"MP_MENU_APPEARANCE_SELF","usr":"c:@Ea@MP_MENU_APPEARANCE_SELF@MP_MENU_APPEARANCE_SELF"},{"kind":"Member","name":"UpdateMPSettingsModel","usr":"c:@S@idMultiplayerGame@F@UpdateMPSettingsModel#*$@S@idUserInterface#"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetUserInfo","usr":"c:@S@idPlayer@F@GetUserInfo#"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetCVarString","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"GetUserInfo","usr":"c:@S@idPlayer@F@GetUserInfo#"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetCVarString","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"GetUserInfo","usr":"c:@S@idPlayer@F@GetUserInfo#"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetCVarString","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"GetCVarString","usr":"c:@S@idCVarSystem@F@GetCVarString#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"SetCVarString","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"GetCVarString","usr":"c:@S@idCVarSystem@F@GetCVarString#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"isTVClient","usr":"c:@S@idGameLocal@FI@isTVClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetStateBool","usr":"c:@S@idUserInterface@F@SetStateBool#*1C#b#"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"SetStateBool","usr":"c:@S@idUserInterface@F@SetStateBool#*1C#b#"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"mainGui","usr":"c:@S@idMultiplayerGame@FI@mainGui"},{"kind":"Member","name":"currentMenu","usr":"c:@S@idMultiplayerGame@FI@currentMenu"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"disableHud","usr":"c:@S@idPlayer@FI@disableHud"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"Activate","usr":"c:@S@idUserInterface@F@Activate#b#I#"},{"kind":"Member","name":"msgmodeGui","usr":"c:@S@idMultiplayerGame@FI@msgmodeGui"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetCVarBool","usr":"c:@S@idCVarSystem@F@SetCVarBool#*1C#b#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"msgmodeGui","usr":"c:@S@idMultiplayerGame@FI@msgmodeGui"},{"kind":"Member","name":"currentMenu","usr":"c:@S@idMultiplayerGame@FI@currentMenu"},{"kind":"Member","name":"Activate","usr":"c:@S@idUserInterface@F@Activate#b#I#"},{"kind":"Member","name":"statSummary","usr":"c:@S@idMultiplayerGame@FI@statSummary"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetupStatWindow","usr":"c:@S@rvStatManager@F@SetupStatWindow#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"statManager","usr":"c:@statManager"},{"kind":"Member","name":"statSummary","usr":"c:@S@idMultiplayerGame@FI@statSummary"},{"kind":"Member","name":"UpdateScoreboard","usr":"c:@S@idMultiplayerGame@F@UpdateScoreboard#*$@S@idUserInterface#"},{"kind":"Member","name":"statSummary","usr":"c:@S@idMultiplayerGame@FI@statSummary"},{"kind":"Member","name":"UpdateSummaryBoard","usr":"c:@S@idMultiplayerGame@F@UpdateSummaryBoard#*$@S@idUserInterface#"},{"kind":"Member","name":"statSummary","usr":"c:@S@idMultiplayerGame@FI@statSummary"},{"kind":"Member","name":"SetStateFloat","usr":"c:@S@idUserInterface@F@SetStateFloat#*1C#f#"},{"kind":"Member","name":"statSummary","usr":"c:@S@idMultiplayerGame@FI@statSummary"},{"kind":"Member","name":"SetStateBool","usr":"c:@S@idUserInterface@F@SetStateBool#*1C#b#"},{"kind":"Member","name":"statSummary","usr":"c:@S@idMultiplayerGame@FI@statSummary"},{"kind":"Member","name":"StateChanged","usr":"c:@S@idUserInterface@F@StateChanged#I#b#"},{"kind":"Member","name":"statSummary","usr":"c:@S@idMultiplayerGame@FI@statSummary"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"UpdateManagedSummaryResult","usr":"c:@S@idMultiplayerGame@F@UpdateManagedSummaryResult#*$@S@idUserInterface#b#"},{"kind":"Member","name":"statSummary","usr":"c:@S@idMultiplayerGame@FI@statSummary"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"lastVOAnnounce","usr":"c:@S@idMultiplayerGame@FI@lastVOAnnounce"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"gameType","usr":"c:@S@idGameLocal@FI@gameType"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_HORDE","usr":"c:@EA@gameType_t@GAME_HORDE"},{"kind":"Member","name":"GetHordeState","usr":"c:@S@idMultiplayerGame@F@GetHordeState#1"},{"kind":"Member","name":"ScheduleAnnouncerSound","usr":"c:@S@idMultiplayerGame@F@ScheduleAnnouncerSound#$@E@announcerSound_t#f#I#b#"},{"kind":"DeclRef","name":"horde","usr":""},{"kind":"Member","name":"GetRoundWinner","usr":"c:@S@rvRoundGameState@F@GetRoundWinner#1"},{"kind":"DeclRef","name":"horde","usr":""},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"DeclRef","name":"AS_HORDE_VICTORY","usr":"c:@E@announcerSound_t@AS_HORDE_VICTORY"},{"kind":"DeclRef","name":"AS_HORDE_DEFEAT","usr":"c:@E@announcerSound_t@AS_HORDE_DEFEAT"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsTeamGame","usr":"c:@S@idGameLocal@F@IsTeamGame#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetScoreForTeam","usr":"c:@S@idMultiplayerGame@F@GetScoreForTeam#I#"},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"Member","name":"GetScoreForTeam","usr":"c:@S@idMultiplayerGame@F@GetScoreForTeam#I#"},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"DeclRef","name":"marineScore","usr":""},{"kind":"DeclRef","name":"stroggScore","usr":""},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"DeclRef","name":"marineScore","usr":""},{"kind":"DeclRef","name":"stroggScore","usr":""},{"kind":"Member","name":"ScheduleAnnouncerSound","usr":"c:@S@idMultiplayerGame@F@ScheduleAnnouncerSound#$@E@announcerSound_t#f#I#b#"},{"kind":"DeclRef","name":"AS_MATCH_DRAWN","usr":"c:@E@announcerSound_t@AS_MATCH_DRAWN"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"spectating","usr":"c:@S@idPlayer@FI@spectating"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"wantSpectate","usr":"c:@S@idPlayer@FI@wantSpectate"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"ScheduleAnnouncerSound","usr":"c:@S@idMultiplayerGame@F@ScheduleAnnouncerSound#$@E@announcerSound_t#f#I#b#"},{"kind":"DeclRef","name":"winningTeam","usr":""},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"DeclRef","name":"AS_MATCH_MARINES_WIN","usr":"c:@E@announcerSound_t@AS_MATCH_MARINES_WIN"},{"kind":"DeclRef","name":"AS_MATCH_STROGG_WIN","usr":"c:@E@announcerSound_t@AS_MATCH_STROGG_WIN"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"winningTeam","usr":""},{"kind":"Member","name":"ScheduleAnnouncerSound","usr":"c:@S@idMultiplayerGame@F@ScheduleAnnouncerSound#$@E@announcerSound_t#f#I#b#"},{"kind":"DeclRef","name":"AS_GENERAL_YOU_WIN","usr":"c:@E@announcerSound_t@AS_GENERAL_YOU_WIN"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"ScheduleAnnouncerSound","usr":"c:@S@idMultiplayerGame@F@ScheduleAnnouncerSound#$@E@announcerSound_t#f#I#b#"},{"kind":"DeclRef","name":"AS_GENERAL_YOU_LOSE","usr":"c:@E@announcerSound_t@AS_GENERAL_YOU_LOSE"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"gameType","usr":"c:@S@idGameLocal@FI@gameType"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_TOURNEY","usr":"c:@EA@gameType_t@GAME_TOURNEY"},{"kind":"Member","name":"ScoreIsTied","usr":"c:@S@idMultiplayerGame@F@ScoreIsTied#*I#"},{"kind":"Member","name":"ScheduleAnnouncerSound","usr":"c:@S@idMultiplayerGame@F@ScheduleAnnouncerSound#$@E@announcerSound_t#f#I#b#"},{"kind":"DeclRef","name":"AS_MATCH_DRAWN","usr":"c:@E@announcerSound_t@AS_MATCH_DRAWN"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"spectating","usr":"c:@S@idPlayer@FI@spectating"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"wantSpectate","usr":"c:@S@idPlayer@FI@wantSpectate"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"IsRankedParticipant","usr":"c:@S@idMultiplayerGame@F@IsRankedParticipant#*$@S@idPlayer#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetRank","usr":"c:@S@idPlayer@F@GetRank#1"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"ScheduleAnnouncerSound","usr":"c:@S@idMultiplayerGame@F@ScheduleAnnouncerSound#$@E@announcerSound_t#f#I#b#"},{"kind":"DeclRef","name":"AS_GENERAL_YOU_WIN","usr":"c:@E@announcerSound_t@AS_GENERAL_YOU_WIN"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"ScheduleAnnouncerSound","usr":"c:@S@idMultiplayerGame@F@ScheduleAnnouncerSound#$@E@announcerSound_t#f#I#b#"},{"kind":"DeclRef","name":"AS_GENERAL_YOU_LOSE","usr":"c:@E@announcerSound_t@AS_GENERAL_YOU_LOSE"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"lastVOAnnounce","usr":"c:@S@idMultiplayerGame@FI@lastVOAnnounce"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"statSummary","usr":"c:@S@idMultiplayerGame@FI@statSummary"},{"kind":"Member","name":"currentMenu","usr":"c:@S@idMultiplayerGame@FI@currentMenu"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"Member","name":"buyMenuCash","usr":"c:@S@idPlayer@FI@buyMenuCash"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"GetItemCost","usr":"c:@S@idPlayer@F@GetItemCost#*1C#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"SetupBuyMenuItems","usr":"c:@S@idMultiplayerGame@F@SetupBuyMenuItems#"},{"kind":"Member","name":"Activate","usr":"c:@S@idUserInterface@F@Activate#b#I#"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"buyMenu","usr":"c:@S@idMultiplayerGame@FI@buyMenu"}]},
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "The native match control and StartMenu paths toggle the active match GUI, clear stale referee credentials and publish server-dependent password access before accepting input. (22159d559)",
+                "evidence": "jkx-implementation-sharing.md#multiplayer-presentation"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_newDraw.c:CG_EventHandling"
+            },
+            {
+              "symbol": "cgame/cg_newDraw.c:CG_HideTeamMenu"
+            },
+            {
+              "symbol": "cgame/cg_newDraw.c:CG_KeyEvent"
+            },
+            {
+              "symbol": "cgame/cg_newDraw.c:CG_MouseEvent"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_main.c:_CG_MouseEvent"
+            },
+            {
+              "symbol": "cgame/cg_newDraw.c:CG_EventHandling"
+            },
+            {
+              "symbol": "cgame/cg_newDraw.c:CG_HideTeamMenu"
+            },
+            {
+              "symbol": "cgame/cg_newDraw.c:CG_KeyEvent"
+            },
+            {
+              "symbol": "cgame/cg_newDraw.c:CG_MouseEvent"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "display-input",
+          "id": "presentation.display-input.sp.native",
+          "mode": "sp",
+          "label": "Native display input path",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/framework/Session_menu.cpp:idSessionLocal::MenuEvent",
+              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"idSessionLocal::MenuEvent","usr":"c:@S@idSessionLocal@F@MenuEvent#*1$@S@sysEvent_s#","kind":"CXXMethod","context":[],"line":6411,"column":1,"endLine":6522,"endColumn":2,"provisional":false,"fingerprint":"de49292e547aa66e7c920ff1e6f7668b3a1b206cc0df86e378d99084b4ed7dff","structure":"b2bde4af95cfabd55f12f7bb357ca1246acd8b794495557f5ff6e8bdb3d0222a","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"NativeInput_SessionCurrent","usr":"c:@F@NativeInput_SessionCurrent#"},{"kind":"Member","name":"guiActive","usr":"c:@S@idSessionLocal@FI@guiActive"},{"kind":"Member","name":"CarryMenuPointer","usr":"c:@S@idSessionLocal@F@CarryMenuPointer#"},{"kind":"DeclRef","name":"NativeInput_SessionCurrent","usr":"c:@F@NativeInput_SessionCurrent#"},{"kind":"Member","name":"CarryMenuPointer","usr":"c:@S@idSessionLocal@F@CarryMenuPointer#"},{"kind":"Member","name":"session","usr":""},{"kind":"Member","name":"OnScreenKeyboardEvent","usr":"c:@S@idSessionLocal@F@OnScreenKeyboardEvent#*1$@S@sysEvent_s#"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"RetainedSubpageEvent","usr":"c:@S@idSessionLocal@F@RetainedSubpageEvent#*1$@S@sysEvent_s#"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"guiRetainedHome","usr":"c:@S@idSessionLocal@FI@guiRetainedHome"},{"kind":"Member","name":"guiActive","usr":"c:@S@idSessionLocal@FI@guiActive"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"RetainedHomeInputBlocked","usr":"c:@S@idSessionLocal@F@RetainedHomeInputBlocked#1"},{"kind":"Member","name":"MoveBlockedMenuPointer","usr":"c:@S@idSessionLocal@F@MoveBlockedMenuPointer#*$@S@idUserInterface#*1$@S@sysEvent_s#"},{"kind":"Member","name":"guiRetainedHome","usr":"c:@S@idSessionLocal@FI@guiRetainedHome"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"Member","name":"HandleEvent","usr":"c:@S@idUserInterface@F@HandleEvent#*1$@S@sysEvent_s#I#*b#"},{"kind":"Member","name":"guiRetainedHome","usr":"c:@S@idSessionLocal@FI@guiRetainedHome"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"GetPresentationTime","usr":"c:@S@idCommon@F@GetPresentationTime#1"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"Member","name":"DispatchCommand","usr":"c:@S@idSessionLocal@F@DispatchCommand#*$@S@idUserInterface#*1C#b#"},{"kind":"Member","name":"guiRetainedHome","usr":"c:@S@idSessionLocal@FI@guiRetainedHome"},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_F1","usr":"c:@EA@keyNum_t@K_F1"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_F12","usr":"c:@EA@keyNum_t@K_F12"},{"kind":"DeclRef","name":"ExecKeyBinding","usr":"c:@S@idKeyInput"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"RetainedMultiplayerCovers","usr":"c:@S@idSessionLocal@F@RetainedMultiplayerCovers#1"},{"kind":"Member","name":"RetainedSummaryChatEvent","usr":"c:@S@idSessionLocal@F@RetainedSummaryChatEvent#*1$@S@sysEvent_s#"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"guiRetainedMultiplayer","usr":"c:@S@idSessionLocal@FI@guiRetainedMultiplayer"},{"kind":"Member","name":"RetainedSummaryCovers","usr":"c:@S@idSessionLocal@F@RetainedSummaryCovers#1"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_MOUSE1","usr":"c:@EA@keyNum_t@K_MOUSE1"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_MOUSE8","usr":"c:@EA@keyNum_t@K_MOUSE8"},{"kind":"DeclRef","name":"KeyIsBoundTo","usr":"c:@S@idKeyInput"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"HandleRetainedMultiplayerRequest","usr":"c:@S@idSessionLocal@F@HandleRetainedMultiplayerRequest#*$@S@idUserInterface#*1C#"},{"kind":"DeclRef","name":"card","usr":""},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"Member","name":"HandleEvent","usr":"c:@S@idUserInterface@F@HandleEvent#*1$@S@sysEvent_s#I#*b#"},{"kind":"DeclRef","name":"card","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"GetPresentationTime","usr":"c:@S@idCommon@F@GetPresentationTime#1"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"Member","name":"DispatchCommand","usr":"c:@S@idSessionLocal@F@DispatchCommand#*$@S@idUserInterface#*1C#b#"},{"kind":"DeclRef","name":"card","usr":""},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_F1","usr":"c:@EA@keyNum_t@K_F1"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_F12","usr":"c:@EA@keyNum_t@K_F12"},{"kind":"DeclRef","name":"ExecKeyBinding","usr":"c:@S@idKeyInput"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"RetainedControlsKey","usr":"c:@S@idSessionLocal@F@RetainedControlsKey#*1$@S@sysEvent_s#"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"HandleMainMenuSettingsScrollInput","usr":"c:Session_menu.cpp@F@HandleMainMenuSettingsScrollInput#*$@S@idUserInterface#I#"},{"kind":"Member","name":"guiActive","usr":"c:@S@idSessionLocal@FI@guiActive"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"NativeInput_SessionCurrent","usr":"c:@F@NativeInput_SessionCurrent#"},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"Member","name":"HandleEvent","usr":"c:@S@idUserInterface@F@HandleEvent#*1$@S@sysEvent_s#I#*b#"},{"kind":"Member","name":"guiActive","usr":"c:@S@idSessionLocal@FI@guiActive"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"GetPresentationTime","usr":"c:@S@idCommon@F@GetPresentationTime#1"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"NativeInput_SessionCurrent","usr":"c:@F@NativeInput_SessionCurrent#"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@F@NativeInput_Inhibited#"},{"kind":"DeclRef","name":"NativeInput_Inhibited","usr":"c:@F@NativeInput_Inhibited#"},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"DeclRef","name":"NativeInput_Inhibited","usr":"c:@F@NativeInput_Inhibited#"},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"nativeCommand","usr":""},{"kind":"DeclRef","name":"SyncMainMenuSettingsScrollPages","usr":"c:Session_menu.cpp@F@SyncMainMenuSettingsScrollPages#*$@S@idUserInterface#"},{"kind":"Member","name":"guiActive","usr":"c:@S@idSessionLocal@FI@guiActive"},{"kind":"DeclRef","name":"NativeInput_SessionCurrent","usr":"c:@F@NativeInput_SessionCurrent#"},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_F1","usr":"c:@EA@keyNum_t@K_F1"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_F12","usr":"c:@EA@keyNum_t@K_F12"},{"kind":"DeclRef","name":"ExecKeyBinding","usr":"c:@S@idKeyInput"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"DispatchCommand","usr":"c:@S@idSessionLocal@F@DispatchCommand#*$@S@idUserInterface#*1C#b#"},{"kind":"Member","name":"guiActive","usr":"c:@S@idSessionLocal@FI@guiActive"},{"kind":"DeclRef","name":"menuCommand","usr":""},{"kind":"DeclRef","name":"NativeInput_SessionCurrent","usr":"c:@F@NativeInput_SessionCurrent#"},{"kind":"DeclRef","name":"SyncMainMenuSettingsScrollPages","usr":"c:Session_menu.cpp@F@SyncMainMenuSettingsScrollPages#*$@S@idUserInterface#"},{"kind":"Member","name":"guiActive","usr":"c:@S@idSessionLocal@FI@guiActive"}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Native menu input receives process events and controller navigation regardless of loaded title or mode. (b4be7fa56, 9417f8bbd)",
+                "evidence": "jkx-implementation-sharing.md#campaign-services"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_main.cpp:_UI_KeyEvent"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:_UI_MouseEvent"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.cpp:_UI_KeyEvent"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:_UI_MouseEvent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
