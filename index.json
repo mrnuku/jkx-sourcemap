@@ -23616,7 +23616,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "4d6abf00a00eaeba6b57e6488716958a5e5b72358f66e81fe413906a922c04ef"
+      "digest": "439a28cea55c394dab9b138a10d0a8fc350ec9ea3aef3aa7c665f39bf164401d"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -25824,12 +25824,12 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::FlyStartJK3",
           "commit": "74952fda3e92",
-          "digest": "2f66bac94ac17f8acbcde87aa79fb05f5ce163dfc785ae2be4853efe3d5fd2d6"
+          "digest": "497861f4659d2744bbc6ba1a2879cc0b2c6b5db12dbea2485975fa00bd420e14"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::FlyStopJK3",
           "commit": "74952fda3e92",
-          "digest": "8c27e0f51ccf1401f401d28fc2e8603d3e8a7d4c4d02f7d0ce37251384fe4d21"
+          "digest": "bebb3455a31be0dfa715445e94c24f3196b2f77a5d1f1c16fbba3c59b8f40d37"
         }
       ],
       "kind": "decision",
@@ -58199,6 +58199,7 @@
         "presentation.overlay-order"
       ],
       "npc": [
+        "npc.confusion-speech",
         "npc.corpse-removal",
         "npc.creature-profile",
         "npc.danger-response",
@@ -58206,6 +58207,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.navigation-fire",
         "npc.navigation-jump",
         "npc.nearest-node",
         "npc.noclip-order",
@@ -58213,12 +58215,14 @@
         "npc.orders",
         "npc.pain",
         "npc.reactive-gaze",
+        "npc.sniper-obstruction",
         "npc.sniper-patrol",
         "npc.spawn-flags",
         "npc.specialist-grenadier",
         "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot",
+        "npc.wander",
         "npc.weapon-recovery"
       ],
       "player-a-f": [
@@ -58251,6 +58255,7 @@
       "weapon-a-f": [
         "weapon.armor-grant",
         "weapon.bot-laser",
+        "weapon.cloak",
         "weapon.concussion-sp",
         "weapon.demp",
         "weapon.disruptor"
@@ -58266,6 +58271,7 @@
         "world.shield-station"
       ],
       "mission": [
+        "mission.face-expression",
         "mission.ignition",
         "mission.location"
       ],
@@ -58311,7 +58317,8 @@
       "player.force-jump": 2,
       "mission.autosave": 3,
       "world.target-give": 2,
-      "world.toggle-wall": 2
+      "world.toggle-wall": 2,
+      "world.level-defaults": 2
     }
   }
 }
