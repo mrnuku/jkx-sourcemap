@@ -58199,6 +58199,7 @@
         "presentation.overlay-order"
       ],
       "npc": [
+        "npc.goal-stack",
         "npc.goal-test",
         "npc.pain",
         "npc.reactive-gaze",
@@ -58237,6 +58238,7 @@
         "weapon.disruptor"
       ],
       "world-n-s": [
+        "world.panel-turret",
         "world.pendulum",
         "world.shader-remap",
         "world.shield-station"
