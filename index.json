@@ -23308,7 +23308,7 @@
       "caller": "Hunt and TryFootwork",
       "decision": "Jedi_Hunt and approach speech share team and speaker cooldowns. A nonzero event reserves both for three seconds, including a suppressed voice draw.",
       "proposal": true,
-      "digest": "d75c7ad44827f844497ce2b879acea5a1e2db4fd6d0fd04377906b65ffa40806"
+      "digest": "61f0fed5ae5e329d1371de278044580093e6a42891faac5bf087f57dba48e819"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::PlayLockPushedVoice",
@@ -25015,7 +25015,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Force.inl:JediForceJK3",
           "commit": "358aeedae32e",
-          "digest": "c5ba0a69a165d48db374d5ab8ff7d3beff0d1a837f65beb4584624b238978993"
+          "digest": "7859619bd8f8bff644f7ce8258ac066b247aa298118fe5cd602caa67bd296ff4"
         }
       ],
       "kind": "decision",
@@ -25031,7 +25031,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Force.inl:UpdateJediForceJK3",
           "commit": "358aeedae32e",
-          "digest": "c1b807b3e307ea60394f8b69d1001129726d003be2e4d3bdc10b167bccd3c13b"
+          "digest": "e6ba81b2f2e5bd179ad48cbe5a79436dbdbfd3f233a48f6151baa671aedbfe3c"
         }
       ],
       "kind": "decision",
@@ -36347,7 +36347,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::GetWatchPoint",
           "commit": "27578ecdcd30",
-          "digest": "2081c3d72be5ea90f906b275a9dda022ca8499bb2d5f95730c2f4d84a196565c"
+          "digest": "54798140abb6e10e7a1b7dc00ab149cf0c0fdb2e6c6d7bb086793f983b28dd19"
         }
       ],
       "responsibility": "saber.rear-facing",
@@ -38076,7 +38076,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::GetWatchPoint",
           "commit": "27578ecdcd30",
-          "digest": "bfd932005839d6ab60b76d430bd3321637be3899b7d3933da322175f410b237f"
+          "digest": "74a7b0cdfbc15316548cc9d36394ec76f84a326d6789243e9e49f170ecf2211e"
         }
       ],
       "responsibility": "mission.look",
@@ -58225,6 +58225,7 @@
         "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot",
+        "npc.wampa-pain",
         "npc.wander",
         "npc.weapon-recovery"
       ],
@@ -58304,6 +58305,7 @@
         "world.weapon-toss"
       ],
       "saber-n-s": [
+        "saber.return",
         "saber.scripted-drop",
         "saber.special-pose"
       ],
