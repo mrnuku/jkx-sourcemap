@@ -58199,6 +58199,7 @@
         "presentation.overlay-order"
       ],
       "npc": [
+        "npc.creature-profile",
         "npc.danger-response",
         "npc.enemy-assignment",
         "npc.fire-lane",
@@ -58251,6 +58252,7 @@
         "weapon.disruptor"
       ],
       "jedi": [
+        "jedi.spawn",
         "jedi.special-phase"
       ],
       "world-n-s": [
@@ -58294,6 +58296,7 @@
       "world-g-m": [
         "world.jump-pad",
         "world.level-defaults",
+        "world.light-switch",
         "world.lightning-strike",
         "world.loose-object"
       ]
