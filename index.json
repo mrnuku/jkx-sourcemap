@@ -31359,7 +31359,7 @@
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:jkxSaberMoveController::PushSaberLock",
           "commit": "01ea591e93e3",
-          "digest": "66228cdbc8df6341af619a56c70d82b649c60cc767b290c06de68475bf44e359"
+          "digest": "7c09a1bd972dba5d627782b238c2e46a99458c41382a64a9b242917d47f2c8c1"
         }
       ],
       "responsibility": "saber.lock-pressure",
@@ -31369,7 +31369,7 @@
       ],
       "kind": "decision",
       "caller": "ApplyImpulseCommand",
-      "decision": "Validate active multiplayer lock frame, deadline and Force rank before adding pressure."
+      "decision": "Check the lock frame, deadline and Force rank. Reliable player Push is available before either Think, unlike attack taps. See jkx-saber-source-inventory.md#s9-reliable-push-pressure."
     },
     {
       "targets": [
