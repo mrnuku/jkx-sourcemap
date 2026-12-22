@@ -58199,6 +58199,7 @@
         "presentation.overlay-order"
       ],
       "npc": [
+        "npc.corpse-removal",
         "npc.creature-profile",
         "npc.danger-response",
         "npc.enemy-assignment",

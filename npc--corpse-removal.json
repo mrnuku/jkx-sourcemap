@@ -1,0 +1,547 @@
+{
+  "responsibilities": [
+    {
+      "id": "npc.corpse-removal",
+      "area": "npc",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Retire an NPC corpse"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+          "reconciliation": {
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "game/NPC.cpp:BodyRemovalPadTime": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody",
+                  "src/game/jkx/ai/Corpse.inl:LookingAtCorpse"
+                ],
+                "game/NPC.cpp:CorpsePhysics": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody",
+                  "src/game/jkx/ai/Corpse.inl:LookingAtCorpse"
+                ],
+                "game/NPC.cpp:DeadThink": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody",
+                  "src/game/jkx/ai/Corpse.inl:LookingAtCorpse"
+                ],
+                "game/NPC.cpp:NPC_RemoveBody": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody",
+                  "src/game/jkx/ai/Corpse.inl:LookingAtCorpse"
+                ],
+                "game/NPC.cpp:NPC_RemoveBodyEffect": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody",
+                  "src/game/jkx/ai/Corpse.inl:LookingAtCorpse"
+                ]
+              },
+              "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early.",
+              "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early.",
+              "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early.",
+              "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication"
+            }
+          },
+          "source": [
+            "game/NPC.cpp:BodyRemovalPadTime",
+            "game/NPC.cpp:CorpsePhysics",
+            "game/NPC.cpp:DeadThink",
+            "game/NPC.cpp:NPC_RemoveBody",
+            "game/NPC.cpp:NPC_RemoveBodyEffect"
+          ],
+          "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early.",
+          "classification": "parameterized",
+          "status": {
+            "rule": "implemented"
+          },
+          "owner": "src/game/ai/AI_States.cpp:idAI::State_Dead",
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Q4 selects the dead state and simulates bodies. JKX gates contents, visibility, delay and final removal."
+          }
+        },
+        "jk2mp": {
+          "reference": "jkx-npc-source-inventory.md#scope-npc-corpse-removal",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": "pending"
+          },
+          "excluded": "Outcast MP bots use StandardBotAI rather than the NPC behavior controller."
+        },
+        "jk3sp": {
+          "reference": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+          "reconciliation": {
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "game/NPC.cpp:BodyRemovalPadTime": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody",
+                  "src/game/jkx/ai/Corpse.inl:LookingAtCorpse"
+                ],
+                "game/NPC.cpp:CorpsePhysics": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody",
+                  "src/game/jkx/ai/Corpse.inl:LookingAtCorpse"
+                ],
+                "game/NPC.cpp:DeadThink": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody",
+                  "src/game/jkx/ai/Corpse.inl:LookingAtCorpse"
+                ],
+                "game/NPC.cpp:G_OkayToRemoveCorpse": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody",
+                  "src/game/jkx/ai/Corpse.inl:LookingAtCorpse"
+                ],
+                "game/NPC.cpp:NPC_RemoveBody": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody",
+                  "src/game/jkx/ai/Corpse.inl:LookingAtCorpse"
+                ],
+                "game/NPC.cpp:NPC_RemoveBodyEffect": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody",
+                  "src/game/jkx/ai/Corpse.inl:LookingAtCorpse"
+                ]
+              },
+              "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early.",
+              "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early.",
+              "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early.",
+              "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication"
+            }
+          },
+          "source": [
+            "game/NPC.cpp:BodyRemovalPadTime",
+            "game/NPC.cpp:CorpsePhysics",
+            "game/NPC.cpp:DeadThink",
+            "game/NPC.cpp:G_OkayToRemoveCorpse",
+            "game/NPC.cpp:NPC_RemoveBody",
+            "game/NPC.cpp:NPC_RemoveBodyEffect"
+          ],
+          "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early.",
+          "classification": "parameterized",
+          "status": {
+            "rule": "implemented"
+          },
+          "owner": "src/game/ai/AI_States.cpp:idAI::State_Dead",
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Q4 selects the dead state and simulates bodies. JKX gates contents, visibility, delay and final removal."
+          }
+        },
+        "jk3mp": {
+          "reference": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+          "reconciliation": {
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "game/NPC.c:BodyRemovalPadTime": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody"
+                ],
+                "game/NPC.c:CorpsePhysics": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody"
+                ],
+                "game/NPC.c:DeadThink": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody"
+                ],
+                "game/NPC.c:NPC_RemoveBody": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody"
+                ],
+                "game/NPC.c:NPC_RemoveBodyEffect": [
+                  "src/game/ai/AI_States.cpp:idAI::State_Dead",
+                  "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+                  "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+                  "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+                  "src/game/jkx/ai/Corpse.inl:RemoveBody"
+                ]
+              },
+              "notes": "Native death hands off to class timing, collision and ownership checks before removal. Check failed animation delay and monster holds with arena capture support.",
+              "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native death hands off to class timing, collision and ownership checks before removal. Check failed animation delay and monster holds with arena capture support.",
+              "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication"
+            },
+            "behavior": {
+              "result": "partial",
+              "notes": "Native death hands off to class timing, collision and ownership checks before removal. Check failed animation delay and monster holds with arena capture support.",
+              "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication"
+            }
+          },
+          "source": [
+            "game/NPC.c:BodyRemovalPadTime",
+            "game/NPC.c:CorpsePhysics",
+            "game/NPC.c:DeadThink",
+            "game/NPC.c:NPC_RemoveBody",
+            "game/NPC.c:NPC_RemoveBodyEffect"
+          ],
+          "notes": "Native death hands off to class timing, collision and ownership checks before removal. Check failed animation delay and monster holds with arena capture support.",
+          "classification": "parameterized",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/ai/AI_States.cpp:idAI::State_Dead",
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Q4 selects the dead state and simulates bodies. JKX gates contents, visibility, delay and final removal."
+          }
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "npc",
+          "responsibility": "corpse-removal",
+          "id": "npc.corpse-removal.sp.owner1",
+          "mode": "sp",
+          "label": "Retire an NPC corpse in idAI::State_Dead",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/game/ai/AI_States.cpp:idAI::State_Dead",
+              "descriptor": {"file":"src/game/ai/AI_States.cpp","function":"idAI::State_Dead","usr":"c:@S@idAI@F@State_Dead#&1$@S@stateParms_t#","kind":"CXXMethod","context":[],"line":840,"column":1,"endLine":900,"endColumn":2,"provisional":false,"fingerprint":"9df87777f5f9cae8cee8d5de04b817e992919e51cffdb972d34d82696af3306a","structure":"a5777e5471c08f69cd22d06eeedd75e171deae1c10519a67f19e90341ef6c89a","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"CorpsePhysics","usr":"c:@N@jkx"},{"kind":"Member","name":"physicsObj","usr":"c:@S@idAI@FI@physicsObj"},{"kind":"DeclRef","name":"RemoveBody","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"GameVariant","usr":"c:@N@jkx"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"result","usr":""},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"result","usr":""},{"kind":"Member","name":"hidden","usr":"c:@S@idEntity@S@entityFlags_s@FI@hidden"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"Member","name":"quickBurn","usr":"c:@S@idEntity@S@entityFlags_s@FI@quickBurn"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"DeclRef","name":"AI_GetCorpseRemoveDelaySettingSeconds","usr":"c:AI_States.cpp@F@AI_GetCorpseRemoveDelaySettingSeconds#"},{"kind":"DeclRef","name":"overrideDelay","usr":""},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"DeclRef","name":"AI_UseCorpseSink","usr":"c:AI_States.cpp@F@AI_UseCorpseSink#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"sinkDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseBurnDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseBurnDelaySeconds#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"DeclRef","name":"sinkDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseRemoveDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseRemoveDelaySeconds#f#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"DeclRef","name":"sinkDelay","usr":""},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"DeclRef","name":"burnDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseBurnDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseBurnDelaySeconds#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"removeDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseRemoveDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseRemoveDelaySeconds#f#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"DeclRef","name":"burnDelay","usr":""},{"kind":"Member","name":"quickBurn","usr":"c:@S@idEntity@S@entityFlags_s@FI@quickBurn"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"StopRagdoll","usr":"c:@S@idActor@F@StopRagdoll#"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"lightningNextTime","usr":"c:@S@idActor@FI@lightningNextTime"},{"kind":"Member","name":"lightningEffects","usr":"c:@S@idActor@FI@lightningEffects"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"DeclRef","name":"removeDelay","usr":""},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "State_Dead chooses native corpse burn, sink or removal deadlines for visible actors using authored delay overrides. (9cfaf97d4)",
+                "evidence": "jkx-implementation-sharing.md#campaign-actors"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "game/NPC.cpp:BodyRemovalPadTime"
+            },
+            {
+              "symbol": "game/NPC.cpp:CorpsePhysics"
+            },
+            {
+              "symbol": "game/NPC.cpp:DeadThink"
+            },
+            {
+              "symbol": "game/NPC.cpp:NPC_RemoveBody"
+            },
+            {
+              "symbol": "game/NPC.cpp:NPC_RemoveBodyEffect"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "game/NPC.cpp:BodyRemovalPadTime"
+            },
+            {
+              "symbol": "game/NPC.cpp:CorpsePhysics"
+            },
+            {
+              "symbol": "game/NPC.cpp:DeadThink"
+            },
+            {
+              "symbol": "game/NPC.cpp:G_OkayToRemoveCorpse"
+            },
+            {
+              "symbol": "game/NPC.cpp:NPC_RemoveBody"
+            },
+            {
+              "symbol": "game/NPC.cpp:NPC_RemoveBodyEffect"
+            }
+          ],
+          "history": [
+            {"notes":"Rechecked behavior ordering, speech and use dispatch, death transitions, pose events and frame commands. Server selects arena orders and clients service replicated animation. Campaign state and existing snapshot layout retained.","evidence":"jkx-npc-source-inventory.md#n9-orders-and-replication","impacts":[{"id":"npc.corpse-removal","variant":"jk2sp","chain":["npc.corpse-removal.sp.owner1"],"axes":["behavior","callTree","structure"],"runtime":true},{"id":"npc.corpse-removal","variant":"jk3sp","chain":["npc.corpse-removal.sp.owner1"],"axes":["behavior","callTree","structure"],"runtime":true}],"previous":[{"file":"src/game/ai/AI_States.cpp","function":"idAI::State_Dead","usr":"c:@S@idAI@F@State_Dead#&1$@S@stateParms_t#","kind":"CXXMethod","context":[],"line":853,"column":1,"endLine":904,"endColumn":2,"provisional":false,"fingerprint":"650aa06dda0655420859913349e3a647a2749626516adab7215b3883264efecb","structure":"f59df260ef4c1af437de4f0f7f385db5b32c342dd7776bb18e40fdfd0235aad6","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"hidden","usr":"c:@S@idEntity@S@entityFlags_s@FI@hidden"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"Member","name":"quickBurn","usr":"c:@S@idEntity@S@entityFlags_s@FI@quickBurn"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"DeclRef","name":"AI_GetCorpseRemoveDelaySettingSeconds","usr":"c:AI_States.cpp@F@AI_GetCorpseRemoveDelaySettingSeconds#"},{"kind":"DeclRef","name":"overrideDelay","usr":""},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"DeclRef","name":"AI_UseCorpseSink","usr":"c:AI_States.cpp@F@AI_UseCorpseSink#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"sinkDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseBurnDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseBurnDelaySeconds#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"DeclRef","name":"sinkDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseRemoveDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseRemoveDelaySeconds#f#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"DeclRef","name":"sinkDelay","usr":""},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"DeclRef","name":"burnDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseBurnDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseBurnDelaySeconds#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"removeDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseRemoveDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseRemoveDelaySeconds#f#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"DeclRef","name":"burnDelay","usr":""},{"kind":"Member","name":"quickBurn","usr":"c:@S@idEntity@S@entityFlags_s@FI@quickBurn"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"StopRagdoll","usr":"c:@S@idActor@F@StopRagdoll#"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"lightningNextTime","usr":"c:@S@idActor@FI@lightningNextTime"},{"kind":"Member","name":"lightningEffects","usr":"c:@S@idActor@FI@lightningEffects"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"DeclRef","name":"removeDelay","usr":""},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"}]}],"previousSharing":[{"block":"npc.corpse-removal.sp.owner1","target":1,"symbol":"src/game/ai/AI_States.cpp:idAI::State_Dead","review":{"variants":["jk2sp","jk3sp"],"notes":"State_Dead chooses native corpse burn, sink or removal deadlines for visible actors using authored delay overrides. (9cfaf97d4)","evidence":"jkx-implementation-sharing.md#campaign-actors"}}]}
+          ]
+        },
+        {
+          "id": "npc.corpse-removal.sp.n9",
+          "subsystem": "npc",
+          "responsibility": "corpse-removal",
+          "mode": "sp",
+          "label": "Corpse removal during orders and replication",
+          "relationship": "parameterized",
+          "jkx": [
+            {
+              "symbol": "src/game/ai/AI_States.cpp:idAI::State_Dead",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+                "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early."
+              },
+              "descriptor": {"file":"src/game/ai/AI_States.cpp","function":"idAI::State_Dead","usr":"c:@S@idAI@F@State_Dead#&1$@S@stateParms_t#","kind":"CXXMethod","context":[],"line":840,"column":1,"endLine":900,"endColumn":2,"provisional":false,"fingerprint":"9df87777f5f9cae8cee8d5de04b817e992919e51cffdb972d34d82696af3306a","structure":"a5777e5471c08f69cd22d06eeedd75e171deae1c10519a67f19e90341ef6c89a","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"CorpsePhysics","usr":"c:@N@jkx"},{"kind":"Member","name":"physicsObj","usr":"c:@S@idAI@FI@physicsObj"},{"kind":"DeclRef","name":"RemoveBody","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"GameVariant","usr":"c:@N@jkx"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"result","usr":""},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"result","usr":""},{"kind":"Member","name":"hidden","usr":"c:@S@idEntity@S@entityFlags_s@FI@hidden"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"Member","name":"quickBurn","usr":"c:@S@idEntity@S@entityFlags_s@FI@quickBurn"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"DeclRef","name":"AI_GetCorpseRemoveDelaySettingSeconds","usr":"c:AI_States.cpp@F@AI_GetCorpseRemoveDelaySettingSeconds#"},{"kind":"DeclRef","name":"overrideDelay","usr":""},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"DeclRef","name":"AI_UseCorpseSink","usr":"c:AI_States.cpp@F@AI_UseCorpseSink#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"sinkDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseBurnDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseBurnDelaySeconds#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"DeclRef","name":"sinkDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseRemoveDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseRemoveDelaySeconds#f#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"DeclRef","name":"sinkDelay","usr":""},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"DeclRef","name":"burnDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseBurnDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseBurnDelaySeconds#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"removeDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseRemoveDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseRemoveDelaySeconds#f#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"DeclRef","name":"burnDelay","usr":""},{"kind":"Member","name":"quickBurn","usr":"c:@S@idEntity@S@entityFlags_s@FI@quickBurn"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"StopRagdoll","usr":"c:@S@idActor@F@StopRagdoll#"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"lightningNextTime","usr":"c:@S@idActor@FI@lightningNextTime"},{"kind":"Member","name":"lightningEffects","usr":"c:@S@idActor@FI@lightningEffects"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"DeclRef","name":"removeDelay","usr":""},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+                "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early."
+              },
+              "descriptor": {"file":"src/game/jkx/ai/Corpse.h","function":"jkx::BodyRemovalPadTime","usr":"c:@N@jkx@F@BodyRemovalPadTime#$@N@jkx@E@gameVariant_t#$@N@jkx@E@corpseKind_t#I#","kind":"Function","context":[],"line":27,"column":1,"endLine":35,"endColumn":2,"provisional":false,"fingerprint":"d869008ec949dd24337f3f09409869d819d1c31139c43f42bd67f499d5cbb7b3","structure":"7acb741708d7b1bfb3454efd7681e3cbd4713f40c3e72b1ea6042cbba14402fa","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"HideDeadDroid","usr":"c:@N@jkx@F@HideDeadDroid#$@N@jkx@E@corpseKind_t#"},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"DeclRef","name":"INTERROGATOR","usr":"c:@N@jkx@E@corpseKind_t"},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"DeclRef","name":"MARK1","usr":"c:@N@jkx@E@corpseKind_t"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"JK3SP","usr":"c:@N@jkx@E@gameVariant_t"},{"kind":"DeclRef","name":"seconds","usr":""},{"kind":"DeclRef","name":"seconds","usr":""},{"kind":"DeclRef","name":"seconds","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+                "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early."
+              },
+              "descriptor": {"file":"src/game/jkx/ai/Corpse.inl","function":"jkx::CorpsePhysics","usr":"c:Corpse.inl@N@jkx@F@CorpsePhysics#&$@S@idAI#&$@S@idPhysics#","kind":"Function","context":[],"line":32,"column":1,"endLine":49,"endColumn":2,"provisional":false,"fingerprint":"72526a5814607abe97e4cac559593c368ab9b96601d0b608d9e052f24a69eee6","structure":"5464fbfcb080575c7b642e1a20163e19b53bbddf240b2b7e057e37d012b0db6d","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"IsHidden","usr":"c:@S@idEntity@F@IsHidden#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"FindKey","usr":"c:@S@idDict@F@FindKey#*1C#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"HasGroundContacts","usr":"c:@S@idPhysics@F@HasGroundContacts#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"SetBool","usr":"c:@S@idDict@F@SetBool#*1C#b#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"NoDrop","usr":"c:@N@jkx@F@NoDrop#&$@S@idEntity#&1$@S@idVec3#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"OutcastActorOrigin","usr":"c:@N@jkx@F@OutcastActorOrigin#&1$@S@idActor#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"SetBool","usr":"c:@S@idDict@F@SetBool#*1C#b#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Hide","usr":"c:@S@idAI@F@Hide#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"body","usr":""},{"kind":"Member","name":"GetContents","usr":"c:@S@idPhysics@F@GetContents#I#1"},{"kind":"DeclRef","name":"body","usr":""},{"kind":"DeclRef","name":"CONTENTS_BODY","usr":"c:@EA@contentsFlags_t@CONTENTS_BODY"},{"kind":"DeclRef","name":"CONTENTS_SOLID","usr":"c:@EA@contentsFlags_t@CONTENTS_SOLID"},{"kind":"DeclRef","name":"KeepSolidCorpse","usr":"c:@N@jkx@F@KeepSolidCorpse#$@N@jkx@E@corpseKind_t#I#"},{"kind":"DeclRef","name":"CorpseKind","usr":"c:Corpse.inl@N@jkx@F@CorpseKind#&1$@S@idDict#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"SetContents","usr":"c:@S@idPhysics@F@SetContents#I#I#"},{"kind":"DeclRef","name":"body","usr":""},{"kind":"DeclRef","name":"CONTENTS_CORPSE","usr":"c:@EA@contentsFlags_t@CONTENTS_CORPSE"}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+                "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early."
+              },
+              "descriptor": {"file":"src/game/jkx/ai/Corpse.inl","function":"jkx::CorpseInUse","usr":"c:Corpse.inl@N@jkx@F@CorpseInUse#&$@S@idAI#$@N@jkx@E@gameVariant_t#","kind":"Function","context":[],"line":77,"column":1,"endLine":97,"endColumn":2,"provisional":false,"fingerprint":"9c718b996bd35ebca63aebdbe9a23519713737accd65493738f062a267221694","structure":"83b663e6bc5359cb66720e076bb8e64b459b99410a12b9b31d0bce60f58ce212","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetSpawnId","usr":"c:@S@idGameLocal@F@GetSpawnId#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"ActorRunning","usr":"c:@S@idThread"},{"kind":"DeclRef","name":"id","usr":""},{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"Member","name":"SetSpawnId","usr":"c:@ST>1#T@idEntityPtr@F@SetSpawnId#I#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"id","usr":""},{"kind":"Member","name":"IsHidden","usr":"c:@S@idEntity@F@IsHidden#1"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"JK3SP","usr":"c:@N@jkx@E@gameVariant_t"},{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"Member","name":"SetSpawnId","usr":"c:@ST>1#T@idEntityPtr@F@SetSpawnId#I#"},{"kind":"DeclRef","name":"holder","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"holder","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"DeclRef","name":"holder","usr":""},{"kind":"DeclRef","name":"id","usr":""},{"kind":"Member","name":"IsInVehicle","usr":"c:@S@idActor@F@IsInVehicle#1"},{"kind":"DeclRef","name":"actor","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/Corpse.inl:RemoveBody",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+                "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early."
+              },
+              "descriptor": {"file":"src/game/jkx/ai/Corpse.inl","function":"jkx::RemoveBody","usr":"c:Corpse.inl@N@jkx@F@RemoveBody#&$@S@idAI#$@N@jkx@E@gameVariant_t#","kind":"Function","context":[],"line":99,"column":1,"endLine":133,"endColumn":2,"provisional":false,"fingerprint":"173f75b189066c7b39077fb3e7c7b566b1b7487273e4b738d8c0e2c205f56c51","structure":"f9845d3cc2f558e71bf35259d2f9f69f1ed038d188c2224c32934d7c111fc8bf","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"CorpseKind","usr":"c:Corpse.inl@N@jkx@F@CorpseKind#&1$@S@idDict#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#&I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"check","usr":""},{"kind":"DeclRef","name":"BodyRemovalPadTime","usr":"c:@N@jkx@F@BodyRemovalPadTime#$@N@jkx@E@gameVariant_t#$@N@jkx@E@corpseKind_t#I#"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"g_corpseRemovalTime","usr":"c:Corpse.inl@N@jkx@g_corpseRemovalTime"},{"kind":"DeclRef","name":"pad","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"pad","usr":""},{"kind":"DeclRef","name":"HideDeadDroid","usr":"c:@N@jkx@F@HideDeadDroid#$@N@jkx@E@corpseKind_t#"},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"Member","name":"Hide","usr":"c:@S@idAI@F@Hide#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"check","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"CorpseRetireDelay","usr":"c:@N@jkx@F@CorpseRetireDelay#$@N@jkx@E@gameVariant_t#$@N@jkx@E@corpseKind_t#"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"check","usr":""},{"kind":"DeclRef","name":"check","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"CorpseInUse","usr":"c:Corpse.inl@N@jkx@F@CorpseInUse#&$@S@idAI#$@N@jkx@E@gameVariant_t#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"KeepCorpse","usr":"c:@N@jkx@F@KeepCorpse#$@N@jkx@E@gameVariant_t#$@N@jkx@E@corpseKind_t#b#b#"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"DeclRef","name":"CheckCorpseView","usr":"c:@N@jkx@F@CheckCorpseView#$@N@jkx@E@gameVariant_t#$@N@jkx@E@corpseKind_t#b#"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"DeclRef","name":"LookingAtCorpse","usr":"c:Corpse.inl@N@jkx@F@LookingAtCorpse#&$@S@idAI#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"EV_Remove","usr":"c:@EV_Remove"},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/Corpse.inl:LookingAtCorpse",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+                "notes": "Native death hands off to class timing, collision and ownership checks before removal. Recheck the player view and defer script or key owners. Selected droids hide early."
+              },
+              "descriptor": {"file":"src/game/jkx/ai/Corpse.inl","function":"jkx::LookingAtCorpse","usr":"c:Corpse.inl@N@jkx@F@LookingAtCorpse#&$@S@idAI#","kind":"Function","context":[],"line":51,"column":1,"endLine":75,"endColumn":2,"provisional":false,"fingerprint":"25b2448c465321d397b6b3f4a9844c215a5c109b8ec96cef23a430893e52c060","structure":"903551941c4a8461314c2733d2a8098ef9125910d14e3dd3f527b8cf9a7210f4","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"OutcastActorOrigin","usr":"c:@N@jkx@F@OutcastActorOrigin#&1$@S@idActor#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"LengthSqr","usr":"c:@S@idVec3@F@LengthSqr#1"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"OutcastActorOrigin","usr":"c:@N@jkx@F@OutcastActorOrigin#&1$@S@idActor#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"Square","usr":"c:@FT@>1#TSquare#t0.0#S0_#"},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idPlayer@F@GetRenderView#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"view","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"Member","name":"vieworg","usr":"c:@S@renderView_s@FI@vieworg"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"GetEyePosition","usr":"c:@S@idPlayer@F@GetEyePosition#1"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"ToAngles","usr":"c:@S@idMat3@F@ToAngles#1"},{"kind":"Member","name":"viewaxis","usr":"c:@S@renderView_s@FI@viewaxis"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"CXXConstruct","name":"idAngles","usr":""},{"kind":"Member","name":"viewAngles","usr":"c:@S@idPlayer@FI@viewAngles"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"GetEyePosition","usr":"c:@S@idActor@F@GetEyePosition#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"spots","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idAngles@F@operator-#&1$@S@idAngles#1"},{"kind":"Member","name":"ToAngles","usr":"c:@S@idVec3@F@ToAngles#1"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"spot","usr":""},{"kind":"DeclRef","name":"eyes","usr":""},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"DeclRef","name":"CorpseInView","usr":"c:@N@jkx@F@CorpseInView#f#f#"},{"kind":"DeclRef","name":"AngleNormalize180","usr":"c:@S@idMath"},{"kind":"Member","name":"pitch","usr":"c:@S@idAngles@FI@pitch"},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"DeclRef","name":"AngleNormalize180","usr":"c:@S@idMath"},{"kind":"Member","name":"yaw","usr":"c:@S@idAngles@FI@yaw"},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"CXXConstruct","name":"trace_s","usr":""},{"kind":"Member","name":"TracePoint","usr":"c:@S@idGameLocal@F@TracePoint#*1$@S@idEntity#&$@S@trace_s#&1$@S@idVec3#S4_#I#S0_#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"GetEyePosition","usr":"c:@S@idPlayer@F@GetEyePosition#1"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"fraction","usr":"c:@S@trace_s@FI@fraction"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"GetTraceEntity","usr":"c:@S@idGameLocal@F@GetTraceEntity#&1$@S@trace_s#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"actor","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "game/NPC.cpp:BodyRemovalPadTime"
+            },
+            {
+              "symbol": "game/NPC.cpp:CorpsePhysics"
+            },
+            {
+              "symbol": "game/NPC.cpp:DeadThink"
+            },
+            {
+              "symbol": "game/NPC.cpp:NPC_RemoveBody"
+            },
+            {
+              "symbol": "game/NPC.cpp:NPC_RemoveBodyEffect"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "game/NPC.cpp:BodyRemovalPadTime"
+            },
+            {
+              "symbol": "game/NPC.cpp:CorpsePhysics"
+            },
+            {
+              "symbol": "game/NPC.cpp:DeadThink"
+            },
+            {
+              "symbol": "game/NPC.cpp:G_OkayToRemoveCorpse"
+            },
+            {
+              "symbol": "game/NPC.cpp:NPC_RemoveBody"
+            },
+            {
+              "symbol": "game/NPC.cpp:NPC_RemoveBodyEffect"
+            }
+          ]
+        },
+        {
+          "id": "npc.corpse-removal.mp.n9",
+          "subsystem": "npc",
+          "responsibility": "corpse-removal",
+          "mode": "mp",
+          "label": "Corpse removal during orders and replication",
+          "relationship": "exclusive",
+          "jkx": [
+            {
+              "symbol": "src/game/ai/AI_States.cpp:idAI::State_Dead",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+                "notes": "Native death hands off to class timing, collision and ownership checks before removal. Check failed animation delay and monster holds with arena capture support."
+              },
+              "descriptor": {"file":"src/game/ai/AI_States.cpp","function":"idAI::State_Dead","usr":"c:@S@idAI@F@State_Dead#&1$@S@stateParms_t#","kind":"CXXMethod","context":[],"line":840,"column":1,"endLine":900,"endColumn":2,"provisional":false,"fingerprint":"9df87777f5f9cae8cee8d5de04b817e992919e51cffdb972d34d82696af3306a","structure":"a5777e5471c08f69cd22d06eeedd75e171deae1c10519a67f19e90341ef6c89a","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"CorpsePhysics","usr":"c:@N@jkx"},{"kind":"Member","name":"physicsObj","usr":"c:@S@idAI@FI@physicsObj"},{"kind":"DeclRef","name":"RemoveBody","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"GameVariant","usr":"c:@N@jkx"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"result","usr":""},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"result","usr":""},{"kind":"Member","name":"hidden","usr":"c:@S@idEntity@S@entityFlags_s@FI@hidden"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"Member","name":"quickBurn","usr":"c:@S@idEntity@S@entityFlags_s@FI@quickBurn"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"DeclRef","name":"AI_GetCorpseRemoveDelaySettingSeconds","usr":"c:AI_States.cpp@F@AI_GetCorpseRemoveDelaySettingSeconds#"},{"kind":"DeclRef","name":"overrideDelay","usr":""},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"DeclRef","name":"AI_UseCorpseSink","usr":"c:AI_States.cpp@F@AI_UseCorpseSink#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"sinkDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseBurnDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseBurnDelaySeconds#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"DeclRef","name":"sinkDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseRemoveDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseRemoveDelaySeconds#f#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"DeclRef","name":"sinkDelay","usr":""},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"DeclRef","name":"burnDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseBurnDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseBurnDelaySeconds#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"removeDelay","usr":""},{"kind":"DeclRef","name":"AI_ResolveCorpseRemoveDelaySeconds","usr":"c:AI_States.cpp@F@AI_ResolveCorpseRemoveDelaySeconds#f#f#"},{"kind":"DeclRef","name":"defaultBurnDelay","usr":""},{"kind":"DeclRef","name":"defaultRemoveDelay","usr":""},{"kind":"DeclRef","name":"burnDelay","usr":""},{"kind":"Member","name":"quickBurn","usr":"c:@S@idEntity@S@entityFlags_s@FI@quickBurn"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"StopRagdoll","usr":"c:@S@idActor@F@StopRagdoll#"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"lightningNextTime","usr":"c:@S@idActor@FI@lightningNextTime"},{"kind":"Member","name":"lightningEffects","usr":"c:@S@idActor@FI@lightningEffects"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"DeclRef","name":"removeDelay","usr":""},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"Member","name":"PostState","usr":"c:@S@idActor@F@PostState#*1C#I#I#"},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/Corpse.h:BodyRemovalPadTime",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+                "notes": "Native death hands off to class timing, collision and ownership checks before removal. Check failed animation delay and monster holds with arena capture support."
+              },
+              "descriptor": {"file":"src/game/jkx/ai/Corpse.h","function":"jkx::BodyRemovalPadTime","usr":"c:@N@jkx@F@BodyRemovalPadTime#$@N@jkx@E@gameVariant_t#$@N@jkx@E@corpseKind_t#I#","kind":"Function","context":[],"line":27,"column":1,"endLine":35,"endColumn":2,"provisional":false,"fingerprint":"d869008ec949dd24337f3f09409869d819d1c31139c43f42bd67f499d5cbb7b3","structure":"7acb741708d7b1bfb3454efd7681e3cbd4713f40c3e72b1ea6042cbba14402fa","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"HideDeadDroid","usr":"c:@N@jkx@F@HideDeadDroid#$@N@jkx@E@corpseKind_t#"},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"DeclRef","name":"INTERROGATOR","usr":"c:@N@jkx@E@corpseKind_t"},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"DeclRef","name":"MARK1","usr":"c:@N@jkx@E@corpseKind_t"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"JK3SP","usr":"c:@N@jkx@E@gameVariant_t"},{"kind":"DeclRef","name":"seconds","usr":""},{"kind":"DeclRef","name":"seconds","usr":""},{"kind":"DeclRef","name":"seconds","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/Corpse.inl:CorpsePhysics",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+                "notes": "Native death hands off to class timing, collision and ownership checks before removal. Check failed animation delay and monster holds with arena capture support."
+              },
+              "descriptor": {"file":"src/game/jkx/ai/Corpse.inl","function":"jkx::CorpsePhysics","usr":"c:Corpse.inl@N@jkx@F@CorpsePhysics#&$@S@idAI#&$@S@idPhysics#","kind":"Function","context":[],"line":32,"column":1,"endLine":49,"endColumn":2,"provisional":false,"fingerprint":"72526a5814607abe97e4cac559593c368ab9b96601d0b608d9e052f24a69eee6","structure":"5464fbfcb080575c7b642e1a20163e19b53bbddf240b2b7e057e37d012b0db6d","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"IsHidden","usr":"c:@S@idEntity@F@IsHidden#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"FindKey","usr":"c:@S@idDict@F@FindKey#*1C#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"HasGroundContacts","usr":"c:@S@idPhysics@F@HasGroundContacts#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"SetBool","usr":"c:@S@idDict@F@SetBool#*1C#b#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"NoDrop","usr":"c:@N@jkx@F@NoDrop#&$@S@idEntity#&1$@S@idVec3#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"OutcastActorOrigin","usr":"c:@N@jkx@F@OutcastActorOrigin#&1$@S@idActor#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"SetBool","usr":"c:@S@idDict@F@SetBool#*1C#b#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Hide","usr":"c:@S@idAI@F@Hide#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"body","usr":""},{"kind":"Member","name":"GetContents","usr":"c:@S@idPhysics@F@GetContents#I#1"},{"kind":"DeclRef","name":"body","usr":""},{"kind":"DeclRef","name":"CONTENTS_BODY","usr":"c:@EA@contentsFlags_t@CONTENTS_BODY"},{"kind":"DeclRef","name":"CONTENTS_SOLID","usr":"c:@EA@contentsFlags_t@CONTENTS_SOLID"},{"kind":"DeclRef","name":"KeepSolidCorpse","usr":"c:@N@jkx@F@KeepSolidCorpse#$@N@jkx@E@corpseKind_t#I#"},{"kind":"DeclRef","name":"CorpseKind","usr":"c:Corpse.inl@N@jkx@F@CorpseKind#&1$@S@idDict#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"SetContents","usr":"c:@S@idPhysics@F@SetContents#I#I#"},{"kind":"DeclRef","name":"body","usr":""},{"kind":"DeclRef","name":"CONTENTS_CORPSE","usr":"c:@EA@contentsFlags_t@CONTENTS_CORPSE"}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/Corpse.inl:CorpseInUse",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+                "notes": "Native death hands off to class timing, collision and ownership checks before removal. Check failed animation delay and monster holds with arena capture support."
+              },
+              "descriptor": {"file":"src/game/jkx/ai/Corpse.inl","function":"jkx::CorpseInUse","usr":"c:Corpse.inl@N@jkx@F@CorpseInUse#&$@S@idAI#$@N@jkx@E@gameVariant_t#","kind":"Function","context":[],"line":77,"column":1,"endLine":97,"endColumn":2,"provisional":false,"fingerprint":"9c718b996bd35ebca63aebdbe9a23519713737accd65493738f062a267221694","structure":"83b663e6bc5359cb66720e076bb8e64b459b99410a12b9b31d0bce60f58ce212","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetSpawnId","usr":"c:@S@idGameLocal@F@GetSpawnId#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"ActorRunning","usr":"c:@S@idThread"},{"kind":"DeclRef","name":"id","usr":""},{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"Member","name":"SetSpawnId","usr":"c:@ST>1#T@idEntityPtr@F@SetSpawnId#I#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"id","usr":""},{"kind":"Member","name":"IsHidden","usr":"c:@S@idEntity@F@IsHidden#1"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"JK3SP","usr":"c:@N@jkx@E@gameVariant_t"},{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"Member","name":"SetSpawnId","usr":"c:@ST>1#T@idEntityPtr@F@SetSpawnId#I#"},{"kind":"DeclRef","name":"holder","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"holder","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"DeclRef","name":"holder","usr":""},{"kind":"DeclRef","name":"id","usr":""},{"kind":"Member","name":"IsInVehicle","usr":"c:@S@idActor@F@IsInVehicle#1"},{"kind":"DeclRef","name":"actor","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/Corpse.inl:RemoveBody",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-npc-source-inventory.md#n9-orders-and-replication",
+                "notes": "Native death hands off to class timing, collision and ownership checks before removal. Check failed animation delay and monster holds with arena capture support."
+              },
+              "descriptor": {"file":"src/game/jkx/ai/Corpse.inl","function":"jkx::RemoveBody","usr":"c:Corpse.inl@N@jkx@F@RemoveBody#&$@S@idAI#$@N@jkx@E@gameVariant_t#","kind":"Function","context":[],"line":99,"column":1,"endLine":133,"endColumn":2,"provisional":false,"fingerprint":"173f75b189066c7b39077fb3e7c7b566b1b7487273e4b738d8c0e2c205f56c51","structure":"f9845d3cc2f558e71bf35259d2f9f69f1ed038d188c2224c32934d7c111fc8bf","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"CorpseKind","usr":"c:Corpse.inl@N@jkx@F@CorpseKind#&1$@S@idDict#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#&I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"check","usr":""},{"kind":"DeclRef","name":"BodyRemovalPadTime","usr":"c:@N@jkx@F@BodyRemovalPadTime#$@N@jkx@E@gameVariant_t#$@N@jkx@E@corpseKind_t#I#"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"g_corpseRemovalTime","usr":"c:Corpse.inl@N@jkx@g_corpseRemovalTime"},{"kind":"DeclRef","name":"pad","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"pad","usr":""},{"kind":"DeclRef","name":"HideDeadDroid","usr":"c:@N@jkx@F@HideDeadDroid#$@N@jkx@E@corpseKind_t#"},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"Member","name":"Hide","usr":"c:@S@idAI@F@Hide#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"check","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"CorpseRetireDelay","usr":"c:@N@jkx@F@CorpseRetireDelay#$@N@jkx@E@gameVariant_t#$@N@jkx@E@corpseKind_t#"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"check","usr":""},{"kind":"DeclRef","name":"check","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"CorpseInUse","usr":"c:Corpse.inl@N@jkx@F@CorpseInUse#&$@S@idAI#$@N@jkx@E@gameVariant_t#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"KeepCorpse","usr":"c:@N@jkx@F@KeepCorpse#$@N@jkx@E@gameVariant_t#$@N@jkx@E@corpseKind_t#b#b#"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"},{"kind":"DeclRef","name":"CheckCorpseView","usr":"c:@N@jkx@F@CheckCorpseView#$@N@jkx@E@gameVariant_t#$@N@jkx@E@corpseKind_t#b#"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"DeclRef","name":"LookingAtCorpse","usr":"c:Corpse.inl@N@jkx@F@LookingAtCorpse#&$@S@idAI#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"EV_Remove","usr":"c:@EV_Remove"},{"kind":"DeclRef","name":"SRESULT_DONE","usr":"c:@E@stateResult_t@SRESULT_DONE"}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "game/NPC.c:BodyRemovalPadTime"
+            },
+            {
+              "symbol": "game/NPC.c:CorpsePhysics"
+            },
+            {
+              "symbol": "game/NPC.c:DeadThink"
+            },
+            {
+              "symbol": "game/NPC.c:NPC_RemoveBody"
+            },
+            {
+              "symbol": "game/NPC.c:NPC_RemoveBodyEffect"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
