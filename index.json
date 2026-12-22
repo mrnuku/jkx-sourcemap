@@ -25226,7 +25226,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::CheckJetJump",
           "commit": "d54677cdcce9",
-          "digest": "a299cb81da631e246dfec84d666bb0b9ab40cbb6054b5debff952aa523416476"
+          "digest": "8a000005e2c766dec9eed0369c6061f661728d975c2f661600711637fe37db39"
         }
       ],
       "kind": "decision",
@@ -25379,7 +25379,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Troop.inl:jkxStormtrooper::TrooperThinkJK3",
           "commit": "3692097243ea",
-          "digest": "3a72e22316f5ecd6481af79a12ecbebc8fdc03cbe2e280e859de429b77e5890c"
+          "digest": "5a70280c9fb7d0f6ee50de2c093b5ad6142d8651425c8b0b394b67a034201de1"
         }
       ],
       "kind": "decision",
@@ -25400,7 +25400,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Troop.inl:jkxStormtrooper::TroopFlank",
           "commit": "d06efde7f235",
-          "digest": "5c4f725f15ac36de0bb64783b91d62abc92e2619e622edad173a6fd2cff7d4ed"
+          "digest": "9cc34ee6d57b65639055b8428dc3e59cfb51d4d9a5cfdd2940fe6253acb0a4a3"
         }
       ],
       "kind": "decision",
@@ -25808,7 +25808,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::AdjustFlySpeed",
           "commit": "61b4a1e7fc1c",
-          "digest": "229d70176058fb8cd2462c79d566495a4ffb09de809ecec0b136f8741170844e"
+          "digest": "83deb49d418f4815fd627ea673dbe7deb4883609ea5239c44375057d4851bb24"
         }
       ],
       "kind": "mixed",
@@ -25829,7 +25829,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::FlyStopJK3",
           "commit": "74952fda3e92",
-          "digest": "0d4a2edd5c4fef60d51cdf8063227d2838f68f26742d066a4d6332e293046dc1"
+          "digest": "cfd7b5e5926d34172bb44e3d6852c84db8377dc1f0948aa6bea6f9c478d8d968"
         }
       ],
       "kind": "decision",
@@ -25845,7 +25845,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::RocketTrooperJK3",
           "commit": "74952fda3e92",
-          "digest": "7e8065c7e11e07cd73ad396cfd67bf1eaf9a733571505c26ae74be3126b08feb"
+          "digest": "651866ddae0bb69df2777bc8922409b164d879b1ce69e400799106dde2fc0623"
         }
       ],
       "kind": "decision",
@@ -25903,7 +25903,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Troop.inl:jkxStormtrooper::UpdateReaction",
           "commit": "fb5e7df586c8",
-          "digest": "6bdaa97230d40f9305e04c78a00df917b24a0b940a603d6db0082df3042c39d3"
+          "digest": "dfe71c5a7b79cdbc61e63e0945843f5e8144900f28843cc5d02e595bca70273f"
         }
       ],
       "kind": "decision",
@@ -39352,7 +39352,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::OnStopAction",
           "commit": "b8f9a2fde174",
-          "digest": "37615c2557a7ad2c95623ae8b5a3455bfb3b64760de027d36860c936806dc62b"
+          "digest": "71feced122604ea50149aed1e38753aa4c55c46ba5fe162eee1e93f8f4605c97"
         }
       ],
       "responsibility": "npc.fire-lane",
@@ -40036,7 +40036,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::CheckAction_RangedAttack",
           "commit": "e9256cb071a4",
-          "digest": "b0dbca4f8f08ed8d1acbdcd01a3aebdd95e04ef762187d49db8c70788ccef8c6"
+          "digest": "651854fd4a15da3188280fe3439dc3667060f3a96094a525534e835396e1bae5"
         }
       ],
       "responsibility": "npc.fire-lane",
@@ -40114,7 +40114,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::Pain",
           "commit": "29e5efee058c",
-          "digest": "66865eedeef30b8a64f56480174c02f0664bbf7c8661927ebfe2d0864d6fea28"
+          "digest": "832341dbc8f920af1599110677f4ba401a751c56988f5ed2fbd1e24e07d5b4c3"
         }
       ],
       "responsibility": "npc.pain",
@@ -58199,12 +58199,15 @@
         "presentation.overlay-order"
       ],
       "npc": [
+        "npc.enemy-assignment",
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.node-proximity",
         "npc.orders",
         "npc.pain",
         "npc.reactive-gaze",
+        "npc.specialist-grenadier",
         "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot"
