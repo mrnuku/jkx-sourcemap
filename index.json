@@ -23616,7 +23616,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "d18bbab12534ab940188488db9212b848c13cb4977c3b12452ddd20656bbeb5e"
+      "digest": "595e3def359765833570159d917b5d325a93dd7baad1ab95d8a57881524f0f55"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -25015,7 +25015,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Force.inl:jkxJedi::JediForceJK3",
           "commit": "358aeedae32e",
-          "digest": "5fc1cb5e58e31916eb7f50a9fb39fbf49280cfbaf802d243e892274daf64ea79"
+          "digest": "e02637303ffdd7538b85546026182b46a1c6c24d21279c99be1091e1ce9d1e0d"
         }
       ],
       "kind": "decision",
@@ -25469,7 +25469,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:KyleCanDoGrab",
           "commit": "105c97c93596",
-          "digest": "2a2d88faf62ff5af2b9c2ac777709b15b1f12eb214f503840874b034433153aa"
+          "digest": "79de76c372a5205ddc96e405529e9d1e6af0e110cb498471a60085018562e730"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/BoltPolicy.h:KyleGrabRange",
@@ -25532,17 +25532,17 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::EndSpecialJK3",
           "commit": "aafb2c142927",
-          "digest": "18418e5e6f8cb24999c0efea0f45289987c65fa1cbbac9f1271121d3fc38f401"
+          "digest": "673c85166d78e313ef46b1bd5c2dd2663affd18a1603254b6519f3b4baaba075"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::InSpecialMoveJK3",
           "commit": "aafb2c142927",
-          "digest": "93a65916878d00d3948ead722d009b1b99cbe0a5d638181f7253c1b5053999fc"
+          "digest": "ab0f70a36bcae5ef30a06a7d4ba99c52b22174d8732c6b7c319f03e2438f5699"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::StartSpecialJK3",
           "commit": "aafb2c142927",
-          "digest": "b4cf4320bf4a0116e426b3e111d69c80f396df982a91caee62bac13b64797d57"
+          "digest": "7fb3acef125a641bfb4b217878be15f0ed6f195aab88d6de27859ab12a4be340"
         }
       ],
       "kind": "decision",
@@ -25558,7 +25558,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::ScepterDamageJK3",
           "commit": "aafb2c142927",
-          "digest": "04f3d0810152c7effd83a0034a1d33aefb5edb470b23b8cd7da43d14de8fb75c"
+          "digest": "11b51393047610b8bc12a00ca1500e57b833c52b0e3537585a17b9d3710b42c9"
         }
       ],
       "kind": "decision",
@@ -25574,7 +25574,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::TrySpecialJK3",
           "commit": "aafb2c142927",
-          "digest": "7eed9d02e89f3f95dc17f9c146cb905947e557560338f3e0a8344b2b6a0a7757"
+          "digest": "e0ad1e460324142b63b6e2ff99d0615fe13275116e93ab31889cc9d0b53f6eb2"
         }
       ],
       "kind": "decision",
@@ -25723,7 +25723,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Kothos.inl:jkxJedi::UpdateTwinsJK3",
           "commit": "522ec254680c",
-          "digest": "5414b1bf56c52815d62561fbe514d983016c420bedd3a284142fa4e9b5a17a3c"
+          "digest": "acb8fa6aee96b21fb7e1cf7576d830b7186280505e679bcafe065741b83dfb34"
         }
       ],
       "kind": "decision",
@@ -36009,7 +36009,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::BreakForceJK3",
           "commit": "d1972bd7743d",
-          "digest": "5351741ae30575120d5229073dfbe0d19200444970bc64d687dde50b3b3e584f"
+          "digest": "cfb30f66b1343191f0226917a13c7d587f26bc53af15f1555326be25533e88d7"
         }
       ],
       "responsibility": "force.counter",
@@ -36873,7 +36873,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::StartForcePower",
           "commit": "28023321c200",
-          "digest": "ba64997072d77b572c8b6f53f7092181dee26a7d940eecb4b1924420b7e6b89a"
+          "digest": "640e0244f69b8dfa5952a6aad9a29db0b9ac136bf0fa250cbcebf2470e5aff74"
         },
         {
           "target": "src/game/jkx/ai/JediTactics.h:JediCanStartChannel",
@@ -36932,7 +36932,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::State_Legs_SaberEvasion",
           "commit": "07d8c3d784f5",
-          "digest": "02a379566210841715679d721671eb304d1477a086a2a470db639d2f972d4eb4"
+          "digest": "b8600622d3df8e01b271d24b79a579ac9d1f675f79b1ba9f9d4b5cb6bde12cd1"
         }
       ],
       "responsibility": "jedi.evade",
@@ -58205,6 +58205,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.mine-monster-pain",
         "npc.mp-flight-stop",
         "npc.nav-graph",
         "npc.navigation-fire",
@@ -58256,6 +58257,7 @@
         "saber.missile-deflection"
       ],
       "force-g-m": [
+        "force.initial",
         "force.lifecycle"
       ],
       "force-n-s": [
@@ -58342,6 +58344,7 @@
       "presentation.break-effects": 2,
       "player.force-jump": 2,
       "mission.autosave": 3,
+      "force.throw": 2,
       "world.target-give": 2,
       "world.toggle-wall": 2,
       "world.level-defaults": 2
