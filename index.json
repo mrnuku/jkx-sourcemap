@@ -25723,7 +25723,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Kothos.inl:jkxJedi::UpdateTwinsJK3",
           "commit": "522ec254680c",
-          "digest": "47ef81f47866c756b87cf8c757e953221a19f7ee520fa5976754e60ffb11c697"
+          "digest": "5414b1bf56c52815d62561fbe514d983016c420bedd3a284142fa4e9b5a17a3c"
         }
       ],
       "kind": "decision",
@@ -25739,12 +25739,12 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Navigation.inl:jkxNPC::FleeingJK3",
           "commit": "2203b52d4b18",
-          "digest": "e397c0e50ce6c6daa7b73540f539365543ec491754f74ec5af3556a00f28b256"
+          "digest": "81065817e53462cbcd8800c3553162a81a0daee51f84c63a9616216e1ebfefcb"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/Navigation.inl:jkxNPC::UpdateFleeJK3",
           "commit": "46c7bffe7ad6",
-          "digest": "0a279e5ac1bc44e323da40944e39b38e81c99e821b5c0339bf577b7d716f45bb"
+          "digest": "9fae7f7bdb0de66982ee1fbacf712ab9af6f6d857b5f2ff229442720b05f5a4f"
         }
       ],
       "kind": "decision",
@@ -38582,7 +38582,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Event_SetNamedEnemy",
           "commit": "27578ecdcd30",
-          "digest": "02f72e75987e0c78b8126195c8b46057c4544e2629826dd56498e5ff38a339e4"
+          "digest": "1d35e1273015f03a932e549572502abd3c9ddf8511288345f924ee7d77bdf385"
         }
       ],
       "responsibility": "npc.enemy-assignment",
@@ -38789,7 +38789,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::NearestVisibleEnemy",
           "commit": "eb3cc6a8bc91",
-          "digest": "348f95ff008718577586ec1542c5846c3b8f8f8facaac3a379a8ed0e6085c7f7"
+          "digest": "4a1afa1ed68bc368621acc158167ea0b557f1128e2854db1399c4dc2336651eb"
         }
       ],
       "responsibility": "npc.enemy-assignment",
@@ -38951,7 +38951,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::State_DefaultCombat",
           "commit": "1e712b72947c",
-          "digest": "1241b094ce8db9c8a9e38453c70856f2491a4b4c905fff4a5d1482405591276f"
+          "digest": "56123538fa9a4da90f0428d0a0a722d20fb86c23b179bf6cf446aa25d928506f"
         },
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::UsesDefaultBehavior",
@@ -40036,7 +40036,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::CheckAction_RangedAttack",
           "commit": "e9256cb071a4",
-          "digest": "b8451c5519178daa169752654c987b7b77dc8be83d2da70e25db9de443b7670c"
+          "digest": "f320c202f388b04206b8b303a8a9c2ba65a80a4a8e02fafdd0dc3b38014e270e"
         }
       ],
       "responsibility": "npc.fire-lane",
@@ -40053,7 +40053,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::CheckActions",
           "commit": "0ff0d321d28f",
-          "digest": "ed3739b1710f17eaf453df6742afafa653859a61432aabf58f217f82bdc84435"
+          "digest": "763bef156343d13edc0d91313e45d8945d5edbc57e8593be1f56cca1bc6cfef9"
         }
       ],
       "responsibility": "npc.specialist-dispatch",
@@ -58212,6 +58212,7 @@
         "npc.orders",
         "npc.pain",
         "npc.reactive-gaze",
+        "npc.sniper-patrol",
         "npc.spawn-flags",
         "npc.specialist-grenadier",
         "npc.specialist-sniper",
