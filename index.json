@@ -23270,7 +23270,7 @@
       "caller": "UpdateInfantryCombat",
       "decision": "Only a visible target with no assigned combat point can release the scout. Enemy-directed travel requires a firing cone and rifle shot. Position travel requires 100-unit proximity and delays attack and roam.",
       "proposal": true,
-      "digest": "3e41da9a75d8e49aceec3db215f57984a0b1ce352c84879ddedec2664044366b"
+      "digest": "f60287967ad48051dbcaa4124c324194a3369633016865801ce118bc7715b375"
     },
     {
       "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::RecordPlayerOpponent",
@@ -23616,7 +23616,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "5887c18f71dfdb66973d54e3ed67a3c08ff432936441fd604a758d302c026400"
+      "digest": "859ab59abd260343ce89df40b81b0d461c48824f6fce8cfba77753495dccace1"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -39977,7 +39977,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::SaboteurCloak",
           "commit": "f60b9e0308cf",
-          "digest": "2d54e7cc8892534c810a6fc2892ea6b44b9d8518563942d58d2415e3fe96045c"
+          "digest": "e7afe4ac850e9f10d83ef2caff11624865109ad5b263657e23dd6f0314240c50"
         }
       ],
       "responsibility": "npc.saboteur-cloak",
@@ -40014,7 +40014,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::GetWatchPoint",
           "commit": "adc722cd0a28",
-          "digest": "64d8290a47ef0fb0e2efd85de4a9a245287de490cdcb8086cece45b076d65fb0"
+          "digest": "f60a52f982880d784cc20c0f640ec693c9cd877f2585fd4aec8e1aeb90279acc"
         },
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::UpdatePatrolLook",
@@ -40036,7 +40036,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::CheckAction_RangedAttack",
           "commit": "e9256cb071a4",
-          "digest": "55bafc0fe47626eac385ba65bcc183c3a5ab7c848dd7be901644b36d6a8a19d8"
+          "digest": "b0dbca4f8f08ed8d1acbdcd01a3aebdd95e04ef762187d49db8c70788ccef8c6"
         }
       ],
       "responsibility": "npc.fire-lane",
@@ -40053,7 +40053,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::CheckActions",
           "commit": "0ff0d321d28f",
-          "digest": "e57cf68f621478ff67f13f0000a72bb5cb1e7b7ff3fbfdb846d23f6da00169c7"
+          "digest": "17bca443297835ea6c127cad838331d7e3391ef9aedbb6f663e7337de9578c0d"
         }
       ],
       "responsibility": "npc.specialist-dispatch",
@@ -40114,7 +40114,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::Pain",
           "commit": "29e5efee058c",
-          "digest": "01eb454d2381d342e0585a97d3d51e4cedae18a08beadb137de7b258027ff16c"
+          "digest": "66865eedeef30b8a64f56480174c02f0664bbf7c8661927ebfe2d0864d6fea28"
         }
       ],
       "responsibility": "npc.pain",
@@ -40164,7 +40164,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::UpdateWeaponPresentation",
           "commit": "03a3236a3a30",
-          "digest": "9555e4e745e44c9418540f02d368250c1fea435546a5e8f7d7c7bc8573b3ca24"
+          "digest": "bc02bc80dfc01b766e7098967288462d0791ac5fc624d3fb10e786107e83eabe"
         }
       ],
       "responsibility": "weapon.npc-fire",
@@ -58200,7 +58200,9 @@
       ],
       "npc": [
         "npc.goal-test",
+        "npc.pain",
         "npc.reactive-gaze",
+        "npc.start-weapons",
         "npc.track-shoot"
       ],
       "player-a-f": [
@@ -58230,6 +58232,7 @@
       "weapon-a-f": [
         "weapon.armor-grant",
         "weapon.bot-laser",
+        "weapon.concussion-sp",
         "weapon.demp",
         "weapon.disruptor"
       ],
@@ -58239,6 +58242,7 @@
         "world.shield-station"
       ],
       "mission": [
+        "mission.ignition",
         "mission.location"
       ],
       "world-a-f": [
