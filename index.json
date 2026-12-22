@@ -22676,7 +22676,7 @@
       "commit": "54e09ae3c542",
       "caller": "jkxDatapad::HandleDatapadInput",
       "decision": "Map Academy tabs to shared indices 0, 1 and 3. Scrolling arrows operate outside the mission page. Moves has no selectable tab.",
-      "digest": "6c1cd29c8e2496b3058300853b82b1094d86dceab983aaf4ca735fc6e29304d1"
+      "digest": "77dda922149df5a8430ec39dd819b4ce57e8b5eaf7123e5d94ea5e20eefda110"
     },
     {
       "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Weapons",
@@ -58191,6 +58191,7 @@
         "force.eligibility"
       ],
       "presentation": [
+        "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
         "presentation.overlay-order"
