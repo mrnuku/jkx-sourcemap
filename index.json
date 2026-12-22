@@ -21844,7 +21844,7 @@
       "caller": "idPlayer::BodyLegClip via WeaponGait",
       "decision": "The PM_Footsteps saber gait branch chooses dual and staff forward locomotion and backward walking. Backward running uses BOTH_RUNBACK2. Missing clips fall through to ordinary gait. This selects the pose independently of step cadence.",
       "proposal": true,
-      "digest": "5ced7f73fbdfe4c5a9bbacf7ef4df6717b415583ed5dc230c9629896e0282912"
+      "digest": "5dc1e04afc120222a7769e7634d98e2c552b38c7ec8dd23839a1d1ea56aa1c15"
     },
     {
       "target": "src/game/jkx/jk3sp/Movement.h:CanReboundJK3",
@@ -58287,6 +58287,7 @@
         "weapon.disruptor"
       ],
       "jedi": [
+        "jedi.dodge",
         "jedi.evade",
         "jedi.facing",
         "jedi.hunt",
