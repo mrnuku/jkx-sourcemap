@@ -27221,7 +27221,7 @@
         {
           "target": "src/game/jkx/jk2mp/SaberThrow.h:SaberBlockFacing",
           "commit": "802191c94ea6",
-          "digest": "856eb9286bee0ce621a8c46179d509dfdecdedb790bb2d44a53644aebb405383"
+          "digest": "b8e0aa474a556e9ca2106ea5bc00c4daca95c7f72ad4a90b27c662eaa4b8a80a"
         }
       ],
       "responsibility": "saber.flight-guard",
@@ -30866,7 +30866,7 @@
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:CollectHeldGuards",
           "commit": "2818fa897571",
-          "digest": "3dd1857a3aed21cbe43117a8758732d37e8f76ad532c4a8390ef6750aae60fb3"
+          "digest": "f2ad07cdb91d241cd52be67e282ebfcc01186fcd49de89e383ffbf645090a559"
         },
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:GuardHit",
@@ -31099,7 +31099,7 @@
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:SaberTraceRadius",
           "commit": "d53bc16658b7",
-          "digest": "53ac939d488e872d21e22f1c5a843c8ac2c626d3ae5e1d72a090adbc724783e4"
+          "digest": "ded0bde024f620d4b73bd76d1c36bb450a3f77e84af0c0b342342f6e6c80e577"
         }
       ],
       "responsibility": "saber.contact",
@@ -31421,7 +31421,7 @@
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:jkxSaberMoveController::ReplayGuard",
           "commit": "fb587ebb5395",
-          "digest": "4cf6e966cdd67e63f072df669515dd531bea9eccc2a6bfc2ca8a08ba05430afb"
+          "digest": "f279fd5514d967ddc0ddaf598c03005bcf04c3c88ec54cfaec03899e36b90317"
         }
       ],
       "responsibility": "saber.intercept",
@@ -58299,6 +58299,7 @@
         "combat.corpse-damage",
         "combat.detach",
         "combat.hit-region",
+        "combat.pain",
         "combat.radius",
         "combat.reattach"
       ],
@@ -58338,6 +58339,7 @@
         "world.swept-triggers"
       ],
       "systems": [
+        "systems.timer-cleanup",
         "systems.timer-expiry",
         "systems.trajectory-sampling",
         "systems.travel"
