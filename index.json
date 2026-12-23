@@ -22060,13 +22060,14 @@
       "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::UpdateWeapons",
       "responsibility": "vehicle.weapon-recharge",
       "variants": [
-        "jk3sp"
+        "jk3sp",
+        "jk3mp"
       ],
       "commit": "8649e198cb41",
       "caller": "jkxMount::RunPrePhysics",
       "decision": "Academy g_vehicles weaponStatus lastAmmoInc governs replenishment. JKX increments each equipped slot by one on expiry and separately gates firing by rider saber, driver health, cooldown, ammunition and shooting permission. This excludes legacy AT-ST guns.",
       "proposal": true,
-      "digest": "afa3fbcf7399a39060eba810c4e353afd5ae08a131fa6720471bc1101d047a37"
+      "digest": "c2f168bffa16f2e8040ad4f17e7146272ede1680b62152a569ebfd97d17601c1"
     },
     {
       "target": "src/game/jkx/jk3sp/vehicle/Pilot.inl:jkxNPC::PilotUpdateEnemy",
@@ -28089,7 +28090,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::AcknowledgeSaberSelection",
           "commit": "c523ff8e23d9",
-          "digest": "54c272c4ed88ec5ae31a6fba5b8ed36340ce85fe927bcb742146f3480fdcaf8f"
+          "digest": "59e43c5f2cd6bb8560fa2691de98ea06896544e1329990140f86169a12680df9"
         },
         {
           "target": "src/game/jkx/mp/Player.h:PredictBladeState",
@@ -33674,12 +33675,13 @@
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::RiderAttack",
           "commit": "8649e198cb41",
-          "digest": "4fbec4c42c4017b34f70aa213845bc99a3d4ff96594d708c0f3b09f6ad806337"
+          "digest": "8ee65ef7a2d1b5e64d5dcce0a4fb2dc6499c2848c1d38ddd61f55a2501eb6620"
         }
       ],
       "responsibility": "vehicle.speeder",
       "variants": [
-        "jk3sp"
+        "jk3sp",
+        "jk3mp"
       ],
       "kind": "decision",
       "caller": "AttachRiders/RemoveDriver",
@@ -40958,12 +40960,13 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::AttachRiders",
           "commit": "add26cedc9df",
-          "digest": "41977247b3b8a65737f998eef033388dd06e1c090af724f7aa06ec2ce6d3eb40"
+          "digest": "22d51ba248a7467f332fce6a9eff0993f1c87e542b5a3609905459efaedaed37"
         }
       ],
       "kind": "decision",
       "variants": [
-        "jk3sp"
+        "jk3sp",
+        "jk3mp"
       ],
       "responsibility": "vehicle.boarding",
       "caller": "RunPrePhysics and RemoveDriver",
@@ -41024,12 +41027,13 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::FireVehicleWeapon",
           "commit": "6d7c414b96f3",
-          "digest": "97af42b417e317121605be862f6069ee23827b70bd79056e58b2b3f7c7952dcf"
+          "digest": "3a0b8e24cd810a9512536a93c05abe5c57558e22914bc02a2fd2cd5489b2cf70"
         }
       ],
       "kind": "decision",
       "variants": [
-        "jk3sp"
+        "jk3sp",
+        "jk3mp"
       ],
       "responsibility": "vehicle.weapon-recharge",
       "caller": "UpdateWeapons",
@@ -58216,6 +58220,9 @@
         "presentation.warmup",
         "presentation.weapon-discharge"
       ],
+      "vehicle": [
+        "vehicle.walker-weapon-switch"
+      ],
       "npc": [
         "npc.bolt-range",
         "npc.cinematic",
@@ -58377,6 +58384,7 @@
       ],
       "weapon-g-m": [
         "weapon.missile-impact",
+        "weapon.mp-concussion",
         "weapon.mp-eweb",
         "weapon.mp-holdable-grant",
         "weapon.mp-jetpack"
@@ -58388,6 +58396,7 @@
         "weapon.ricochet-fx",
         "weapon.rocket",
         "weapon.rolling-missile",
+        "weapon.slot-eligibility",
         "weapon.sp-charge",
         "weapon.switch"
       ],
