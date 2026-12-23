@@ -21952,7 +21952,7 @@
       "commit": "12e3b5bf3b81",
       "caller": "rvVehicle::Damage",
       "decision": "JKX schedules one native death event 4000 to 5500 ms after depletion and resolves legacy walkers and animals immediately. This covers one G_Damage path, not arbitrary StartDeathDelay profile defaults or overrides.",
-      "digest": "59c031927b32c026aac7ea138c430b905a474848c4cfda761859951442424b79"
+      "digest": "3034d329738afc8da333083ef66bd211e3d13f3eea15cf9c0fe5762101ee642b"
     },
     {
       "target": "src/game/jkx/jk3sp/vehicle/Transfer.inl:jkxMount::AbandonSpeeder",
@@ -21963,7 +21963,7 @@
       "commit": "561f52496e19",
       "caller": "jkxMount::Event_Transfer",
       "decision": "The G_CanJumpToEnemyVeh transfer path uses a 10000 ms destruction override for the abandoned speeder. JKX preserves runaway velocity, disables interaction and avoids posting twice or destroying an occupied vehicle.",
-      "digest": "b355960ac3af0f6a10a0e70f14dafc5c939e3d55e738aec4a00666d61872137d"
+      "digest": "64f83e937ef4c4b11ad4e9392a8744d36c4f057f0714e6fca6e7900ae8c8a49f"
     },
     {
       "target": "src/game/jkx/jk3sp/vehicle/Movement.h:SpeederImpact",
@@ -23618,7 +23618,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "3e64cf656235f93290ac8aeb750b1f57e1303937de3ed387c823db5312710083"
+      "digest": "080a13374ed5e0cb13e1a9536da9d73fff3f6736146e1c66da7cf2085c045192"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -29408,7 +29408,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Speeder.inl:jkxMount::CollideJK3SP",
           "commit": "5607f1365148",
-          "digest": "67aa2bbb91eb6425912e177c5b6663606dcd12a8aa10b2e8b9c8ab19dbf96357"
+          "digest": "662b372a650078e381622ce00037d8a00e6ed1511e0f02d8347266c4a91e35f1"
         }
       ],
       "kind": "decision",
@@ -40779,7 +40779,7 @@
         {
           "target": "src/game/jkx/sp/vehicle/Walker.inl:jkxMount::Damage",
           "commit": "62ddccb1a4f7",
-          "digest": "b20f68c902004e85eda82becde3787174211e1ea612aa41b1b17c2aeccc95623"
+          "digest": "412aea7cf39452074e6b0dfc7512ed12f8de099e54bfeda610717d0b0a766a8e"
         }
       ],
       "kind": "mixed",
@@ -40994,7 +40994,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::Event_DeathUpdate",
           "commit": "12e3b5bf3b81",
-          "digest": "f124d2618bb66c3c87ba86927d99eaa55bc196ced8565238521be2dc587bd098"
+          "digest": "9f1f43c59e7e304fa0b3f7beaba25f7d46540bf09fdab74e3341cba3e38f043f"
         }
       ],
       "kind": "mixed",
@@ -58221,6 +58221,7 @@
         "presentation.weapon-discharge"
       ],
       "vehicle": [
+        "vehicle.walker",
         "vehicle.walker-weapon-switch"
       ],
       "npc": [
