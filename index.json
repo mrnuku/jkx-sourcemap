@@ -40994,7 +40994,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::Event_DeathUpdate",
           "commit": "12e3b5bf3b81",
-          "digest": "9f1f43c59e7e304fa0b3f7beaba25f7d46540bf09fdab74e3341cba3e38f043f"
+          "digest": "8911317eba5c566067c25952c60c2f21159629d3f9bb2ca4b925f2c00c5079ad"
         }
       ],
       "kind": "mixed",
