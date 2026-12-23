@@ -21711,7 +21711,7 @@
       "commit": "c8145321c3ac",
       "caller": "jkxMultiplayerPlayer::ReadFromSnapshot",
       "decision": "After dropping acknowledged blade samples, JKX reconstructs wound and block clocks from snapshot values plus pending traces. Academy uses SaberTraceDamageJK3MP and Outcast uses saberTraceCommand_t::Replay. Compare CG_PredictPlayerState command cutoff.",
-      "digest": "d65080ca6703b8a5f4c1313a551359bceb8e2ef0016eaef4c724f09972647a5c"
+      "digest": "94961789785e55e1c63ff1c3dc2a2073316465cddccb0d887a688cfdc9383be0"
     },
     {
       "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ReplayBladeContact",
@@ -21928,7 +21928,7 @@
       "caller": "jkxMultiplayerPlayer::ApplyThrow",
       "decision": "Both MP w_force paths call TossClientWeapon with speed 500. JKX debits the bounded ammunition packet only after pickup creation and tags spawn identity and 1500 ms reclaim time. This is directed disarmament, distinct from Drop_Item yaw launch.",
       "proposal": true,
-      "digest": "0c50e12756dc026107dceb0babb4e688f7de3855672d87a38657b1b202af81a4"
+      "digest": "c581fb3c355550b98f8be43f40ec409e6f742799939fd0424eb34aa79423bdd7"
     },
     {
       "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::PickupDroppedWeapon",
@@ -28074,7 +28074,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::WriteToSnapshot",
           "commit": "39664b0c2527",
-          "digest": "ffc713c3a6ed6aaca1b6ba5ed423458c383a601e4f2c7ea85848808582ba2e4a"
+          "digest": "1c6b57ecf43db5f669b1cb626958f4be83adf04a97767adec4c0a1f2b341862e"
         }
       ],
       "responsibility": "network.snapshot",
@@ -28496,7 +28496,7 @@
         {
           "target": "src/game/jkx/mp/Player.h:SaberTraceDamage",
           "commit": "ee453430345c",
-          "digest": "3767a64f1435656031898063a6b8af2ef58843821ce8685f1286c8ce83ae05a2"
+          "digest": "f04c391f306b38221d45d9849ed08ff2eb8e68f950641e7df3ae4d73e23cbad7"
         }
       ],
       "responsibility": "saber.contact",
@@ -58194,6 +58194,9 @@
         "network.remote-pose",
         "network.snapshot"
       ],
+      "modes": [
+        "modes.spectator-start"
+      ],
       "force-a-f": [
         "force.dispatch",
         "force.drain",
@@ -58401,6 +58404,7 @@
         "mission.remote-view",
         "mission.render-flags",
         "mission.score-threat",
+        "mission.sequence-dispatch",
         "mission.sequence-flush",
         "mission.server-variables",
         "mission.signal",
@@ -58495,6 +58499,7 @@
       "world.shield-station": 2,
       "mission.autosave": 3,
       "world.ammo-station": 2,
+      "world.emplacement": 2,
       "force.throw": 2,
       "world.target-give": 2,
       "world.toggle-wall": 2,
