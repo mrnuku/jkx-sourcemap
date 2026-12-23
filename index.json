@@ -21723,7 +21723,7 @@
       "commit": "fb587ebb5395",
       "caller": "jkxMultiplayerPlayer::ClientPredictionThink",
       "decision": "During CG_PredictPlayerState-style replay, an earlier guard can replace an unconfirmed miss or hit with a clash and cancel a later duplicate. JKX limits this to released basic cuts below style three and never reapplies victim damage. Check private duel membership before admitting the corresponding arena interaction.",
-      "digest": "c4cd29e6838647561ed632925628f7c49e80f6841188d325a4348b0ff9a4fdc8"
+      "digest": "3fe4a277d684141add6aec19da0d574e0674d1bbdf399a51c2143e18adeff07a"
     },
     {
       "target": "src/game/jkx/jk2mp/SaberContact.h:SaberAttackDenied",
@@ -28494,7 +28494,7 @@
         {
           "target": "src/game/jkx/mp/Player.h:SaberTraceDamage",
           "commit": "ee453430345c",
-          "digest": "01caeaf0431d7ee3a8a6bcac3aa8351b10914f50e73036d5efede7a3228fe2ee"
+          "digest": "c4bee7264132d33d872aa0cdaa570be9eae36b394f561caa8e2eb083f7ffde69"
         }
       ],
       "responsibility": "saber.contact",
@@ -33894,7 +33894,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::ReadHeldMove",
           "commit": "e4b5b144c022",
-          "digest": "86854dad3d6f092530d60c062daf936721fa53971d9ddfa4c5655547ce70738b"
+          "digest": "2b1d3599ad5eb9582091529d08ae1ce5c3c1fb9845cc896bd04d865d24412657"
         },
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::WriteHeldMove",
@@ -33921,7 +33921,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::ReplayReleasedCut",
           "commit": "fb587ebb5395",
-          "digest": "545f46739efc78b80d3906f9d06983fde32997864bd3d969de7780d3c7081e94"
+          "digest": "4bf7474f3c910f6f57c57383cb023c53c8b265d98bfbe3e8683fbfdf8f05987d"
         }
       ],
       "responsibility": "network.command-replay",
@@ -34080,7 +34080,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::StartMove",
           "commit": "3439b1eda2e1",
-          "digest": "f2ad94269ada399bc76af9126141717c4fff6a6cac325187dad377b2e0a20c06"
+          "digest": "4039684fe9ff1f14ba9baffedb348080bfe519cbd1251e45700e41e194e5402f"
         }
       ],
       "responsibility": "saber.playback",
@@ -58186,6 +58186,7 @@
   "storage": {
     "ranges": {
       "network": [
+        "network.rejoin",
         "network.remote-pose",
         "network.snapshot"
       ],
@@ -58197,6 +58198,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order"
       ],
@@ -58247,10 +58249,12 @@
         "player.flight-dispatch"
       ],
       "player-n-s": [
+        "player.step",
         "player.stride",
         "player.support"
       ],
       "saber-a-f": [
+        "saber.blade-history",
         "saber.blade-length",
         "saber.bolt-guard",
         "saber.bounce",
@@ -58261,6 +58265,7 @@
         "saber.flip"
       ],
       "saber-g-m": [
+        "saber.lock-entry",
         "saber.lock-pose",
         "saber.lock-release",
         "saber.lunge",
@@ -58317,6 +58322,9 @@
         "mission.ignition",
         "mission.location"
       ],
+      "player-t-z": [
+        "player.water-events"
+      ],
       "world-a-f": [
         "world.arena-fall",
         "world.battery",
@@ -58339,6 +58347,7 @@
         "weapon.switch"
       ],
       "world-t-z": [
+        "world.turret-death",
         "world.turret-disruption",
         "world.use-trace",
         "world.weapon-toss"
