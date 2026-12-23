@@ -22156,10 +22156,10 @@
       "variants": [
         "jk3sp"
       ],
-      "commit": "2a39232e5304",
+      "commit": "459b6754a674",
       "caller": "selectionView_t::Statistics",
-      "decision": "Center measured glyph advances or shrink them to fit the selection rectangle. A menu-specific alternative to CG_DrawProportionalString, limited to converted byte glyphs.",
-      "digest": "6a16b97dfd6be25f9db4e6641ceede681b1c0be06bbde0145db20612f32d69bc"
+      "decision": "Center measured glyph advances or shrink them to fit the selection rectangle. A menu-specific alternative to CG_DrawProportionalString, limited to converted byte glyphs. Since 459b6754a, non-ASCII labels use native HUD shaping before the byte atlas path.",
+      "digest": "6009a7aa9b55c6a91806a35de057cf6eb331d1ad219964b095946bdb940bf968"
     },
     {
       "target": "src/game/jkx/mp/hud/HudState.cpp:jkxHudState::jkxHudState",
@@ -28823,8 +28823,8 @@
         },
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Paragraph",
-          "commit": "2a39232e5304",
-          "digest": "b9cf3ef53cbcb0f9a43e81ea872900f456a391a627ed6bc1d37467aaed705210"
+          "commit": "459b6754a674",
+          "digest": "869f1ccde298902e454e856d99798a7b116ff20a667c2da77d6ebaa94646bff0"
         },
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Width",
@@ -28838,7 +28838,7 @@
       ],
       "responsibility": "mission.selection",
       "caller": "Label and Help",
-      "decision": "Cache glyph advances and fit wrapped paragraphs within selection panels."
+      "decision": "Cache glyph advances and fit wrapped paragraphs within selection panels. Since 459b6754a, Paragraph wraps non-ASCII text through the HUD language font before legacy line splitting."
     },
     {
       "targets": [
