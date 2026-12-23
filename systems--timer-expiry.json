@@ -1,0 +1,357 @@
+{
+  "responsibilities": [
+    {
+      "id": "systems.timer-expiry",
+      "area": "systems",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Test named deadlines and admit timer restarts"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-systems-source-inventory.md#implementation-systems-timer-expiry",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "matched",
+              "notes": "Named timers distinguish missing keys, present zero and strictly expired deadlines. Jedi duck starts once without extending an active period. Ordinary checks admit absence. Done2 requires a started action and optionally consumes it. Academy Howlers use that path. Outcast creature callers remain actor-specific scope.",
+              "evidence": "jkx-systems-source-inventory.md#named-actor-deadlines"
+            }
+          },
+          "source": [
+            "game/G_Timer.cpp:TIMER_Done",
+            "game/G_Timer.cpp:TIMER_Done2",
+            "game/G_Timer.cpp:TIMER_Exists",
+            "game/G_Timer.cpp:TIMER_Get",
+            "game/G_Timer.cpp:TIMER_GetExisting",
+            "game/G_Timer.cpp:TIMER_Set",
+            "game/G_Timer.cpp:TIMER_Start"
+          ],
+          "notes": "Named timers distinguish missing keys, present zero and strictly expired deadlines. Jedi duck starts once without extending an active period. Ordinary checks admit absence. Done2 requires a started action and optionally consumes it. Academy Howlers use that path. Outcast creature callers remain actor-specific scope.",
+          "classification": "specialized",
+          "status": {
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/ai/JediTactics.h:JediTimerActive",
+          "decisionOwner": "JKX"
+        },
+        "jk2mp": {
+          "reference": "jkx-systems-source-inventory.md#scope-systems-timer-expiry",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": "pending"
+          },
+          "excluded": "Outcast MP compares dedicated fields against level.time and pmove command time. It has no TIMER_Start or remove-on-expiry key lookup."
+        },
+        "jk3sp": {
+          "reference": "jkx-systems-source-inventory.md#implementation-systems-timer-expiry",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "matched",
+              "notes": "Named timers distinguish missing keys, present zero and strictly expired deadlines. Jedi duck starts once without extending an active period. Ordinary checks admit absence. Done2 requires a started action and optionally consumes it. Academy Howlers use that path. Outcast creature callers remain actor-specific scope.",
+              "evidence": "jkx-systems-source-inventory.md#named-actor-deadlines"
+            }
+          },
+          "source": [
+            "game/G_Timer.cpp:TIMER_Done",
+            "game/G_Timer.cpp:TIMER_Done2",
+            "game/G_Timer.cpp:TIMER_Exists",
+            "game/G_Timer.cpp:TIMER_Get",
+            "game/G_Timer.cpp:TIMER_GetExisting",
+            "game/G_Timer.cpp:TIMER_Set",
+            "game/G_Timer.cpp:TIMER_Start"
+          ],
+          "notes": "Named timers distinguish missing keys, present zero and strictly expired deadlines. Jedi duck starts once without extending an active period. Ordinary checks admit absence. Done2 requires a started action and optionally consumes it. Academy Howlers use that path. Outcast creature callers remain actor-specific scope.",
+          "classification": "specialized",
+          "status": {
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/ai/JediTactics.h:JediTimerActive",
+          "decisionOwner": "JKX"
+        },
+        "jk3mp": {
+          "reference": "jkx-systems-source-inventory.md#g1-and-g2-foundations",
+          "reconciliation": {
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "game/g_timer.c:TIMER_Done": [
+                  "src/game/jkx/gamesys/Timer.h:TimerDone"
+                ],
+                "game/g_timer.c:TIMER_Done2": [
+                  "src/game/jkx/gamesys/Timer.h:TimerDone2",
+                  "src/game/jkx/jk3mp/ai/Beast.inl:jkxNPC::BeastAttackJK3MP"
+                ],
+                "game/g_timer.c:TIMER_Exists": [
+                  "src/game/jkx/gamesys/Timer.h:TimerDone"
+                ],
+                "game/g_timer.c:TIMER_Get": [
+                  "src/game/jkx/gamesys/Timer.h:TimerDone"
+                ],
+                "game/g_timer.c:TIMER_GetExisting": [
+                  "src/game/jkx/gamesys/Timer.h:TimerDone2"
+                ],
+                "game/g_timer.c:TIMER_Set": [
+                  "src/game/jkx/gamesys/Timer.h:TimerStart",
+                  "src/game/jkx/ai/NPC.cpp:jkxNPC::ThinkMatchPaused"
+                ],
+                "game/g_timer.c:TIMER_Start": [
+                  "src/game/jkx/gamesys/Timer.h:TimerStart",
+                  "src/game/jkx/jk3mp/ai/JediDefense.inl:jkxNPC::JediBlockAtJK3MP"
+                ]
+              },
+              "notes": "MP Jedi start duck once, beasts consume damage once, and pause shifts only present deadlines. Both campaigns use the same strict expiry helpers.",
+              "evidence": "jkx-systems-source-inventory.md#g1-and-g2-foundations"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Preserve named deadlines across arena pauses. JKX selects the gameplay path and Q4 supplies actor lifetime, clocks or native execution.",
+              "evidence": "jkx-systems-source-inventory.md#g1-and-g2-foundations"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "MP Jedi start duck once, beasts consume damage once, and pause shifts only present deadlines. Both campaigns use the same strict expiry helpers.",
+              "evidence": "jkx-systems-source-inventory.md#g1-and-g2-foundations"
+            }
+          },
+          "source": [
+            "game/g_timer.c:TIMER_Done",
+            "game/g_timer.c:TIMER_Done2",
+            "game/g_timer.c:TIMER_Exists",
+            "game/g_timer.c:TIMER_Get",
+            "game/g_timer.c:TIMER_GetExisting",
+            "game/g_timer.c:TIMER_Set",
+            "game/g_timer.c:TIMER_Start"
+          ],
+          "notes": "MP Jedi start duck once, beasts consume damage once, and pause shifts only present deadlines. Both campaigns use the same strict expiry helpers.",
+          "classification": "specialized",
+          "status": {
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/gamesys/Timer.h:TimerDone",
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Preserve named deadlines across arena pauses. JKX selects the gameplay path and Q4 supplies actor lifetime, clocks or native execution."
+          }
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "systems",
+          "responsibility": "timer-expiry",
+          "id": "systems.timer-expiry.sp.owner1",
+          "mode": "sp",
+          "label": "Test named deadlines and admit timer restarts in JediTimerActive",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/ai/JediTactics.h:JediTimerActive",
+              "descriptor": {"file":"src/game/jkx/ai/JediTactics.h","function":"jk2::JediTimerActive","usr":"c:@N@jk2@F@JediTimerActive#I#I#","kind":"Function","context":[],"line":205,"column":1,"endLine":207,"endColumn":2,"provisional":false,"fingerprint":"5cd80462ee250e3dfc3dcc1e38969716aff6485b901be530cc874ea88ed93d34","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"now","usr":""}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Campaign Jedi timers require a nonzero deadline and remain active on the equality tick. (3a900a4de)",
+                "evidence": "jkx-implementation-sharing.md#campaign-services"
+              }
+            },
+            {
+              "symbol": "src/game/jkx/gamesys/Timer.h:TimerDone",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Howler deadline checks retain equality. Pain deletes the attack and its completion is consumed once. Attack removal follows the damage window. Pursuit, leap and patrol predicates remain unchanged.",
+                "evidence": "jkx-systems-source-inventory.md#actor-deadlines"
+              },
+              "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":22,"context":[],"dependencies":[{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"now","usr":""}],"endColumn":2,"endLine":9,"file":"src/game/jkx/gamesys/Timer.h","fingerprint":"8ea9f156b96193a6d40e69036660f85b2f2e90dc359cf9a438c7e8adc58cb7ab","function":"jkx::TimerDone","guards":[],"kind":"Function","line":6,"provisional":false,"structure":"f3321ddba89ef7e596dfbf2b3e7de254368a1659403f2e9dcce436cc08f1d4bc","usr":"c:@N@jkx@FT@>1#TTimerDone#&1t0.0#*1C#I#b#"}
+            },
+            {
+              "symbol": "src/game/jkx/gamesys/Timer.h:TimerDone2",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Howler deadline checks retain equality. Pain deletes the attack and its completion is consumed once. Attack removal follows the damage window. Pursuit, leap and patrol predicates remain unchanged.",
+                "evidence": "jkx-systems-source-inventory.md#actor-deadlines"
+              },
+              "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":22,"context":[],"dependencies":[{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"remove","usr":""},{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""}],"endColumn":2,"endLine":38,"file":"src/game/jkx/gamesys/Timer.h","fingerprint":"d2fc78c8cb747b22bcb4a9911b7ca96d0627e6412c2b4324593700f57d0b6d2d","function":"jkx::TimerDone2","guards":[],"kind":"Function","line":29,"provisional":false,"structure":"093ea7fa7f0e37021d17a7abadfbb17c8eb07ef6a775b4baa4c5495a42c92b89","usr":"c:@N@jkx@FT@>1#TTimerDone2#&t0.0#*1C#I#b#b#"}
+            },
+            {
+              "symbol": "src/game/jkx/gamesys/Timer.h:TimerStart",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "SP actor timers are dictionary entries. At first death each family removes its own named keys after OnDeath. Unregister releases storage, and explicit removal leaves unrelated keys intact. Native events, script waits and damage cooldowns are independent. Named timers distinguish missing keys, present zero and strictly expired deadlines. Jedi duck starts once without extending an active period. Ordinary checks admit absence. Done2 requires a started action and optionally consumes it. Academy Howlers use that path. Outcast creature callers remain actor-specific scope.",
+                "evidence": "jkx-systems-source-inventory.md#named-actor-deadlines"
+              },
+              "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":22,"context":[],"dependencies":[{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"duration","usr":""}],"endColumn":2,"endLine":18,"file":"src/game/jkx/gamesys/Timer.h","fingerprint":"a3542f6cfeecb9702f9e878c30ac80c26c1a69be7582232c518533c5bde3018b","function":"jkx::TimerStart","guards":[],"kind":"Function","line":12,"provisional":false,"structure":"77611b28cb91ec474d659515b174ffc7db60d179c096a88453786fb64a223219","usr":"c:@N@jkx@FT@>1#TTimerStart#&t0.0#*1C#I#I#b#"}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_Done"
+            },
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_Done2"
+            },
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_Exists"
+            },
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_Get"
+            },
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_GetExisting"
+            },
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_Set"
+            },
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_Start"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_Done"
+            },
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_Done2"
+            },
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_Exists"
+            },
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_Get"
+            },
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_GetExisting"
+            },
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_Set"
+            },
+            {
+              "symbol": "game/G_Timer.cpp:TIMER_Start"
+            }
+          ],
+          "history": [
+            {"notes":"J3 checked forward, lateral and neutral holds, reaction replacement, native hull probes, sliding, fall pose and chase versus evasion ownership. JK2MP has no NPC Jedi loop. Live routes due J9.","evidence":"jkx-jedi-source-inventory.md#j3-strafing-retreat-and-jump-safety","impacts":[{"id":"systems.timer-expiry","variant":"jk2sp","chain":["systems.timer-expiry.sp.owner1"],"axes":["behavior"],"runtime":true},{"id":"systems.timer-expiry","variant":"jk3sp","chain":["systems.timer-expiry.sp.owner1"],"axes":["behavior"],"runtime":true},{"id":"combat.environment","variant":"jk3sp","chain":["systems.timer-expiry.sp.owner1","combat.environment.sp.w8acid"],"axes":["behavior"],"runtime":true},{"id":"world.weather","variant":"jk3sp","chain":["systems.timer-expiry.sp.owner1","world.weather.sp.w8acid"],"axes":["behavior"],"runtime":true}],"previous":[{"file":"src/game/jkx/ai/JediTactics.h","function":"jk2::JediTimerActive","usr":"c:@N@jk2@F@JediTimerActive#I#I#","kind":"Function","context":[],"line":211,"column":1,"endLine":213,"endColumn":2,"provisional":false,"fingerprint":"f1632117744d1614f73c6ae27141052b54988656b311e1c92de6f0198336bd97","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"now","usr":""}]},{"file":"src/game/jkx/gamesys/Timer.h","function":"jkx::TimerDone","usr":"c:@N@jkx@FT@>1#TTimerDone#&1t0.0#*1C#I#b#","kind":"Function","context":[],"line":6,"column":22,"endLine":9,"endColumn":2,"provisional":false,"fingerprint":"8ea9f156b96193a6d40e69036660f85b2f2e90dc359cf9a438c7e8adc58cb7ab","structure":"f3321ddba89ef7e596dfbf2b3e7de254368a1659403f2e9dcce436cc08f1d4bc","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"now","usr":""}]},{"file":"src/game/jkx/gamesys/Timer.h","function":"jkx::TimerDone2","usr":"c:@N@jkx@FT@>1#TTimerDone2#&t0.0#*1C#I#b#b#","kind":"Function","context":[],"line":12,"column":22,"endLine":21,"endColumn":2,"provisional":false,"fingerprint":"d2fc78c8cb747b22bcb4a9911b7ca96d0627e6412c2b4324593700f57d0b6d2d","structure":"093ea7fa7f0e37021d17a7abadfbb17c8eb07ef6a775b4baa4c5495a42c92b89","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"remove","usr":""},{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""}]},{"file":"src/game/jkx/gamesys/Timer.h","function":"jkx::TimerStart","usr":"c:@N@jkx@FT@>1#TTimerStart#&t0.0#*1C#I#I#b#","kind":"Function","context":[],"line":12,"column":22,"endLine":18,"endColumn":2,"provisional":false,"fingerprint":"a3542f6cfeecb9702f9e878c30ac80c26c1a69be7582232c518533c5bde3018b","structure":"77611b28cb91ec474d659515b174ffc7db60d179c096a88453786fb64a223219","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"duration","usr":""}]}],"previousSharing":[{"block":"systems.timer-expiry.sp.owner1","target":1,"symbol":"src/game/jkx/ai/JediTactics.h:JediTimerActive","review":{"variants":["jk2sp","jk3sp"],"notes":"Campaign Jedi timers require a nonzero deadline and remain active on the equality tick. (3a900a4de)","evidence":"jkx-implementation-sharing.md#campaign-services"}},{"block":"systems.timer-expiry.sp.owner1","target":2,"symbol":"src/game/jkx/gamesys/Timer.h:TimerDone","review":{"variants":["jk3sp"],"notes":"Howler deadline checks retain equality. Pain deletes the attack and its completion is consumed once. Attack removal follows the damage window. Pursuit, leap and patrol predicates remain unchanged.","evidence":"jkx-systems-source-inventory.md#actor-deadlines"}},{"block":"systems.timer-expiry.sp.owner1","target":3,"symbol":"src/game/jkx/gamesys/Timer.h:TimerDone2","review":{"variants":["jk3sp"],"notes":"Howler deadline checks retain equality. Pain deletes the attack and its completion is consumed once. Attack removal follows the damage window. Pursuit, leap and patrol predicates remain unchanged.","evidence":"jkx-systems-source-inventory.md#actor-deadlines"}},{"block":"systems.timer-expiry.sp.owner1","target":4,"symbol":"src/game/jkx/gamesys/Timer.h:TimerStart","review":{"variants":["jk2sp","jk3sp"],"notes":"SP actor timers are dictionary entries. At first death each family removes its own named keys after OnDeath. Unregister releases storage, and explicit removal leaves unrelated keys intact. Native events, script waits and damage cooldowns are independent. Named timers distinguish missing keys, present zero and strictly expired deadlines. Jedi duck starts once without extending an active period. Ordinary checks admit absence. Done2 requires a started action and optionally consumes it. Academy Howlers use that path. Outcast creature callers remain actor-specific scope.","evidence":"jkx-systems-source-inventory.md#named-actor-deadlines"}}]}
+          ]
+        },
+        {
+          "id": "systems.timer-expiry.mp.foundations",
+          "subsystem": "systems",
+          "responsibility": "timer-expiry",
+          "mode": "mp",
+          "label": "Preserve named deadlines across arena pauses",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/gamesys/Timer.h:TimerDone",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-systems-source-inventory.md#g1-and-g2-foundations",
+                "notes": "MP Jedi start duck once, beasts consume damage once, and pause shifts only present deadlines. Both campaigns use the same strict expiry helpers."
+              },
+              "descriptor": {"file":"src/game/jkx/gamesys/Timer.h","function":"jkx::TimerDone","usr":"c:@N@jkx@FT@>1#TTimerDone#&1t0.0#*1C#I#b#","kind":"Function","context":[],"line":6,"column":22,"endLine":9,"endColumn":2,"provisional":false,"fingerprint":"8ea9f156b96193a6d40e69036660f85b2f2e90dc359cf9a438c7e8adc58cb7ab","structure":"f3321ddba89ef7e596dfbf2b3e7de254368a1659403f2e9dcce436cc08f1d4bc","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"now","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/gamesys/Timer.h:TimerDone2",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-systems-source-inventory.md#g1-and-g2-foundations",
+                "notes": "MP Jedi start duck once, beasts consume damage once, and pause shifts only present deadlines. Both campaigns use the same strict expiry helpers."
+              },
+              "descriptor": {"file":"src/game/jkx/gamesys/Timer.h","function":"jkx::TimerDone2","usr":"c:@N@jkx@FT@>1#TTimerDone2#&t0.0#*1C#I#b#b#","kind":"Function","context":[],"line":29,"column":22,"endLine":38,"endColumn":2,"provisional":false,"fingerprint":"d2fc78c8cb747b22bcb4a9911b7ca96d0627e6412c2b4324593700f57d0b6d2d","structure":"093ea7fa7f0e37021d17a7abadfbb17c8eb07ef6a775b4baa4c5495a42c92b89","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"remove","usr":""},{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/gamesys/Timer.h:TimerStart",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "evidence": "jkx-systems-source-inventory.md#g1-and-g2-foundations",
+                "notes": "MP Jedi start duck once, beasts consume damage once, and pause shifts only present deadlines. Both campaigns use the same strict expiry helpers."
+              },
+              "descriptor": {"file":"src/game/jkx/gamesys/Timer.h","function":"jkx::TimerStart","usr":"c:@N@jkx@FT@>1#TTimerStart#&t0.0#*1C#I#I#b#","kind":"Function","context":[],"line":12,"column":22,"endLine":18,"endColumn":2,"provisional":false,"fingerprint":"a3542f6cfeecb9702f9e878c30ac80c26c1a69be7582232c518533c5bde3018b","structure":"77611b28cb91ec474d659515b174ffc7db60d179c096a88453786fb64a223219","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"timers","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"duration","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/NPC.cpp:jkxNPC::ThinkMatchPaused",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "evidence": "jkx-systems-source-inventory.md#g1-and-g2-foundations",
+                "notes": "MP Jedi start duck once, beasts consume damage once, and pause shifts only present deadlines. Both campaigns use the same strict expiry helpers."
+              },
+              "descriptor": {"file":"src/game/jkx/ai/NPC.cpp","function":"jkxNPC::ThinkMatchPaused","usr":"c:@S@jkxNPC@F@ThinkMatchPaused#I#","kind":"CXXMethod","context":[],"line":1582,"column":1,"endLine":1589,"endColumn":2,"provisional":false,"fingerprint":"33bc6216be0ff4da691b8edc075a594e9448207809f0a7e45ba1c9ecd3640ab2","structure":"c9570aef35fc6259089b72acafc87d0e2fe6653fbecb360d7eb2f7495235264e","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"ThinkMatchPaused","usr":"c:@S@idActor@F@ThinkMatchPaused#I#"},{"kind":"DeclRef","name":"deltaMsec","usr":""},{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"mpMatchShiftTimeOrigin","usr":"c:@F@mpMatchShiftTimeOrigin#&I#I#"},{"kind":"Member","name":"firstThinkJK3MP","usr":"c:@S@jkxNPC@FI@firstThinkJK3MP"},{"kind":"DeclRef","name":"deltaMsec","usr":""},{"kind":"DeclRef","name":"mpMatchShiftOptionalDeadline","usr":"c:@F@mpMatchShiftOptionalDeadline#&I#I#"},{"kind":"Member","name":"nextSenseJK3MP","usr":"c:@S@jkxNPC@FI@nextSenseJK3MP"},{"kind":"DeclRef","name":"deltaMsec","usr":""},{"kind":"DeclRef","name":"ShiftNPCTimersJK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"deltaMsec","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/ai/JediDefense.inl:jkxNPC::JediBlockAtJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "evidence": "jkx-systems-source-inventory.md#g1-and-g2-foundations",
+                "notes": "MP Jedi start duck once, beasts consume damage once, and pause shifts only present deadlines. Both campaigns use the same strict expiry helpers."
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/ai/JediDefense.inl","function":"jkxNPC::JediBlockAtJK3MP","usr":"c:@S@jkxNPC@F@JediBlockAtJK3MP#&1$@S@idVec3#S0_#f#b#","kind":"CXXMethod","context":[],"line":96,"column":1,"endLine":231,"endColumn":2,"provisional":false,"fingerprint":"14f93e2d2b0d06ce16dd352df19a11a330df940666b9c58518c6b60d00d0c634","structure":"4909029d6b3cccd4ec560794e71a923ea72affce1fc91e11366f10fe12848735","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"Equipped","usr":"c:@S@jkxWeaponFire"},{"kind":"DeclRef","name":"WP_SABER","usr":"c:@N@jkx"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"missile","usr":""},{"kind":"DeclRef","name":"TimerDone","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"ForceClass","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"JediQuickReactionsJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"ForceClass","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"tavion","usr":""},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"g_npcspskill","usr":"c:NPC.inl@g_npcspskill"},{"kind":"Member","name":"CurrentAnim","usr":"c:@S@idAnimator@F@CurrentAnim#I#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"DeclRef","name":"ANIMCHANNEL_TORSO","usr":"c:Anim.h@ANIMCHANNEL_TORSO"},{"kind":"Member","name":"CurrentAnim","usr":"c:@S@idAnimator@F@CurrentAnim#I#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"DeclRef","name":"ANIMCHANNEL_LEGS","usr":"c:Anim.h@ANIMCHANNEL_LEGS"},{"kind":"Member","name":"AnimFullName","usr":"c:@S@idAnimBlend@F@AnimFullName#1"},{"kind":"DeclRef","name":"torso","usr":""},{"kind":"DeclRef","name":"SpecialAttackForVariant","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"JK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"moveName","usr":""},{"kind":"DeclRef","name":"LS_A_TL2BR","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"moveName","usr":""},{"kind":"DeclRef","name":"LS_A_FLIP_SLASH","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"moveName","usr":""},{"kind":"DeclRef","name":"LS_S_TL2BR","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"moveName","usr":""},{"kind":"DeclRef","name":"LS_S_T2B","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"InKnockdown","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"legs","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"knocked","usr":""},{"kind":"DeclRef","name":"Icmpn","usr":"c:@S@idStr"},{"kind":"Member","name":"AnimFullName","usr":"c:@S@idAnimBlend@F@AnimFullName#1"},{"kind":"DeclRef","name":"legs","usr":""},{"kind":"DeclRef","name":"JediFlyingBladeJK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"missile","usr":""},{"kind":"DeclRef","name":"flying","usr":""},{"kind":"DeclRef","name":"JediSaberBusy","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"fast","usr":""},{"kind":"Member","name":"GetEndTime","usr":"c:@S@idAnimBlend@F@GetEndTime#1"},{"kind":"DeclRef","name":"torso","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"attacking","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"special","usr":""},{"kind":"DeclRef","name":"SpinFlipOrRollPose","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"SaberInBrokenParry","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"moveName","usr":""},{"kind":"Member","name":"OnGround","usr":"c:@S@idPhysics_Monster@F@OnGround#1"},{"kind":"Member","name":"physicsObj","usr":"c:@S@idAI@FI@physicsObj"},{"kind":"DeclRef","name":"distance","usr":""},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"DeclRef","name":"busy","usr":""},{"kind":"DeclRef","name":"flying","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"eligible","usr":""},{"kind":"DeclRef","name":"JediCanDodge","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"DeclRef","name":"grounded","usr":""},{"kind":"Member","name":"crouching","usr":"c:@S@idMoveState@S@movementFlags_s@FI@crouching"},{"kind":"Member","name":"fl","usr":"c:@S@idMoveState@FI@fl"},{"kind":"Member","name":"move","usr":"c:@S@idAI@FI@move"},{"kind":"Member","name":"jediUpJK3MP","usr":"c:@S@jkxNPC@FI@jediUpJK3MP"},{"kind":"DeclRef","name":"TimerDone","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"occupied","usr":""},{"kind":"DeclRef","name":"flying","usr":""},{"kind":"DeclRef","name":"attacking","usr":""},{"kind":"DeclRef","name":"starting","usr":""},{"kind":"DeclRef","name":"special","usr":""},{"kind":"DeclRef","name":"SpinningSaberAnim","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"incoming","usr":""},{"kind":"Member","name":"GetEyePosition","usr":"c:@S@idActor@F@GetEyePosition#1"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"diff","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"diff","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#"},{"kind":"Member","name":"viewAxis","usr":"c:@S@idActor@FI@viewAxis"},{"kind":"DeclRef","name":"JediGuardSide","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"motion","usr":""},{"kind":"DeclRef","name":"missile","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"busy","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"DeclRef","name":"busy","usr":""},{"kind":"DeclRef","name":"grounded","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"low","usr":""},{"kind":"DeclRef","name":"grounded","usr":""},{"kind":"DeclRef","name":"duckOnly","usr":""},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"DeclRef","name":"JediDuckDuration","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"guard","usr":""},{"kind":"DeclRef","name":"dodge","usr":""},{"kind":"DeclRef","name":"grounded","usr":""},{"kind":"DeclRef","name":"duck","usr":""},{"kind":"DeclRef","name":"TimerStart","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"duck","usr":""},{"kind":"Member","name":"SetCombatPointCrouch","usr":"c:@S@idAI@F@SetCombatPointCrouch#b#"},{"kind":"Member","name":"jediDuckJK3MP","usr":"c:@S@jkxNPC@FI@jediDuckJK3MP"},{"kind":"DeclRef","name":"duck","usr":""},{"kind":"DeclRef","name":"DUCK","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"NONE","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"busy","usr":""},{"kind":"DeclRef","name":"low","usr":""},{"kind":"DeclRef","name":"grounded","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"JediEvasionCharge","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"JediLowJump","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"Member","name":"jediForwardJK3MP","usr":"c:@S@jkxNPC@FI@jediForwardJK3MP"},{"kind":"Member","name":"jediRightJK3MP","usr":"c:@S@jkxNPC@FI@jediRightJK3MP"},{"kind":"DeclRef","name":"acrobatics","usr":""},{"kind":"DeclRef","name":"knocked","usr":""},{"kind":"DeclRef","name":"jump","usr":""},{"kind":"Member","name":"jediChargeJK3MP","usr":"c:@S@jkxNPC@FI@jediChargeJK3MP"},{"kind":"DeclRef","name":"jump","usr":""},{"kind":"DeclRef","name":"jump","usr":""},{"kind":"Member","name":"jediUpJK3MP","usr":"c:@S@jkxNPC@FI@jediUpJK3MP"},{"kind":"DeclRef","name":"JediButterfly","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"DeclRef","name":"tavion","usr":""},{"kind":"DeclRef","name":"missile","usr":""},{"kind":"DeclRef","name":"jump","usr":""},{"kind":"DeclRef","name":"occupied","usr":""},{"kind":"DeclRef","name":"attacking","usr":""},{"kind":"DeclRef","name":"starting","usr":""},{"kind":"DeclRef","name":"special","usr":""},{"kind":"DeclRef","name":"butterfly","usr":""},{"kind":"DeclRef","name":"PlayClipJK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"DeclRef","name":"butterfly","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":"c:@S@idAI@FI@physicsObj"},{"kind":"Member","name":"GetLinearVelocity","usr":"c:@S@idPhysics_Monster@F@GetLinearVelocity#I#1"},{"kind":"Member","name":"physicsObj","usr":"c:@S@idAI@FI@physicsObj"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"SetLinearVelocity","usr":"c:@S@idPhysics_Monster@F@SetLinearVelocity#&1$@S@idVec3#I#"},{"kind":"Member","name":"physicsObj","usr":"c:@S@idAI@FI@physicsObj"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"jediUpJK3MP","usr":"c:@S@jkxNPC@FI@jediUpJK3MP"},{"kind":"DeclRef","name":"parry","usr":""},{"kind":"DeclRef","name":"acrobatics","usr":""},{"kind":"Member","name":"JediFlipJK3MP","usr":"c:@S@jkxNPC@F@JediFlipJK3MP#f#b#b#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"occupied","usr":""},{"kind":"DeclRef","name":"special","usr":""},{"kind":"DeclRef","name":"attacking","usr":""},{"kind":"DeclRef","name":"starting","usr":""},{"kind":"DeclRef","name":"parry","usr":""},{"kind":"DeclRef","name":"defense","usr":""},{"kind":"DeclRef","name":"CARTWHEEL","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"busy","usr":""},{"kind":"DeclRef","name":"dodge","usr":""},{"kind":"DeclRef","name":"guard","usr":""},{"kind":"DeclRef","name":"UPPER_RIGHT","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"guard","usr":""},{"kind":"DeclRef","name":"UPPER_LEFT","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"guard","usr":""},{"kind":"DeclRef","name":"UPPER_RIGHT","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"defense","usr":""},{"kind":"DeclRef","name":"NONE","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"DeclRef","name":"PlayClipJK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"DeclRef","name":"defense","usr":""},{"kind":"DeclRef","name":"DODGE","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"parry","usr":""},{"kind":"DeclRef","name":"parry","usr":""},{"kind":"DeclRef","name":"JediGuardJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"guard","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"moveNameGuard","usr":""},{"kind":"Member","name":"GetAnim","usr":"c:@S@idAnimator@F@GetAnim#*1C#1"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"Clip","usr":"c:@S@jkxSaberMoveController"},{"kind":"DeclRef","name":"moveNameGuard","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"Member","name":"PlayAnim","usr":"c:@S@idAnimator@F@PlayAnim#I#I#I#I#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"DeclRef","name":"ANIMCHANNEL_TORSO","usr":"c:Anim.h@ANIMCHANNEL_TORSO"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"defense","usr":""},{"kind":"DeclRef","name":"duck","usr":""},{"kind":"DeclRef","name":"DUCK_PARRY","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"PARRY","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"defense","usr":""},{"kind":"DeclRef","name":"NONE","usr":"c:@N@jk2"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"JediPowerStopJK3MP","usr":"c:@S@jkxNPC@F@JediPowerStopJK3MP#*1C#"},{"kind":"Member","name":"JediPowerStopJK3MP","usr":"c:@S@jkxNPC@F@JediPowerStopJK3MP#*1C#"},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"Member","name":"GetEndTime","usr":"c:@S@idAnimBlend@F@GetEndTime#1"},{"kind":"Member","name":"CurrentAnim","usr":"c:@S@idAnimator@F@CurrentAnim#I#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"DeclRef","name":"ANIMCHANNEL_TORSO","usr":"c:Anim.h@ANIMCHANNEL_TORSO"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"JediReCalcParryTimeJK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"defense","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"DeclRef","name":"missile","usr":""},{"kind":"DeclRef","name":"parry","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"DeclRef","name":"missile","usr":""},{"kind":"DeclRef","name":"defense","usr":""},{"kind":"DeclRef","name":"NONE","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"defense","usr":""},{"kind":"DeclRef","name":"DODGE","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"JediDodgeTimeJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"DeclRef","name":"ForceClass","usr":"c:@N@jkx"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"until","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"until","usr":""},{"kind":"Member","name":"SaberActiveJK3MP","usr":"c:@S@jkxNPC@F@SaberActiveJK3MP#b#b#"},{"kind":"DeclRef","name":"JediReCalcParryTimeJK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"defense","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"DeclRef","name":"TimerDone","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"tavion","usr":""},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"DeclRef","name":"RANK_LT_JG","usr":"c:@N@jk2"},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"hold","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/ai/Beast.inl:jkxNPC::BeastAttackJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "evidence": "jkx-systems-source-inventory.md#g1-and-g2-foundations",
+                "notes": "MP Jedi start duck once, beasts consume damage once, and pause shifts only present deadlines. Both campaigns use the same strict expiry helpers."
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/ai/Beast.inl","function":"jkxNPC::BeastAttackJK3MP","usr":"c:@S@jkxNPC@F@BeastAttackJK3MP#b#f#b#","kind":"CXXMethod","context":[],"line":131,"column":1,"endLine":241,"endColumn":2,"provisional":false,"fingerprint":"bec350b33b5f7d3704e883042e1d11bf2eb6e24a8153525b05e97d9c4d13ea29","structure":"1c66a92e6cd88d0394eb428c4c6f54961b03a091ce476a3b805af1ff6cbaa070","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"rancor","usr":""},{"kind":"Member","name":"HeldVictimJK3","usr":"c:@S@jkxNPC@F@HeldVictimJK3#1"},{"kind":"Member","name":"FindKey","usr":"c:@S@idDict@F@FindKey#*1C#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"CXXConstruct","name":"beastStrike_t","usr":""},{"kind":"DeclRef","name":"rancor","usr":""},{"kind":"DeclRef","name":"held","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"DeclRef","name":"RandomInteger","usr":"c:@N@jk2"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"DeclRef","name":"charge","usr":""},{"kind":"DeclRef","name":"RandomInteger","usr":"c:@N@jk2"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"operator=","usr":"c:@N@jkx@S@beastStrike_t@F@operator=#&&$@N@jkx@S@beastStrike_t#"},{"kind":"DeclRef","name":"strike","usr":""},{"kind":"DeclRef","name":"RancorStrikeJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"DeclRef","name":"bite","usr":""},{"kind":"DeclRef","name":"charge","usr":""},{"kind":"DeclRef","name":"smash","usr":""},{"kind":"DeclRef","name":"RandomInteger","usr":"c:@N@jk2"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"slash","usr":""},{"kind":"DeclRef","name":"charge","usr":""},{"kind":"DeclRef","name":"distance","usr":""},{"kind":"DeclRef","name":"distance","usr":""},{"kind":"DeclRef","name":"RandomInteger","usr":"c:@N@jk2"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"operator=","usr":"c:@N@jkx@S@beastStrike_t@F@operator=#&&$@N@jkx@S@beastStrike_t#"},{"kind":"DeclRef","name":"strike","usr":""},{"kind":"DeclRef","name":"WampaStrikeJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"slash","usr":""},{"kind":"DeclRef","name":"charge","usr":""},{"kind":"DeclRef","name":"leap","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"PlayClipJK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"Member","name":"clip","usr":"c:@N@jkx@S@beastStrike_t@FI@clip"},{"kind":"DeclRef","name":"strike","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"Member","name":"moveCommand","usr":"c:@S@idMoveState@FI@moveCommand"},{"kind":"Member","name":"move","usr":"c:@S@idAI@FI@move"},{"kind":"DeclRef","name":"MOVE_TO_ENEMY","usr":"c:@EA@aiMoveCommand_t@MOVE_TO_ENEMY"},{"kind":"Member","name":"StopMove","usr":"c:@S@idAI@F@StopMove#$@EA@moveStatus_t#"},{"kind":"DeclRef","name":"MOVE_STATUS_DONE","usr":"c:@EA@moveStatus_t@MOVE_STATUS_DONE"},{"kind":"Member","name":"attack","usr":"c:@N@jkx@S@beastStrike_t@FI@attack"},{"kind":"DeclRef","name":"strike","usr":""},{"kind":"DeclRef","name":"Charge","usr":""},{"kind":"Member","name":"attack","usr":"c:@N@jkx@S@beastStrike_t@FI@attack"},{"kind":"DeclRef","name":"strike","usr":""},{"kind":"DeclRef","name":"Leap","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"Member","name":"ToForward","usr":"c:@S@idAngles@F@ToForward#1"},{"kind":"Member","name":"ToYaw","usr":"c:@S@idVec3@F@ToYaw#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#"},{"kind":"Member","name":"viewAxis","usr":"c:@S@idActor@FI@viewAxis"},{"kind":"DeclRef","name":"distance","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"SetLinearVelocity","usr":"c:@S@idPhysics_Monster@F@SetLinearVelocity#&1$@S@idVec3#I#"},{"kind":"Member","name":"physicsObj","usr":"c:@S@idAI@FI@physicsObj"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"attack","usr":"c:@N@jkx@S@beastStrike_t@FI@attack"},{"kind":"DeclRef","name":"strike","usr":""},{"kind":"DeclRef","name":"Devour","usr":""},{"kind":"DeclRef","name":"held","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"DeclRef","name":"MonsterPoseJK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"attack","usr":"c:@N@jkx@S@beastStrike_t@FI@attack"},{"kind":"DeclRef","name":"strike","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"delay","usr":"c:@N@jkx@S@beastStrike_t@FI@delay"},{"kind":"DeclRef","name":"strike","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"DeclRef","name":"RandomFloat","usr":"c:@N@jk2"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"TimerDone2","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"TimerDone2","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"second","usr":""},{"kind":"DeclRef","name":"attack","usr":""},{"kind":"DeclRef","name":"Slash","usr":""},{"kind":"DeclRef","name":"Leap","usr":""},{"kind":"Member","name":"BeastContactJK3MP","usr":"c:@S@jkxNPC@F@BeastContactJK3MP#*1C#f#b#b#b#b#"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"first","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"Backhand","usr":""},{"kind":"DeclRef","name":"first","usr":""},{"kind":"Member","name":"BeastContactJK3MP","usr":"c:@S@jkxNPC@F@BeastContactJK3MP#*1C#f#b#b#b#b#"},{"kind":"DeclRef","name":"Smash","usr":""},{"kind":"DeclRef","name":"first","usr":""},{"kind":"Member","name":"BeastContactJK3MP","usr":"c:@S@jkxNPC@F@BeastContactJK3MP#*1C#f#b#b#b#b#"},{"kind":"DeclRef","name":"Swing","usr":""},{"kind":"DeclRef","name":"first","usr":""},{"kind":"Member","name":"BeastContactJK3MP","usr":"c:@S@jkxNPC@F@BeastContactJK3MP#*1C#f#b#b#b#b#"},{"kind":"DeclRef","name":"Charge","usr":""},{"kind":"Member","name":"BeastContactJK3MP","usr":"c:@S@jkxNPC@F@BeastContactJK3MP#*1C#f#b#b#b#b#"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"Bite","usr":""},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"held","usr":""},{"kind":"Member","name":"Damage","usr":"c:@S@idActor@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"DeclRef","name":"RandomInteger","usr":"c:@N@jk2"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"INVALID_JOINT","usr":"c:@E@jointHandle_t@INVALID_JOINT"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"DeclRef","name":"MonsterPoseJK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"DeclRef","name":"BeastSoundJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Devour","usr":""},{"kind":"DeclRef","name":"held","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"Member","name":"Damage","usr":"c:@S@idActor@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"DeclRef","name":"INVALID_JOINT","usr":"c:@E@jointHandle_t@INVALID_JOINT"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"MonsterPoseJK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"BeastSoundJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"BeastSoundJK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"CaptureVictimJK3","usr":"c:@S@jkxNPC@F@CaptureVictimJK3#&$@S@idActor#*1C#"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"Member","name":"Hide","usr":"c:@S@idActor@F@Hide#"},{"kind":"DeclRef","name":"held","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"ReleaseVictimJK3","usr":"c:@S@jkxNPC@F@ReleaseVictimJK3#"},{"kind":"DeclRef","name":"attack","usr":""},{"kind":"DeclRef","name":"Swing","usr":""},{"kind":"Member","name":"GetEndTime","usr":"c:@S@idAnimBlend@F@GetEndTime#1"},{"kind":"Member","name":"CurrentAnim","usr":"c:@S@idAnimator@F@CurrentAnim#I#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"DeclRef","name":"ANIMCHANNEL_ALL","usr":"c:Anim.h@ANIMCHANNEL_ALL"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"RancorSwingJK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"remaining","usr":""},{"kind":"DeclRef","name":"remaining","usr":""},{"kind":"DeclRef","name":"remaining","usr":""},{"kind":"DeclRef","name":"RandomInteger","usr":"c:@N@jk2"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"BeastContactJK3MP","usr":"c:@S@jkxNPC@F@BeastContactJK3MP#*1C#f#b#b#b#b#"},{"kind":"DeclRef","name":"grab","usr":""},{"kind":"DeclRef","name":"TimerDone2","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"attack","usr":""},{"kind":"DeclRef","name":"Slash","usr":""},{"kind":"DeclRef","name":"distance","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec3@FI@x"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idBounds@F@operator[]#I#1"},{"kind":"Member","name":"GetBounds","usr":"c:@S@idPhysics_Actor@F@GetBounds#I#1"},{"kind":"Member","name":"physicsObj","usr":"c:@S@idAI@FI@physicsObj"},{"kind":"Member","name":"MoveToEnemy","usr":"c:@S@idAI@F@MoveToEnemy#"}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "game/g_timer.c:TIMER_Done"
+            },
+            {
+              "symbol": "game/g_timer.c:TIMER_Done2"
+            },
+            {
+              "symbol": "game/g_timer.c:TIMER_Exists"
+            },
+            {
+              "symbol": "game/g_timer.c:TIMER_Get"
+            },
+            {
+              "symbol": "game/g_timer.c:TIMER_GetExisting"
+            },
+            {
+              "symbol": "game/g_timer.c:TIMER_Set"
+            },
+            {
+              "symbol": "game/g_timer.c:TIMER_Start"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

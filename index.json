@@ -58209,6 +58209,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.warmup",
         "presentation.weapon-discharge"
       ],
       "npc": [
@@ -58337,6 +58338,7 @@
         "world.swept-triggers"
       ],
       "systems": [
+        "systems.timer-expiry",
         "systems.trajectory-sampling",
         "systems.travel"
       ],
