@@ -21630,7 +21630,7 @@
       "caller": "jkxSiegeBrush::Damage",
       "decision": "Academy G_Damage filters objective hits. JKX rejects Bryar, DEMP and punch damage and whitelists damage definitions on heavy brushes. This does not implement the Siege heavy-melee class exception.",
       "proposal": true,
-      "digest": "c13b8cd27402a6a6b5aa179d4b990bd86cba3e7fd4fd6dd51a31b83825cf845b"
+      "digest": "5a0fd335be2dcc4aa5dd1b761bef2771cf73e0ecb67e912788e052756af58716"
     },
     {
       "target": "src/game/jkx/mp/SiegeBrush.cpp:jkxSiegeBrush::Pain",
@@ -22975,7 +22975,7 @@
       "commit": "985cfba13e10",
       "caller": "jkxMultiplayerPlayer::BeginMove",
       "decision": "Academy WP_ForcePowersUpdate scales lone Power Duel regeneration from 60 percent of the interval by win progress, or 70 percent without a limit. JKX clamps to one millisecond but omits Siege class multipliers.",
-      "digest": "e96712ed11cdab5d62461eeadfdbcef9f98e62a2e5746f8638ac65197d0e77a0"
+      "digest": "68fdf4086e098d48848f4d1fcfd1b4571f70db2aaa585e1e5a467c21aff83d9d"
     },
     {
       "target": "src/game/jkx/jk3mp/ForceRegen.h:SaberInSpecialJK3MP",
@@ -27606,7 +27606,7 @@
         {
           "target": "src/game/jkx/jk3mp/ForceLoadout.inl:WriteForceLoadoutJK3",
           "commit": "443ba3550e7d",
-          "digest": "712a9c22ce93660af6c8256d34e9ff1c3e836811ea8045ec247df82620554bf1"
+          "digest": "708b2ec81b0b8c1b0441959d5dfcaa65a142dcc2c2815f0b4dd9f96dddf68609"
         }
       ],
       "responsibility": "network.snapshot",
@@ -27753,7 +27753,7 @@
         {
           "target": "src/game/jkx/mp/SiegeBrush.cpp:jkxSiegeBrush::Damage",
           "commit": "d18648548df1",
-          "digest": "aae5ce491b1cd91a0eaa77ff2026f463c82d8ed5716f889771e3ee022a75fdcb"
+          "digest": "03bf6a8342a91edfd2a1c5d71bed43463f1fcb58b35d4d54b87135681487cdbc"
         }
       ],
       "responsibility": "modes.siege-brush-damage",
@@ -28075,7 +28075,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::WriteToSnapshot",
           "commit": "39664b0c2527",
-          "digest": "1c6b57ecf43db5f669b1cb626958f4be83adf04a97767adec4c0a1f2b341862e"
+          "digest": "f9e7168c5740c97848231c7aefc2c9bb55796f38276ed9f3532e88b7eb4988d3"
         }
       ],
       "responsibility": "network.snapshot",
@@ -28180,7 +28180,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::~jkxMultiplayerPlayer",
           "commit": "1d370b52f9eb",
-          "digest": "d4a1c9f6388a406f4a1995a3195e0b1165e40bd7d6f67a8c91d906bd7a43789a"
+          "digest": "2600829f9e422b8181dfc3338c9b7cc36e21410d225b62aca82623c64c9f6f38"
         }
       ],
       "responsibility": "force.lightning",
@@ -58196,6 +58196,7 @@
         "network.snapshot"
       ],
       "modes": [
+        "modes.respawn",
         "modes.scoring",
         "modes.siege-round",
         "modes.spectator-start"
@@ -58317,6 +58318,7 @@
         "force.mp-validation"
       ],
       "force-n-s": [
+        "force.seeing",
         "force.speed"
       ],
       "combat": [
@@ -58360,6 +58362,7 @@
         "world.object-trajectory",
         "world.panel-turret",
         "world.pendulum",
+        "world.secret",
         "world.security-key",
         "world.security-key-grant",
         "world.shader-remap",
