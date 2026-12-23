@@ -4820,7 +4820,7 @@
           "decisionOwner": "Q4"
         },
         "jk3mp": {
-          "reference": "jkx-systems-source-inventory.md#g1-and-g2-foundations",
+          "reference": "jkx-systems-source-inventory.md#g1-academy-npc-slot-reuse",
           "reconciliation": {
             "structure": {
               "result": "mixed",
@@ -4833,18 +4833,18 @@
                   "src/game/jkx/jk3mp/ai/NPC.inl:jkxNPC::SpawnJK3MP"
                 ]
               },
-              "notes": "Server NPCs own command and saber state from spawn to unregister without consuming client slots. MP vehicle storage awaits mounted actor support.",
-              "evidence": "jkx-systems-source-inventory.md#g1-and-g2-foundations"
+              "notes": "Server NPCs own command and saber state from spawn to unregister without consuming client slots. MP vehicle storage awaits mounted actor support. Academy server unregister cancels the departing NPC script by spawn generation before the entity slot is released. The underlying callback cleanup also serves both campaigns. JK2MP does not enter the actor script branch.",
+              "evidence": "jkx-systems-source-inventory.md#g1-academy-npc-slot-reuse"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Own Academy server NPC state per entity. JKX selects the gameplay path and Q4 supplies actor lifetime, clocks or native execution.",
-              "evidence": "jkx-systems-source-inventory.md#g1-and-g2-foundations"
+              "notes": "Own Academy server NPC state per entity. JKX selects the gameplay path and Q4 supplies actor lifetime, clocks or native execution. Academy server unregister cancels the departing NPC script by spawn generation before the entity slot is released. The underlying callback cleanup also serves both campaigns. JK2MP does not enter the actor script branch.",
+              "evidence": "jkx-systems-source-inventory.md#g1-academy-npc-slot-reuse"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Server NPCs own command and saber state from spawn to unregister without consuming client slots. MP vehicle storage awaits mounted actor support.",
-              "evidence": "jkx-systems-source-inventory.md#g1-and-g2-foundations"
+              "notes": "Server NPCs own command and saber state from spawn to unregister without consuming client slots. MP vehicle storage awaits mounted actor support. Academy server unregister cancels the departing NPC script by spawn generation before the entity slot is released. The underlying callback cleanup also serves both campaigns. JK2MP does not enter the actor script branch.",
+              "evidence": "jkx-systems-source-inventory.md#g1-academy-npc-slot-reuse"
             }
           },
           "source": [
@@ -4852,7 +4852,7 @@
             "game/g_utils.c:G_CleanAllFakeClients",
             "game/g_utils.c:G_CreateFakeClient"
           ],
-          "notes": "Server NPCs own command and saber state from spawn to unregister without consuming client slots. MP vehicle storage awaits mounted actor support.",
+          "notes": "Server NPCs own command and saber state from spawn to unregister without consuming client slots. MP vehicle storage awaits mounted actor support. Two Vulkan clients observed a live saber NPC replaced by a droid in the same slot with a fresh generation and no delayed order. V10 owns the unconverted mounted vehicle case.",
           "classification": "exclusive",
           "status": {
             "rule": "partial"
@@ -4929,6 +4929,17 @@
                 "notes": "Server NPCs own command and saber state from spawn to unregister without consuming client slots. MP vehicle storage awaits mounted actor support."
               },
               "descriptor": {"file":"src/game/Game_local.cpp","function":"idGameLocal::UnregisterEntity","usr":"c:@S@idGameLocal@F@UnregisterEntity#*$@S@idEntity#","kind":"CXXMethod","context":[],"line":7886,"column":1,"endLine":7910,"endColumn":2,"provisional":false,"fingerprint":"bcb576a84cf16ea61549c58244e9c95228c700fd8ad63cd147f5c4ea34fe9315","structure":"1073abe71c9ec9344a408a89469fba2bcb80151e0061b17d97c295817f3d6633","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"editEntities","usr":"c:@S@idGameLocal@FI@editEntities"},{"kind":"Member","name":"RemoveSelectedEntity","usr":"c:@S@idEditEntities@F@RemoveSelectedEntity#*$@S@idEntity#"},{"kind":"Member","name":"editEntities","usr":"c:@S@idGameLocal@FI@editEntities"},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"entities","usr":"c:@S@idGameLocal@FI@entities"},{"kind":"Member","name":"entities","usr":"c:@S@idGameLocal@FI@entities"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"GameState","usr":"c:@S@idGameLocal@F@GameState#1"},{"kind":"DeclRef","name":"GAMESTATE_ACTIVE","usr":"c:@EA@gameState_t@GAMESTATE_ACTIVE"},{"kind":"DeclRef","name":"TargetScriptAuthority","usr":"c:@N@jkx"},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"FreeActorCallbacks","usr":"c:@S@idThread"},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"Remove","usr":"c:@ST>1#T@idLinkList@F@Remove#"},{"kind":"Member","name":"spawnNode","usr":"c:@S@idEntity@FI@spawnNode"},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"entities","usr":"c:@S@idGameLocal@FI@entities"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"spawnIds","usr":"c:@S@idGameLocal@FI@spawnIds"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"firstFreeIndex","usr":"c:@S@idGameLocal@FI@firstFreeIndex"},{"kind":"Member","name":"firstFreeIndex","usr":"c:@S@idGameLocal@FI@firstFreeIndex"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"entityRegisterTime","usr":"c:@S@idGameLocal@FI@entityRegisterTime"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"}]}
+            },
+            {
+              "symbol": "src/game/script/Script_Thread.cpp:idThread::FreeActorCallbacks",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Academy server unregister cancels the departing NPC script by spawn generation before the entity slot is released. The underlying callback cleanup also serves both campaigns. JK2MP does not enter the actor script branch.",
+                "evidence": "jkx-systems-source-inventory.md#g1-academy-npc-slot-reuse"
+              },
+              "descriptor": {"file":"src/game/script/Script_Thread.cpp","function":"idThread::FreeActorCallbacks","usr":"c:@S@idThread@F@FreeActorCallbacks#*$@S@idEntity#S","kind":"CXXMethod","context":[],"line":915,"column":1,"endLine":932,"endColumn":2,"provisional":false,"fingerprint":"c1c87031b6fc1e9b29b030fbc1a0cfef90807d593173807d28bed56abfcefa6b","structure":"f5e61601d093ce71a9da0fb5e2abdf96ab7ad05c088af08bab249958126a87bf","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetSpawnId","usr":"c:@S@idGameLocal@F@GetSpawnId#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"receiver","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"threadList","usr":"c:@S@idThread@threadList"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"threadList","usr":"c:@S@idThread@threadList"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"IsIcarusTask","usr":"c:@S@idThread@F@IsIcarusTask#1"},{"kind":"DeclRef","name":"thread","usr":""},{"kind":"Member","name":"actorOwner","usr":"c:@S@idThread@FI@actorOwner"},{"kind":"DeclRef","name":"thread","usr":""},{"kind":"DeclRef","name":"spawnId","usr":""},{"kind":"Member","name":"CancelIcarusCallback","usr":"c:@S@idThread@F@CancelIcarusCallback#"},{"kind":"DeclRef","name":"thread","usr":""},{"kind":"Member","name":"IsWaitingFor","usr":"c:@S@idThread@F@IsWaitingFor#*$@S@idEntity#"},{"kind":"DeclRef","name":"thread","usr":""},{"kind":"DeclRef","name":"receiver","usr":""},{"kind":"Member","name":"ObjectMoveDone","usr":"c:@S@idThread@F@ObjectMoveDone#*$@S@idEntity#"},{"kind":"DeclRef","name":"thread","usr":""},{"kind":"DeclRef","name":"receiver","usr":""}]}
             }
           ],
           "jk3": [
