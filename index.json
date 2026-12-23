@@ -58362,10 +58362,12 @@
         "systems.travel"
       ],
       "mission": [
+        "mission.enemy-orders",
         "mission.equip-weapon",
         "mission.face-expression",
         "mission.ignition",
         "mission.location",
+        "mission.score-threat",
         "mission.trigger"
       ],
       "player-t-z": [
