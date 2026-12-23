@@ -40444,7 +40444,7 @@
         {
           "target": "src/game/jkx/sp/script/PropertyEvents.inl:idEntity::Event_CrystalProperty",
           "commit": "63af3d598d66",
-          "digest": "3027237b630a907d05ab2ae17971a8a8ca68de2c52e72889893cd36c2df65f36"
+          "digest": "5359c270f97a38af6b2b68736f0167bf75a18bdbb936b862bda11ca880112901"
         }
       ],
       "kind": "decision",
@@ -58263,6 +58263,7 @@
         "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot",
+        "npc.tusken-patrol",
         "npc.tusken-reaction",
         "npc.use-response",
         "npc.visibility",
@@ -58281,6 +58282,7 @@
         "player.flight-dispatch"
       ],
       "player-n-s": [
+        "player.slide",
         "player.speed-modifiers",
         "player.step",
         "player.stride",
@@ -58358,6 +58360,7 @@
         "world.security-key-grant",
         "world.shader-remap",
         "world.shield-station",
+        "world.skeletal-turret",
         "world.speaker",
         "world.spectator-door",
         "world.static-model",
@@ -58373,6 +58376,7 @@
         "systems.travel"
       ],
       "mission": [
+        "mission.actor-vitals",
         "mission.affect",
         "mission.alignment",
         "mission.animation-hold",
@@ -58389,6 +58393,7 @@
         "mission.property-dispatch",
         "mission.render-flags",
         "mission.score-threat",
+        "mission.spawn-loops",
         "mission.squad-permission",
         "mission.task-dispatch",
         "mission.trigger"
@@ -58399,6 +58404,7 @@
         "player.water-events"
       ],
       "world-a-f": [
+        "world.ammo-station",
         "world.arena-fall",
         "world.battery",
         "world.binary-mover",
