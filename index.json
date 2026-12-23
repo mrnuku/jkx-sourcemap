@@ -58202,6 +58202,7 @@
         "force.eligibility"
       ],
       "bots": [
+        "bots.goal-items",
         "bots.idle",
         "bots.jump",
         "bots.melee-approach",
