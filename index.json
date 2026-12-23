@@ -21711,7 +21711,7 @@
       "commit": "c8145321c3ac",
       "caller": "jkxMultiplayerPlayer::ReadFromSnapshot",
       "decision": "After dropping acknowledged blade samples, JKX reconstructs wound and block clocks from snapshot values plus pending traces. Academy uses SaberTraceDamageJK3MP and Outcast uses saberTraceCommand_t::Replay. Compare CG_PredictPlayerState command cutoff.",
-      "digest": "bc22ebfcad64c3f34e337dc23a1955f68b85844c894c3945748aa2b084f57df9"
+      "digest": "d65080ca6703b8a5f4c1313a551359bceb8e2ef0016eaef4c724f09972647a5c"
     },
     {
       "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ReplayBladeContact",
@@ -23064,7 +23064,7 @@
       "commit": "c8145321c3ac",
       "caller": "jkxMultiplayerPlayer::ReplaySaberWounds",
       "decision": "JKX rebuilds Academy CheckSaberDamage timing after a nonmiss with a 350 ms idle deadline and 100 ms attack delay only for a hit. It uses fixed values rather than all configurable wound intervals.",
-      "digest": "4151b80da494eb85abddf8c6451802835721d85593a2421f1f0b7dc2101ee6db"
+      "digest": "a86c2cd6aa7836671b0848e39ba9ef68dcea0644df63f3a053a078437f854bf8"
     },
     {
       "target": "src/game/jkx/mp/Pickup.h:ArenaAmmoLimit",
@@ -26976,7 +26976,7 @@
         {
           "target": "src/game/jkx/mp/Player.h:AcceptSaberClash",
           "commit": "72bcc0a3c285",
-          "digest": "d3e9b886e47cbd4795fb192eac677f56f05c5010ddeea752ba93aab33a0bb735"
+          "digest": "e87c5aa8d76b78c7bb6da76439ef9e2e648b3ae83c6e1084314d3b568e8c00c2"
         }
       ],
       "responsibility": "saber.contact",
@@ -28438,7 +28438,7 @@
         {
           "target": "src/game/jkx/mp/Player.h:RecordSaberWound",
           "commit": "876b2e7d14ed",
-          "digest": "7955eef464efce4aac8ba70cfe7ce8fd67d4a88638926e60391e04b96c7a6078"
+          "digest": "d8d76b94a56052882fd3737ca475042127b32e5b880b72e87849d8a588125756"
         }
       ],
       "responsibility": "saber.contact",
@@ -58202,6 +58202,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.model-axis",
         "presentation.mounted-camera",
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
@@ -58289,6 +58290,7 @@
       "combat": [
         "combat.campaign-team",
         "combat.corpse-damage",
+        "combat.detach",
         "combat.hit-region",
         "combat.radius",
         "combat.reattach"
@@ -58380,6 +58382,7 @@
         "saber.return",
         "saber.scripted-drop",
         "saber.special-pose",
+        "saber.style-cycle",
         "saber.style-persistence"
       ],
       "world-g-m": [
