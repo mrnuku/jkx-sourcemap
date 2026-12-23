@@ -21609,15 +21609,16 @@
       "digest": "e702052b825f5fe53aad3e127ef7a4c41dde8446de707ca067cbfffde533a98a"
     },
     {
-      "target": "src/game/jkx/jk3mp/Flag.h:CaptureBonusJK3MP",
+      "target": "src/game/jkx/mp/Flag.h:CaptureAssistsMP",
       "responsibility": "modes.ctf",
       "variants": [
+        "jk2mp",
         "jk3mp"
       ],
       "commit": "b0b63ac032c8",
       "caller": "rvClassicRules::AwardCapture",
-      "decision": "OpenJK Team_TouchOurFlag awards the scorer 100 and evaluates both ten-second assists for teammates. Raven preferred a return over a carrier kill and did not exclude scorer assists. JKX follows OpenJK.",
-      "digest": "d05eaddcb1555422d51ca7d6ae8e8904dea682649218a225ffc43b5207583e4e"
+      "decision": "Outcast permits one return-first assist even for the scorer. Academy retains the OpenJK scorer exclusion and independent assist windows. Original Academy used the Outcast rule.",
+      "digest": "26050ca1eed982be92ea9b6ed912eeaf9872635be51c07c085e7c8c69d4ea001"
     },
     {
       "target": "src/game/jkx/jk3mp/BrushDamage.h:BrushDamageAllowed",
@@ -58195,6 +58196,7 @@
         "network.snapshot"
       ],
       "modes": [
+        "modes.siege-round",
         "modes.spectator-start"
       ],
       "force-a-f": [
@@ -58369,6 +58371,7 @@
         "world.swept-triggers"
       ],
       "systems": [
+        "systems.client-frame",
         "systems.cvar-registration",
         "systems.entity-parser",
         "systems.lifetime",
