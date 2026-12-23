@@ -27565,18 +27565,19 @@
           "digest": "fef49d710188f310249938bba1336b0a2e8428208c00e3374de9b949b62d7804"
         },
         {
-          "target": "src/game/jkx/jk3mp/DuelResult.inl:CasualDuelJK3MP",
+          "target": "src/game/jkx/jk3mp/DuelResult.inl:CasualDuelMP",
           "commit": "e876e9852ef5",
-          "digest": "62bd9638d6d0dfeb903c545e995c8acd1c04fa8c050b57596383bc3eff28516b"
+          "digest": "6ba2e2acc5eee18e9548049ecd80db11933aa925df46b8aa3276b9d02de256b7"
         }
       ],
       "responsibility": "modes.duel-limit",
       "variants": [
+        "jk2mp",
         "jk3mp"
       ],
       "kind": "mixed",
       "caller": "DuelLimitHit and rvGameState::Run",
-      "decision": "Check the positive win limit in the Academy casual duel path while preserving Q4 managed match ownership."
+      "decision": "Check the positive win limit for both casual arena Duel titles while preserving Q4 managed match ownership. Formerly CasualDuelJK3MP at e876e9852ef5."
     },
     {
       "targets": [
@@ -58373,6 +58374,7 @@
         "world.swept-triggers"
       ],
       "systems": [
+        "systems.cvar-registration",
         "systems.entity-parser",
         "systems.lifetime",
         "systems.save",
