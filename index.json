@@ -21723,7 +21723,7 @@
       "commit": "fb587ebb5395",
       "caller": "jkxMultiplayerPlayer::ClientPredictionThink",
       "decision": "During CG_PredictPlayerState-style replay, an earlier guard can replace an unconfirmed miss or hit with a clash and cancel a later duplicate. JKX limits this to released basic cuts below style three and never reapplies victim damage. Check private duel membership before admitting the corresponding arena interaction.",
-      "digest": "3fe4a277d684141add6aec19da0d574e0674d1bbdf399a51c2143e18adeff07a"
+      "digest": "bbedeb94eee1f8f4e6621d90ab86f08242de26af8ae901c3e0c938e5c7b766ac"
     },
     {
       "target": "src/game/jkx/jk2mp/SaberContact.h:SaberAttackDenied",
@@ -28177,7 +28177,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::~jkxMultiplayerPlayer",
           "commit": "1d370b52f9eb",
-          "digest": "fd27e0ae3027e7970f0fc945d833fd91f292df4e87b1d5c3f1eb7f95e9553718"
+          "digest": "d4a1c9f6388a406f4a1995a3195e0b1165e40bd7d6f67a8c91d906bd7a43789a"
         }
       ],
       "responsibility": "force.lightning",
@@ -28494,7 +28494,7 @@
         {
           "target": "src/game/jkx/mp/Player.h:SaberTraceDamage",
           "commit": "ee453430345c",
-          "digest": "c4bee7264132d33d872aa0cdaa570be9eae36b394f561caa8e2eb083f7ffde69"
+          "digest": "3767a64f1435656031898063a6b8af2ef58843821ce8685f1286c8ce83ae05a2"
         }
       ],
       "responsibility": "saber.contact",
@@ -29909,7 +29909,7 @@
         {
           "target": "src/game/jkx/weapon/ForcePresentation.h:PresentSight",
           "commit": "358aeedae32e",
-          "digest": "d8baff379d0d70b693ef5f0a4bbe73d9da934bbce9dc797e57dd8f9f6adce15f"
+          "digest": "3d957f923add79e02dfb537823be7ba3784637a2a9319b52d31e01a1ea8272ec"
         }
       ],
       "responsibility": "force.seeing",
@@ -31421,7 +31421,7 @@
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:jkxSaberMoveController::ReplayGuard",
           "commit": "fb587ebb5395",
-          "digest": "029c805df0eb19919876c8bfaa5ca8ff73ba95e37a3a5e17a1d5ecae570f3a1d"
+          "digest": "4cf6e966cdd67e63f072df669515dd531bea9eccc2a6bfc2ca8a08ba05430afb"
         }
       ],
       "responsibility": "saber.intercept",
@@ -33872,7 +33872,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::ReadBladeSocket",
           "commit": "fb587ebb5395",
-          "digest": "c79947738de90a985c3e6e8b3f23f5ea35cb735f1f675c743e9d6135a51ddd52"
+          "digest": "cb02efb1aba450b3832da2befa58e1001509c04151fca7bc7ce3a4f3a6a03ae6"
         },
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::TraceBlade",
@@ -33916,7 +33916,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::ReadReplayBlade",
           "commit": "fb587ebb5395",
-          "digest": "c626b9b9cbffa108eaac38326bedc6d703bf9dc0d1716d454a91c2835c62b040"
+          "digest": "f3e213a59db9db604412f8ef3871e6cf5c0d8f8bcf9d47c370a80948ccdb5299"
         },
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::ReplayReleasedCut",
@@ -58186,11 +58186,13 @@
   "storage": {
     "ranges": {
       "network": [
+        "network.password-advertisement",
         "network.rejoin",
         "network.remote-pose",
         "network.snapshot"
       ],
       "force-a-f": [
+        "force.drain",
         "force.eligibility"
       ],
       "presentation": [
@@ -58198,6 +58200,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.mounted-camera",
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order"
@@ -58292,6 +58295,7 @@
         "weapon.arena-filter",
         "weapon.armor-grant",
         "weapon.bot-laser",
+        "weapon.charge",
         "weapon.cloak",
         "weapon.concussion-sp",
         "weapon.demp",
@@ -58347,6 +58351,7 @@
         "weapon.switch"
       ],
       "world-t-z": [
+        "world.train-route",
         "world.turret-death",
         "world.turret-disruption",
         "world.use-trace",
