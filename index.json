@@ -58264,6 +58264,7 @@
         "saber.bolt-guard",
         "saber.bounce",
         "saber.catch",
+        "saber.damage-fx",
         "saber.dead-hilt",
         "saber.deflect",
         "saber.direction",
@@ -58324,6 +58325,7 @@
         "world.swept-triggers"
       ],
       "systems": [
+        "systems.trajectory-sampling",
         "systems.travel"
       ],
       "mission": [
