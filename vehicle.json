@@ -2578,7 +2578,7 @@
           "classification": "specialized",
           "owner": "src/tools/q3converter/Q3Vehicles.inl:Vehicles",
           "decisionOwner": "JKX",
-          "notes": "Immediate NPC_Vehicle spawns resolve by internal profile. Native profiles resolve mounted shot definitions, muzzle tags, equipment, actor definitions, NPC hulls and model choices. All six player rigs now include the four mounted saber hand changes. Boarding, occupied engine loops and available turbo bindings passed. Swoop sb_revup is missing from the installed archives. Shift, flyby and effect dependencies remain open.",
+          "notes": "Immediate NPC_Vehicle spawns resolve by internal profile. Native profiles resolve mounted shot definitions, muzzle tags, equipment, actor definitions, NPC hulls and model choices. All six player rigs now include the four mounted saber hand changes. Boarding, occupied engine loops and available turbo bindings passed. Swoop sb_revup is missing from the installed archives. Shift, flyby and effect dependencies remain open. V0 also resolves supported named ground profiles with NPC bounds and one seat. Fighter profile resolution awaits V6.",
           "status": {
             "behavior": "partial"
           },
@@ -2612,7 +2612,7 @@
             "game/bg_vehicleLoad.c:BG_VehicleGetIndex"
           ],
           "classification": "specialized",
-          "notes": "Resolve authored vehicle block and equipment dependencies. No mobile runtime owner qualified.",
+          "notes": "Resolve authored vehicle block and equipment dependencies. No mobile runtime owner qualified. V0. Mobile MP activation awaits a replicated seat owner at V1/V10. Check delayed replacement and seat loss in two clients. See V0 vehicle profiles and activation.",
           "status": {
             "behavior": "missing"
           },
@@ -3075,35 +3075,45 @@
           "excluded": "Outcast MP uses fixed emplacements without the Academy vehicle seat and profile system."
         },
         "jk3sp": {
-          "reference": "jkx-vehicle-source-inventory.md#implementation-vehicle-spawn-activation",
+          "reference": "jkx-vehicle-source-inventory.md#v0-vehicle-profiles-and-activation",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "NPC_VehicleSpawnUse. The importer emits immediate vehicles only. Event_Mount belongs to an existing seat, with no deferred spawner.",
-              "evidence": "jkx-vehicle-source-inventory.md#implementation-vehicle-spawn-activation",
+              "result": "split",
+              "notes": "NPC_VehicleSpawnUse. The importer emits immediate vehicles only. Event_Mount belongs to an existing seat, with no deferred spawner. V0 change. Split the map trigger from the native mount and its boarding callback.",
+              "evidence": "jkx-vehicle-source-inventory.md#v0-vehicle-profiles-and-activation",
               "bindings": {
-                "game/NPC_spawn.cpp:NPC_VehicleSpawnUse": []
+                "game/NPC_spawn.cpp:NPC_VehicleSpawnUse": [
+                  "src/tools/q3converter/Q3Map.cpp:WriteCampaignVehicles",
+                  "src/game/jkx/vehicle/Spawner.cpp:jkxVehicleSpawner::Spawn",
+                  "src/game/jkx/vehicle/Spawner.cpp:jkxVehicleSpawner::Event_Activate"
+                ]
               }
             },
             "callTree": {
-              "result": "missing",
-              "notes": "WriteCampaignVehicles increments deferredVehicles and continues for a targetnamed NPC_Vehicle or any spawnscript (dec19491f). The target chain has no vehicle creation callback to invoke.",
-              "evidence": "jkx-vehicle-source-inventory.md#implementation-vehicle-spawn-activation"
+              "result": "adapted",
+              "notes": "WriteCampaignVehicles increments deferredVehicles and continues for a targetnamed NPC_Vehicle or any spawnscript (dec19491f). The target chain has no vehicle creation callback to invoke. V0 change. The native target chain calls EV_Activate, then SpawnEntityDef creates the configured mount without handing over control.",
+              "evidence": "jkx-vehicle-source-inventory.md#v0-vehicle-profiles-and-activation"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "WriteCampaignVehicles counts targetnamed NPC_Vehicle and spawnscript entities as deferred and skips writing them. Event_Mount only activates existing seats.",
-              "evidence": "jkx-vehicle-source-inventory.md#implementation-vehicle-spawn-activation"
+              "result": "partial",
+              "notes": "WriteCampaignVehicles counts targetnamed NPC_Vehicle and spawnscript entities as deferred and skips writing them. Event_Mount only activates existing seats. V0 change. The count is spent before spawning except for -1. Scripted Hoth3 death behavior remains deferred.",
+              "evidence": "jkx-vehicle-source-inventory.md#v0-vehicle-profiles-and-activation"
             }
           },
           "source": [
             "game/NPC_spawn.cpp:NPC_VehicleSpawnUse"
           ],
-          "notes": "NPC_VehicleSpawnUse delegates directly to G_VehicleSpawn for a triggered vehicle spawn. WriteCampaignVehicles counts targetnamed NPC_Vehicle and spawnscript entities as deferred and skips writing them. Event_Mount only activates existing seats.",
-          "classification": "unresolved",
+          "notes": "V0 supersedes the immediate-only finding. Supported named ground vehicles activate with independent aliases. Scripted and unresolved profiles remain deferred.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
-          }
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/vehicle/Spawner.cpp:jkxVehicleSpawner::Event_Activate",
+          "decisionOwner": "JKX",
+          "reviewed": [
+            "game/NPC_spawn.cpp:NPC_VehicleSpawnUse"
+          ],
+          "fixture": "tools/tests/native/Q3BspTest.cpp"
         },
         "jk3mp": {
           "reference": "jkx-vehicle-source-inventory.md#implementation-vehicle-spawn-activation",
@@ -3130,13 +3140,63 @@
           "source": [
             "game/NPC_spawn.c:NPC_VehicleSpawnUse"
           ],
-          "notes": "ReadMultiplayerArena and the vehicle writer never create a triggerable vehicle spawner. No NPC_VehicleSpawnUse activation can proceed to seat allocation.",
+          "notes": "ReadMultiplayerArena and the vehicle writer never create a triggerable vehicle spawner. No NPC_VehicleSpawnUse activation can proceed to seat allocation. V0. Mobile MP activation awaits a replicated seat owner at V1/V10. Check delayed replacement and seat loss in two clients. See V0 vehicle profiles and activation.",
           "classification": "unresolved",
           "status": {
             "rule": "missing"
           }
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "vehicle",
+          "responsibility": "spawn-activation",
+          "id": "vehicle.spawn-activation.sp.v0",
+          "mode": "sp",
+          "label": "Dormant Academy ground mount creation",
+          "relationship": "specialized",
+          "jk3": [
+            {
+              "symbol": "game/NPC_spawn.cpp:NPC_VehicleSpawnUse"
+            }
+          ],
+          "jkx": [
+            {
+              "symbol": "src/tools/q3converter/Q3Map.cpp:WriteCampaignVehicles",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Only the Academy campaign writer emits vehicle_spawner for named ground profiles. EV_Activate requires JK3SP. The arena writer never emits this entity.",
+                "evidence": "jkx-vehicle-source-inventory.md#v0-vehicle-profiles-and-activation"
+              },
+              "descriptor": {"file":"src/tools/q3converter/Q3Map.cpp","function":"q3converter::WriteCampaignVehicles","usr":"c:Q3Map.cpp@N@q3converter@F@WriteCampaignVehicles#&$@N@q3converter@aN@S@mapWriter_t#&1$@N@q3converter@S@mapSettings_t#&$@N@q3converter@S@mapReport_t#","kind":"Function","context":[],"line":1462,"column":1,"endLine":1577,"endColumn":2,"provisional":false,"fingerprint":"adcc202efb271b56f3e6d785c135e6e2ff314c2a409bf527351cc9f33ac4896e","structure":"a610a4d2598a0b4cc0affc8bd1d458276e880ea36ca719b3082d52bc0c5c577d","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"multiplayerArena","usr":"c:@N@q3converter@S@mapSettings_t@FI@multiplayerArena"},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"Member","name":"academyScene","usr":"c:@N@q3converter@S@mapSettings_t@FI@academyScene"},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"Member","name":"jk2Campaign","usr":"c:@N@q3converter@S@mapSettings_t@FI@jk2Campaign"},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"Member","name":"entities","usr":"c:@N@q3converter@S@mapSettings_t@FI@entities"},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"Member","name":"entities","usr":"c:@N@q3converter@S@mapSettings_t@FI@entities"},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Count","usr":"c:@N@q3converter@S@entityView_t@F@Count#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Find","usr":"c:@N@q3converter@S@entityView_t@F@Find#I#*1C#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"Member","name":"Equal","usr":"c:@N@q3converter@S@entityView_t@F@Equal#&1$@N@q3converter@S@entityString_t#*1C#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"Member","name":"Equal","usr":"c:@N@q3converter@S@entityView_t@F@Equal#&1$@N@q3converter@S@entityString_t#*1C#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"Member","name":"academyScene","usr":"c:@N@q3converter@S@mapSettings_t@FI@academyScene"},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"Member","name":"Equal","usr":"c:@N@q3converter@S@entityView_t@F@Equal#&1$@N@q3converter@S@entityString_t#*1C#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"drivable","usr":""},{"kind":"DeclRef","name":"npc","usr":""},{"kind":"DeclRef","name":"configurable","usr":""},{"kind":"DeclRef","name":"configurable","usr":""},{"kind":"Member","name":"LastField","usr":"c:@N@q3converter@S@entityView_t@F@LastField#I#*1C#S0_#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"npc","usr":""},{"kind":"Member","name":"Find","usr":"c:@N@q3converter@S@entityView_t@F@Find#I#*1C#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Find","usr":"c:@N@q3converter@S@entityView_t@F@Find#I#*1C#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"trigger","usr":""},{"kind":"Member","name":"Find","usr":"c:@N@q3converter@S@entityView_t@F@Find#I#*1C#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"deferredVehicles","usr":"c:@N@q3converter@S@mapReport_t@FI@deferredVehicles"},{"kind":"DeclRef","name":"report","usr":""},{"kind":"DeclRef","name":"drivable","usr":""},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"Member","name":"academyScene","usr":"c:@N@q3converter@S@mapSettings_t@FI@academyScene"},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"DeclRef","name":"npc","usr":""},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"Member","name":"academyScene","usr":"c:@N@q3converter@S@mapSettings_t@FI@academyScene"},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"Member","name":"LastField","usr":"c:@N@q3converter@S@entityView_t@F@LastField#I#*1C#S0_#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"supported","usr":""},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"Member","name":"Equal","usr":"c:@N@q3converter@S@entityView_t@F@Equal#&1$@N@q3converter@S@entityString_t#*1C#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"DeclRef","name":"candidate","usr":""},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"candidate","usr":""},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"Member","name":"deferredVehicles","usr":"c:@N@q3converter@S@mapReport_t@FI@deferredVehicles"},{"kind":"DeclRef","name":"report","usr":""},{"kind":"Member","name":"Vector","usr":"c:@N@q3converter@S@entityView_t@F@Vector#I#*1C#*f#&b#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"found","usr":""},{"kind":"DeclRef","name":"found","usr":""},{"kind":"Member","name":"Vector","usr":"c:@N@q3converter@S@entityView_t@F@Vector#I#*1C#*f#&b#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"DeclRef","name":"found","usr":""},{"kind":"DeclRef","name":"found","usr":""},{"kind":"Member","name":"Scalar","usr":"c:@N@q3converter@S@entityView_t@F@Scalar#I#*1C#&f#&b#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"DeclRef","name":"found","usr":""},{"kind":"Member","name":"Scalar","usr":"c:@N@q3converter@S@entityView_t@F@Scalar#I#*1C#&f#&b#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"flags","usr":""},{"kind":"DeclRef","name":"found","usr":""},{"kind":"Member","name":"Scalar","usr":"c:@N@q3converter@S@entityView_t@F@Scalar#I#*1C#&f#&b#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"health","usr":""},{"kind":"DeclRef","name":"found","usr":""},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@mapReport_t@FI@error"},{"kind":"DeclRef","name":"report","usr":""},{"kind":"DeclRef","name":"MAP_BAD_INPUT","usr":"c:@N@q3converter@E@mapError_t@MAP_BAD_INPUT"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"trigger","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"configurable","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"Member","name":"Integer","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Integer#I#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"Member","name":"Integer","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Integer#I#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"Member","name":"Scalar","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Scalar#f#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"flags","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"Member","name":"Scalar","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Scalar#f#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"drivable","usr":""},{"kind":"Member","name":"LastField","usr":"c:@N@q3converter@S@entityView_t@F@LastField#I#*1C#S0_#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"academyScene","usr":"c:@N@q3converter@S@mapSettings_t@FI@academyScene"},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"DeclRef","name":"WriteTargetValue","usr":"c:Q3Map.cpp@N@q3converter@F@WriteTargetValue#&$@N@q3converter@aN@S@mapWriter_t#&1$@N@q3converter@S@entityView_t#*1$@N@q3converter@S@entityString_t#*1C#b#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"trigger","usr":""},{"kind":"DeclRef","name":"trigger","usr":""},{"kind":"DeclRef","name":"actorName","usr":""},{"kind":"DeclRef","name":"WriteTargetValue","usr":"c:Q3Map.cpp@N@q3converter@F@WriteTargetValue#&$@N@q3converter@aN@S@mapWriter_t#&1$@N@q3converter@S@entityView_t#*1$@N@q3converter@S@entityString_t#*1C#b#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"actorName","usr":""},{"kind":"DeclRef","name":"trigger","usr":""},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@mapReport_t@FI@error"},{"kind":"DeclRef","name":"report","usr":""},{"kind":"DeclRef","name":"MAP_BAD_INPUT","usr":"c:@N@q3converter@E@mapError_t@MAP_BAD_INPUT"},{"kind":"DeclRef","name":"trigger","usr":""},{"kind":"Member","name":"LastField","usr":"c:@N@q3converter@S@entityView_t@F@LastField#I#*1C#S0_#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"Member","name":"CopyString","usr":"c:@N@q3converter@S@entityView_t@F@CopyString#&1$@N@q3converter@S@entityString_t#*C#I#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@mapReport_t@FI@error"},{"kind":"DeclRef","name":"report","usr":""},{"kind":"DeclRef","name":"MAP_BAD_INPUT","usr":"c:@N@q3converter@E@mapError_t@MAP_BAD_INPUT"},{"kind":"DeclRef","name":"strtoll","usr":"c:@F@strtoll"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"uses","usr":""},{"kind":"DeclRef","name":"uses","usr":""},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@mapReport_t@FI@error"},{"kind":"DeclRef","name":"report","usr":""},{"kind":"DeclRef","name":"MAP_BAD_INPUT","usr":"c:@N@q3converter@E@mapError_t@MAP_BAD_INPUT"},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"Member","name":"Integer","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Integer#I#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"uses","usr":""},{"kind":"DeclRef","name":"uses","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"health","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"configurable","usr":""},{"kind":"Member","name":"Scalar","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Scalar#f#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"health","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"Member","name":"VectorKey","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@VectorKey#*1C#*1f#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"Text","usr":"c:Q3Map.cpp@N@q3converter@aN@S@mapWriter_t@F@Text#*1C#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"Member","name":"vehicleCount","usr":"c:@N@q3converter@S@mapReport_t@FI@vehicleCount"},{"kind":"DeclRef","name":"report","usr":""},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@mapReport_t@FI@error"},{"kind":"DeclRef","name":"report","usr":""},{"kind":"DeclRef","name":"MAP_OK","usr":"c:@N@q3converter@E@mapError_t@MAP_OK"}]}
+            },
+            {
+              "symbol": "src/game/jkx/vehicle/Spawner.cpp:jkxVehicleSpawner::Spawn",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Only the Academy campaign writer emits vehicle_spawner for named ground profiles. EV_Activate requires JK3SP. The arena writer never emits this entity.",
+                "evidence": "jkx-vehicle-source-inventory.md#v0-vehicle-profiles-and-activation"
+              },
+              "descriptor": {"file":"src/game/jkx/vehicle/Spawner.cpp","function":"jkxVehicleSpawner::Spawn","usr":"c:@S@jkxVehicleSpawner@F@Spawn#","kind":"CXXMethod","context":[],"line":8,"column":1,"endLine":14,"endColumn":2,"provisional":false,"fingerprint":"43b7b29de19c99bef991404ad3cf24c3a8b41353d66b0f79785556376166c5e2","structure":"c9570aef35fc6259089b72acafc87d0e2fe6653fbecb360d7eb2f7495235264e","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"}]}
+            },
+            {
+              "symbol": "src/game/jkx/vehicle/Spawner.cpp:jkxVehicleSpawner::Event_Activate",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Only the Academy campaign writer emits vehicle_spawner for named ground profiles. EV_Activate requires JK3SP. The arena writer never emits this entity.",
+                "evidence": "jkx-vehicle-source-inventory.md#v0-vehicle-profiles-and-activation"
+              },
+              "descriptor": {"file":"src/game/jkx/vehicle/Spawner.cpp","function":"jkxVehicleSpawner::Event_Activate","usr":"c:@S@jkxVehicleSpawner@F@Event_Activate#*$@S@idEntity#","kind":"CXXMethod","context":[],"line":16,"column":1,"endLine":55,"endColumn":2,"provisional":false,"fingerprint":"83612552d0fd4a095e3b69b47b934f856790b62a3a93b2806dd00d35abec738a","structure":"ec9677f230e23e370e6208b0d72acaaa48cd072d86fe27025e3938b4086a2323","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK3SP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"count","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"vehicle","usr":""},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"Member","name":"Warning","usr":"c:@S@idGameLocal@F@Warning#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"vehicle","usr":""},{"kind":"Member","name":"GetName","usr":"c:@S@idEntity@F@GetName#1"},{"kind":"CXXConstruct","name":"idDict","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"vehicle","usr":""},{"kind":"Member","name":"SetVector","usr":"c:@S@idDict@F@SetVector#*1C#&1$@S@idVec3#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"SetFloat","usr":"c:@S@idDict@F@SetFloat#*1C#f#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"FindKey","usr":"c:@S@idDict@F@FindKey#*1C#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"alias","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"alias","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"alias","usr":""},{"kind":"Member","name":"SetBool","usr":"c:@S@idDict@F@SetBool#*1C#b#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"count","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#"},{"kind":"DeclRef","name":"EV_Remove","usr":"c:@EV_Remove"},{"kind":"Member","name":"SpawnEntityDef","usr":"c:@S@idGameLocal@F@SpawnEntityDef#&1$@S@idDict#**$@S@idEntity#b#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Warning","usr":"c:@S@idGameLocal@F@Warning#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetName","usr":"c:@S@idEntity@F@GetName#1"},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"}]}
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "vehicle.speeder",
