@@ -38634,7 +38634,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Event_ViewTarget",
           "commit": "27578ecdcd30",
-          "digest": "ee3a1f173a371e6c44760dc73285bea6537ab7f05ecae51993be0d564a6cfe77"
+          "digest": "23a4d197ab05833e1f5aa7c0348c5307db6fbe804e7abac0eeed0850c6c4a695"
         },
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Event_WatchTarget",
@@ -39185,7 +39185,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::UpdateWeaponPresentation",
           "commit": "ba2611d76daa",
-          "digest": "8be19c0fa644ce407d51c679cb679188f39070d0732f75b4ce5b7e67063d20ae"
+          "digest": "057a66391c0a08f435e96977b06922798394a21c0eeb2a1841b5243c4499bdf6"
         }
       ],
       "responsibility": "weapon.npc-charge",
@@ -39241,7 +39241,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::Event_Attack",
           "commit": "ba2611d76daa",
-          "digest": "0617345cb8761b2b5a818345c70a11a26e1859cb5f899e421ecedccb7271a489"
+          "digest": "76a23fd0037ed557004f274c683babdac360b44d1bd84852b2d7e8fc9060230f"
         }
       ],
       "responsibility": "weapon.npc-fire",
@@ -39319,7 +39319,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::InfantryMuzzle",
           "commit": "914cc800cbc7",
-          "digest": "2e979b743c19d54b84c9a24e08722d5b53dd20fef07ee3c7fae0b16d859194e2"
+          "digest": "722313e12cbb718a266e90315040c3cfb6bec56473104fae7bc020d0163c7c86"
         }
       ],
       "responsibility": "npc.fire-lane",
@@ -58216,6 +58216,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.sight-reveal",
         "presentation.state-transition",
         "presentation.step-camera",
         "presentation.transient-fade",
@@ -58251,6 +58252,7 @@
         "npc.orders",
         "npc.pain",
         "npc.reactive-gaze",
+        "npc.server-saber-toggle",
         "npc.sleep-shuffle",
         "npc.sleep-wake",
         "npc.sniper-obstruction",
@@ -58365,6 +58367,7 @@
         "systems.travel"
       ],
       "mission": [
+        "mission.animation-hold",
         "mission.area-portal",
         "mission.condition",
         "mission.enemy-orders",
@@ -58372,6 +58375,7 @@
         "mission.face-expression",
         "mission.ignition",
         "mission.location",
+        "mission.parameters",
         "mission.property-dispatch",
         "mission.render-flags",
         "mission.score-threat",
@@ -58404,6 +58408,7 @@
         "weapon.mp-jetpack"
       ],
       "weapon-n-s": [
+        "weapon.pickup-touch",
         "weapon.portable-shield",
         "weapon.powerup-expiry",
         "weapon.presentation-definitions",
@@ -58436,6 +58441,7 @@
         "saber.style-persistence"
       ],
       "player-g-m": [
+        "player.mp-flip-pose",
         "player.mp-taunt",
         "player.mp-wall-traversal"
       ],
