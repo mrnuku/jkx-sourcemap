@@ -27321,7 +27321,7 @@
         {
           "target": "src/game/jkx/mp/ForceLoadout.inl:InitForcePowersMP",
           "commit": "f589e822e940",
-          "digest": "64a948231036d232ccd6595a0d010668b1a31775dad802e10d02d1d64bae5fb7"
+          "digest": "e75547be41946e2ab59dbb0440e91c96ab3079307fda6f5af510b0325a159a47"
         }
       ],
       "responsibility": "bots.roster",
@@ -58186,6 +58186,7 @@
   "storage": {
     "ranges": {
       "network": [
+        "network.command-replay",
         "network.command-rng",
         "network.password-advertisement",
         "network.rejoin",
