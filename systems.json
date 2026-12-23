@@ -771,7 +771,7 @@
           }
         },
         "jk2mp": {
-          "reference": "jkx-systems-source-inventory.md#g3-and-g4-foundations",
+          "reference": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -783,24 +783,24 @@
                   "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::DamageFeedbackMP"
                 ]
               },
-              "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
+              "evidence": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Finish authoritative health after all simulation events. JKX selects the gameplay path and Q4 supplies actor lifetime, clocks or native execution.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "Finish authoritative health after all simulation events. JKX selects the gameplay path and Q4 supplies actor lifetime, clocks or native execution. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
+              "evidence": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause"
             },
             "behavior": {
               "result": "matched",
-              "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
+              "evidence": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause"
             }
           },
           "source": [
             "game/g_active.c:ClientEndFrame"
           ],
-          "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client.",
+          "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
           "classification": "common",
           "status": {
             "rule": "implemented"
@@ -855,7 +855,7 @@
           }
         },
         "jk3mp": {
-          "reference": "jkx-systems-source-inventory.md#g3-and-g4-foundations",
+          "reference": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -867,24 +867,24 @@
                   "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::DamageFeedbackMP"
                 ]
               },
-              "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
+              "evidence": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Finish authoritative health after all simulation events. JKX selects the gameplay path and Q4 supplies actor lifetime, clocks or native execution.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "Finish authoritative health after all simulation events. JKX selects the gameplay path and Q4 supplies actor lifetime, clocks or native execution. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
+              "evidence": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause"
             },
             "behavior": {
               "result": "matched",
-              "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
+              "evidence": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause"
             }
           },
           "source": [
             "game/g_active.c:ClientEndFrame"
           ],
-          "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client.",
+          "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
           "classification": "common",
           "status": {
             "rule": "implemented"
@@ -1159,6 +1159,18 @@
                 "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client."
               },
               "descriptor": {"file":"src/game/jkx/mp/Player.cpp","function":"jkxMultiplayerPlayer::DamageFeedbackMP","usr":"c:@S@jkxMultiplayerPlayer@F@DamageFeedbackMP#","kind":"CXXMethod","context":[],"line":997,"column":1,"endLine":1009,"endColumn":2,"provisional":false,"fingerprint":"4dbd7a910f40abfb4607cdcc4f9d971f252a32b20ce55730b9ba319dd4a9ac2a","structure":"9acd9c54fe1a8df47059133dfb034723ab0b375e18bd66f80eaceeace7e0b3cf","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"spectating","usr":"c:@S@idPlayer@FI@spectating"},{"kind":"Member","name":"dead","usr":"c:@S@idPlayer@S@playerFlags_s@FI@dead"},{"kind":"Member","name":"pfl","usr":"c:@S@idPlayer@FI@pfl"},{"kind":"Member","name":"localHealthLoss","usr":"c:@S@jkxMultiplayerPlayer@FI@localHealthLoss"},{"kind":"Member","name":"UsesLocalPainMP","usr":"c:@S@jkxMultiplayerPlayer@F@UsesLocalPainMP#1"},{"kind":"Member","name":"PainEventMP","usr":"c:@S@jkxMultiplayerPlayer@F@PainEventMP#I#"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"localHealthLoss","usr":"c:@S@jkxMultiplayerPlayer@FI@localHealthLoss"},{"kind":"Member","name":"Feedback","usr":"c:@N@jkx@S@damageFeedbackMP_t@F@Feedback#I#b#b#"},{"kind":"Member","name":"damageFeedback","usr":"c:@S@jkxMultiplayerPlayer@FI@damageFeedback"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"godmode","usr":"c:@S@idPlayer@FI@godmode"},{"kind":"Member","name":"SendPainEventMP","usr":"c:@S@jkxMultiplayerPlayer@F@SendPainEventMP#I#"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"}]}
+            },
+            {
+              "symbol": "src/game/jkx/mp/Pain.h:ShiftPainMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
+                "evidence": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/Pain.h","function":"jkx::ShiftPainMP","usr":"c:@N@jkx@F@ShiftPainMP#&$@N@jkx@S@damageFeedbackMP_t#&$@N@jkx@S@painEventMP_t#I#","kind":"Function","context":[],"line":51,"column":1,"endLine":57,"endColumn":2,"provisional":false,"fingerprint":"4787a0c868b95cbaef2369c67bc19b8b6b41a043e42d85c331c38c7505f1939b","structure":"5c0693aa52ae384ee223e6729f5ab07f88340e82c283aa54e9a9f8c87574b348","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"mpMatchShiftOptionalDeadline","usr":"c:@F@mpMatchShiftOptionalDeadline#&I#I#"},{"kind":"Member","name":"debounce","usr":"c:@N@jkx@S@damageFeedbackMP_t@FI@debounce"},{"kind":"DeclRef","name":"feedback","usr":""},{"kind":"DeclRef","name":"deltaMsec","usr":""},{"kind":"DeclRef","name":"mpMatchShiftTimeOrigin","usr":"c:@F@mpMatchShiftTimeOrigin#&I#I#"},{"kind":"Member","name":"time","usr":"c:@N@jkx@S@painEventMP_t@FI@time"},{"kind":"Member","name":"twitch","usr":"c:@N@jkx@S@damageFeedbackMP_t@FI@twitch"},{"kind":"DeclRef","name":"feedback","usr":""},{"kind":"DeclRef","name":"deltaMsec","usr":""},{"kind":"DeclRef","name":"mpMatchShiftTimeOrigin","usr":"c:@F@mpMatchShiftTimeOrigin#&I#I#"},{"kind":"Member","name":"time","usr":"c:@N@jkx@S@painEventMP_t@FI@time"},{"kind":"DeclRef","name":"voice","usr":""},{"kind":"DeclRef","name":"deltaMsec","usr":""}]}
             }
           ],
           "jk2": [
