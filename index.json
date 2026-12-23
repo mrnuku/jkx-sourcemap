@@ -5064,12 +5064,6 @@
         "disposition": "supporting",
         "parent": "modes.jedi-master"
       },
-      "game/g_client.c:ClientRespawn": {
-        "reason": "Select normal respawn or mode-specific waiting, including Siege waves and Power Duel losers.",
-        "evidence": "jkx-combat-source-inventory.md#client-death-and-team-discovery",
-        "disposition": "supporting",
-        "parent": "modes.respawn"
-      },
       "game/g_saga.c:SiegeCheckTimers": {
         "reason": "Check Siege deadlines and team progression separately from native warmup.",
         "evidence": "jkx-combat-source-inventory.md#client-death-and-team-discovery",
