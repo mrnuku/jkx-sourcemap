@@ -58355,6 +58355,7 @@
         "world.binary-mover",
         "world.ceiling-turret",
         "world.emplacement",
+        "world.fighter-flyby",
         "world.friction-target"
       ],
       "force-t-z": [

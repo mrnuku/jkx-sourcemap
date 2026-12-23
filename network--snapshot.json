@@ -1712,7 +1712,7 @@
             "cgame/cg_predict.c:CG_Piloting"
           ],
           "classification": "specialized",
-          "notes": "R5 confirms both mobile outcomes missing. The JK3MP vehicle controller owner needs V0/V1 mounts, a replicated seat generation and authoritative vehicle state. At V10 exchange pilot and passenger, drop a snapshot and eject before replay. Only the current owner may steer.",
+          "notes": "R5 confirms both mobile outcomes missing. The JK3MP vehicle controller owner needs V0/V1 mounts, a replicated seat generation and authoritative vehicle state. At V10 exchange pilot and passenger, drop a snapshot and eject before replay. Only the current owner may steer. R5 stationary input rechecked separately. Mobile pilot and passenger replay still require V10 seat state.",
           "status": {
             "pilot": "missing",
             "transfer": "missing"
