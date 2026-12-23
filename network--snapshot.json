@@ -1237,7 +1237,7 @@
           "excluded": "campaign players use a local state lifecycle outside server client admission and replication."
         },
         "jk2mp": {
-          "reference": "jkx-network-source-inventory.md#r0-reconnect-and-retained-names",
+          "reference": "jkx-network-source-inventory.md#r0-live-password-and-name-collisions",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -1262,14 +1262,14 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "Use Raven name cleanup before native reserved and duplicate checks. Validate edits before player notification and publication. Retain the Outcast badinfo fallback. Both arena servers bound the final visible and encoded identity after duplicate, reserved and numeric checks. Slot-ordered title revalidation uses the same policy with no dependency on spawned players.",
-              "evidence": "jkx-network-source-inventory.md#r0-reconnect-and-retained-names"
+              "notes": "Use Raven name cleanup before native reserved and duplicate checks. Validate edits before player notification and publication. Retain the Outcast badinfo fallback. Both arena servers bound the final visible and encoded identity after duplicate, reserved and numeric checks. Slot-ordered title revalidation uses the same policy with no dependency on spawned players. Two clients requested the same 32-character name. The second retained a distinct underscore suffix and identity across a new connection from another port.",
+              "evidence": "jkx-network-source-inventory.md#r0-live-password-and-name-collisions"
             }
           },
           "source": [
             "game/g_client.c:ClientCleanName"
           ],
-          "notes": "Use Raven name cleanup before native reserved and duplicate checks. Validate edits before player notification and publication. Retain the Outcast badinfo fallback. Both arena servers bound the final visible and encoded identity after duplicate, reserved and numeric checks. Slot-ordered title revalidation uses the same policy with no dependency on spawned players.",
+          "notes": "Use Raven name cleanup before native reserved and duplicate checks. Validate edits before player notification and publication. Retain the Outcast badinfo fallback. Both arena servers bound the final visible and encoded identity after duplicate, reserved and numeric checks. Slot-ordered title revalidation uses the same policy with no dependency on spawned players. Two clients requested the same 32-character name. The second retained a distinct underscore suffix and identity across a new connection from another port.",
           "classification": "specialized",
           "status": {
             "rule": "implemented"
@@ -1291,7 +1291,7 @@
           "excluded": "campaign players use a local state lifecycle outside server client admission and replication."
         },
         "jk3mp": {
-          "reference": "jkx-network-source-inventory.md#r0-reconnect-and-retained-names",
+          "reference": "jkx-network-source-inventory.md#r0-live-password-and-name-collisions",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -1321,8 +1321,8 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "Use Raven name cleanup before native reserved and duplicate checks. Validate edits before player notification and publication. Apply the OpenJK mask to native Academy fields and reject malformed first remote submissions. Both arena servers bound the final visible and encoded identity after duplicate, reserved and numeric checks. Slot-ordered title revalidation uses the same policy with no dependency on spawned players.",
-              "evidence": "jkx-network-source-inventory.md#r0-reconnect-and-retained-names"
+              "notes": "Use Raven name cleanup before native reserved and duplicate checks. Validate edits before player notification and publication. Apply the OpenJK mask to native Academy fields and reject malformed first remote submissions. Both arena servers bound the final visible and encoded identity after duplicate, reserved and numeric checks. Slot-ordered title revalidation uses the same policy with no dependency on spawned players. Two clients requested the same 32-character name. The second retained a distinct underscore suffix and identity across a new connection from another port.",
+              "evidence": "jkx-network-source-inventory.md#r0-live-password-and-name-collisions"
             }
           },
           "source": [
@@ -1330,7 +1330,7 @@
             "game/g_client.c:G_ValidateUserinfo",
             "game/g_client.c:Svcmd_ToggleUserinfoValidation_f"
           ],
-          "notes": "Use Raven name cleanup before native reserved and duplicate checks. Validate edits before player notification and publication. Apply the OpenJK mask to native Academy fields and reject malformed first remote submissions. Both arena servers bound the final visible and encoded identity after duplicate, reserved and numeric checks. Slot-ordered title revalidation uses the same policy with no dependency on spawned players.",
+          "notes": "Use Raven name cleanup before native reserved and duplicate checks. Validate edits before player notification and publication. Apply the OpenJK mask to native Academy fields and reject malformed first remote submissions. Both arena servers bound the final visible and encoded identity after duplicate, reserved and numeric checks. Slot-ordered title revalidation uses the same policy with no dependency on spawned players. Two clients requested the same 32-character name. The second retained a distinct underscore suffix and identity across a new connection from another port.",
           "classification": "specialized",
           "status": {
             "rule": "implemented"

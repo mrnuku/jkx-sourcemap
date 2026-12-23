@@ -1223,7 +1223,7 @@
           "excluded": "campaign players use a local state lifecycle outside server client admission and replication."
         },
         "jk2mp": {
-          "reference": "jkx-network-source-inventory.md#r0-reconnect-and-retained-names",
+          "reference": "jkx-network-source-inventory.md#r0-live-password-and-name-collisions",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -1244,14 +1244,14 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "Check verified addresses, server capacity and credentials before reserving private slots. Outcast compares enabled credentials exactly. Academy omits only the slot selected by the native challenge endpoint and ID or port during reconnect. Outcast does not apply the Academy count. Both retain native subscriber checks and server slot ownership.",
-              "evidence": "jkx-network-source-inventory.md#r0-reconnect-and-retained-names"
+              "notes": "Check verified addresses, server capacity and credentials before reserving private slots. Outcast compares enabled credentials exactly. Academy omits only the slot selected by the native challenge endpoint and ID or port during reconnect. Outcast does not apply the Academy count. Both retain native subscriber checks and server slot ownership. The two-peer Vulkan fixture rejects a case-only password mismatch before player identity assignment and accepts the corrected credential. Rejoining after disconnect does not exercise replacement at capacity.",
+              "evidence": "jkx-network-source-inventory.md#r0-live-password-and-name-collisions"
             }
           },
           "source": [
             "game/g_client.c:ClientConnect"
           ],
-          "notes": "Check verified addresses, server capacity and credentials before reserving private slots. Outcast compares enabled credentials exactly. Academy omits only the slot selected by the native challenge endpoint and ID or port during reconnect. Outcast does not apply the Academy count. Both retain native subscriber checks and server slot ownership.",
+          "notes": "Check verified addresses, server capacity and credentials before reserving private slots. Outcast compares enabled credentials exactly. Academy omits only the slot selected by the native challenge endpoint and ID or port during reconnect. Outcast does not apply the Academy count. Both retain native subscriber checks and server slot ownership. The two-peer Vulkan fixture rejects a case-only password mismatch before player identity assignment and accepts the corrected credential. Rejoining after disconnect does not exercise replacement at capacity.",
           "classification": "specialized",
           "status": {
             "rule": "implemented"
@@ -1273,7 +1273,7 @@
           "excluded": "campaign players use a local state lifecycle outside server client admission and replication."
         },
         "jk3mp": {
-          "reference": "jkx-network-source-inventory.md#r0-reconnect-and-retained-names",
+          "reference": "jkx-network-source-inventory.md#r0-live-password-and-name-collisions",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -1299,15 +1299,15 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "Check verified addresses, server capacity and credentials before reserving private slots. Academy also counts prior exact IP matches, excluding a returning endpoint, using the OpenJK strict threshold. Academy omits only the slot selected by the native challenge endpoint and ID or port during reconnect. Outcast does not apply the Academy count. Both retain native subscriber checks and server slot ownership.",
-              "evidence": "jkx-network-source-inventory.md#r0-reconnect-and-retained-names"
+              "notes": "Check verified addresses, server capacity and credentials before reserving private slots. Academy also counts prior exact IP matches, excluding a returning endpoint, using the OpenJK strict threshold. Academy omits only the slot selected by the native challenge endpoint and ID or port during reconnect. Outcast does not apply the Academy count. Both retain native subscriber checks and server slot ownership. The two-peer Vulkan fixture rejects a case-only password mismatch before player identity assignment and accepts the corrected credential. Rejoining after disconnect does not exercise replacement at capacity.",
+              "evidence": "jkx-network-source-inventory.md#r0-live-password-and-name-collisions"
             }
           },
           "source": [
             "game/g_client.c:ClientConnect",
             "game/g_client.c:CompareIPs"
           ],
-          "notes": "Check verified addresses, server capacity and credentials before reserving private slots. Academy also counts prior exact IP matches, excluding a returning endpoint, using the OpenJK strict threshold. Academy omits only the slot selected by the native challenge endpoint and ID or port during reconnect. Outcast does not apply the Academy count. Both retain native subscriber checks and server slot ownership.",
+          "notes": "Check verified addresses, server capacity and credentials before reserving private slots. Academy also counts prior exact IP matches, excluding a returning endpoint, using the OpenJK strict threshold. Academy omits only the slot selected by the native challenge endpoint and ID or port during reconnect. Outcast does not apply the Academy count. Both retain native subscriber checks and server slot ownership. The two-peer Vulkan fixture rejects a case-only password mismatch before player identity assignment and accepts the corrected credential. Rejoining after disconnect does not exercise replacement at capacity.",
           "classification": "specialized",
           "status": {
             "rule": "implemented"
