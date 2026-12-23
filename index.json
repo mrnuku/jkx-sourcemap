@@ -22622,7 +22622,7 @@
       "caller": "rvWeapon::PresentCharge",
       "decision": "Select the muzzle sprite for Bryar, Bowcaster or DEMP2 and clear unsupported or hidden charge states. Compare cg_weapons before launch, independently of moving bolt layers. No separate WP_BRYAR_OLD branch here.",
       "proposal": true,
-      "digest": "e6056133ac82a813319e8c687b6985423b260f13005ccd5399d30148f73a0e62"
+      "digest": "251a4e9658f62cb16a9e786ab314f8b8c0dfbd21a66a9055524dfb3a011b5b75"
     },
     {
       "target": "src/game/jkx/weapon/WeaponPresentation.cpp:jkxWeaponPresentation::PresentChargeLight",
@@ -26157,7 +26157,7 @@
         {
           "target": "src/game/jkx/jk2mp/ArenaPickup.cpp:jkxArenaPickup::Spawn",
           "commit": "9572ac7b8c01",
-          "digest": "46b3ba837fca8f918830ce77cbdad53dbacaf1c1c9d80f78da7155233ff5bd19"
+          "digest": "e2b90c5c3aa45087e75726827b9e26814c448efcbe2468d373009d1e8046da33"
         }
       ],
       "responsibility": "presentation.pickup-pose",
@@ -56505,16 +56505,6 @@
     },
     {
       "disposition": "mapped",
-      "parent": "presentation.connection-progress",
-      "reason": "OpenJK builds code/ui under JK2_MODE. SCR_DrawScreenField routes connecting states to the shared screen. Only a legacy transition guard is disabled. JK2_MODE uses a save thumbnail or fallback background, not MP download counters.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-connection-progress",
-      "definitions": [
-        "jk2sp/ui/ui_connect.cpp:UI_DrawConnect",
-        "jk2sp/ui/ui_connect.cpp:UI_DrawThumbNail"
-      ]
-    },
-    {
-      "disposition": "mapped",
       "parent": "presentation.crosshair-choice",
       "reason": "OpenJK builds code/ui under JK2_MODE. UI_OwnerDrawHandleKey wraps the current index and updates cg_drawCrosshair. UI_OwnerDraw paints the selected shader in the JK2_MODE build too.",
       "evidence": "jkx-presentation-source-inventory.md#scope-presentation-crosshair-choice",
@@ -58210,11 +58200,13 @@
         "bots.roster"
       ],
       "presentation": [
+        "presentation.concussion-beam",
         "presentation.connection-progress",
         "presentation.deferred-models",
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.menu-text",
         "presentation.menu-transitions",
         "presentation.model-axis",
         "presentation.mounted-camera",
@@ -58342,6 +58334,7 @@
         "weapon.ammo-grant",
         "weapon.arena-filter",
         "weapon.armor-grant",
+        "weapon.bolt-launch",
         "weapon.bot-laser",
         "weapon.bryar",
         "weapon.campaign-holdable-grant",
