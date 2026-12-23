@@ -58208,7 +58208,8 @@
         "presentation.mounted-camera",
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
-        "presentation.overlay-order"
+        "presentation.overlay-order",
+        "presentation.weapon-discharge"
       ],
       "npc": [
         "npc.bolt-range",

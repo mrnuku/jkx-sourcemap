@@ -1,0 +1,1256 @@
+{
+  "responsibilities": [
+    {
+      "id": "presentation.weapon-discharge",
+      "area": "presentation",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Play discharge audio and muzzle flash"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-presentation-source-inventory.md#review-presentation-weapon-discharge",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified.",
+              "evidence": "jkx-presentation-source-inventory.md#review-presentation-weapon-discharge"
+            }
+          },
+          "source": [
+            "cgame/cg_weapons.cpp:CG_FireWeapon",
+            "cgame/cg_weapons.cpp:CG_DoMuzzleFlash"
+          ],
+          "notes": "Outcast marks flash time on fire and separately draws the effect. rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "reviewed": [
+            "cgame/cg_weapons.cpp:CG_FireWeapon",
+            "cgame/cg_weapons.cpp:CG_DoMuzzleFlash"
+          ],
+          "owner": "src/game/jkx/weapon/WeaponPresentation.cpp:jkxWeaponPresentation::Fired",
+          "decisionOwner": "JKX"
+        },
+        "jk2mp": {
+          "reference": "jkx-presentation-source-inventory.md#review-presentation-weapon-discharge",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified.",
+              "evidence": "jkx-presentation-source-inventory.md#review-presentation-weapon-discharge"
+            }
+          },
+          "source": [
+            "cgame/cg_weapons.c:CG_FireWeapon",
+            "cgame/cg_weapons.c:CG_AddPlayerWeapon"
+          ],
+          "notes": "Outcast MP chooses shot sound and weapon flash. rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "reviewed": [
+            "cgame/cg_weapons.c:CG_FireWeapon",
+            "cgame/cg_weapons.c:CG_AddPlayerWeapon"
+          ],
+          "owner": "src/game/jkx/weapon/WeaponPresentation.cpp:jkxWeaponPresentation::Fired",
+          "decisionOwner": "JKX"
+        },
+        "jk3sp": {
+          "reference": "jkx-presentation-source-inventory.md#review-presentation-weapon-discharge",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified.",
+              "evidence": "jkx-presentation-source-inventory.md#review-presentation-weapon-discharge"
+            }
+          },
+          "source": [
+            "cgame/cg_weapons.cpp:CG_FireWeapon",
+            "cgame/cg_weapons.cpp:CG_DoMuzzleFlash"
+          ],
+          "notes": "Academy applies weapon-specific firing exceptions before flash presentation. rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "reviewed": [
+            "cgame/cg_weapons.cpp:CG_FireWeapon",
+            "cgame/cg_weapons.cpp:CG_DoMuzzleFlash"
+          ],
+          "owner": "src/game/jkx/weapon/WeaponPresentation.cpp:jkxWeaponPresentation::Fired",
+          "decisionOwner": "JKX"
+        },
+        "jk3mp": {
+          "reference": "jkx-presentation-source-inventory.md#review-presentation-weapon-discharge",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified.",
+              "evidence": "jkx-presentation-source-inventory.md#review-presentation-weapon-discharge"
+            }
+          },
+          "source": [
+            "cgame/cg_weapons.c:CG_FireWeapon",
+            "cgame/cg_weapons.c:CG_AddPlayerWeapon"
+          ],
+          "notes": "Academy MP uses separate alternate flash sound selection. rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "reviewed": [
+            "cgame/cg_weapons.c:CG_FireWeapon",
+            "cgame/cg_weapons.c:CG_AddPlayerWeapon"
+          ],
+          "owner": "src/game/jkx/weapon/WeaponPresentation.cpp:jkxWeaponPresentation::Fired",
+          "decisionOwner": "JKX"
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "weapon-discharge",
+          "id": "presentation.weapon-discharge.sp.review1",
+          "mode": "sp",
+          "label": "Review rule through jkxWeaponPresentation::Fired",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/weapon/WeaponPresentation.cpp:jkxWeaponPresentation::Fired",
+              "descriptor": {"file":"src/game/jkx/weapon/WeaponPresentation.cpp","function":"jkxWeaponPresentation::Fired","usr":"c:@S@jkxWeaponPresentation@F@Fired#&$@S@idActor#&1$@S@idDict#b#&1$@S@idVec3#&1$@S@idMat3#I#","kind":"CXXMethod","context":[],"line":175,"column":1,"endLine":233,"endColumn":2,"provisional":false,"fingerprint":"5b9f5cf9151d6c03c7b76f75c056fbf5568253aade1a84bcd417724046e27e71","structure":"0affea05bcb3d11fb8c2d49d4355112ce0c7706e639288df837a2060509baf3a","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"ClearChargePresentation","usr":"c:@S@jkxWeaponPresentation@F@ClearChargePresentation#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"alternate","usr":""},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"Member","name":"StartSoundShader","usr":"c:@S@idEntity@F@StartSoundShader#*1$@S@idSoundShader#I#I#b#*I#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"FindSound","usr":"c:@S@idDeclManager@F@FindSound#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"DeclRef","name":"SND_CHANNEL_WEAPON","usr":"c:@EA@gameSoundChannel_t@SND_CHANNEL_WEAPON"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"alternate","usr":""},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"developer","usr":"c:@developer"},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetName","usr":"c:@S@idEntity@F@GetName#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"alternate","usr":""},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"g_perfTest_weaponNoFX","usr":"c:@g_perfTest_weaponNoFX"},{"kind":"DeclRef","name":"FromClass","usr":"c:@S@jkxWeaponFire"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"WP_STUN_BATON","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#*1$@S@idDecl#&1$@S@idVec3#&1$@S@idMat3#b#S2_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"FindType","usr":"c:@S@idDeclManager@F@FindType#$@EA@declType_t#*1C#b#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"DECL_EFFECT","usr":"c:@EA@declType_t@DECL_EFFECT"},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"g_muzzleFlash","usr":"c:@g_muzzleFlash"},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#&$@S@idVec3#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"alternate","usr":""},{"kind":"DeclRef","name":"color","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"color","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@renderLight_s@F@operator=#&&$@S@renderLight_s#"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"origin","usr":"c:@S@renderLight_s@FI@origin"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"Member","name":"axis","usr":"c:@S@renderLight_s@FI@axis"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"mat3_identity","usr":"c:@mat3_identity"},{"kind":"Member","name":"pointLight","usr":"c:@S@renderLight_s@FI@pointLight"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"detailLevel","usr":"c:@S@renderLight_s@FI@detailLevel"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"noShadows","usr":"c:@S@renderLight_s@FI@noShadows"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"Set","usr":"c:@S@idVec3@F@Set#f#f#f#"},{"kind":"Member","name":"lightRadius","usr":"c:@S@renderLight_s@FI@lightRadius"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"Member","name":"shader","usr":"c:@S@renderLight_s@FI@shader"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"Member","name":"lightId","usr":"c:@S@renderLight_s@FI@lightId"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"allowLightInViewID","usr":"c:@S@renderLight_s@FI@allowLightInViewID"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"viewID","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderLight_s@FI@shaderParms"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"SHADERPARM_RED","usr":"c:RenderWorld.h@SHADERPARM_RED"},{"kind":"Member","name":"x","usr":"c:@S@idVec3@FI@x"},{"kind":"DeclRef","name":"color","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderLight_s@FI@shaderParms"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"SHADERPARM_GREEN","usr":"c:RenderWorld.h@SHADERPARM_GREEN"},{"kind":"Member","name":"y","usr":"c:@S@idVec3@FI@y"},{"kind":"DeclRef","name":"color","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderLight_s@FI@shaderParms"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"SHADERPARM_BLUE","usr":"c:RenderWorld.h@SHADERPARM_BLUE"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"color","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderLight_s@FI@shaderParms"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"SHADERPARM_TIMESCALE","usr":"c:RenderWorld.h@SHADERPARM_TIMESCALE"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderLight_s@FI@shaderParms"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"SHADERPARM_TIMEOFFSET","usr":"c:RenderWorld.h@SHADERPARM_TIMEOFFSET"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderLight_s@FI@shaderParms"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"SHADERPARM_DIVERSITY","usr":"c:RenderWorld.h@SHADERPARM_DIVERSITY"},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"muzzleEnd","usr":"c:@S@jkxWeaponPresentation@FI@muzzleEnd"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"Member","name":"shader","usr":"c:@S@renderLight_s@FI@shader"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"TestMaterialFlag","usr":"c:@S@idMaterial@F@TestMaterialFlag#I#1"},{"kind":"Member","name":"shader","usr":"c:@S@renderLight_s@FI@shader"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"MF_DEFAULTED","usr":"c:@EA@materialFlags_t@MF_DEFAULTED"},{"kind":"Member","name":"muzzleLightHandle","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLightHandle"},{"kind":"Member","name":"muzzleLightHandle","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLightHandle"},{"kind":"Member","name":"AddLightDef","usr":"c:@S@idRenderWorld@F@AddLightDef#*1$@S@renderLight_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"UpdateLightDef","usr":"c:@S@idRenderWorld@F@UpdateLightDef#I#*1$@S@renderLight_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"Member","name":"muzzleLightHandle","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLightHandle"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "The firing callback resolves muzzle feedback from the equipped definition. Alternate and baton branches depend on weapon identity. (e4b731e63, e4998693f)",
+                "evidence": "jkx-implementation-sharing.md#simulation-and-lifecycle"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_weapons.cpp:CG_FireWeapon"
+            },
+            {
+              "symbol": "cgame/cg_weapons.cpp:CG_DoMuzzleFlash"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_weapons.cpp:CG_FireWeapon"
+            },
+            {
+              "symbol": "cgame/cg_weapons.cpp:CG_DoMuzzleFlash"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "weapon-discharge",
+          "id": "presentation.weapon-discharge.mp.review2",
+          "mode": "mp",
+          "label": "Review rule through jkxWeaponPresentation::Fired",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/weapon/WeaponPresentation.cpp:jkxWeaponPresentation::Fired",
+              "descriptor": {"file":"src/game/jkx/weapon/WeaponPresentation.cpp","function":"jkxWeaponPresentation::Fired","usr":"c:@S@jkxWeaponPresentation@F@Fired#&$@S@idActor#&1$@S@idDict#b#&1$@S@idVec3#&1$@S@idMat3#I#","kind":"CXXMethod","context":[],"line":175,"column":1,"endLine":233,"endColumn":2,"provisional":false,"fingerprint":"5b9f5cf9151d6c03c7b76f75c056fbf5568253aade1a84bcd417724046e27e71","structure":"0affea05bcb3d11fb8c2d49d4355112ce0c7706e639288df837a2060509baf3a","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"ClearChargePresentation","usr":"c:@S@jkxWeaponPresentation@F@ClearChargePresentation#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"alternate","usr":""},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"Member","name":"StartSoundShader","usr":"c:@S@idEntity@F@StartSoundShader#*1$@S@idSoundShader#I#I#b#*I#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"FindSound","usr":"c:@S@idDeclManager@F@FindSound#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"DeclRef","name":"SND_CHANNEL_WEAPON","usr":"c:@EA@gameSoundChannel_t@SND_CHANNEL_WEAPON"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"alternate","usr":""},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"developer","usr":"c:@developer"},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetName","usr":"c:@S@idEntity@F@GetName#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"alternate","usr":""},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"g_perfTest_weaponNoFX","usr":"c:@g_perfTest_weaponNoFX"},{"kind":"DeclRef","name":"FromClass","usr":"c:@S@jkxWeaponFire"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"WP_STUN_BATON","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#*1$@S@idDecl#&1$@S@idVec3#&1$@S@idMat3#b#S2_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"FindType","usr":"c:@S@idDeclManager@F@FindType#$@EA@declType_t#*1C#b#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"DECL_EFFECT","usr":"c:@EA@declType_t@DECL_EFFECT"},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"g_muzzleFlash","usr":"c:@g_muzzleFlash"},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#&$@S@idVec3#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"alternate","usr":""},{"kind":"DeclRef","name":"color","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"color","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@renderLight_s@F@operator=#&&$@S@renderLight_s#"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"origin","usr":"c:@S@renderLight_s@FI@origin"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"Member","name":"axis","usr":"c:@S@renderLight_s@FI@axis"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"mat3_identity","usr":"c:@mat3_identity"},{"kind":"Member","name":"pointLight","usr":"c:@S@renderLight_s@FI@pointLight"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"detailLevel","usr":"c:@S@renderLight_s@FI@detailLevel"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"noShadows","usr":"c:@S@renderLight_s@FI@noShadows"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"Set","usr":"c:@S@idVec3@F@Set#f#f#f#"},{"kind":"Member","name":"lightRadius","usr":"c:@S@renderLight_s@FI@lightRadius"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"Member","name":"shader","usr":"c:@S@renderLight_s@FI@shader"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"Member","name":"lightId","usr":"c:@S@renderLight_s@FI@lightId"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"allowLightInViewID","usr":"c:@S@renderLight_s@FI@allowLightInViewID"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"viewID","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderLight_s@FI@shaderParms"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"SHADERPARM_RED","usr":"c:RenderWorld.h@SHADERPARM_RED"},{"kind":"Member","name":"x","usr":"c:@S@idVec3@FI@x"},{"kind":"DeclRef","name":"color","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderLight_s@FI@shaderParms"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"SHADERPARM_GREEN","usr":"c:RenderWorld.h@SHADERPARM_GREEN"},{"kind":"Member","name":"y","usr":"c:@S@idVec3@FI@y"},{"kind":"DeclRef","name":"color","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderLight_s@FI@shaderParms"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"SHADERPARM_BLUE","usr":"c:RenderWorld.h@SHADERPARM_BLUE"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"color","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderLight_s@FI@shaderParms"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"SHADERPARM_TIMESCALE","usr":"c:RenderWorld.h@SHADERPARM_TIMESCALE"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderLight_s@FI@shaderParms"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"SHADERPARM_TIMEOFFSET","usr":"c:RenderWorld.h@SHADERPARM_TIMEOFFSET"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderLight_s@FI@shaderParms"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"SHADERPARM_DIVERSITY","usr":"c:RenderWorld.h@SHADERPARM_DIVERSITY"},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"muzzleEnd","usr":"c:@S@jkxWeaponPresentation@FI@muzzleEnd"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"Member","name":"shader","usr":"c:@S@renderLight_s@FI@shader"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"TestMaterialFlag","usr":"c:@S@idMaterial@F@TestMaterialFlag#I#1"},{"kind":"Member","name":"shader","usr":"c:@S@renderLight_s@FI@shader"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"DeclRef","name":"MF_DEFAULTED","usr":"c:@EA@materialFlags_t@MF_DEFAULTED"},{"kind":"Member","name":"muzzleLightHandle","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLightHandle"},{"kind":"Member","name":"muzzleLightHandle","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLightHandle"},{"kind":"Member","name":"AddLightDef","usr":"c:@S@idRenderWorld@F@AddLightDef#*1$@S@renderLight_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"},{"kind":"Member","name":"UpdateLightDef","usr":"c:@S@idRenderWorld@F@UpdateLightDef#I#*1$@S@renderLight_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"Member","name":"muzzleLightHandle","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLightHandle"},{"kind":"Member","name":"muzzleLight","usr":"c:@S@jkxWeaponPresentation@FI@muzzleLight"}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "The firing callback resolves muzzle feedback from the equipped definition. Alternate and baton branches depend on weapon identity. (e4b731e63, e4998693f)",
+                "evidence": "jkx-implementation-sharing.md#simulation-and-lifecycle"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_weapons.c:CG_FireWeapon"
+            },
+            {
+              "symbol": "cgame/cg_weapons.c:CG_AddPlayerWeapon"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_weapons.c:CG_FireWeapon"
+            },
+            {
+              "symbol": "cgame/cg_weapons.c:CG_AddPlayerWeapon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presentation.weapon-media",
+      "area": "presentation",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Bind weapon visuals and effect callbacks"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-media",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "SpawnToPoint and loadout grants call CacheWeapons. Native precaching follows weapon dictionaries and related definitions. Compare per-title effect callbacks separately.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-media"
+            }
+          },
+          "source": [
+            "cgame/cg_weapons.cpp:CG_RegisterItemVisuals",
+            "cgame/cg_weapons.cpp:CG_RegisterWeapon"
+          ],
+          "notes": "CG_RegisterWeapon resolves weapon models and client effect dependencies. SpawnToPoint and loadout grants call CacheWeapons. Native precaching follows weapon dictionaries and related definitions. Compare per-title effect callbacks separately.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/Weapon.cpp:rvWeapon::CacheWeapon",
+          "decisionOwner": "Q4"
+        },
+        "jk2mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-media",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "SpawnToPoint and loadout grants call CacheWeapons. Native precaching follows weapon dictionaries and related definitions. Compare per-title effect callbacks separately.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-media"
+            }
+          },
+          "source": [
+            "cgame/cg_weaponinit.c:CG_RegisterWeapon",
+            "cgame/cg_weapons.c:CG_RegisterItemVisuals"
+          ],
+          "notes": "CG_RegisterWeapon - Resolve weapon and matching ammo presentation assets and weapon-specific effect callbacks during MP registration. SpawnToPoint and loadout grants call CacheWeapons. Native precaching follows weapon dictionaries and related definitions. Compare per-title effect callbacks separately.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/Weapon.cpp:rvWeapon::CacheWeapon",
+          "decisionOwner": "Q4"
+        },
+        "jk3sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-media",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "SpawnToPoint and loadout grants call CacheWeapons. Native precaching follows weapon dictionaries and related definitions. Compare per-title effect callbacks separately.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-media"
+            }
+          },
+          "source": [
+            "cgame/cg_weapons.cpp:CG_RegisterItemVisuals",
+            "cgame/cg_weapons.cpp:CG_RegisterWeapon"
+          ],
+          "notes": "CG_RegisterWeapon resolves weapon models and client effect dependencies. SpawnToPoint and loadout grants call CacheWeapons. Native precaching follows weapon dictionaries and related definitions. Compare per-title effect callbacks separately.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/Weapon.cpp:rvWeapon::CacheWeapon",
+          "decisionOwner": "Q4"
+        },
+        "jk3mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-media",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "SpawnToPoint and loadout grants call CacheWeapons. Native precaching follows weapon dictionaries and related definitions. Compare per-title effect callbacks separately.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-media"
+            }
+          },
+          "source": [
+            "cgame/cg_weaponinit.c:CG_RegisterWeapon",
+            "cgame/cg_weapons.c:CG_RegisterItemVisuals"
+          ],
+          "notes": "CG_RegisterWeapon - Resolve weapon and matching ammo presentation assets and weapon-specific effect callbacks during MP registration. SpawnToPoint and loadout grants call CacheWeapons. Native precaching follows weapon dictionaries and related definitions. Compare per-title effect callbacks separately.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/Weapon.cpp:rvWeapon::CacheWeapon",
+          "decisionOwner": "Q4"
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "weapon-media",
+          "id": "presentation.weapon-media.sp.owner1",
+          "mode": "sp",
+          "label": "Bind weapon visuals and effect callbacks in rvWeapon::CacheWeapon",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/game/Weapon.cpp:rvWeapon::CacheWeapon",
+              "descriptor": {"file":"src/game/Weapon.cpp","function":"rvWeapon::CacheWeapon","usr":"c:@S@rvWeapon@F@CacheWeapon#*1C#S","kind":"CXXMethod","context":[],"line":5084,"column":1,"endLine":5140,"endColumn":2,"provisional":false,"fingerprint":"82663f1eb6e0ab82c87d12bdf883e65f30d37693f8144886fb1904d95a9b5df3","structure":"c66e26252b5f84d3ffbdb48b67cf902ed26ae4dc233d7957a02a54778f1a15b7","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idTraceModel","usr":""},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"Member","name":"FindEntityDef","usr":"c:@S@idGameLocal@F@FindEntityDef#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"weaponName","usr":""},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"Member","name":"CacheDictionaryMedia","usr":"c:@S@idGameLocal@F@CacheDictionaryMedia#*1$@S@idDict#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"MatchPrefix","usr":"c:@S@idDict@F@MatchPrefix#*1C#*1$@S@idKeyValue#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"Member","name":"GetValue","usr":"c:@S@idKeyValue@F@GetValue#1"},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"FindEntityDef","usr":"c:@S@idGameLocal@F@FindEntityDef#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"Member","name":"GetValue","usr":"c:@S@idKeyValue@F@GetValue#1"},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"DeclRef","name":"relatedDef","usr":""},{"kind":"Member","name":"CacheDictionaryMedia","usr":"c:@S@idGameLocal@F@CacheDictionaryMedia#*1$@S@idDict#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"relatedDef","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"MatchPrefix","usr":"c:@S@idDict@F@MatchPrefix#*1C#*1$@S@idKeyValue#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"DeclRef","name":"brassDefName","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"DeclRef","name":"brassDefName","usr":""},{"kind":"Member","name":"FindEntityDef","usr":"c:@S@idGameLocal@F@FindEntityDef#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"brassDefName","usr":""},{"kind":"DeclRef","name":"brassDef","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#*S0_#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"brassDef","usr":""},{"kind":"DeclRef","name":"clipModelName","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"clipModelName","usr":""},{"kind":"Member","name":"SetupPolygon","usr":"c:@S@idTraceModel@F@SetupPolygon#*1$@S@idVec3#I#"},{"kind":"DeclRef","name":"trm","usr":""},{"kind":"DeclRef","name":"simpleTri","usr":"c:@simpleTri"},{"kind":"DeclRef","name":"clipModelName","usr":""},{"kind":"DeclRef","name":"clipModelName","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"brassDef","usr":""},{"kind":"Member","name":"TrmFromModel","usr":"c:@S@idCollisionModelManager@F@TrmFromModel#*1C#S0_#&$@S@idTraceModel#"},{"kind":"DeclRef","name":"collisionModelManager","usr":"c:@collisionModelManager"},{"kind":"Member","name":"GetMapName","usr":"c:@S@idGameLocal@F@GetMapName#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"clipModelName","usr":""},{"kind":"DeclRef","name":"trm","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"MatchPrefix","usr":"c:@S@idDict@F@MatchPrefix#*1C#*1$@S@idKeyValue#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"Member","name":"GetValue","usr":"c:@S@idKeyValue@F@GetValue#1"},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idStr"},{"kind":"Member","name":"GetKey","usr":"c:@S@idKeyValue@F@GetKey#1"},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"DeclRef","name":"OpenQ4_ResolveScopePrecachePath","usr":"c:@F@OpenQ4_ResolveScopePrecachePath#*1C#"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"Member","name":"GetValue","usr":"c:@S@idKeyValue@F@GetValue#1"},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"Member","name":"GetValue","usr":"c:@S@idKeyValue@F@GetValue#1"},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"FindGui","usr":"c:@S@idUserInterfaceManager@F@FindGui#*1C#b#b#b#"},{"kind":"DeclRef","name":"uiManager","usr":"c:@uiManager"},{"kind":"DeclRef","name":"guiName","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"MatchPrefix","usr":"c:@S@idDict@F@MatchPrefix#*1C#*1$@S@idKeyValue#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"DeclRef","name":"kv","usr":""}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "CacheWeapons, SetupWeaponEntity and multiplayer precache paths use CacheWeapon to resolve weapon and related definition media and scope GUIs. A missing definition stops the cache walk. (c54fdfc3)",
+                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_weapons.cpp:CG_RegisterItemVisuals"
+            },
+            {
+              "symbol": "cgame/cg_weapons.cpp:CG_RegisterWeapon"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_weapons.cpp:CG_RegisterItemVisuals"
+            },
+            {
+              "symbol": "cgame/cg_weapons.cpp:CG_RegisterWeapon"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "weapon-media",
+          "id": "presentation.weapon-media.mp.owner2",
+          "mode": "mp",
+          "label": "Bind weapon visuals and effect callbacks in rvWeapon::CacheWeapon",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/game/Weapon.cpp:rvWeapon::CacheWeapon",
+              "descriptor": {"file":"src/game/Weapon.cpp","function":"rvWeapon::CacheWeapon","usr":"c:@S@rvWeapon@F@CacheWeapon#*1C#S","kind":"CXXMethod","context":[],"line":5084,"column":1,"endLine":5140,"endColumn":2,"provisional":false,"fingerprint":"82663f1eb6e0ab82c87d12bdf883e65f30d37693f8144886fb1904d95a9b5df3","structure":"c66e26252b5f84d3ffbdb48b67cf902ed26ae4dc233d7957a02a54778f1a15b7","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idTraceModel","usr":""},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"Member","name":"FindEntityDef","usr":"c:@S@idGameLocal@F@FindEntityDef#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"weaponName","usr":""},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"Member","name":"CacheDictionaryMedia","usr":"c:@S@idGameLocal@F@CacheDictionaryMedia#*1$@S@idDict#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"MatchPrefix","usr":"c:@S@idDict@F@MatchPrefix#*1C#*1$@S@idKeyValue#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"Member","name":"GetValue","usr":"c:@S@idKeyValue@F@GetValue#1"},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"FindEntityDef","usr":"c:@S@idGameLocal@F@FindEntityDef#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"Member","name":"GetValue","usr":"c:@S@idKeyValue@F@GetValue#1"},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"DeclRef","name":"relatedDef","usr":""},{"kind":"Member","name":"CacheDictionaryMedia","usr":"c:@S@idGameLocal@F@CacheDictionaryMedia#*1$@S@idDict#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"relatedDef","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"MatchPrefix","usr":"c:@S@idDict@F@MatchPrefix#*1C#*1$@S@idKeyValue#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"DeclRef","name":"brassDefName","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"DeclRef","name":"brassDefName","usr":""},{"kind":"Member","name":"FindEntityDef","usr":"c:@S@idGameLocal@F@FindEntityDef#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"brassDefName","usr":""},{"kind":"DeclRef","name":"brassDef","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#*S0_#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"brassDef","usr":""},{"kind":"DeclRef","name":"clipModelName","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"clipModelName","usr":""},{"kind":"Member","name":"SetupPolygon","usr":"c:@S@idTraceModel@F@SetupPolygon#*1$@S@idVec3#I#"},{"kind":"DeclRef","name":"trm","usr":""},{"kind":"DeclRef","name":"simpleTri","usr":"c:@simpleTri"},{"kind":"DeclRef","name":"clipModelName","usr":""},{"kind":"DeclRef","name":"clipModelName","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"brassDef","usr":""},{"kind":"Member","name":"TrmFromModel","usr":"c:@S@idCollisionModelManager@F@TrmFromModel#*1C#S0_#&$@S@idTraceModel#"},{"kind":"DeclRef","name":"collisionModelManager","usr":"c:@collisionModelManager"},{"kind":"Member","name":"GetMapName","usr":"c:@S@idGameLocal@F@GetMapName#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"clipModelName","usr":""},{"kind":"DeclRef","name":"trm","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"MatchPrefix","usr":"c:@S@idDict@F@MatchPrefix#*1C#*1$@S@idKeyValue#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"Member","name":"GetValue","usr":"c:@S@idKeyValue@F@GetValue#1"},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idStr"},{"kind":"Member","name":"GetKey","usr":"c:@S@idKeyValue@F@GetKey#1"},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"DeclRef","name":"OpenQ4_ResolveScopePrecachePath","usr":"c:@F@OpenQ4_ResolveScopePrecachePath#*1C#"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"Member","name":"GetValue","usr":"c:@S@idKeyValue@F@GetValue#1"},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"Member","name":"GetValue","usr":"c:@S@idKeyValue@F@GetValue#1"},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"FindGui","usr":"c:@S@idUserInterfaceManager@F@FindGui#*1C#b#b#b#"},{"kind":"DeclRef","name":"uiManager","usr":"c:@uiManager"},{"kind":"DeclRef","name":"guiName","usr":""},{"kind":"DeclRef","name":"kv","usr":""},{"kind":"Member","name":"MatchPrefix","usr":"c:@S@idDict@F@MatchPrefix#*1C#*1$@S@idKeyValue#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"weaponDef","usr":""},{"kind":"DeclRef","name":"kv","usr":""}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "CacheWeapons, SetupWeaponEntity and multiplayer precache paths use CacheWeapon to resolve weapon and related definition media and scope GUIs. A missing definition stops the cache walk. (c54fdfc3)",
+                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_weaponinit.c:CG_RegisterWeapon"
+            },
+            {
+              "symbol": "cgame/cg_weapons.c:CG_RegisterItemVisuals"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_weaponinit.c:CG_RegisterWeapon"
+            },
+            {
+              "symbol": "cgame/cg_weapons.c:CG_RegisterItemVisuals"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presentation.weapon-pose",
+      "area": "presentation",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Translate torso frames into weapon poses"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose"
+            }
+          },
+          "source": [
+            "cgame/cg_weapons.cpp:CG_MapTorsoToWeaponFrame"
+          ],
+          "notes": "CG_MapTorsoToWeaponFrame - Map the actor torso frame into view-weapon animation frames. The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/weapon/Weapon.cpp:jkxWeapon::PlayShot",
+          "decisionOwner": "JKX"
+        },
+        "jk2mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose"
+            }
+          },
+          "source": [
+            "cgame/cg_weapons.c:CG_MapTorsoToWeaponFrame"
+          ],
+          "notes": "CG_MapTorsoToWeaponFrame - Map the actor torso frame into view-weapon animation frames. The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/weapon/Weapon.cpp:jkxWeapon::PlayShot",
+          "decisionOwner": "JKX"
+        },
+        "jk3sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose"
+            }
+          },
+          "source": [
+            "cgame/cg_weapons.cpp:CG_MapTorsoToWeaponFrame"
+          ],
+          "notes": "CG_MapTorsoToWeaponFrame - Map the actor torso frame into view-weapon animation frames. The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/weapon/Weapon.cpp:jkxWeapon::PlayShot",
+          "decisionOwner": "JKX"
+        },
+        "jk3mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose"
+            }
+          },
+          "source": [
+            "cgame/cg_weapons.c:CG_MapTorsoToWeaponFrame"
+          ],
+          "notes": "CG_MapTorsoToWeaponFrame - Map the actor torso frame into view-weapon animation frames. The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/weapon/Weapon.cpp:jkxWeapon::PlayShot",
+          "decisionOwner": "JKX"
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "weapon-pose",
+          "id": "presentation.weapon-pose.sp.owner1",
+          "mode": "sp",
+          "label": "Translate torso frames into weapon poses in jkxWeapon::PlayShot",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/weapon/Weapon.cpp:jkxWeapon::PlayShot",
+              "descriptor": {"file":"src/game/jkx/weapon/Weapon.cpp","function":"jkxWeapon::PlayShot","usr":"c:@S@jkxWeapon@F@PlayShot#b#","kind":"CXXMethod","context":[],"line":30,"column":1,"endLine":34,"endColumn":2,"provisional":false,"fingerprint":"40ac5351ea842a086fa6b7155ffca1235be3b9c5aaf736acfb69ce31781eed96","structure":"5c0693aa52ae384ee223e6729f5ab07f88340e82c283aa54e9a9f8c87574b348","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"PlayAnim","usr":"c:@S@rvWeapon@F@PlayAnim#I#*1C#I#"},{"kind":"DeclRef","name":"ANIMCHANNEL_ALL","usr":"c:Anim.h@ANIMCHANNEL_ALL"},{"kind":"DeclRef","name":"altFire","usr":""},{"kind":"Member","name":"shotAnimating","usr":"c:@S@jkxWeapon@FI@shotAnimating"},{"kind":"Member","name":"shotDeadline","usr":"c:@S@jkxWeapon@FI@shotDeadline"},{"kind":"Member","name":"nextAttackTime","usr":"c:@S@rvWeapon@FI@nextAttackTime"}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "FireShot and remote shot presentation converge on fire or altfire playback with a shot deadline. This is a shared view-model choice, independent of torso frame remapping. (5d31eb15b)",
+                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_weapons.cpp:CG_MapTorsoToWeaponFrame"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_weapons.cpp:CG_MapTorsoToWeaponFrame"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "weapon-pose",
+          "id": "presentation.weapon-pose.mp.owner2",
+          "mode": "mp",
+          "label": "Translate torso frames into weapon poses in jkxWeapon::PlayShot",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/weapon/Weapon.cpp:jkxWeapon::PlayShot",
+              "descriptor": {"file":"src/game/jkx/weapon/Weapon.cpp","function":"jkxWeapon::PlayShot","usr":"c:@S@jkxWeapon@F@PlayShot#b#","kind":"CXXMethod","context":[],"line":30,"column":1,"endLine":34,"endColumn":2,"provisional":false,"fingerprint":"40ac5351ea842a086fa6b7155ffca1235be3b9c5aaf736acfb69ce31781eed96","structure":"5c0693aa52ae384ee223e6729f5ab07f88340e82c283aa54e9a9f8c87574b348","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"PlayAnim","usr":"c:@S@rvWeapon@F@PlayAnim#I#*1C#I#"},{"kind":"DeclRef","name":"ANIMCHANNEL_ALL","usr":"c:Anim.h@ANIMCHANNEL_ALL"},{"kind":"DeclRef","name":"altFire","usr":""},{"kind":"Member","name":"shotAnimating","usr":"c:@S@jkxWeapon@FI@shotAnimating"},{"kind":"Member","name":"shotDeadline","usr":"c:@S@jkxWeapon@FI@shotDeadline"},{"kind":"Member","name":"nextAttackTime","usr":"c:@S@rvWeapon@FI@nextAttackTime"}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "FireShot and remote shot presentation converge on fire or altfire playback with a shot deadline. This is a shared view-model choice, independent of torso frame remapping. (5d31eb15b)",
+                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_weapons.c:CG_MapTorsoToWeaponFrame"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_weapons.c:CG_MapTorsoToWeaponFrame"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presentation.weather-command",
+      "area": "presentation",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Forward authored weather commands"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weather-command",
+          "reconciliation": {
+            "structure": {
+              "result": "missing",
+              "notes": "CG_ConfigStringModified. Initial registration and later CS_WORLD_FX updates feed authored commands to the SP renderer. The map converter handles sprite weather flags and selected effect runners. Neither dispatches a CS_WORLD_FX-style command stream to the renderer at startup or when a script changes the weather.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weather-command",
+              "bindings": {
+                "cgame/cg_servercmds.cpp:CG_ConfigStringModified": []
+              }
+            },
+            "callTree": {
+              "result": "missing",
+              "notes": "The campaign converter and scene runner handle selected environment effects without translating misc_weather_zone and an initial or updated CS_WORLD_FX command stream into renderer weather.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weather-command"
+            },
+            "behavior": {
+              "result": "missing",
+              "notes": "The map converter handles sprite weather flags and selected effect runners. Neither dispatches a CS_WORLD_FX-style command stream to the renderer at startup or when a script changes the weather.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weather-command"
+            }
+          },
+          "source": [
+            "cgame/cg_servercmds.cpp:CG_ConfigStringModified"
+          ],
+          "notes": "Initial registration and later CS_WORLD_FX updates feed authored commands to the SP renderer. The map converter handles sprite weather flags and selected effect runners. Neither dispatches a CS_WORLD_FX-style command stream to the renderer at startup or when a script changes the weather.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "missing"
+          }
+        },
+        "jk2mp": {
+          "reference": "jkx-presentation-source-inventory.md#scope-presentation-weather-command",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": "pending"
+          },
+          "excluded": "CG_SnowLink operates on client weather particles without forwarding global world effect commands to the renderer."
+        },
+        "jk3sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weather-command",
+          "reconciliation": {
+            "structure": {
+              "result": "missing",
+              "notes": "CG_ConfigStringModified. Initial registration and later CS_WORLD_FX updates feed authored commands to the SP renderer. The map converter handles sprite weather flags and selected effect runners. Neither dispatches a CS_WORLD_FX-style command stream to the renderer at startup or when a script changes the weather.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weather-command",
+              "bindings": {
+                "cgame/cg_servercmds.cpp:CG_ConfigStringModified": []
+              }
+            },
+            "callTree": {
+              "result": "missing",
+              "notes": "The campaign converter and scene runner handle selected environment effects without translating misc_weather_zone and an initial or updated CS_WORLD_FX command stream into renderer weather.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weather-command"
+            },
+            "behavior": {
+              "result": "missing",
+              "notes": "The map converter handles sprite weather flags and selected effect runners. Neither dispatches a CS_WORLD_FX-style command stream to the renderer at startup or when a script changes the weather.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weather-command"
+            }
+          },
+          "source": [
+            "cgame/cg_servercmds.cpp:CG_ConfigStringModified"
+          ],
+          "notes": "Initial registration and later CS_WORLD_FX updates feed authored commands to the SP renderer. The map converter handles sprite weather flags and selected effect runners. Neither dispatches a CS_WORLD_FX-style command stream to the renderer at startup or when a script changes the weather.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "missing"
+          }
+        },
+        "jk3mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weather-command",
+          "reconciliation": {
+            "structure": {
+              "result": "missing",
+              "notes": "CG_ParseWeatherEffect, SP_misc_weather_zone. CG_ParseWeatherEffect - Pass a configured weather command to renderer world effects after removing its protocol prefix. ReadAcademyScenery filters the MP scene to supported actors, brushes, runners and Siege entities. Its FX path accepts a small environment list. No weather zone or world effect command passes through to the MP client.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weather-command",
+              "bindings": {
+                "cgame/cg_main.c:CG_ParseWeatherEffect": [],
+                "cgame/cg_spawn.c:SP_misc_weather_zone": []
+              }
+            },
+            "callTree": {
+              "result": "missing",
+              "notes": "The arena converter admits selected effects and Siege entities (09d498f34), without sending an authored weather-zone command to the client or handling subsequent weather changes.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weather-command"
+            },
+            "behavior": {
+              "result": "missing",
+              "notes": "ReadAcademyScenery filters the MP scene to supported actors, brushes, runners and Siege entities. Its FX path accepts a small environment list. No weather zone or world effect command passes through to the MP client.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-weather-command"
+            }
+          },
+          "source": [
+            "cgame/cg_main.c:CG_ParseWeatherEffect",
+            "cgame/cg_spawn.c:SP_misc_weather_zone"
+          ],
+          "notes": "CG_ParseWeatherEffect - Pass a configured weather command to renderer world effects after removing its protocol prefix. ReadAcademyScenery filters the MP scene to supported actors, brushes, runners and Siege entities. Its FX path accepts a small environment list. No weather zone or world effect command passes through to the MP client.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "missing"
+          }
+        }
+      }
+    },
+    {
+      "id": "presentation.world-sound",
+      "area": "presentation",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Emit sound at a fixed world point"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-world-sound",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "LooseSaber and WeaponSaber provide the hilt position. A dedicated emitter is placed there, started and freed without stopping playback. This covers fixed hilt sounds, not generic event broadcast selection.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-world-sound"
+            }
+          },
+          "source": [
+            "game/g_utils.cpp:G_SoundAtSpot"
+          ],
+          "notes": "G_SoundAtSpot - World-space sounds use the supplied origin independently of moving actor emitters. LooseSaber and WeaponSaber provide the hilt position. A dedicated emitter is placed there, started and freed without stopping playback. This covers fixed hilt sounds, not generic event broadcast selection.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/weapon/SaberBlade.h:PlayHiltSound",
+          "decisionOwner": "JKX"
+        },
+        "jk2mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-world-sound",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "ClientReceiveEvent supplies an explicit origin and spawn ID. SentryExplosion deduplicates the event and releases a stationary sound emitter after starting the sample (87ca3c616). General channel selection remains separate.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-world-sound"
+            }
+          },
+          "source": [
+            "game/g_utils.c:G_SoundAtLoc"
+          ],
+          "notes": "G_SoundAtLoc - World-space sounds use the supplied origin independently of moving actor emitters. ClientReceiveEvent supplies an explicit origin and spawn ID. SentryExplosion deduplicates the event and releases a stationary sound emitter after starting the sample (87ca3c616). General channel selection remains separate.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::SentryExplosion",
+          "decisionOwner": "JKX"
+        },
+        "jk3sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-world-sound",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "LooseSaber and WeaponSaber provide the hilt position. A dedicated emitter is placed there, started and freed without stopping playback. This covers fixed hilt sounds, not generic event broadcast selection.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-world-sound"
+            }
+          },
+          "source": [
+            "game/g_utils.cpp:G_SoundAtSpot"
+          ],
+          "notes": "G_SoundAtSpot - World-space sounds use the supplied origin independently of moving actor emitters. LooseSaber and WeaponSaber provide the hilt position. A dedicated emitter is placed there, started and freed without stopping playback. This covers fixed hilt sounds, not generic event broadcast selection.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/weapon/SaberBlade.h:PlayHiltSound",
+          "decisionOwner": "JKX"
+        },
+        "jk3mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-world-sound",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "ClientReceiveEvent supplies an explicit origin and spawn ID. SentryExplosion deduplicates the event and releases a stationary sound emitter after starting the sample (87ca3c616). General channel selection remains separate.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-world-sound"
+            }
+          },
+          "source": [
+            "game/g_utils.c:G_SoundAtLoc"
+          ],
+          "notes": "G_SoundAtLoc - World-space sounds use the supplied origin independently of moving actor emitters. ClientReceiveEvent supplies an explicit origin and spawn ID. SentryExplosion deduplicates the event and releases a stationary sound emitter after starting the sample (87ca3c616). General channel selection remains separate.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::SentryExplosion",
+          "decisionOwner": "JKX"
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "world-sound",
+          "id": "presentation.world-sound.sp.owner1",
+          "mode": "sp",
+          "label": "Emit sound at a fixed world point in PlayHiltSound",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/weapon/SaberBlade.h:PlayHiltSound",
+              "descriptor": {"file":"src/game/jkx/weapon/SaberBlade.h","function":"jkx::PlayHiltSound","usr":"c:@N@jkx@F@PlayHiltSound#&1$@S@idActor#&1$@S@idVec3#*1C#","kind":"Function","context":[],"line":275,"column":1,"endLine":290,"endColumn":2,"provisional":false,"fingerprint":"6b4effe4cf7c0b860fbda3211b1801ee47a826f57663c319b4d30b0e6011084a","structure":"d9f564706481476c2befee9f8ce7e1c0dfec703407299510ff9c3883b2750dce","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetSoundWorldFromId","usr":"c:@S@idSoundSystem@F@GetSoundWorldFromId#I#"},{"kind":"DeclRef","name":"soundSystem","usr":"c:@soundSystem"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"Member","name":"FindSound","usr":"c:@S@idDeclManager@F@FindSound#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"sample","usr":""},{"kind":"Member","name":"AllocSoundEmitter","usr":"c:@S@idSoundWorld@F@AllocSoundEmitter#"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"Member","name":"UpdateEmitter","usr":"c:@S@idSoundEmitter@F@UpdateEmitter#&1$@S@idVec3#I#*1$@SA@soundShaderParms_t#"},{"kind":"DeclRef","name":"emitter","usr":""},{"kind":"DeclRef","name":"position","usr":""},{"kind":"DeclRef","name":"overrides","usr":""},{"kind":"Member","name":"StartSound","usr":"c:@S@idSoundEmitter@F@StartSound#*1$@S@idSoundShader#I#f#I#b#"},{"kind":"DeclRef","name":"emitter","usr":""},{"kind":"DeclRef","name":"shader","usr":""},{"kind":"DeclRef","name":"SND_CHANNEL_ANY","usr":"c:@EA@gameSoundChannel_t@SND_CHANNEL_ANY"},{"kind":"Member","name":"Free","usr":"c:@S@idSoundEmitter@F@Free#b#"},{"kind":"DeclRef","name":"emitter","usr":""},{"kind":"Member","name":"GetCVarBool","usr":"c:@S@idCVarSystem@F@GetCVarBool#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetName","usr":"c:@S@idEntity@F@GetName#1"},{"kind":"DeclRef","name":"owner","usr":""},{"kind":"DeclRef","name":"sample","usr":""},{"kind":"Member","name":"ToString","usr":"c:@S@idVec3@F@ToString#I#1"},{"kind":"DeclRef","name":"position","usr":""},{"kind":"DeclRef","name":"duration","usr":""}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Jedi and loose saber events share the positioned sound emitter with multiplayer saber block feedback. (2818fa897)",
+                "evidence": "jkx-implementation-sharing.md#campaign-services"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "game/g_utils.cpp:G_SoundAtSpot"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "game/g_utils.cpp:G_SoundAtSpot"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "world-sound",
+          "id": "presentation.world-sound.mp.owner2",
+          "mode": "mp",
+          "label": "Emit sound at a fixed world point in jkxMultiplayerPlayer::SentryExplosion",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::SentryExplosion",
+              "descriptor": {"file":"src/game/jkx/mp/Player.cpp","function":"jkxMultiplayerPlayer::SentryExplosion","usr":"c:@S@jkxMultiplayerPlayer@F@SentryExplosion#I#&1$@S@idVec3#","kind":"CXXMethod","context":[],"line":1789,"column":1,"endLine":1812,"endColumn":2,"provisional":false,"fingerprint":"943e791dca6bcbdc1294b6248a1dc7e079a745792b03f2e80ca50892bc520cd9","structure":"9ab6cc67661c00b59b659e312efadfaa5eea581fb2288b7d74e367687fe4f68b","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"spawnId","usr":""},{"kind":"Member","name":"lastSentryExplosion","usr":"c:@S@jkxMultiplayerPlayer@FI@lastSentryExplosion"},{"kind":"Member","name":"lastSentryExplosion","usr":"c:@S@jkxMultiplayerPlayer@FI@lastSentryExplosion"},{"kind":"DeclRef","name":"spawnId","usr":""},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#&1$@S@idDict#*1C#&1$@S@idVec3#&1$@S@idMat3#b#S3_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"ToMat3","usr":"c:@S@idVec3@F@ToMat3#1"},{"kind":"DeclRef","name":"up","usr":""},{"kind":"Member","name":"GetSoundWorldFromId","usr":"c:@S@idSoundSystem@F@GetSoundWorldFromId#I#"},{"kind":"DeclRef","name":"soundSystem","usr":"c:@soundSystem"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"Member","name":"AllocSoundEmitter","usr":"c:@S@idSoundWorld@F@AllocSoundEmitter#"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"Member","name":"UpdateEmitter","usr":"c:@S@idSoundEmitter@F@UpdateEmitter#&1$@S@idVec3#I#*1$@SA@soundShaderParms_t#"},{"kind":"DeclRef","name":"emitter","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"overrides","usr":""},{"kind":"Member","name":"StartSound","usr":"c:@S@idSoundEmitter@F@StartSound#*1$@S@idSoundShader#I#f#I#b#"},{"kind":"DeclRef","name":"emitter","usr":""},{"kind":"Member","name":"FindSound","usr":"c:@S@idDeclManager@F@FindSound#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"SND_CHANNEL_ANY","usr":"c:@EA@gameSoundChannel_t@SND_CHANNEL_ANY"},{"kind":"Member","name":"Free","usr":"c:@S@idSoundEmitter@F@Free#b#"},{"kind":"DeclRef","name":"emitter","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"d_predictionLog","usr":"c:Player.cpp@d_predictionLog"},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"spawnId","usr":""},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"Member","name":"ToString","usr":"c:@S@idVec3@F@ToString#I#1"},{"kind":"DeclRef","name":"origin","usr":""}]},
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "ClientReceiveEvent and SentryRemoved pass the sentry spawn ID and origin. SentryExplosion rejects a repeat, resolves pas_mp and starts the world sound on a released stationary emitter. (87ca3c616)",
+                "evidence": "jkx-implementation-sharing.md#multiplayer-presentation"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "game/g_utils.c:G_SoundAtLoc"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "game/g_utils.c:G_SoundAtLoc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presentation.world-speaker",
+      "area": "presentation",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Randomize speaker retrigger times"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-world-speaker",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "Native activation schedules wait plus symmetric random variation after DoSound. Q4 gates on positive wait and clamps excessive variance. Raven CG_Speaker uses nonzero clientNum for auto-trigger.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-world-speaker"
+            }
+          },
+          "source": [
+            "cgame/cg_ents.cpp:CG_Speaker"
+          ],
+          "notes": "CG_Speaker - Choose the next automatic speaker playback from wait and random parameters. Native activation schedules wait plus symmetric random variation after DoSound. Q4 gates on positive wait and clamps excessive variance. Raven CG_Speaker uses nonzero clientNum for auto-trigger.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/Sound.cpp:idSound::Event_Timer",
+          "decisionOwner": "Q4"
+        },
+        "jk2mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-world-speaker",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "Native activation schedules wait plus symmetric random variation after DoSound. Q4 gates on positive wait and clamps excessive variance. Raven CG_Speaker uses nonzero clientNum for auto-trigger.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-world-speaker"
+            }
+          },
+          "source": [
+            "cgame/cg_ents.c:CG_Speaker"
+          ],
+          "notes": "CG_Speaker - Choose the next automatic speaker playback from wait and random parameters. Native activation schedules wait plus symmetric random variation after DoSound. Q4 gates on positive wait and clamps excessive variance. Raven CG_Speaker uses nonzero clientNum for auto-trigger.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/Sound.cpp:idSound::Event_Timer",
+          "decisionOwner": "Q4"
+        },
+        "jk3sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-world-speaker",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "Native activation schedules wait plus symmetric random variation after DoSound. Q4 gates on positive wait and clamps excessive variance. Raven CG_Speaker uses nonzero clientNum for auto-trigger.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-world-speaker"
+            }
+          },
+          "source": [
+            "cgame/cg_ents.cpp:CG_Speaker"
+          ],
+          "notes": "CG_Speaker - Choose the next automatic speaker playback from wait and random parameters. Native activation schedules wait plus symmetric random variation after DoSound. Q4 gates on positive wait and clamps excessive variance. Raven CG_Speaker uses nonzero clientNum for auto-trigger.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/Sound.cpp:idSound::Event_Timer",
+          "decisionOwner": "Q4"
+        },
+        "jk3mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-world-speaker",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "Native activation schedules wait plus symmetric random variation after DoSound. Q4 gates on positive wait and clamps excessive variance. Raven CG_Speaker uses nonzero clientNum for auto-trigger.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-world-speaker"
+            }
+          },
+          "source": [
+            "cgame/cg_ents.c:CG_Speaker"
+          ],
+          "notes": "CG_Speaker - Choose the next automatic speaker playback from wait and random parameters. Native activation schedules wait plus symmetric random variation after DoSound. Q4 gates on positive wait and clamps excessive variance. Raven CG_Speaker uses nonzero clientNum for auto-trigger.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/Sound.cpp:idSound::Event_Timer",
+          "decisionOwner": "Q4"
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "world-speaker",
+          "id": "presentation.world-speaker.sp.owner1",
+          "mode": "sp",
+          "label": "Randomize speaker retrigger times in idSound::Event_Timer",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/game/Sound.cpp:idSound::Event_Timer",
+              "descriptor": {"file":"src/game/Sound.cpp","function":"idSound::Event_Timer","usr":"c:@S@idSound@F@Event_Timer#","kind":"CXXMethod","context":[],"line":215,"column":1,"endLine":228,"endColumn":2,"provisional":false,"fingerprint":"a91e149c5ba5fbb9f174a7d7900bdcfb213e3470a0ee9eb507b31bb4af1b4e7d","structure":"5dbc230198da4b8fcee1e507b11fe05cd55e3235622f895b55f62eefa558f662","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"FS_AwakeningActive","usr":"c:@F@FS_AwakeningActive#"},{"kind":"DeclRef","name":"Awakening_PrisonEvacuated","usr":"c:@F@Awakening_PrisonEvacuated#&1$@S@idDict#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"Event_Off","usr":"c:@S@idSound@F@Event_Off#"},{"kind":"DeclRef","name":"Awakening_DelayPrisonAmbience","usr":"c:@F@Awakening_DelayPrisonAmbience#"},{"kind":"Member","name":"PostEventSec","usr":"c:@S@idClass@F@PostEventSec#*1$@S@idEventDef#f#"},{"kind":"DeclRef","name":"EV_Speaker_Timer","usr":"c:Sound.cpp@EV_Speaker_Timer"},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"DoSound","usr":"c:@S@idSound@F@DoSound#b#"},{"kind":"Member","name":"PostEventSec","usr":"c:@S@idClass@F@PostEventSec#*1$@S@idEventDef#f#"},{"kind":"DeclRef","name":"EV_Speaker_Timer","usr":"c:Sound.cpp@EV_Speaker_Timer"},{"kind":"Member","name":"wait","usr":"c:@S@idSound@FI@wait"},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"random","usr":"c:@S@idSound@FI@random"}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "The speaker timer event dispatches DoSound and reposts at wait plus randomized delay. Both titles and modes inherit the same scheduling for timed speakers. (c54fdfc3)",
+                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_Speaker"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_Speaker"
+            }
+          ],
+          "history": [
+            {"notes":"N3 source review of 1 idSound::Event_Timer modified structure, fingerprint, dependencies. Dispatch and direct consumers checked against the function notes. Existing scope retained. No live verification.","evidence":"jkx-sourcemap-qualification.md#n3-target-review","impacts":[{"id":"presentation.world-speaker","variant":"jk2sp","chain":["presentation.world-speaker.sp.owner1"],"axes":["behavior","callTree","structure"],"runtime":true},{"id":"presentation.world-speaker","variant":"jk3sp","chain":["presentation.world-speaker.sp.owner1"],"axes":["behavior","callTree","structure"],"runtime":true}],"previous":[{"file":"src/game/Sound.cpp","function":"idSound::Event_Timer","usr":"c:@S@idSound@F@Event_Timer#","kind":"CXXMethod","context":[],"line":204,"column":1,"endLine":207,"endColumn":2,"provisional":false,"fingerprint":"2e9d2123bf031e74b4f06b33cd43ca7acb12c9582f82e4477e4eff690ed9a99f","structure":"5c0693aa52ae384ee223e6729f5ab07f88340e82c283aa54e9a9f8c87574b348","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"DoSound","usr":"c:@S@idSound@F@DoSound#b#"},{"kind":"Member","name":"PostEventSec","usr":"c:@S@idClass@F@PostEventSec#*1$@S@idEventDef#f#"},{"kind":"DeclRef","name":"EV_Speaker_Timer","usr":"c:Sound.cpp@EV_Speaker_Timer"},{"kind":"Member","name":"wait","usr":"c:@S@idSound@FI@wait"},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"random","usr":"c:@S@idSound@FI@random"}]}],"previousSharing":[{"block":"presentation.world-speaker.sp.owner1","target":1,"symbol":"src/game/Sound.cpp:idSound::Event_Timer","review":{"variants":["jk2sp","jk2mp","jk3sp","jk3mp"],"notes":"The speaker timer event dispatches DoSound and reposts at wait plus randomized delay. Both titles and modes inherit the same scheduling for timed speakers. (c54fdfc3)","evidence":"jkx-implementation-sharing.md#presentation-and-client-services"}}]}
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "world-speaker",
+          "id": "presentation.world-speaker.mp.owner2",
+          "mode": "mp",
+          "label": "Randomize speaker retrigger times in idSound::Event_Timer",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/game/Sound.cpp:idSound::Event_Timer",
+              "descriptor": {"file":"src/game/Sound.cpp","function":"idSound::Event_Timer","usr":"c:@S@idSound@F@Event_Timer#","kind":"CXXMethod","context":[],"line":215,"column":1,"endLine":228,"endColumn":2,"provisional":false,"fingerprint":"a91e149c5ba5fbb9f174a7d7900bdcfb213e3470a0ee9eb507b31bb4af1b4e7d","structure":"5dbc230198da4b8fcee1e507b11fe05cd55e3235622f895b55f62eefa558f662","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"FS_AwakeningActive","usr":"c:@F@FS_AwakeningActive#"},{"kind":"DeclRef","name":"Awakening_PrisonEvacuated","usr":"c:@F@Awakening_PrisonEvacuated#&1$@S@idDict#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"Event_Off","usr":"c:@S@idSound@F@Event_Off#"},{"kind":"DeclRef","name":"Awakening_DelayPrisonAmbience","usr":"c:@F@Awakening_DelayPrisonAmbience#"},{"kind":"Member","name":"PostEventSec","usr":"c:@S@idClass@F@PostEventSec#*1$@S@idEventDef#f#"},{"kind":"DeclRef","name":"EV_Speaker_Timer","usr":"c:Sound.cpp@EV_Speaker_Timer"},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"DoSound","usr":"c:@S@idSound@F@DoSound#b#"},{"kind":"Member","name":"PostEventSec","usr":"c:@S@idClass@F@PostEventSec#*1$@S@idEventDef#f#"},{"kind":"DeclRef","name":"EV_Speaker_Timer","usr":"c:Sound.cpp@EV_Speaker_Timer"},{"kind":"Member","name":"wait","usr":"c:@S@idSound@FI@wait"},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"random","usr":"c:@S@idSound@FI@random"}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "The speaker timer event dispatches DoSound and reposts at wait plus randomized delay. Both titles and modes inherit the same scheduling for timed speakers. (c54fdfc3)",
+                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_ents.c:CG_Speaker"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_ents.c:CG_Speaker"
+            }
+          ],
+          "history": [
+            {"notes":"N3 source review of 1 idSound::Event_Timer modified structure, fingerprint, dependencies. Dispatch and direct consumers checked against the function notes. Existing scope retained. No live verification.","evidence":"jkx-sourcemap-qualification.md#n3-target-review","impacts":[{"id":"presentation.world-speaker","variant":"jk2mp","chain":["presentation.world-speaker.mp.owner2"],"axes":["behavior","callTree","structure"],"runtime":true},{"id":"presentation.world-speaker","variant":"jk3mp","chain":["presentation.world-speaker.mp.owner2"],"axes":["behavior","callTree","structure"],"runtime":true}],"previous":[{"file":"src/game/Sound.cpp","function":"idSound::Event_Timer","usr":"c:@S@idSound@F@Event_Timer#","kind":"CXXMethod","context":[],"line":204,"column":1,"endLine":207,"endColumn":2,"provisional":false,"fingerprint":"2e9d2123bf031e74b4f06b33cd43ca7acb12c9582f82e4477e4eff690ed9a99f","structure":"5c0693aa52ae384ee223e6729f5ab07f88340e82c283aa54e9a9f8c87574b348","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"DoSound","usr":"c:@S@idSound@F@DoSound#b#"},{"kind":"Member","name":"PostEventSec","usr":"c:@S@idClass@F@PostEventSec#*1$@S@idEventDef#f#"},{"kind":"DeclRef","name":"EV_Speaker_Timer","usr":"c:Sound.cpp@EV_Speaker_Timer"},{"kind":"Member","name":"wait","usr":"c:@S@idSound@FI@wait"},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"random","usr":"c:@S@idSound@FI@random"}]}],"previousSharing":[{"block":"presentation.world-speaker.mp.owner2","target":1,"symbol":"src/game/Sound.cpp:idSound::Event_Timer","review":{"variants":["jk2sp","jk2mp","jk3sp","jk3mp"],"notes":"The speaker timer event dispatches DoSound and reposts at wait plus randomized delay. Both titles and modes inherit the same scheduling for timed speakers. (c54fdfc3)","evidence":"jkx-implementation-sharing.md#presentation-and-client-services"}}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presentation.zoom-command",
+      "area": "presentation",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Record manual zoom transitions"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-presentation-source-inventory.md#scope-presentation-zoom-command",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": "pending"
+          },
+          "excluded": "CG_ZoomDown_f and CG_ZoomUp_f are commented out. Binocular toggles and field of view interpolation belong to the separate optics and view decisions."
+        },
+        "jk2mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-zoom-command",
+          "reconciliation": {
+            "structure": {
+              "result": "inactive",
+              "notes": "No operative retail path for Record manual zoom transitions.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-zoom-command",
+              "bindings": {
+                "cgame/cg_view.c:CG_ZoomDown_f": [],
+                "cgame/cg_view.c:CG_ZoomUp_f": []
+              }
+            },
+            "callTree": {
+              "result": "inactive",
+              "notes": "85f5846 CG_ConsoleCommand has neither zoom handler and ui_shared comments out +zoom. CG_InitConsoleCommands advertises zoom separately. GENCMD_ZOOM uses ItemUse_Binoculars and playerState.zoomMode, never CG_ZoomDown_f or CG_ZoomUp_f. JKX UseBinoculars and PresentBinoculars (f18c209da) cover that separate item path. OpenJK has no JK2MP module.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-zoom-command"
+            },
+            "behavior": {
+              "result": "inactive",
+              "notes": "85f5846 CG_ConsoleCommand has neither zoom handler and ui_shared comments out +zoom. CG_InitConsoleCommands advertises zoom separately. GENCMD_ZOOM uses ItemUse_Binoculars and playerState.zoomMode, never CG_ZoomDown_f or CG_ZoomUp_f. JKX UseBinoculars and PresentBinoculars (f18c209da) cover that separate item path. OpenJK has no JK2MP module.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-zoom-command"
+            }
+          },
+          "source": [
+            "cgame/cg_view.c:CG_ZoomDown_f",
+            "cgame/cg_view.c:CG_ZoomUp_f"
+          ],
+          "notes": "85f5846 CG_ConsoleCommand has neither zoom handler and ui_shared comments out +zoom. CG_InitConsoleCommands advertises zoom separately. GENCMD_ZOOM uses ItemUse_Binoculars and playerState.zoomMode, never CG_ZoomDown_f or CG_ZoomUp_f. JKX UseBinoculars and PresentBinoculars (f18c209da) cover that separate item path. OpenJK has no JK2MP module.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "inactive"
+          }
+        },
+        "jk3sp": {
+          "reference": "jkx-presentation-source-inventory.md#scope-presentation-zoom-command",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": "pending"
+          },
+          "excluded": "The header declarations provide no active press and release handlers. Binocular toggles and field of view interpolation belong to the separate optics and view decisions."
+        },
+        "jk3mp": {
+          "reference": "jkx-presentation-source-inventory.md#scope-presentation-zoom-command",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": "pending"
+          },
+          "excluded": "The header declarations provide no active press and release handlers. Binocular toggles and field of view interpolation belong to the separate optics and view decisions."
+        }
+      }
+    },
+    {
+      "id": "presentation.zoom-mask",
+      "area": "presentation",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Draw active scopes and binocular masks"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-zoom-mask",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "PlayerView selects the scope or binocular mask, accounts for aspect and rotates scope scale by optics FOV. Both titles currently use jk2 optics assets. See f18c209da.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-zoom-mask"
+            }
+          },
+          "source": [
+            "cgame/cg_draw.cpp:CG_DrawBinocularNumbers",
+            "cgame/cg_draw.cpp:CG_DrawZoomMask"
+          ],
+          "notes": "CG_DrawZoomMask - Render scope or binocular overlays by active zoom state and magnification, distinct from goggles inventory ownership. PlayerView selects the scope or binocular mask, accounts for aspect and rotates scope scale by optics FOV. Both titles currently use jk2 optics assets. See f18c209da.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/gamesys/LightAmpGoggles.inl:idPlayerView::DrawGoggles",
+          "decisionOwner": "JKX"
+        },
+        "jk2mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-zoom-mask",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "PlayerView selects the scope or binocular mask, accounts for aspect and rotates scope scale by optics FOV. Both titles currently use jk2 optics assets. See f18c209da.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-zoom-mask"
+            }
+          },
+          "source": [
+            "cgame/cg_draw.c:CG_DrawZoomMask"
+          ],
+          "notes": "CG_DrawZoomMask - Render scope or binocular overlays by active zoom state and magnification, distinct from goggles inventory ownership. PlayerView selects the scope or binocular mask, accounts for aspect and rotates scope scale by optics FOV. Both titles currently use jk2 optics assets. See f18c209da.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/gamesys/LightAmpGoggles.inl:idPlayerView::DrawGoggles",
+          "decisionOwner": "JKX"
+        },
+        "jk3sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-zoom-mask",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "PlayerView selects the scope or binocular mask, accounts for aspect and rotates scope scale by optics FOV. Both titles currently use jk2 optics assets. See f18c209da.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-zoom-mask"
+            }
+          },
+          "source": [
+            "cgame/cg_draw.cpp:CG_DrawBinocularNumbers",
+            "cgame/cg_draw.cpp:CG_DrawZoomMask"
+          ],
+          "notes": "CG_DrawZoomMask - Render scope or binocular overlays by active zoom state and magnification, distinct from goggles inventory ownership. PlayerView selects the scope or binocular mask, accounts for aspect and rotates scope scale by optics FOV. Both titles currently use jk2 optics assets. See f18c209da.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/gamesys/LightAmpGoggles.inl:idPlayerView::DrawGoggles",
+          "decisionOwner": "JKX"
+        },
+        "jk3mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-zoom-mask",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": {
+              "result": "partial",
+              "notes": "PlayerView selects the scope or binocular mask, accounts for aspect and rotates scope scale by optics FOV. Both titles currently use jk2 optics assets. See f18c209da.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-zoom-mask"
+            }
+          },
+          "source": [
+            "cgame/cg_draw.c:CG_DrawZoomMask"
+          ],
+          "notes": "CG_DrawZoomMask - Render scope or binocular overlays by active zoom state and magnification, distinct from goggles inventory ownership. PlayerView selects the scope or binocular mask, accounts for aspect and rotates scope scale by optics FOV. Both titles currently use jk2 optics assets. See f18c209da.",
+          "classification": "common",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/gamesys/LightAmpGoggles.inl:idPlayerView::DrawGoggles",
+          "decisionOwner": "JKX"
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "zoom-mask",
+          "id": "presentation.zoom-mask.sp.owner1",
+          "mode": "sp",
+          "label": "Draw active scopes and binocular masks in idPlayerView::DrawGoggles",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/gamesys/LightAmpGoggles.inl:idPlayerView::DrawGoggles",
+              "descriptor": {"file":"src/game/jkx/gamesys/LightAmpGoggles.inl","function":"idPlayerView::DrawGoggles","usr":"c:@S@idPlayerView@F@DrawGoggles#","kind":"CXXMethod","context":[],"line":74,"column":1,"endLine":133,"endColumn":2,"provisional":false,"fingerprint":"0571947ceaf2dc5911531eee92514be07557c02c239f82d89f335bf6fbea29f4","structure":"fac16666adf26738bd7bd4f2cd985b17048f76a239eef55141b41ac1c07616c2","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"IsZoomed","usr":"c:@S@idPlayer@F@IsZoomed#"},{"kind":"Member","name":"player","usr":"c:@S@idPlayerView@FI@player"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"player","usr":"c:@S@idPlayerView@FI@player"},{"kind":"Member","name":"inCinematic","usr":"c:@S@idGameLocal@FI@inCinematic"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"scope","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"player","usr":"c:@S@idPlayerView@FI@player"},{"kind":"Member","name":"GetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@GetUseUIViewportFor2D#1"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"SetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@SetUseUIViewportFor2D#b#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"Member","name":"GetScreenWidth","usr":"c:@S@idRenderSystem@F@GetScreenWidth#1"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"Member","name":"GetScreenHeight","usr":"c:@S@idRenderSystem@F@GetScreenHeight#1"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"scope","usr":""},{"kind":"DeclRef","name":"Min","usr":"c:@FT@>1#TMin#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"aspect","usr":""},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"left","usr":""},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"SCREEN_HEIGHT","usr":"c:RenderSystem.h@SCREEN_HEIGHT"},{"kind":"DeclRef","name":"solid","usr":""},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"SCREEN_HEIGHT","usr":"c:RenderSystem.h@SCREEN_HEIGHT"},{"kind":"DeclRef","name":"solid","usr":""},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"scope","usr":""},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"SCREEN_HEIGHT","usr":"c:RenderSystem.h@SCREEN_HEIGHT"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"mask","usr":""},{"kind":"DeclRef","name":"scope","usr":""},{"kind":"DeclRef","name":"ClampFloat","usr":"c:@S@idMath"},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"player","usr":"c:@S@idPlayerView@FI@player"},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"SinCos","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"sine","usr":""},{"kind":"DeclRef","name":"cosine","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec2@FI@x"},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"Member","name":"y","usr":"c:@S@idVec2@FI@y"},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"SCREEN_HEIGHT","usr":"c:RenderSystem.h@SCREEN_HEIGHT"},{"kind":"Member","name":"Set","usr":"c:@S@idVec2@F@Set#f#f#"},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"cosine","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"sine","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"SCREEN_HEIGHT","usr":"c:RenderSystem.h@SCREEN_HEIGHT"},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"sine","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"cosine","usr":""},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"DrawStretchTri","usr":"c:@S@idRenderSystem@F@DrawStretchTri#$@S@idVec2#S0_#S0_#S0_#S0_#S0_#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"DeclRef","name":"insert","usr":""},{"kind":"Member","name":"DrawStretchTri","usr":"c:@S@idRenderSystem@F@DrawStretchTri#$@S@idVec2#S0_#S0_#S0_#S0_#S0_#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"DeclRef","name":"insert","usr":""},{"kind":"Member","name":"SetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@SetUseUIViewportFor2D#b#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"viewport","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"player","usr":"c:@S@idPlayerView@FI@player"},{"kind":"Member","name":"inCinematic","usr":"c:@S@idGameLocal@FI@inCinematic"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@SetUseUIViewportFor2D#b#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"player","usr":"c:@S@idPlayerView@FI@player"},{"kind":"DeclRef","name":"charge","usr":""},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"SCREEN_HEIGHT","usr":"c:RenderSystem.h@SCREEN_HEIGHT"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"ClampFloat","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"charge","usr":""},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"fraction","usr":""},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"fraction","usr":""},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "SingleView calls DrawGoggles after reticle processing. Outside cinematics the scoped disruptor or binocular state selects the viewport mask. This common display path is separate from SP goggle charge. (e0e4ebbb3)",
+                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_draw.cpp:CG_DrawBinocularNumbers"
+            },
+            {
+              "symbol": "cgame/cg_draw.cpp:CG_DrawZoomMask"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_draw.cpp:CG_DrawBinocularNumbers"
+            },
+            {
+              "symbol": "cgame/cg_draw.cpp:CG_DrawZoomMask"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "zoom-mask",
+          "id": "presentation.zoom-mask.mp.owner2",
+          "mode": "mp",
+          "label": "Draw active scopes and binocular masks in idPlayerView::DrawGoggles",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/gamesys/LightAmpGoggles.inl:idPlayerView::DrawGoggles",
+              "descriptor": {"file":"src/game/jkx/gamesys/LightAmpGoggles.inl","function":"idPlayerView::DrawGoggles","usr":"c:@S@idPlayerView@F@DrawGoggles#","kind":"CXXMethod","context":[],"line":74,"column":1,"endLine":133,"endColumn":2,"provisional":false,"fingerprint":"0571947ceaf2dc5911531eee92514be07557c02c239f82d89f335bf6fbea29f4","structure":"fac16666adf26738bd7bd4f2cd985b17048f76a239eef55141b41ac1c07616c2","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"IsZoomed","usr":"c:@S@idPlayer@F@IsZoomed#"},{"kind":"Member","name":"player","usr":"c:@S@idPlayerView@FI@player"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"player","usr":"c:@S@idPlayerView@FI@player"},{"kind":"Member","name":"inCinematic","usr":"c:@S@idGameLocal@FI@inCinematic"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"scope","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"player","usr":"c:@S@idPlayerView@FI@player"},{"kind":"Member","name":"GetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@GetUseUIViewportFor2D#1"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"SetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@SetUseUIViewportFor2D#b#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"Member","name":"GetScreenWidth","usr":"c:@S@idRenderSystem@F@GetScreenWidth#1"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"Member","name":"GetScreenHeight","usr":"c:@S@idRenderSystem@F@GetScreenHeight#1"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"scope","usr":""},{"kind":"DeclRef","name":"Min","usr":"c:@FT@>1#TMin#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"aspect","usr":""},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"left","usr":""},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"SCREEN_HEIGHT","usr":"c:RenderSystem.h@SCREEN_HEIGHT"},{"kind":"DeclRef","name":"solid","usr":""},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"SCREEN_HEIGHT","usr":"c:RenderSystem.h@SCREEN_HEIGHT"},{"kind":"DeclRef","name":"solid","usr":""},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"scope","usr":""},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"SCREEN_HEIGHT","usr":"c:RenderSystem.h@SCREEN_HEIGHT"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"mask","usr":""},{"kind":"DeclRef","name":"scope","usr":""},{"kind":"DeclRef","name":"ClampFloat","usr":"c:@S@idMath"},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"player","usr":"c:@S@idPlayerView@FI@player"},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"SinCos","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"sine","usr":""},{"kind":"DeclRef","name":"cosine","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec2@FI@x"},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"Member","name":"y","usr":"c:@S@idVec2@FI@y"},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"SCREEN_HEIGHT","usr":"c:RenderSystem.h@SCREEN_HEIGHT"},{"kind":"Member","name":"Set","usr":"c:@S@idVec2@F@Set#f#f#"},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"cosine","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"sine","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"SCREEN_HEIGHT","usr":"c:RenderSystem.h@SCREEN_HEIGHT"},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"sine","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"cosine","usr":""},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"DrawStretchTri","usr":"c:@S@idRenderSystem@F@DrawStretchTri#$@S@idVec2#S0_#S0_#S0_#S0_#S0_#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"DeclRef","name":"insert","usr":""},{"kind":"Member","name":"DrawStretchTri","usr":"c:@S@idRenderSystem@F@DrawStretchTri#$@S@idVec2#S0_#S0_#S0_#S0_#S0_#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"DeclRef","name":"insert","usr":""},{"kind":"Member","name":"SetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@SetUseUIViewportFor2D#b#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"viewport","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"player","usr":"c:@S@idPlayerView@FI@player"},{"kind":"Member","name":"inCinematic","usr":"c:@S@idGameLocal@FI@inCinematic"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@SetUseUIViewportFor2D#b#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"player","usr":"c:@S@idPlayerView@FI@player"},{"kind":"DeclRef","name":"charge","usr":""},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"SCREEN_WIDTH","usr":"c:RenderSystem.h@SCREEN_WIDTH"},{"kind":"DeclRef","name":"SCREEN_HEIGHT","usr":"c:RenderSystem.h@SCREEN_HEIGHT"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"ClampFloat","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"charge","usr":""},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"fraction","usr":""},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"fraction","usr":""},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "SingleView calls DrawGoggles after reticle processing. Outside cinematics the scoped disruptor or binocular state selects the viewport mask. This common display path is separate from SP goggle charge. (e0e4ebbb3)",
+                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_draw.c:CG_DrawZoomMask"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_draw.c:CG_DrawZoomMask"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
