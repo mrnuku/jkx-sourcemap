@@ -58323,6 +58323,9 @@
         "world.submap",
         "world.swept-triggers"
       ],
+      "systems": [
+        "systems.travel"
+      ],
       "mission": [
         "mission.face-expression",
         "mission.ignition",
