@@ -40460,7 +40460,7 @@
         {
           "target": "src/game/jkx/sp/script/PropertyEvents.inl:idEntity::Event_LoopSound",
           "commit": "63af3d598d66",
-          "digest": "4c8e23f553146edf4ca4cdddb5fddf07e76eb5e384b3f7240407c29ae31e1042"
+          "digest": "3937bc39a62b8b63103118de597b755d3d2f4a2fc01a487f4f413f3a24dc2610"
         }
       ],
       "kind": "decision",
@@ -58369,6 +58369,7 @@
         "world.swept-triggers"
       ],
       "systems": [
+        "systems.lifetime",
         "systems.save",
         "systems.server-commands",
         "systems.timer-cleanup",
@@ -58377,6 +58378,7 @@
         "systems.travel"
       ],
       "mission": [
+        "mission.actor-stats",
         "mission.actor-vitals",
         "mission.affect",
         "mission.alignment",
@@ -58388,14 +58390,17 @@
         "mission.face-expression",
         "mission.ignition",
         "mission.location",
+        "mission.model-playback",
         "mission.movement-orders",
         "mission.mover-interpolation",
         "mission.named-task",
         "mission.parameters",
         "mission.property-dispatch",
+        "mission.random",
         "mission.remote-view",
         "mission.render-flags",
         "mission.score-threat",
+        "mission.signal",
         "mission.solidity",
         "mission.spawn-loops",
         "mission.squad-permission",
