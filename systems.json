@@ -1633,25 +1633,25 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-systems-source-inventory.md#g0-campaign-difficulty-and-academy-switches",
+          "reference": "jkx-systems-source-inventory.md#g0-campaign-dialogue-filter",
           "reconciliation": {
             "structure": "pending",
             "callTree": {
               "result": "adapted",
-              "notes": "Q4 owns registration, mode defaults and restart. JKX supplies gameplay flags and the title or mode consumer. Both campaigns protect world gravity and release overrides at teardown. Outcast archives five saber settings. Academy retains session changes separately from the Outcast archive. Native skill ownership still needs the campaign difficulty split. Campaigns protect g_speed and read it before integer saber penalties. Multiplayer still uses the host dictionary. Retain native difficulty selection for saves but project Master to Knight AI with a default 50 health cap. Explicit handicap survives restore.",
-              "evidence": "jkx-systems-source-inventory.md#g0-campaign-difficulty-and-academy-switches"
+              "notes": "Q4 owns registration, mode defaults and restart. JKX supplies gameplay flags and the title or mode consumer. Both campaigns protect world gravity and release overrides at teardown. Outcast archives five saber settings. Academy retains session changes separately from the Outcast archive. Native skill ownership still needs the campaign difficulty split. Campaigns protect g_speed and read it before integer saber penalties. Multiplayer still uses the host dictionary. Retain native difficulty selection for saves but project Master to Knight AI with a default 50 health cap. Explicit handicap survives restore. The campaign subtitle switch gates converted script voice cues at playback while retaining the Q4 user opt-in. GET skill reads projected campaign difficulty.",
+              "evidence": "jkx-systems-source-inventory.md#g0-campaign-dialogue-filter"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Both campaigns protect world gravity and release overrides at teardown. Outcast archives five saber settings. Academy retains session changes separately from the Outcast archive. Native skill ownership still needs the campaign difficulty split. Campaigns protect g_speed and read it before integer saber penalties. Multiplayer still uses the host dictionary. Retain native difficulty selection for saves but project Master to Knight AI with a default 50 health cap. Explicit handicap survives restore.",
-              "evidence": "jkx-systems-source-inventory.md#g0-campaign-difficulty-and-academy-switches"
+              "notes": "Both campaigns protect world gravity and release overrides at teardown. Outcast archives five saber settings. Academy retains session changes separately from the Outcast archive. Native skill ownership still needs the campaign difficulty split. Campaigns protect g_speed and read it before integer saber penalties. Multiplayer still uses the host dictionary. Retain native difficulty selection for saves but project Master to Knight AI with a default 50 health cap. Explicit handicap survives restore. The campaign subtitle switch gates converted script voice cues at playback while retaining the Q4 user opt-in. GET skill reads projected campaign difficulty.",
+              "evidence": "jkx-systems-source-inventory.md#g0-campaign-dialogue-filter"
             }
           },
           "source": [
             "game/g_main.cpp:G_Cvar_Create",
             "game/g_main.cpp:G_InitCvars"
           ],
-          "notes": "Both campaigns protect world gravity and release overrides at teardown. Outcast archives five saber settings. Academy retains session changes separately from the Outcast archive. Native skill ownership still needs the campaign difficulty split. Campaigns protect g_speed and read it before integer saber penalties. Multiplayer still uses the host dictionary. Retain native difficulty selection for saves but project Master to Knight AI with a default 50 health cap. Explicit handicap survives restore.",
+          "notes": "Both campaigns protect world gravity and release overrides at teardown. Outcast archives five saber settings. Academy retains session changes separately from the Outcast archive. Native skill ownership still needs the campaign difficulty split. Campaigns protect g_speed and read it before integer saber penalties. Multiplayer still uses the host dictionary. Retain native difficulty selection for saves but project Master to Knight AI with a default 50 health cap. Explicit handicap survives restore. The campaign subtitle switch gates converted script voice cues at playback while retaining the Q4 user opt-in. GET skill reads projected campaign difficulty.",
           "classification": "parameterized",
           "status": {
             "rule": "partial"
@@ -1694,25 +1694,25 @@
           }
         },
         "jk3sp": {
-          "reference": "jkx-systems-source-inventory.md#g0-campaign-difficulty-and-academy-switches",
+          "reference": "jkx-systems-source-inventory.md#g0-campaign-dialogue-filter",
           "reconciliation": {
             "structure": "pending",
             "callTree": {
               "result": "adapted",
-              "notes": "Q4 owns registration, mode defaults and restart. JKX supplies gameplay flags and the title or mode consumer. Both campaigns protect world gravity and release overrides at teardown. Outcast archives five saber settings. Academy retains session changes separately from the Outcast archive. Native skill ownership still needs the campaign difficulty split. Campaigns protect g_speed and read it before integer saber penalties. Multiplayer still uses the host dictionary. Retain native difficulty selection for saves but project Master to Knight AI with a default 50 health cap. Explicit handicap survives restore. Campaign damage caps distinguish NPC and player victims and exclude finishers. Academy player step eligibility considers the full rise in both modes.",
-              "evidence": "jkx-systems-source-inventory.md#g0-campaign-difficulty-and-academy-switches"
+              "notes": "Q4 owns registration, mode defaults and restart. JKX supplies gameplay flags and the title or mode consumer. Both campaigns protect world gravity and release overrides at teardown. Outcast archives five saber settings. Academy retains session changes separately from the Outcast archive. Native skill ownership still needs the campaign difficulty split. Campaigns protect g_speed and read it before integer saber penalties. Multiplayer still uses the host dictionary. Retain native difficulty selection for saves but project Master to Knight AI with a default 50 health cap. Explicit handicap survives restore. Campaign damage caps distinguish NPC and player victims and exclude finishers. Academy player step eligibility considers the full rise in both modes. The campaign subtitle switch gates converted script voice cues at playback while retaining the Q4 user opt-in. GET skill reads projected campaign difficulty.",
+              "evidence": "jkx-systems-source-inventory.md#g0-campaign-dialogue-filter"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Both campaigns protect world gravity and release overrides at teardown. Outcast archives five saber settings. Academy retains session changes separately from the Outcast archive. Native skill ownership still needs the campaign difficulty split. Campaigns protect g_speed and read it before integer saber penalties. Multiplayer still uses the host dictionary. Retain native difficulty selection for saves but project Master to Knight AI with a default 50 health cap. Explicit handicap survives restore. Campaign damage caps distinguish NPC and player victims and exclude finishers. Academy player step eligibility considers the full rise in both modes.",
-              "evidence": "jkx-systems-source-inventory.md#g0-campaign-difficulty-and-academy-switches"
+              "notes": "Both campaigns protect world gravity and release overrides at teardown. Outcast archives five saber settings. Academy retains session changes separately from the Outcast archive. Native skill ownership still needs the campaign difficulty split. Campaigns protect g_speed and read it before integer saber penalties. Multiplayer still uses the host dictionary. Retain native difficulty selection for saves but project Master to Knight AI with a default 50 health cap. Explicit handicap survives restore. Campaign damage caps distinguish NPC and player victims and exclude finishers. Academy player step eligibility considers the full rise in both modes. The campaign subtitle switch gates converted script voice cues at playback while retaining the Q4 user opt-in. GET skill reads projected campaign difficulty.",
+              "evidence": "jkx-systems-source-inventory.md#g0-campaign-dialogue-filter"
             }
           },
           "source": [
             "game/g_main.cpp:G_Cvar_Create",
             "game/g_main.cpp:G_InitCvars"
           ],
-          "notes": "Both campaigns protect world gravity and release overrides at teardown. Outcast archives five saber settings. Academy retains session changes separately from the Outcast archive. Native skill ownership still needs the campaign difficulty split. Campaigns protect g_speed and read it before integer saber penalties. Multiplayer still uses the host dictionary. Retain native difficulty selection for saves but project Master to Knight AI with a default 50 health cap. Explicit handicap survives restore. Campaign damage caps distinguish NPC and player victims and exclude finishers. Academy player step eligibility considers the full rise in both modes.",
+          "notes": "Both campaigns protect world gravity and release overrides at teardown. Outcast archives five saber settings. Academy retains session changes separately from the Outcast archive. Native skill ownership still needs the campaign difficulty split. Campaigns protect g_speed and read it before integer saber penalties. Multiplayer still uses the host dictionary. Retain native difficulty selection for saves but project Master to Knight AI with a default 50 health cap. Explicit handicap survives restore. Campaign damage caps distinguish NPC and player victims and exclude finishers. Academy player step eligibility considers the full rise in both modes. The campaign subtitle switch gates converted script voice cues at playback while retaining the Q4 user opt-in. GET skill reads projected campaign difficulty.",
           "classification": "parameterized",
           "status": {
             "rule": "partial"
@@ -2006,6 +2006,42 @@
                 "evidence": "jkx-systems-source-inventory.md#g0-campaign-difficulty-and-academy-switches"
               },
               "descriptor": {"file":"src/game/physics/StepSlide.h","function":"jkx::AcceptStepJK3","usr":"c:@N@jkx@F@AcceptStepJK3#b#f#f#f#","kind":"Function","context":[],"line":7,"column":1,"endLine":9,"endColumn":2,"provisional":false,"fingerprint":"547b5cbb2d319b39c3bacffaeb94a8b05dbac3e71aaca10ce29f7ae6ec3a6661","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"fix","usr":""},{"kind":"DeclRef","name":"normalUp","usr":""},{"kind":"DeclRef","name":"walkNormal","usr":""},{"kind":"DeclRef","name":"rise","usr":""},{"kind":"DeclRef","name":"walkNormal","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/sp/Dialogue.h:CaptionSP",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "The campaign subtitle switch gates converted script voice cues at playback while retaining the Q4 user opt-in. GET skill reads projected campaign difficulty.",
+                "evidence": "jkx-systems-source-inventory.md#g0-campaign-dialogue-filter"
+              },
+              "descriptor": {"file":"src/game/jkx/sp/Dialogue.h","function":"jkx::CaptionSP","usr":"c:@N@jkx@F@CaptionSP#I#b#b#b#b#b#f#","kind":"Function","context":[],"line":7,"column":1,"endLine":18,"endColumn":2,"provisional":false,"fingerprint":"5713777c4cea5e22110139ff2a65a5ca75471878ad5bf1f02c92c0711ea6ef54","structure":"ca143f3d6725c0669463d1bc15d44ea9ae7255d33b923209a850203177398571","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"camera","usr":""},{"kind":"DeclRef","name":"skipping","usr":""},{"kind":"DeclRef","name":"mode","usr":""},{"kind":"DeclRef","name":"forced","usr":""},{"kind":"DeclRef","name":"mode","usr":""},{"kind":"DeclRef","name":"camera","usr":""},{"kind":"DeclRef","name":"attenuated","usr":""},{"kind":"DeclRef","name":"camera","usr":""},{"kind":"DeclRef","name":"broadcast","usr":""},{"kind":"DeclRef","name":"distanceSquared","usr":""},{"kind":"DeclRef","name":"range","usr":""},{"kind":"DeclRef","name":"range","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/sp/Dialogue.inl:AllowCaptionSP",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "The campaign subtitle switch gates converted script voice cues at playback while retaining the Q4 user opt-in. GET skill reads projected campaign difficulty.",
+                "evidence": "jkx-systems-source-inventory.md#g0-campaign-dialogue-filter"
+              },
+              "descriptor": {"file":"src/game/jkx/sp/Dialogue.inl","function":"jkx::AllowCaptionSP","usr":"c:Dialogue.inl@N@jkx@F@AllowCaptionSP#&1$@S@idEntity#&1$@S@idSoundShader#","kind":"Function","context":[],"line":10,"column":1,"endLine":27,"endColumn":2,"provisional":false,"fingerprint":"c62ed5772d95eb8ec553c3d0c211df1e30ad58abce3e1e1f0eef59d6db480a03","structure":"edf7fb0fee283409ff7a381662b4a76d3dd4ee26ca4188c498d79b05e7f0032f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"speaker","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"speaker","usr":""},{"kind":"Member","name":"GetParms","usr":"c:@S@idSoundShader@F@GetParms#1"},{"kind":"DeclRef","name":"shader","usr":""},{"kind":"DeclRef","name":"parms","usr":""},{"kind":"Member","name":"soundShaderFlags","usr":"c:@SA@soundShaderParms_t@FI@soundShaderFlags"},{"kind":"DeclRef","name":"parms","usr":""},{"kind":"DeclRef","name":"SSF_GLOBAL","usr":"c:sound.h@SSF_GLOBAL"},{"kind":"DeclRef","name":"global","usr":""},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"DeclRef","name":"speaker","usr":""},{"kind":"DeclRef","name":"Type","usr":"c:@S@jkxScriptRunner"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"INFINITY","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"listener","usr":""},{"kind":"DeclRef","name":"broadcast","usr":""},{"kind":"Member","name":"inCinematic","usr":"c:@S@idGameLocal@FI@inCinematic"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"DeclRef","name":"speaker","usr":""},{"kind":"DeclRef","name":"Type","usr":"c:@S@idActor"},{"kind":"DeclRef","name":"OutcastActorOrigin","usr":"c:@N@jkx@F@OutcastActorOrigin#&1$@S@idActor#"},{"kind":"DeclRef","name":"speaker","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"speaker","usr":""},{"kind":"DeclRef","name":"distanceSquared","usr":""},{"kind":"Member","name":"LengthSqr","usr":"c:@S@idVec3@F@LengthSqr#1"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"source","usr":""},{"kind":"DeclRef","name":"OutcastActorOrigin","usr":"c:@N@jkx@F@OutcastActorOrigin#&1$@S@idActor#"},{"kind":"DeclRef","name":"listener","usr":""},{"kind":"DeclRef","name":"CaptionSP","usr":"c:@N@jkx@F@CaptionSP#I#b#b#b#b#b#f#"},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"g_subtitles","usr":"c:Dialogue.inl@N@jkx@g_subtitles"},{"kind":"DeclRef","name":"forced","usr":""},{"kind":"Member","name":"inCinematic","usr":"c:@S@idGameLocal@FI@inCinematic"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"skipCinematic","usr":"c:@S@idGameLocal@FI@skipCinematic"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"broadcast","usr":""},{"kind":"Member","name":"IsImplicit","usr":"c:@S@idDecl@F@IsImplicit#1"},{"kind":"DeclRef","name":"shader","usr":""},{"kind":"DeclRef","name":"distanceSquared","usr":""}]}
+            },
+            {
+              "symbol": "src/game/script/Script_Thread.cpp:idThread::Event_GetCvar",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "The campaign subtitle switch gates converted script voice cues at playback while retaining the Q4 user opt-in. GET skill reads projected campaign difficulty.",
+                "evidence": "jkx-systems-source-inventory.md#g0-campaign-dialogue-filter"
+              },
+              "descriptor": {"file":"src/game/script/Script_Thread.cpp","function":"idThread::Event_GetCvar","usr":"c:@S@idThread@F@Event_GetCvar#*1C#1","kind":"CXXMethod","context":[],"line":1466,"column":1,"endLine":1474,"endColumn":2,"provisional":false,"fingerprint":"f76d9ca23602e5db5e949000dc9872e74afeb703c9fe68b72ba8b1962ea38480","structure":"9b6a8c3a8035b82239fb9852cdaa72f47070b51ea080d3b27b487bc3d438ff5f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"TITLE_UNSET","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"ReturnString","usr":"c:@S@idThread@F@ReturnString#*1C#S"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"Member","name":"GetInteger","usr":"c:@S@jkxSkill@F@GetInteger#1"},{"kind":"DeclRef","name":"g_skill","usr":"c:@g_skill"},{"kind":"DeclRef","name":"ReturnString","usr":"c:@S@idThread@F@ReturnString#*1C#S"},{"kind":"Member","name":"GetCVarString","usr":"c:@S@idCVarSystem@F@GetCVarString#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"DeclRef","name":"name","usr":""}]}
             }
           ],
           "jk2": [
