@@ -58196,6 +58196,7 @@
         "network.snapshot"
       ],
       "modes": [
+        "modes.scoring",
         "modes.siege-round",
         "modes.spectator-start"
       ],

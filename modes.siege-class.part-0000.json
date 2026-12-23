@@ -74,45 +74,50 @@
     "reconciliation": {
       "structure": {
         "result": "split",
-        "notes": "Trace the reference decisions to src/game/jkx/jk3mp/SiegeLoadout.inl:SiegeLoadoutJK3MP",
-        "evidence": "jkx-world-source-inventory.md#w8-siege-class-admission",
         "bindings": {
           "game/g_cmds.c:Cmd_SiegeClass_f": [
+            "src/game/jkx/jk3mp/SiegeAdmission.inl:ChangeSiegeClassJK3MP",
+            "src/game/jkx/jk3mp/SiegeClass.h:FindSiegeClassJK3MP",
             "src/game/jkx/jk3mp/SiegeLoadout.inl:SiegeLoadoutJK3MP",
-            "src/game/jkx/jk3mp/SiegeLoadout.h:SiegeClassSlot",
-            "src/game/jkx/jk3mp/SiegeLoadout.h:SiegeHoldables",
-            "src/game/jkx/jk3mp/SiegeLoadout.inl:jkxMultiplayerPlayer::ClearSiegeClass",
-            "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::SpawnToPoint",
-            "src/game/Player.cpp:idPlayer::Spectate"
+            "src/game/jkx/jk3mp/SiegeLoadout.inl:GrantSiegeWeapons",
+            "src/game/jkx/jk3mp/SiegeLoadout.inl:InitClassPowersJK3MP",
+            "src/game/jkx/jk3mp/SaberLoadout.inl:ConfigureSabersJK3MP",
+            "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::SpawnToPoint"
           ]
-        }
+        },
+        "notes": "Validate live Academy class requests separately from team-slot fallback. Team admission uses Q4 userinfo. Preserve personal score across a required death. The class owns health, armor, weapons, Force ranks, both saber slots and holdables on the next spawn.",
+        "evidence": "jkx-modes-source-inventory.md#d8-saga-and-siege-admission"
       },
       "callTree": {
         "result": "adapted",
-        "notes": "SpawnToPoint resolves the class and calls GrantSiegeWeapons before native inventory restoration. The accepted snapshot supplies the double flag to ReserveKey before replay.",
-        "evidence": "jkx-world-source-inventory.md#w8-siege-starting-weapons"
+        "notes": "Admit a class change and install the selected kit at spawn. Validate live Academy class requests separately from team-slot fallback. Team admission uses Q4 userinfo. Preserve personal score across a required death. The class owns health, armor, weapons, Force ranks, both saber slots and holdables on the next spawn.",
+        "evidence": "jkx-modes-source-inventory.md#d8-saga-and-siege-admission"
       },
       "behavior": {
-        "result": "partial",
-        "notes": "Academy Siege replaces the default kit before the first frame. Saber takes precedence over retail weapon order. Rockets receive one or ten. Only owned eligible weapons enable double reserves, retained across spending, pickup and accepted replay. Unrelated grants, ordinary respawn, saber, Force, reattachment and lifetime decisions are unchanged. Unsupported equipment and immediate class switching remain partial.",
-        "evidence": "jkx-world-source-inventory.md#w8-siege-starting-weapons"
+        "result": "matched",
+        "notes": "Validate live Academy class requests separately from team-slot fallback. Team admission uses Q4 userinfo. Preserve personal score across a required death. The class owns health, armor, weapons, Force ranks, both saber slots and holdables on the next spawn.",
+        "evidence": "jkx-modes-source-inventory.md#d8-saga-and-siege-admission"
       }
     },
     "source": [
       "game/g_cmds.c:Cmd_SiegeClass_f"
     ],
     "classification": "exclusive",
-    "notes": "Academy Siege replaces the default kit before the first frame. Saber takes precedence over retail weapon order. Rockets receive one or ten. Only owned eligible weapons enable double reserves, retained across spending, pickup and accepted replay. Unrelated grants, ordinary respawn, saber, Force, reattachment and lifetime decisions are unchanged. Unsupported equipment and immediate class switching remain partial.",
+    "notes": "Academy Siege replaces the default kit before the first frame. Saber takes precedence over retail weapon order. Rockets receive one or ten. Only owned eligible weapons enable double reserves, retained across spending, pickup and accepted replay. Unrelated grants, ordinary respawn, saber, Force, reattachment and lifetime decisions are unchanged. Unsupported equipment and immediate class switching remain partial. D8 review. Validate live Academy class requests separately from team-slot fallback. Team admission uses Q4 userinfo. Preserve personal score across a required death. The class owns health, armor, weapons, Force ranks, both saber slots and holdables on the next spawn.",
     "status": {
-      "select": "partial",
-      "equipment": "partial"
+      "select": "implemented",
+      "equipment": "implemented"
     },
-    "reference": "jkx-modes-source-inventory.md#academy-multiplayer-specialization",
+    "reference": "jkx-modes-source-inventory.md#d8-saga-and-siege-admission",
     "reviewed": [
       "game/g_cmds.c:Cmd_SiegeClass_f"
     ],
-    "owner": "src/game/jkx/jk3mp/SiegeLoadout.inl:SiegeLoadoutJK3MP",
-    "decisionOwner": "JKX"
+    "owner": "src/game/jkx/jk3mp/SiegeAdmission.inl:ChangeSiegeClassJK3MP",
+    "decisionOwner": "Q4+JKX",
+    "boundary": {
+      "intent": "intentional",
+      "reason": "Validate live Academy class requests separately from team-slot fallback. Team admission uses Q4 userinfo. Preserve personal score across a required death. The class owns health, armor, weapons, Force ranks, both saber slots and holdables on the next spawn."
+    }
   }
 }],
 [["blockMap"],[]],
