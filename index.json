@@ -58325,6 +58325,7 @@
         "world.pendulum",
         "world.shader-remap",
         "world.shield-station",
+        "world.static-model",
         "world.submap",
         "world.swept-triggers"
       ],

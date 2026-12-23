@@ -1664,24 +1664,24 @@
           }
         },
         "jk2mp": {
-          "reference": "jkx-systems-source-inventory.md#g0-arena-respawn-and-combat-settings",
+          "reference": "jkx-systems-source-inventory.md#g0-arena-world-settings",
           "reconciliation": {
             "structure": "pending",
             "callTree": {
               "result": "adapted",
-              "notes": "Q4 owns registration, mode defaults and restart. JKX supplies gameplay flags and the title or mode consumer. Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title.",
-              "evidence": "jkx-systems-source-inventory.md#g0-arena-respawn-and-combat-settings"
+              "notes": "Q4 owns registration, mode defaults and restart. JKX supplies gameplay flags and the title or mode consumer. Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Both SP_worldspawn arena implementations initialize dust and breath from map data or zero. A global map restart reapplies these settings.",
+              "evidence": "jkx-systems-source-inventory.md#g0-arena-world-settings"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title.",
-              "evidence": "jkx-systems-source-inventory.md#g0-arena-respawn-and-combat-settings"
+              "notes": "Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Both SP_worldspawn arena implementations initialize dust and breath from map data or zero. A global map restart reapplies these settings.",
+              "evidence": "jkx-systems-source-inventory.md#g0-arena-world-settings"
             }
           },
           "source": [
             "game/g_main.c:G_RegisterCvars"
           ],
-          "notes": "Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title.",
+          "notes": "Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Both SP_worldspawn arena implementations initialize dust and breath from map data or zero. A global map restart reapplies these settings.",
           "classification": "parameterized",
           "status": {
             "rule": "partial"
@@ -1725,24 +1725,24 @@
           }
         },
         "jk3mp": {
-          "reference": "jkx-systems-source-inventory.md#g0-arena-respawn-and-combat-settings",
+          "reference": "jkx-systems-source-inventory.md#g0-arena-world-settings",
           "reconciliation": {
             "structure": "pending",
             "callTree": {
               "result": "adapted",
-              "notes": "Q4 owns registration, mode defaults and restart. JKX supplies gameplay flags and the title or mode consumer. Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. Academy player step eligibility considers the full rise in both modes. The host publishes the switch. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Academy scales non-idle damage and sets separate idle and clash delays, using server settings in replay.",
-              "evidence": "jkx-systems-source-inventory.md#g0-arena-respawn-and-combat-settings"
+              "notes": "Q4 owns registration, mode defaults and restart. JKX supplies gameplay flags and the title or mode consumer. Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. Academy player step eligibility considers the full rise in both modes. The host publishes the switch. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Academy scales non-idle damage and sets separate idle and clash delays, using server settings in replay. Both SP_worldspawn arena implementations initialize dust and breath from map data or zero. A global map restart reapplies these settings.",
+              "evidence": "jkx-systems-source-inventory.md#g0-arena-world-settings"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. Academy player step eligibility considers the full rise in both modes. The host publishes the switch. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Academy scales non-idle damage and sets separate idle and clash delays, using server settings in replay.",
-              "evidence": "jkx-systems-source-inventory.md#g0-arena-respawn-and-combat-settings"
+              "notes": "Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. Academy player step eligibility considers the full rise in both modes. The host publishes the switch. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Academy scales non-idle damage and sets separate idle and clash delays, using server settings in replay. Both SP_worldspawn arena implementations initialize dust and breath from map data or zero. A global map restart reapplies these settings.",
+              "evidence": "jkx-systems-source-inventory.md#g0-arena-world-settings"
             }
           },
           "source": [
             "game/g_cvar.c:G_RegisterCvars"
           ],
-          "notes": "Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. Academy player step eligibility considers the full rise in both modes. The host publishes the switch. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Academy scales non-idle damage and sets separate idle and clash delays, using server settings in replay.",
+          "notes": "Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. Academy player step eligibility considers the full rise in both modes. The host publishes the switch. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Academy scales non-idle damage and sets separate idle and clash delays, using server settings in replay. Both SP_worldspawn arena implementations initialize dust and breath from map data or zero. A global map restart reapplies these settings.",
           "classification": "parameterized",
           "status": {
             "rule": "partial"
@@ -2263,6 +2263,18 @@
                 "evidence": "jkx-systems-source-inventory.md#g0-arena-respawn-and-combat-settings"
               },
               "descriptor": {"file":"src/game/jkx/jk3mp/SaberContact.h","function":"jkx::RecordSaberWoundJK3MP","usr":"c:@N@jkx@F@RecordSaberWoundJK3MP#I#$@N@jkx@E@saberContact_t#&I#S1_#I#I#I#","kind":"Function","context":[],"line":239,"column":1,"endLine":251,"endColumn":2,"provisional":false,"fingerprint":"be0e876f1c426659203e04c455d28950132a72d3a6a0070058813f2ae0ecd9ff","structure":"d7d499142698ffc868e167dcabf4a3b8979e5942b1dffceace12d94ccb4a63b0","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"contact","usr":""},{"kind":"DeclRef","name":"MISS","usr":"c:@N@jkx@E@saberContact_t"},{"kind":"DeclRef","name":"idleWound","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"idleDelay","usr":""},{"kind":"DeclRef","name":"contact","usr":""},{"kind":"DeclRef","name":"CLASH","usr":"c:@N@jkx@E@saberContact_t"},{"kind":"DeclRef","name":"attackWound","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"woundDelay","usr":""},{"kind":"DeclRef","name":"contact","usr":""},{"kind":"DeclRef","name":"HIT","usr":"c:@N@jkx@E@saberContact_t"},{"kind":"DeclRef","name":"mode","usr":""},{"kind":"DeclRef","name":"attackWound","usr":""},{"kind":"DeclRef","name":"time","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/mp/ArenaPhysics.inl:SetArenaWorldSettings",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Both SP_worldspawn arena implementations initialize dust and breath from map data or zero. A global map restart reapplies these settings.",
+                "evidence": "jkx-systems-source-inventory.md#g0-arena-world-settings"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/ArenaPhysics.inl","function":"jkx::SetArenaWorldSettings","usr":"c:ArenaPhysics.inl@N@jkx@F@SetArenaWorldSettings#&1$@S@idDict#","kind":"Function","context":[],"line":38,"column":1,"endLine":42,"endColumn":2,"provisional":false,"fingerprint":"0f871458e3f8b7d4ab2c64a7ea7495d30b0b1a5980b6872adabf33c6420b7b02","structure":"5c0693aa52ae384ee223e6729f5ab07f88340e82c283aa54e9a9f8c87574b348","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"SetArenaGravity","usr":"c:ArenaPhysics.inl@N@jkx@F@SetArenaGravity#&1$@S@idDict#"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"Member","name":"SetInteger","usr":"c:@S@idCVar@F@SetInteger#I#"},{"kind":"DeclRef","name":"g_enableDust","usr":"c:ArenaPhysics.inl@N@jkx@g_enableDust"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"Member","name":"SetInteger","usr":"c:@S@idCVar@F@SetInteger#I#"},{"kind":"DeclRef","name":"g_enableBreath","usr":"c:ArenaPhysics.inl@N@jkx@g_enableBreath"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"world","usr":""}]}
             }
           ],
           "jk2": [
