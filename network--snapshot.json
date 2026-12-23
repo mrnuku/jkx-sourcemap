@@ -741,7 +741,7 @@
           "source": [
             "game/g_active.c:G_UpdateClientBroadcasts"
           ],
-          "notes": "Both releases stop at the first qualifying in-range Sight observer before checking the two angle axes. Snapshot PVS retains ordinary recipients. The Academy release disables Master inside its helper. Outcast Master needs a mode and carrier.",
+          "notes": "Both releases stop at the first qualifying in-range Sight observer before checking the two angle axes. Snapshot PVS retains ordinary recipients. The Academy release disables Master inside its helper. Outcast Master needs a mode and carrier. R3 recheck confirms the Master carrier requires an active pickup and transfer owner in game modes. Check two observers on either side of 2500 units and repeat after transfer.",
           "classification": "parameterized",
           "status": {
             "rule": "partial"
