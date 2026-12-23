@@ -58302,6 +58302,7 @@
         "weapon.arena-filter",
         "weapon.armor-grant",
         "weapon.bot-laser",
+        "weapon.bryar",
         "weapon.campaign-holdable-grant",
         "weapon.charge",
         "weapon.cloak",
@@ -58358,6 +58359,7 @@
       ],
       "weapon-g-m": [
         "weapon.missile-impact",
+        "weapon.mp-eweb",
         "weapon.mp-holdable-grant",
         "weapon.mp-jetpack"
       ],
