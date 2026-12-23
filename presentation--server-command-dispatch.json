@@ -1273,35 +1273,38 @@
           "excluded": "The shared SP cl_ui import assigns re.RegisterShaderNoMip directly. It does not interpret a leading star as a cvar before shader registration."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-shader-cvar",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "trap_R_RegisterShaderNoMip. The native service has no verified end-to-end binding for resolve cvar-indirected menu shaders.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-shader-cvar",
+              "result": "blocked",
+              "notes": "The Academy UI owner must import the three Siege menus and populate objective icon cvars at H14 and H21. Check substituted and ordinary names through the same retained menu material consumer.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
               "bindings": {
                 "ui/ui_syscalls.c:trap_R_RegisterShaderNoMip": []
               }
             },
             "callTree": {
-              "result": "missing",
-              "notes": "Renderer::LoadTexture forwards the source directly to EngineHost::LoadMaterial. Only material, repeat, model and additive prefixes are handled before FindMaterial. There is no star-prefixed cvar expansion with a fallback to the original name.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-shader-cvar"
+              "result": "blocked",
+              "notes": "The Academy UI owner must import the three Siege menus and populate objective icon cvars at H14 and H21. Check substituted and ordinary names through the same retained menu material consumer.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Renderer::LoadTexture forwards the source directly to EngineHost::LoadMaterial. Only material, repeat, model and additive prefixes are handled before FindMaterial. There is no star-prefixed cvar expansion with a fallback to the original name.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-shader-cvar"
+              "result": "blocked",
+              "notes": "The Academy UI owner must import the three Siege menus and populate objective icon cvars at H14 and H21. Check substituted and ordinary names through the same retained menu material consumer.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "ui/ui_syscalls.c:trap_R_RegisterShaderNoMip"
           ],
-          "notes": "Renderer::LoadTexture forwards the source directly to EngineHost::LoadMaterial. Only material, repeat, model and additive prefixes are handled before FindMaterial. There is no star-prefixed cvar expansion with a fallback to the original name.",
-          "classification": "unresolved",
+          "notes": "Renderer::LoadTexture forwards the source directly to EngineHost::LoadMaterial. Only material, repeat, model and additive prefixes are handled before FindMaterial. There is no star-prefixed cvar expansion with a fallback to the original name. H2. The Academy UI owner must import the three Siege menus and populate objective icon cvars at H14 and H21. Check substituted and ordinary names through the same retained menu material consumer.",
+          "classification": "exclusive",
           "status": {
-            "rule": "missing"
-          }
+            "rule": "blocked"
+          },
+          "reviewed": [
+            "ui/ui_syscalls.c:trap_R_RegisterShaderNoMip"
+          ]
         }
       }
     },

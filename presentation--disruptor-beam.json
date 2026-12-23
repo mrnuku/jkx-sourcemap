@@ -5657,35 +5657,38 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-entity-light",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_DLightThink. CG_DLightThink updates a light by fade percentage, waits and pulser state. Q3Lights reads light entities. The SP entity importers do not create the separate misc_dlight pulser. Native idLight fade events lack the retail direction changes and independent waits without an authored controller.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-entity-light",
+              "result": "inactive",
+              "notes": "Only misc_dlight_use_old selects the CG_DLightThink callback. Both releases and OpenJK install the other use handler. No active pulser is missing from this dispatch.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
               "bindings": {
                 "cgame/cg_ents.cpp:CG_DLightThink": []
               }
             },
             "callTree": {
-              "result": "missing",
-              "notes": "Native idLight fades a commanded value. The campaign entity import does not create a misc_dlight state machine switching directions after its authored wait and pulse deadlines.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-entity-light"
+              "result": "inactive",
+              "notes": "Only misc_dlight_use_old selects the CG_DLightThink callback. Both releases and OpenJK install the other use handler. No active pulser is missing from this dispatch.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Q3Lights reads light entities. The SP entity importers do not create the separate misc_dlight pulser. Native idLight fade events lack the retail direction changes and independent waits without an authored controller.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-entity-light"
+              "result": "inactive",
+              "notes": "Only misc_dlight_use_old selects the CG_DLightThink callback. Both releases and OpenJK install the other use handler. No active pulser is missing from this dispatch.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_ents.cpp:CG_DLightThink"
           ],
-          "notes": "CG_DLightThink updates a light by fade percentage, waits and pulser state. Q3Lights reads light entities. The SP entity importers do not create the separate misc_dlight pulser. Native idLight fade events lack the retail direction changes and independent waits without an authored controller.",
-          "classification": "unresolved",
+          "notes": "CG_DLightThink updates a light by fade percentage, waits and pulser state. Q3Lights reads light entities. The SP entity importers do not create the separate misc_dlight pulser. Native idLight fade events lack the retail direction changes and independent waits without an authored controller. H2. Only misc_dlight_use_old selects the CG_DLightThink callback. Both releases and OpenJK install the other use handler. No active pulser is missing from this dispatch.",
+          "classification": "common",
           "status": {
-            "rule": "missing"
-          }
+            "rule": "inactive"
+          },
+          "reviewed": [
+            "cgame/cg_ents.cpp:CG_DLightThink"
+          ]
         },
         "jk2mp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-entity-light",
@@ -5697,35 +5700,38 @@
           "excluded": "CG_RunLightStyles advances global RGB styles under presentation.light-styles. There is no separate per-entity CG_DLightThink fade callback."
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-entity-light",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_DLightThink. CG_DLightThink updates a light by fade percentage, waits and pulser state. Q3Lights reads light entities. The SP entity importers do not create the separate misc_dlight pulser. Native idLight fade events lack the retail direction changes and independent waits without an authored controller.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-entity-light",
+              "result": "inactive",
+              "notes": "Only misc_dlight_use_old selects the CG_DLightThink callback. Both releases and OpenJK install the other use handler. No active pulser is missing from this dispatch.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
               "bindings": {
                 "cgame/cg_ents.cpp:CG_DLightThink": []
               }
             },
             "callTree": {
-              "result": "missing",
-              "notes": "Native idLight fades a commanded value. The campaign entity import does not create a misc_dlight state machine switching directions after its authored wait and pulse deadlines.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-entity-light"
+              "result": "inactive",
+              "notes": "Only misc_dlight_use_old selects the CG_DLightThink callback. Both releases and OpenJK install the other use handler. No active pulser is missing from this dispatch.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Q3Lights reads light entities. The SP entity importers do not create the separate misc_dlight pulser. Native idLight fade events lack the retail direction changes and independent waits without an authored controller.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-entity-light"
+              "result": "inactive",
+              "notes": "Only misc_dlight_use_old selects the CG_DLightThink callback. Both releases and OpenJK install the other use handler. No active pulser is missing from this dispatch.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_ents.cpp:CG_DLightThink"
           ],
-          "notes": "CG_DLightThink updates a light by fade percentage, waits and pulser state. Q3Lights reads light entities. The SP entity importers do not create the separate misc_dlight pulser. Native idLight fade events lack the retail direction changes and independent waits without an authored controller.",
-          "classification": "unresolved",
+          "notes": "CG_DLightThink updates a light by fade percentage, waits and pulser state. Q3Lights reads light entities. The SP entity importers do not create the separate misc_dlight pulser. Native idLight fade events lack the retail direction changes and independent waits without an authored controller. H2. Only misc_dlight_use_old selects the CG_DLightThink callback. Both releases and OpenJK install the other use handler. No active pulser is missing from this dispatch.",
+          "classification": "common",
           "status": {
-            "rule": "missing"
-          }
+            "rule": "inactive"
+          },
+          "reviewed": [
+            "cgame/cg_ents.cpp:CG_DLightThink"
+          ]
         },
         "jk3mp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-entity-light",
@@ -11553,23 +11559,26 @@
         "jk2sp": {
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "Animated style table. No executable counterpart in this variant.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-light-styles",
+              "result": "mixed",
               "bindings": {
                 "cgame/cg_effects.cpp:CG_AddTempLight": [],
-                "cgame/cg_lights.cpp:CG_RunLightStyles": []
-              }
+                "cgame/cg_lights.cpp:CG_RunLightStyles": [
+                  "src/game/jkx/entity/LightSwitch.cpp:jkxLightSwitch::Event_Sample",
+                  "src/game/jkx/entity/LightStylePolicy.h:LightStyleValue"
+                ]
+              },
+              "notes": "Sample world and switched styles on the global 50 ms clock. Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "All four CG_RunLightStyles implementations sample time in 50 ms steps. An empty style stays white, one sample is constant and longer patterns wrap by length.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-light-styles"
+              "result": "adapted",
+              "notes": "Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Classic flash expiry, charge lights and CG_AddTempLight do not cycle authored world RGB tables. No general player of these sequences identified.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-light-styles"
+              "result": "matched",
+              "notes": "Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
@@ -11577,70 +11586,80 @@
             "cgame/cg_lights.cpp:CG_RunLightStyles"
           ],
           "classification": "common",
-          "notes": "Classic flash expiry, charge lights and CG_AddTempLight do not cycle authored world RGB tables. No general player of these sequences identified.",
+          "notes": "Classic flash expiry, charge lights and CG_AddTempLight do not cycle authored world RGB tables. No general player of these sequences identified. Prior review at jkx-presentation-source-inventory.md#presentation-light-styles. H2. Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
           "status": {
-            "rule": "missing"
+            "rule": "implemented"
           },
-          "reference": "jkx-presentation-source-inventory.md#presentation-light-styles",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reviewed": [
             "cgame/cg_effects.cpp:CG_AddTempLight",
             "cgame/cg_lights.cpp:CG_RunLightStyles"
-          ]
+          ],
+          "owner": "src/game/jkx/entity/LightSwitch.cpp:jkxLightSwitch::Event_Sample",
+          "decisionOwner": "JKX"
         },
         "jk2mp": {
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "Animated style table. No executable counterpart in this variant.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-light-styles",
+              "result": "split",
               "bindings": {
-                "cgame/cg_light.c:CG_RunLightStyles": []
-              }
+                "cgame/cg_light.c:CG_RunLightStyles": [
+                  "src/game/jkx/entity/LightSwitch.cpp:jkxLightSwitch::Event_Sample",
+                  "src/game/jkx/entity/LightStylePolicy.h:LightStyleValue"
+                ]
+              },
+              "notes": "Sample world and switched styles on the global 50 ms clock. Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "All four CG_RunLightStyles implementations sample time in 50 ms steps. An empty style stays white, one sample is constant and longer patterns wrap by length.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-light-styles"
+              "result": "adapted",
+              "notes": "Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Classic flash expiry, charge lights and CG_AddTempLight do not cycle authored world RGB tables. No general player of these sequences identified.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-light-styles"
+              "result": "matched",
+              "notes": "Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_light.c:CG_RunLightStyles"
           ],
           "classification": "common",
-          "notes": "Classic flash expiry, charge lights and CG_AddTempLight do not cycle authored world RGB tables. No general player of these sequences identified.",
+          "notes": "Classic flash expiry, charge lights and CG_AddTempLight do not cycle authored world RGB tables. No general player of these sequences identified. Prior review at jkx-presentation-source-inventory.md#presentation-light-styles. H2. Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
           "status": {
-            "rule": "missing"
+            "rule": "implemented"
           },
-          "reference": "jkx-presentation-source-inventory.md#presentation-light-styles",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reviewed": [
             "cgame/cg_light.c:CG_RunLightStyles"
-          ]
+          ],
+          "owner": "src/game/jkx/entity/LightSwitch.cpp:jkxLightSwitch::Event_Sample",
+          "decisionOwner": "JKX"
         },
         "jk3sp": {
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "Animated style table. No executable counterpart in this variant.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-light-styles",
+              "result": "mixed",
               "bindings": {
                 "cgame/cg_effects.cpp:CG_AddTempLight": [],
-                "cgame/cg_lights.cpp:CG_RunLightStyles": []
-              }
+                "cgame/cg_lights.cpp:CG_RunLightStyles": [
+                  "src/game/jkx/entity/LightSwitch.cpp:jkxLightSwitch::Event_Sample",
+                  "src/game/jkx/entity/LightStylePolicy.h:LightStyleValue"
+                ]
+              },
+              "notes": "Sample world and switched styles on the global 50 ms clock. Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "All four CG_RunLightStyles implementations sample time in 50 ms steps. An empty style stays white, one sample is constant and longer patterns wrap by length.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-light-styles"
+              "result": "adapted",
+              "notes": "Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Classic flash expiry, charge lights and CG_AddTempLight do not cycle authored world RGB tables. No general player of these sequences identified.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-light-styles"
+              "result": "matched",
+              "notes": "Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
@@ -11648,51 +11667,162 @@
             "cgame/cg_lights.cpp:CG_RunLightStyles"
           ],
           "classification": "common",
-          "notes": "Classic flash expiry, charge lights and CG_AddTempLight do not cycle authored world RGB tables. No general player of these sequences identified.",
+          "notes": "Classic flash expiry, charge lights and CG_AddTempLight do not cycle authored world RGB tables. No general player of these sequences identified. Prior review at jkx-presentation-source-inventory.md#presentation-light-styles. H2. Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
           "status": {
-            "rule": "missing"
+            "rule": "implemented"
           },
-          "reference": "jkx-presentation-source-inventory.md#presentation-light-styles",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reviewed": [
             "cgame/cg_effects.cpp:CG_AddTempLight",
             "cgame/cg_lights.cpp:CG_RunLightStyles"
-          ]
+          ],
+          "owner": "src/game/jkx/entity/LightSwitch.cpp:jkxLightSwitch::Event_Sample",
+          "decisionOwner": "JKX"
         },
         "jk3mp": {
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "Animated style table. No executable counterpart in this variant.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-light-styles",
+              "result": "split",
               "bindings": {
-                "cgame/cg_light.c:CG_RunLightStyles": []
-              }
+                "cgame/cg_light.c:CG_RunLightStyles": [
+                  "src/game/jkx/entity/LightSwitch.cpp:jkxLightSwitch::Event_Sample",
+                  "src/game/jkx/entity/LightStylePolicy.h:LightStyleValue"
+                ]
+              },
+              "notes": "Sample world and switched styles on the global 50 ms clock. Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "All four CG_RunLightStyles implementations sample time in 50 ms steps. An empty style stays white, one sample is constant and longer patterns wrap by length.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-light-styles"
+              "result": "adapted",
+              "notes": "Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Classic flash expiry, charge lights and CG_AddTempLight do not cycle authored world RGB tables. No general player of these sequences identified.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-light-styles"
+              "result": "matched",
+              "notes": "Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_light.c:CG_RunLightStyles"
           ],
           "classification": "common",
-          "notes": "Classic flash expiry, charge lights and CG_AddTempLight do not cycle authored world RGB tables. No general player of these sequences identified.",
+          "notes": "Classic flash expiry, charge lights and CG_AddTempLight do not cycle authored world RGB tables. No general player of these sequences identified. Prior review at jkx-presentation-source-inventory.md#presentation-light-styles. H2. Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
           "status": {
-            "rule": "missing"
+            "rule": "implemented"
           },
-          "reference": "jkx-presentation-source-inventory.md#presentation-light-styles",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reviewed": [
             "cgame/cg_light.c:CG_RunLightStyles"
+          ],
+          "owner": "src/game/jkx/entity/LightSwitch.cpp:jkxLightSwitch::Event_Sample",
+          "decisionOwner": "JKX"
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "light-styles",
+          "id": "presentation.light-styles.sp.h2",
+          "mode": "sp",
+          "label": "Sample world and switched styles on the global 50 ms clock",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/entity/LightSwitch.cpp:jkxLightSwitch::Event_Sample",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Sample world and switched styles on the global 50 ms clock. Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/LightSwitch.cpp","function":"jkxLightSwitch::Event_Sample","usr":"c:@S@jkxLightSwitch@F@Event_Sample#","kind":"CXXMethod","context":[],"line":247,"column":1,"endLine":259,"endColumn":2,"provisional":false,"fingerprint":"cdb6aebd9b16369e19fc7f892b7a7df0c75477cada73ff6367641429f6662d60","structure":"10ec2dcd191b9642c2758094bc775e7d8fccdd4d6a7d409a9d2e28a6dea5f136","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"LightStylePattern","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"Style","usr":"c:@S@jkxLightSwitch@F@Style#1"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idVec3@F@operator[]#I#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"LightStyleValue","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"pattern","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"animated","usr":""},{"kind":"DeclRef","name":"pattern","usr":""},{"kind":"DeclRef","name":"pattern","usr":""},{"kind":"Member","name":"ApplyColor","usr":"c:@S@jkxLightSwitch@F@ApplyColor#&1$@S@idVec3#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"animated","usr":""},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#"},{"kind":"DeclRef","name":"EV_LightSwitchSample","usr":"c:LightSwitch.cpp@EV_LightSwitchSample"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"}]}
+            },
+            {
+              "symbol": "src/game/jkx/entity/LightStylePolicy.h:LightStyleValue",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Sample world and switched styles on the global 50 ms clock. Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/LightStylePolicy.h","function":"jkx::LightStyleValue","usr":"c:@N@jkx@F@LightStyleValue#*1C#I#","kind":"Function","context":[],"line":66,"column":1,"endLine":79,"endColumn":2,"provisional":false,"fingerprint":"cd66bc72b7a28b0ee403b9c7a86ac916890f3a65bcdc1eff17b2e96da678c7e8","structure":"bd5ba8f6e47d26c83922a29d0aeb4aead3fa862518577c40f18db19dd147c822","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"channel","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"channel","usr":""},{"kind":"DeclRef","name":"sample","usr":""},{"kind":"DeclRef","name":"value","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_lights.cpp:CG_RunLightStyles"
+            },
+            {
+              "symbol": "cgame/cg_effects.cpp:CG_AddTempLight"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_lights.cpp:CG_RunLightStyles"
+            },
+            {
+              "symbol": "cgame/cg_effects.cpp:CG_AddTempLight"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "light-styles",
+          "id": "presentation.light-styles.mp.h2",
+          "mode": "mp",
+          "label": "Sample world and switched styles on the global 50 ms clock",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/entity/LightSwitch.cpp:jkxLightSwitch::Event_Sample",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Sample world and switched styles on the global 50 ms clock. Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/LightSwitch.cpp","function":"jkxLightSwitch::Event_Sample","usr":"c:@S@jkxLightSwitch@F@Event_Sample#","kind":"CXXMethod","context":[],"line":247,"column":1,"endLine":259,"endColumn":2,"provisional":false,"fingerprint":"cdb6aebd9b16369e19fc7f892b7a7df0c75477cada73ff6367641429f6662d60","structure":"10ec2dcd191b9642c2758094bc775e7d8fccdd4d6a7d409a9d2e28a6dea5f136","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"LightStylePattern","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"Style","usr":"c:@S@jkxLightSwitch@F@Style#1"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idVec3@F@operator[]#I#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"LightStyleValue","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"pattern","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"animated","usr":""},{"kind":"DeclRef","name":"pattern","usr":""},{"kind":"DeclRef","name":"pattern","usr":""},{"kind":"Member","name":"ApplyColor","usr":"c:@S@jkxLightSwitch@F@ApplyColor#&1$@S@idVec3#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"animated","usr":""},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#"},{"kind":"DeclRef","name":"EV_LightSwitchSample","usr":"c:LightSwitch.cpp@EV_LightSwitchSample"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"}]}
+            },
+            {
+              "symbol": "src/game/jkx/entity/LightStylePolicy.h:LightStyleValue",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Sample world and switched styles on the global 50 ms clock. Both campaigns and both arenas use the same quantized clock, constant single sample and empty white rule. The converter accepts cleared RGB presets. CG_AddTempLight has no live campaign caller.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/LightStylePolicy.h","function":"jkx::LightStyleValue","usr":"c:@N@jkx@F@LightStyleValue#*1C#I#","kind":"Function","context":[],"line":66,"column":1,"endLine":79,"endColumn":2,"provisional":false,"fingerprint":"cd66bc72b7a28b0ee403b9c7a86ac916890f3a65bcdc1eff17b2e96da678c7e8","structure":"bd5ba8f6e47d26c83922a29d0aeb4aead3fa862518577c40f18db19dd147c822","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"channel","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"channel","usr":""},{"kind":"DeclRef","name":"sample","usr":""},{"kind":"DeclRef","name":"value","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_light.c:CG_RunLightStyles"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_light.c:CG_RunLightStyles"
+            }
           ]
         }
-      }
+      ]
     },
     {
       "id": "presentation.lightning-arcs",

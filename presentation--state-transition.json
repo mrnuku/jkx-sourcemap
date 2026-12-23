@@ -404,76 +404,80 @@
           "excluded": "Outcast MP lacks the miscStaticModels view pass."
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#review-presentation-static-visibility",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
             "structure": {
-              "result": "native",
-              "notes": "Active path through AddAreaEntityRefs, CullEntityByPortals.",
-              "evidence": "jkx-presentation-source-inventory.md#review-presentation-static-visibility",
+              "result": "direct",
               "bindings": {
                 "cgame/cg_main.cpp:CG_DrawMiscEnts": [
-                  "src/renderer/RenderWorld_portals.cpp:idRenderWorldLocal::AddAreaEntityRefs",
-                  "src/renderer/RenderWorld_portals.cpp:idRenderWorldLocal::CullEntityByPortals"
+                  "src/renderer/RenderWorld_portals.cpp:idRenderWorldLocal::AddAreaEntityRefs"
                 ]
-              }
+              },
+              "notes": "Cull converted static models in each native view. The native portal and frustum pass uses model bounds. Exact Academy distance and offset PVS tests need per-view static model metadata. H26 must compare both sides of each authored cutoff.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "idEntity::Present submits the static entity. AddAreaEntityRefs calls CullEntityByPortals on its reference bounds against native portal planes. This supplies area and frustum rejection without Raven radius-adjusted range checks.",
-              "evidence": "jkx-presentation-source-inventory.md#review-presentation-static-visibility"
+              "notes": "The native portal and frustum pass uses model bounds. Exact Academy distance and offset PVS tests need per-view static model metadata. H26 must compare both sides of each authored cutoff.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "behavior": {
               "result": "partial",
-              "notes": "idEntity::Present submits the static entity. AddAreaEntityRefs calls CullEntityByPortals on its reference bounds against native portal planes. This supplies area and frustum rejection without Raven radius-adjusted range checks.",
-              "evidence": "jkx-presentation-source-inventory.md#review-presentation-static-visibility"
+              "notes": "The native portal and frustum pass uses model bounds. Exact Academy distance and offset PVS tests need per-view static model metadata. H26 must compare both sides of each authored cutoff.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_main.cpp:CG_DrawMiscEnts"
           ],
-          "notes": "idEntity::Present submits the static entity. AddAreaEntityRefs calls CullEntityByPortals on its reference bounds against native portal planes. This supplies area and frustum rejection without Raven radius-adjusted range checks.",
+          "notes": "idEntity::Present submits the static entity. AddAreaEntityRefs calls CullEntityByPortals on its reference bounds against native portal planes. This supplies area and frustum rejection without Raven radius-adjusted range checks. Prior review at jkx-presentation-source-inventory.md#review-presentation-static-visibility. H2. The native portal and frustum pass uses model bounds. Exact Academy distance and offset PVS tests need per-view static model metadata. H26 must compare both sides of each authored cutoff.",
           "classification": "native",
           "status": {
             "rule": "partial"
           },
           "owner": "src/renderer/RenderWorld_portals.cpp:idRenderWorldLocal::AddAreaEntityRefs",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4",
+          "reviewed": [
+            "cgame/cg_main.cpp:CG_DrawMiscEnts"
+          ]
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#review-presentation-static-visibility",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
             "structure": {
-              "result": "native",
-              "notes": "Active path through AddAreaEntityRefs, CullEntityByPortals.",
-              "evidence": "jkx-presentation-source-inventory.md#review-presentation-static-visibility",
+              "result": "direct",
               "bindings": {
                 "cgame/cg_draw.c:CG_DrawMiscStaticModels": [
-                  "src/renderer/RenderWorld_portals.cpp:idRenderWorldLocal::AddAreaEntityRefs",
-                  "src/renderer/RenderWorld_portals.cpp:idRenderWorldLocal::CullEntityByPortals"
+                  "src/renderer/RenderWorld_portals.cpp:idRenderWorldLocal::AddAreaEntityRefs"
                 ]
-              }
+              },
+              "notes": "Cull converted static models in each native view. The native portal and frustum pass uses model bounds. Exact Academy distance and offset PVS tests need per-view static model metadata. H26 must compare both sides of each authored cutoff.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "idEntity::Present submits the static entity. AddAreaEntityRefs calls CullEntityByPortals on its reference bounds against native portal planes. This supplies area and frustum rejection without Raven radius-adjusted range checks.",
-              "evidence": "jkx-presentation-source-inventory.md#review-presentation-static-visibility"
+              "notes": "The native portal and frustum pass uses model bounds. Exact Academy distance and offset PVS tests need per-view static model metadata. H26 must compare both sides of each authored cutoff.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "behavior": {
               "result": "partial",
-              "notes": "idEntity::Present submits the static entity. AddAreaEntityRefs calls CullEntityByPortals on its reference bounds against native portal planes. This supplies area and frustum rejection without Raven radius-adjusted range checks.",
-              "evidence": "jkx-presentation-source-inventory.md#review-presentation-static-visibility"
+              "notes": "The native portal and frustum pass uses model bounds. Exact Academy distance and offset PVS tests need per-view static model metadata. H26 must compare both sides of each authored cutoff.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_draw.c:CG_DrawMiscStaticModels"
           ],
-          "notes": "idEntity::Present submits the static entity. AddAreaEntityRefs calls CullEntityByPortals on its reference bounds against native portal planes. This supplies area and frustum rejection without Raven radius-adjusted range checks.",
+          "notes": "idEntity::Present submits the static entity. AddAreaEntityRefs calls CullEntityByPortals on its reference bounds against native portal planes. This supplies area and frustum rejection without Raven radius-adjusted range checks. Prior review at jkx-presentation-source-inventory.md#review-presentation-static-visibility. H2. The native portal and frustum pass uses model bounds. Exact Academy distance and offset PVS tests need per-view static model metadata. H26 must compare both sides of each authored cutoff. Prior discovery at jkx-presentation-source-inventory.md#retail-first-callers. CG_DrawActive invokes the miscellaneous static-model pass with optional radius tests and R_InPVS filtering before scene submission. The registered retail relationship is unresolved.",
           "classification": "native",
           "status": {
             "rule": "partial"
           },
           "owner": "src/renderer/RenderWorld_portals.cpp:idRenderWorldLocal::AddAreaEntityRefs",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4",
+          "reviewed": [
+            "cgame/cg_draw.c:CG_DrawMiscStaticModels"
+          ]
         }
       },
       "blockMap": [
@@ -547,6 +551,60 @@
                 "notes": "AddAreaEntityRefs calls CullEntityByPortals on Academy static placements in both modes. The renderer tests transformed reference bounds against portal planes unless levelshot or disabled culling bypasses the test. (b4be7fa56)",
                 "evidence": "jkx-implementation-sharing.md#world-and-presentation-boundaries"
               }
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_draw.c:CG_DrawMiscStaticModels"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "static-visibility",
+          "id": "presentation.static-visibility.sp.h2",
+          "mode": "sp",
+          "label": "Cull converted static models in each native view",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/renderer/RenderWorld_portals.cpp:idRenderWorldLocal::AddAreaEntityRefs",
+              "sharing": {
+                "variants": [
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Cull converted static models in each native view. The native portal and frustum pass uses model bounds. Exact Academy distance and offset PVS tests need per-view static model metadata. H26 must compare both sides of each authored cutoff.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/renderer/RenderWorld_portals.cpp","function":"idRenderWorldLocal::AddAreaEntityRefs","usr":"c:@S@idRenderWorldLocal@F@AddAreaEntityRefs#I#*1$@S@portalStack_s#","kind":"CXXMethod","context":[],"line":848,"column":1,"endLine":928,"endColumn":2,"provisional":false,"fingerprint":"be5dd24a563563cf89bedb659068841c280a6b95350e1c3df4316f9a2d30b01b","structure":"4a76aa74e65c9fd3f55df138c58282ae43a8f4439066e076b5d64bb4aaec3fcc","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idBounds","usr":""},{"kind":"DeclRef","name":"area","usr":""},{"kind":"Member","name":"portalAreas","usr":"c:@S@idRenderWorldLocal@FI@portalAreas"},{"kind":"DeclRef","name":"areaNum","usr":""},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"r_singleEntity","usr":"c:@r_singleEntity"},{"kind":"Member","name":"GetString","usr":"c:@S@idCVar@F@GetString#1"},{"kind":"DeclRef","name":"r_skipEntity","usr":"c:@r_skipEntity"},{"kind":"Member","name":"GetString","usr":"c:@S@idCVar@F@GetString#1"},{"kind":"DeclRef","name":"r_onlyEntities","usr":"c:@r_onlyEntities"},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"r_skipEntities","usr":"c:@r_skipEntities"},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"r_skipSuppress","usr":"c:@r_skipSuppress"},{"kind":"Member","name":"viewID","usr":"c:@S@renderView_s@FI@viewID"},{"kind":"Member","name":"renderView","usr":"c:@S@viewDef_s@FI@renderView"},{"kind":"Member","name":"viewDef","usr":"c:@S@idRenderSystemLocal@FI@viewDef"},{"kind":"DeclRef","name":"tr","usr":"c:@tr"},{"kind":"DeclRef","name":"ref","usr":""},{"kind":"Member","name":"areaNext","usr":"c:@S@areaReference_s@FI@areaNext"},{"kind":"Member","name":"entityRefs","usr":"c:@S@portalArea_s@FI@entityRefs"},{"kind":"DeclRef","name":"area","usr":""},{"kind":"DeclRef","name":"ref","usr":""},{"kind":"Member","name":"entityRefs","usr":"c:@S@portalArea_s@FI@entityRefs"},{"kind":"DeclRef","name":"area","usr":""},{"kind":"DeclRef","name":"ref","usr":""},{"kind":"Member","name":"areaNext","usr":"c:@S@areaReference_s@FI@areaNext"},{"kind":"DeclRef","name":"ref","usr":""},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"entity","usr":"c:@S@areaReference_s@FI@entity"},{"kind":"DeclRef","name":"ref","usr":""},{"kind":"DeclRef","name":"R_LightGridBakeExcludesEntity","usr":"c:@F@R_LightGridBakeExcludesEntity#*1$@S@idRenderEntityLocal#"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"viewCount","usr":"c:@S@idRenderEntityLocal@FI@viewCount"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"viewCount","usr":"c:@S@idRenderSystemLocal@FI@viewCount"},{"kind":"DeclRef","name":"tr","usr":"c:@tr"},{"kind":"Member","name":"viewEntity","usr":"c:@S@idRenderEntityLocal@FI@viewEntity"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"scissorRect","usr":"c:@S@viewEntity_s@FI@scissorRect"},{"kind":"Member","name":"viewEntity","usr":"c:@S@idRenderEntityLocal@FI@viewEntity"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"x1","usr":"c:@S@idScreenRect@FI@x1"},{"kind":"DeclRef","name":"er","usr":""},{"kind":"Member","name":"x1","usr":"c:@S@idScreenRect@FI@x1"},{"kind":"Member","name":"rect","usr":"c:@S@portalStack_s@FI@rect"},{"kind":"DeclRef","name":"ps","usr":""},{"kind":"Member","name":"x2","usr":"c:@S@idScreenRect@FI@x2"},{"kind":"DeclRef","name":"er","usr":""},{"kind":"Member","name":"x2","usr":"c:@S@idScreenRect@FI@x2"},{"kind":"Member","name":"rect","usr":"c:@S@portalStack_s@FI@rect"},{"kind":"DeclRef","name":"ps","usr":""},{"kind":"Member","name":"y1","usr":"c:@S@idScreenRect@FI@y1"},{"kind":"DeclRef","name":"er","usr":""},{"kind":"Member","name":"y1","usr":"c:@S@idScreenRect@FI@y1"},{"kind":"Member","name":"rect","usr":"c:@S@portalStack_s@FI@rect"},{"kind":"DeclRef","name":"ps","usr":""},{"kind":"Member","name":"y2","usr":"c:@S@idScreenRect@FI@y2"},{"kind":"DeclRef","name":"er","usr":""},{"kind":"Member","name":"y2","usr":"c:@S@idScreenRect@FI@y2"},{"kind":"Member","name":"rect","usr":"c:@S@portalStack_s@FI@rect"},{"kind":"DeclRef","name":"ps","usr":""},{"kind":"DeclRef","name":"singleEntity","usr":""},{"kind":"DeclRef","name":"singleEntity","usr":""},{"kind":"Member","name":"index","usr":"c:@S@idRenderEntityLocal@FI@index"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"hasSkipEntityList","usr":""},{"kind":"DeclRef","name":"R_EntityIndexInList","usr":"c:@F@R_EntityIndexInList#&1$@S@idCVar#I#"},{"kind":"DeclRef","name":"r_skipEntity","usr":"c:@r_skipEntity"},{"kind":"Member","name":"index","usr":"c:@S@idRenderEntityLocal@FI@index"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"hasOnlyEntityList","usr":""},{"kind":"DeclRef","name":"R_EntityIndexInList","usr":"c:@F@R_EntityIndexInList#&1$@S@idCVar#I#"},{"kind":"DeclRef","name":"r_onlyEntities","usr":"c:@r_onlyEntities"},{"kind":"Member","name":"index","usr":"c:@S@idRenderEntityLocal@FI@index"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"skipEntities","usr":""},{"kind":"Member","name":"hModel","usr":"c:@S@renderEntity_s@FI@hModel"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"IsStaticWorldModel","usr":"c:@S@idRenderModel@F@IsStaticWorldModel#1"},{"kind":"Member","name":"hModel","usr":"c:@S@renderEntity_s@FI@hModel"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"R_ShouldSuppressViewModelForLevelshot","usr":"c:tr_local.h@F@R_ShouldSuppressViewModelForLevelshot#I#I#I#"},{"kind":"DeclRef","name":"viewID","usr":""},{"kind":"Member","name":"allowSurfaceInViewID","usr":"c:@S@renderEntity_s@FI@allowSurfaceInViewID"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"weaponDepthHackInViewID","usr":"c:@S@renderEntity_s@FI@weaponDepthHackInViewID"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"skipSuppress","usr":""},{"kind":"Member","name":"suppressSurfaceInViewID","usr":"c:@S@renderEntity_s@FI@suppressSurfaceInViewID"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"suppressSurfaceInViewID","usr":"c:@S@renderEntity_s@FI@suppressSurfaceInViewID"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"viewID","usr":""},{"kind":"Member","name":"allowSurfaceInViewID","usr":"c:@S@renderEntity_s@FI@allowSurfaceInViewID"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"allowSurfaceInViewID","usr":"c:@S@renderEntity_s@FI@allowSurfaceInViewID"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"viewID","usr":""},{"kind":"Member","name":"CullEntityByPortals","usr":"c:@S@idRenderWorldLocal@F@CullEntityByPortals#*1$@S@idRenderEntityLocal#*1$@S@portalStack_s#"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"ps","usr":""},{"kind":"Member","name":"viewCount","usr":"c:@S@idRenderEntityLocal@FI@viewCount"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"viewCount","usr":"c:@S@idRenderSystemLocal@FI@viewCount"},{"kind":"DeclRef","name":"tr","usr":"c:@tr"},{"kind":"DeclRef","name":"R_FreeEntityDefFadedDecals","usr":"c:@F@R_FreeEntityDefFadedDecals#*$@S@idRenderEntityLocal#I#"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"time","usr":"c:@S@renderView_s@FI@time"},{"kind":"Member","name":"renderView","usr":"c:@S@viewDef_s@FI@renderView"},{"kind":"Member","name":"viewDef","usr":"c:@S@idRenderSystemLocal@FI@viewDef"},{"kind":"DeclRef","name":"tr","usr":"c:@tr"},{"kind":"DeclRef","name":"vEnt","usr":""},{"kind":"DeclRef","name":"R_SetEntityDefViewEntity","usr":"c:@F@R_SetEntityDefViewEntity#*$@S@idRenderEntityLocal#"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"Union","usr":"c:@S@idScreenRect@F@Union#&1$@S@idScreenRect#"},{"kind":"Member","name":"scissorRect","usr":"c:@S@viewEntity_s@FI@scissorRect"},{"kind":"DeclRef","name":"vEnt","usr":""},{"kind":"Member","name":"rect","usr":"c:@S@portalStack_s@FI@rect"},{"kind":"DeclRef","name":"ps","usr":""}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_main.cpp:CG_DrawMiscEnts"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "static-visibility",
+          "id": "presentation.static-visibility.mp.h2",
+          "mode": "mp",
+          "label": "Cull converted static models in each native view",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/renderer/RenderWorld_portals.cpp:idRenderWorldLocal::AddAreaEntityRefs",
+              "sharing": {
+                "variants": [
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Cull converted static models in each native view. The native portal and frustum pass uses model bounds. Exact Academy distance and offset PVS tests need per-view static model metadata. H26 must compare both sides of each authored cutoff.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/renderer/RenderWorld_portals.cpp","function":"idRenderWorldLocal::AddAreaEntityRefs","usr":"c:@S@idRenderWorldLocal@F@AddAreaEntityRefs#I#*1$@S@portalStack_s#","kind":"CXXMethod","context":[],"line":848,"column":1,"endLine":928,"endColumn":2,"provisional":false,"fingerprint":"be5dd24a563563cf89bedb659068841c280a6b95350e1c3df4316f9a2d30b01b","structure":"4a76aa74e65c9fd3f55df138c58282ae43a8f4439066e076b5d64bb4aaec3fcc","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idBounds","usr":""},{"kind":"DeclRef","name":"area","usr":""},{"kind":"Member","name":"portalAreas","usr":"c:@S@idRenderWorldLocal@FI@portalAreas"},{"kind":"DeclRef","name":"areaNum","usr":""},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"r_singleEntity","usr":"c:@r_singleEntity"},{"kind":"Member","name":"GetString","usr":"c:@S@idCVar@F@GetString#1"},{"kind":"DeclRef","name":"r_skipEntity","usr":"c:@r_skipEntity"},{"kind":"Member","name":"GetString","usr":"c:@S@idCVar@F@GetString#1"},{"kind":"DeclRef","name":"r_onlyEntities","usr":"c:@r_onlyEntities"},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"r_skipEntities","usr":"c:@r_skipEntities"},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"r_skipSuppress","usr":"c:@r_skipSuppress"},{"kind":"Member","name":"viewID","usr":"c:@S@renderView_s@FI@viewID"},{"kind":"Member","name":"renderView","usr":"c:@S@viewDef_s@FI@renderView"},{"kind":"Member","name":"viewDef","usr":"c:@S@idRenderSystemLocal@FI@viewDef"},{"kind":"DeclRef","name":"tr","usr":"c:@tr"},{"kind":"DeclRef","name":"ref","usr":""},{"kind":"Member","name":"areaNext","usr":"c:@S@areaReference_s@FI@areaNext"},{"kind":"Member","name":"entityRefs","usr":"c:@S@portalArea_s@FI@entityRefs"},{"kind":"DeclRef","name":"area","usr":""},{"kind":"DeclRef","name":"ref","usr":""},{"kind":"Member","name":"entityRefs","usr":"c:@S@portalArea_s@FI@entityRefs"},{"kind":"DeclRef","name":"area","usr":""},{"kind":"DeclRef","name":"ref","usr":""},{"kind":"Member","name":"areaNext","usr":"c:@S@areaReference_s@FI@areaNext"},{"kind":"DeclRef","name":"ref","usr":""},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"entity","usr":"c:@S@areaReference_s@FI@entity"},{"kind":"DeclRef","name":"ref","usr":""},{"kind":"DeclRef","name":"R_LightGridBakeExcludesEntity","usr":"c:@F@R_LightGridBakeExcludesEntity#*1$@S@idRenderEntityLocal#"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"viewCount","usr":"c:@S@idRenderEntityLocal@FI@viewCount"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"viewCount","usr":"c:@S@idRenderSystemLocal@FI@viewCount"},{"kind":"DeclRef","name":"tr","usr":"c:@tr"},{"kind":"Member","name":"viewEntity","usr":"c:@S@idRenderEntityLocal@FI@viewEntity"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"scissorRect","usr":"c:@S@viewEntity_s@FI@scissorRect"},{"kind":"Member","name":"viewEntity","usr":"c:@S@idRenderEntityLocal@FI@viewEntity"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"x1","usr":"c:@S@idScreenRect@FI@x1"},{"kind":"DeclRef","name":"er","usr":""},{"kind":"Member","name":"x1","usr":"c:@S@idScreenRect@FI@x1"},{"kind":"Member","name":"rect","usr":"c:@S@portalStack_s@FI@rect"},{"kind":"DeclRef","name":"ps","usr":""},{"kind":"Member","name":"x2","usr":"c:@S@idScreenRect@FI@x2"},{"kind":"DeclRef","name":"er","usr":""},{"kind":"Member","name":"x2","usr":"c:@S@idScreenRect@FI@x2"},{"kind":"Member","name":"rect","usr":"c:@S@portalStack_s@FI@rect"},{"kind":"DeclRef","name":"ps","usr":""},{"kind":"Member","name":"y1","usr":"c:@S@idScreenRect@FI@y1"},{"kind":"DeclRef","name":"er","usr":""},{"kind":"Member","name":"y1","usr":"c:@S@idScreenRect@FI@y1"},{"kind":"Member","name":"rect","usr":"c:@S@portalStack_s@FI@rect"},{"kind":"DeclRef","name":"ps","usr":""},{"kind":"Member","name":"y2","usr":"c:@S@idScreenRect@FI@y2"},{"kind":"DeclRef","name":"er","usr":""},{"kind":"Member","name":"y2","usr":"c:@S@idScreenRect@FI@y2"},{"kind":"Member","name":"rect","usr":"c:@S@portalStack_s@FI@rect"},{"kind":"DeclRef","name":"ps","usr":""},{"kind":"DeclRef","name":"singleEntity","usr":""},{"kind":"DeclRef","name":"singleEntity","usr":""},{"kind":"Member","name":"index","usr":"c:@S@idRenderEntityLocal@FI@index"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"hasSkipEntityList","usr":""},{"kind":"DeclRef","name":"R_EntityIndexInList","usr":"c:@F@R_EntityIndexInList#&1$@S@idCVar#I#"},{"kind":"DeclRef","name":"r_skipEntity","usr":"c:@r_skipEntity"},{"kind":"Member","name":"index","usr":"c:@S@idRenderEntityLocal@FI@index"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"hasOnlyEntityList","usr":""},{"kind":"DeclRef","name":"R_EntityIndexInList","usr":"c:@F@R_EntityIndexInList#&1$@S@idCVar#I#"},{"kind":"DeclRef","name":"r_onlyEntities","usr":"c:@r_onlyEntities"},{"kind":"Member","name":"index","usr":"c:@S@idRenderEntityLocal@FI@index"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"skipEntities","usr":""},{"kind":"Member","name":"hModel","usr":"c:@S@renderEntity_s@FI@hModel"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"IsStaticWorldModel","usr":"c:@S@idRenderModel@F@IsStaticWorldModel#1"},{"kind":"Member","name":"hModel","usr":"c:@S@renderEntity_s@FI@hModel"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"R_ShouldSuppressViewModelForLevelshot","usr":"c:tr_local.h@F@R_ShouldSuppressViewModelForLevelshot#I#I#I#"},{"kind":"DeclRef","name":"viewID","usr":""},{"kind":"Member","name":"allowSurfaceInViewID","usr":"c:@S@renderEntity_s@FI@allowSurfaceInViewID"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"weaponDepthHackInViewID","usr":"c:@S@renderEntity_s@FI@weaponDepthHackInViewID"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"skipSuppress","usr":""},{"kind":"Member","name":"suppressSurfaceInViewID","usr":"c:@S@renderEntity_s@FI@suppressSurfaceInViewID"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"suppressSurfaceInViewID","usr":"c:@S@renderEntity_s@FI@suppressSurfaceInViewID"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"viewID","usr":""},{"kind":"Member","name":"allowSurfaceInViewID","usr":"c:@S@renderEntity_s@FI@allowSurfaceInViewID"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"allowSurfaceInViewID","usr":"c:@S@renderEntity_s@FI@allowSurfaceInViewID"},{"kind":"Member","name":"parms","usr":"c:@S@idRenderEntityLocal@FI@parms"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"viewID","usr":""},{"kind":"Member","name":"CullEntityByPortals","usr":"c:@S@idRenderWorldLocal@F@CullEntityByPortals#*1$@S@idRenderEntityLocal#*1$@S@portalStack_s#"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"ps","usr":""},{"kind":"Member","name":"viewCount","usr":"c:@S@idRenderEntityLocal@FI@viewCount"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"viewCount","usr":"c:@S@idRenderSystemLocal@FI@viewCount"},{"kind":"DeclRef","name":"tr","usr":"c:@tr"},{"kind":"DeclRef","name":"R_FreeEntityDefFadedDecals","usr":"c:@F@R_FreeEntityDefFadedDecals#*$@S@idRenderEntityLocal#I#"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"time","usr":"c:@S@renderView_s@FI@time"},{"kind":"Member","name":"renderView","usr":"c:@S@viewDef_s@FI@renderView"},{"kind":"Member","name":"viewDef","usr":"c:@S@idRenderSystemLocal@FI@viewDef"},{"kind":"DeclRef","name":"tr","usr":"c:@tr"},{"kind":"DeclRef","name":"vEnt","usr":""},{"kind":"DeclRef","name":"R_SetEntityDefViewEntity","usr":"c:@F@R_SetEntityDefViewEntity#*$@S@idRenderEntityLocal#"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"Union","usr":"c:@S@idScreenRect@F@Union#&1$@S@idScreenRect#"},{"kind":"Member","name":"scissorRect","usr":"c:@S@viewEntity_s@FI@scissorRect"},{"kind":"DeclRef","name":"vEnt","usr":""},{"kind":"Member","name":"rect","usr":"c:@S@portalStack_s@FI@rect"},{"kind":"DeclRef","name":"ps","usr":""}]}
             }
           ],
           "jk3": [

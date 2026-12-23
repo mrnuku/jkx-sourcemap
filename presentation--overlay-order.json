@@ -1523,92 +1523,180 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-portal-surface",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "split",
+              "bindings": {
+                "cgame/cg_ents.cpp:CG_Portal": [
+                  "src/tools/q3converter/Q3Convert.cpp:BindWorldMirror",
+                  "src/game/jkx/entity/PortalSurface.cpp:jkxPortalSurface::GetRenderView",
+                  "src/game/jkx/entity/PortalSurface.cpp:jkxPortalSurface::Present"
+                ]
+              },
+              "notes": "Present the mirror or transform the remote eye. Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
             "behavior": {
-              "result": "partial",
-              "notes": "The world-material conversion validates coplanarity and one untargeted misc_portal_surface within 64 units before selecting a native mirror. A target explicitly fails validation, so remote camera axes do not transfer.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-portal-surface"
+              "result": "matched",
+              "notes": "Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_ents.cpp:CG_Portal"
           ],
-          "notes": "CG_Portal - Submit a portal surface with the encoded camera axes, independent of sky portal orientation. The world-material conversion validates coplanarity and one untargeted misc_portal_surface within 64 units before selecting a native mirror. A target explicitly fails validation, so remote camera axes do not transfer.",
+          "notes": "CG_Portal - Submit a portal surface with the encoded camera axes, independent of sky portal orientation. The world-material conversion validates coplanarity and one untargeted misc_portal_surface within 64 units before selecting a native mirror. A target explicitly fails validation, so remote camera axes do not transfer. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-portal-surface. H2. Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
           "classification": "common",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/tools/q3converter/Q3Convert.cpp:BindWorldMirror",
-          "decisionOwner": "JKX"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_ents.cpp:CG_Portal"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission."
+          }
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-portal-surface",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "split",
+              "bindings": {
+                "cgame/cg_ents.c:CG_Portal": [
+                  "src/tools/q3converter/Q3Convert.cpp:BindWorldMirror",
+                  "src/game/jkx/entity/PortalSurface.cpp:jkxPortalSurface::GetRenderView",
+                  "src/game/jkx/entity/PortalSurface.cpp:jkxPortalSurface::Present"
+                ]
+              },
+              "notes": "Present the mirror or transform the remote eye. Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
             "behavior": {
-              "result": "partial",
-              "notes": "The world-material conversion validates coplanarity and one untargeted misc_portal_surface within 64 units before selecting a native mirror. A target explicitly fails validation, so remote camera axes do not transfer.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-portal-surface"
+              "result": "matched",
+              "notes": "Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_ents.c:CG_Portal"
           ],
-          "notes": "CG_Portal - Submit a portal surface with the encoded camera axes, independent of sky portal orientation. The world-material conversion validates coplanarity and one untargeted misc_portal_surface within 64 units before selecting a native mirror. A target explicitly fails validation, so remote camera axes do not transfer.",
+          "notes": "CG_Portal - Submit a portal surface with the encoded camera axes, independent of sky portal orientation. The world-material conversion validates coplanarity and one untargeted misc_portal_surface within 64 units before selecting a native mirror. A target explicitly fails validation, so remote camera axes do not transfer. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-portal-surface. H2. Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
           "classification": "common",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/tools/q3converter/Q3Convert.cpp:BindWorldMirror",
-          "decisionOwner": "JKX"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_ents.c:CG_Portal"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission."
+          }
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-portal-surface",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "split",
+              "bindings": {
+                "cgame/cg_ents.cpp:CG_Portal": [
+                  "src/tools/q3converter/Q3Convert.cpp:BindWorldMirror",
+                  "src/game/jkx/entity/PortalSurface.cpp:jkxPortalSurface::GetRenderView",
+                  "src/game/jkx/entity/PortalSurface.cpp:jkxPortalSurface::Present"
+                ]
+              },
+              "notes": "Present the mirror or transform the remote eye. Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
             "behavior": {
-              "result": "partial",
-              "notes": "The world-material conversion validates coplanarity and one untargeted misc_portal_surface within 64 units before selecting a native mirror. A target explicitly fails validation, so remote camera axes do not transfer.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-portal-surface"
+              "result": "matched",
+              "notes": "Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_ents.cpp:CG_Portal"
           ],
-          "notes": "CG_Portal - Submit a portal surface with the encoded camera axes, independent of sky portal orientation. The world-material conversion validates coplanarity and one untargeted misc_portal_surface within 64 units before selecting a native mirror. A target explicitly fails validation, so remote camera axes do not transfer.",
+          "notes": "CG_Portal - Submit a portal surface with the encoded camera axes, independent of sky portal orientation. The world-material conversion validates coplanarity and one untargeted misc_portal_surface within 64 units before selecting a native mirror. A target explicitly fails validation, so remote camera axes do not transfer. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-portal-surface. H2. Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
           "classification": "common",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/tools/q3converter/Q3Convert.cpp:BindWorldMirror",
-          "decisionOwner": "JKX"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_ents.cpp:CG_Portal"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission."
+          }
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-portal-surface",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "split",
+              "bindings": {
+                "cgame/cg_ents.c:CG_Portal": [
+                  "src/tools/q3converter/Q3Convert.cpp:BindWorldMirror",
+                  "src/game/jkx/entity/PortalSurface.cpp:jkxPortalSurface::GetRenderView",
+                  "src/game/jkx/entity/PortalSurface.cpp:jkxPortalSurface::Present"
+                ]
+              },
+              "notes": "Present the mirror or transform the remote eye. Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
             "behavior": {
-              "result": "partial",
-              "notes": "The world-material conversion validates coplanarity and one untargeted misc_portal_surface within 64 units before selecting a native mirror. A target explicitly fails validation, so remote camera axes do not transfer.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-portal-surface"
+              "result": "matched",
+              "notes": "Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_ents.c:CG_Portal"
           ],
-          "notes": "CG_Portal - Submit a portal surface with the encoded camera axes, independent of sky portal orientation. The world-material conversion validates coplanarity and one untargeted misc_portal_surface within 64 units before selecting a native mirror. A target explicitly fails validation, so remote camera axes do not transfer.",
+          "notes": "CG_Portal - Submit a portal surface with the encoded camera axes, independent of sky portal orientation. The world-material conversion validates coplanarity and one untargeted misc_portal_surface within 64 units before selecting a native mirror. A target explicitly fails validation, so remote camera axes do not transfer. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-portal-surface. H2. Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
           "classification": "common",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/tools/q3converter/Q3Convert.cpp:BindWorldMirror",
-          "decisionOwner": "JKX"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_ents.c:CG_Portal"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission."
+          }
         }
       },
       "blockMap": [
@@ -1684,6 +1772,102 @@
           ],
           "history": [
             {"notes":"World shader lookup keeps untargeted mirrors and binds targeted faces to dedicated models before map emission. LWO filtering is opt-in. Non-portal source entities and materials retain their dispatch.","evidence":"jkx-world-source-inventory.md#w8-portal-conversion","impacts":[{"id":"presentation.portal-surface","variant":"jk2mp","chain":["presentation.portal-surface.mp.owner2"],"axes":["behavior","callTree","structure"],"runtime":true},{"id":"presentation.portal-surface","variant":"jk3mp","chain":["presentation.portal-surface.mp.owner2"],"axes":["behavior","callTree","structure"],"runtime":true}],"previous":[{"file":"src/tools/q3converter/Q3Convert.cpp","function":"q3converter::BindWorldMirror","usr":"c:Q3Convert.cpp@N@q3converter@F@BindWorldMirror#&1$@N@q3converter@S@bspView_t#&1$@N@q3converter@S@bspModel_t#I#k#&k#","kind":"Function","context":[],"line":11857,"column":1,"endLine":11939,"endColumn":2,"provisional":false,"fingerprint":"42e7e7b4b4e645f4d8dddbb638ac7750539bfa8fc38bfb57a2eb09a321379f03","structure":"422c7d4c48483e3f9730a1a74570db80c05e9f53c783254b1cfc650ccb5cb858","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idPlane","usr":""},{"kind":"Member","name":"RecordCount","usr":"c:@N@q3converter@S@bspView_t@F@RecordCount#$@N@q3converter@E@lumpKind_t#1"},{"kind":"DeclRef","name":"bsp","usr":""},{"kind":"DeclRef","name":"LUMP_SURFACES","usr":"c:@N@q3converter@E@lumpKind_t@LUMP_SURFACES"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"surfaceCount","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"CXXConstruct","name":"bspSurface_t","usr":""},{"kind":"DeclRef","name":"work","usr":""},{"kind":"Member","name":"ReadSurface","usr":"c:@N@q3converter@S@bspView_t@F@ReadSurface#I#&$@N@q3converter@S@bspSurface_t#1"},{"kind":"DeclRef","name":"bsp","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"work","usr":""},{"kind":"Member","name":"shader","usr":"c:@N@q3converter@S@bspSurface_t@FI@shader"},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"shaderIndex","usr":""},{"kind":"Member","name":"type","usr":"c:@N@q3converter@S@bspSurface_t@FI@type"},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"MST_FLARE","usr":"c:@N@q3converter@E@bspSurfaceType_t@MST_FLARE"},{"kind":"Member","name":"type","usr":"c:@N@q3converter@S@bspSurface_t@FI@type"},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"MST_PATCH","usr":"c:@N@q3converter@E@bspSurfaceType_t@MST_PATCH"},{"kind":"Member","name":"indexCount","usr":"c:@N@q3converter@S@bspSurface_t@FI@indexCount"},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"firstSurface","usr":"c:@N@q3converter@S@bspModel_t@FI@firstSurface"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"firstSurface","usr":"c:@N@q3converter@S@bspModel_t@FI@firstSurface"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"Member","name":"surfaceCount","usr":"c:@N@q3converter@S@bspModel_t@FI@surfaceCount"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"Member","name":"type","usr":"c:@N@q3converter@S@bspSurface_t@FI@type"},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"MST_PLANAR","usr":"c:@N@q3converter@E@bspSurfaceType_t@MST_PLANAR"},{"kind":"Member","name":"indexCount","usr":"c:@N@q3converter@S@bspSurface_t@FI@indexCount"},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"work","usr":""},{"kind":"DeclRef","name":"work","usr":""},{"kind":"Member","name":"indexCount","usr":"c:@N@q3converter@S@bspSurface_t@FI@indexCount"},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"Member","name":"indexCount","usr":"c:@N@q3converter@S@bspSurface_t@FI@indexCount"},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"corner","usr":""},{"kind":"DeclRef","name":"corner","usr":""},{"kind":"CXXConstruct","name":"bspVertex_t","usr":""},{"kind":"Member","name":"ReadIndex","usr":"c:@N@q3converter@S@bspView_t@F@ReadIndex#I#&I#1"},{"kind":"DeclRef","name":"bsp","usr":""},{"kind":"Member","name":"firstIndex","usr":"c:@N@q3converter@S@bspSurface_t@FI@firstIndex"},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"corner","usr":""},{"kind":"DeclRef","name":"vertexIndex","usr":""},{"kind":"Member","name":"ReadVertex","usr":"c:@N@q3converter@S@bspView_t@F@ReadVertex#I#&$@N@q3converter@S@bspVertex_t#1"},{"kind":"DeclRef","name":"bsp","usr":""},{"kind":"Member","name":"firstVertex","usr":"c:@N@q3converter@S@bspSurface_t@FI@firstVertex"},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"vertexIndex","usr":""},{"kind":"DeclRef","name":"vertex","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idVec3@F@Set#f#f#f#"},{"kind":"DeclRef","name":"points","usr":""},{"kind":"DeclRef","name":"corner","usr":""},{"kind":"Member","name":"xyz","usr":"c:@N@q3converter@S@bspVertex_t@FI@xyz"},{"kind":"DeclRef","name":"vertex","usr":""},{"kind":"Member","name":"xyz","usr":"c:@N@q3converter@S@bspVertex_t@FI@xyz"},{"kind":"DeclRef","name":"vertex","usr":""},{"kind":"Member","name":"xyz","usr":"c:@N@q3converter@S@bspVertex_t@FI@xyz"},{"kind":"DeclRef","name":"vertex","usr":""},{"kind":"DeclRef","name":"hasPlane","usr":""},{"kind":"DeclRef","name":"hasPlane","usr":""},{"kind":"Member","name":"FromPoints","usr":"c:@S@idPlane@F@FromPoints#&1$@S@idVec3#S0_#S0_#b#"},{"kind":"DeclRef","name":"plane","usr":""},{"kind":"DeclRef","name":"points","usr":""},{"kind":"DeclRef","name":"points","usr":""},{"kind":"DeclRef","name":"points","usr":""},{"kind":"DeclRef","name":"hasPlane","usr":""},{"kind":"DeclRef","name":"points","usr":""},{"kind":"DeclRef","name":"Fabs","usr":"c:@S@idMath"},{"kind":"Member","name":"Distance","usr":"c:@S@idPlane@F@Distance#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"plane","usr":""},{"kind":"DeclRef","name":"point","usr":""},{"kind":"CXXConstruct","name":"entitySettings_t","usr":""},{"kind":"DeclRef","name":"hasPlane","usr":""},{"kind":"DeclRef","name":"held","usr":""},{"kind":"Member","name":"memoryLimit","usr":"c:@N@q3converter@S@bspSettings_t@FI@memoryLimit"},{"kind":"Member","name":"limits","usr":"c:@N@q3converter@S@entitySettings_t@FI@limits"},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"Member","name":"memoryLimit","usr":"c:@N@q3converter@S@bspSettings_t@FI@memoryLimit"},{"kind":"Member","name":"limits","usr":"c:@N@q3converter@S@entitySettings_t@FI@limits"},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"DeclRef","name":"held","usr":""},{"kind":"Member","name":"maximumReferences","usr":"c:@N@q3converter@S@bspSettings_t@FI@maximumReferences"},{"kind":"Member","name":"limits","usr":"c:@N@q3converter@S@entitySettings_t@FI@limits"},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"DeclRef","name":"work","usr":""},{"kind":"CXXConstruct","name":"entityView_t","usr":""},{"kind":"Member","name":"Open","usr":"c:@N@q3converter@S@entityView_t@F@Open#&1$@N@q3converter@S@bspView_t#&1$@N@q3converter@S@entitySettings_t#"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"bsp","usr":""},{"kind":"DeclRef","name":"settings","usr":""},{"kind":"DeclRef","name":"work","usr":""},{"kind":"Member","name":"references","usr":"c:@N@q3converter@S@entityDiagnostic_t@FI@references"},{"kind":"Member","name":"Diagnostic","usr":"c:@N@q3converter@S@entityView_t@F@Diagnostic#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Count","usr":"c:@N@q3converter@S@entityView_t@F@Count#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"work","usr":""},{"kind":"DeclRef","name":"work","usr":""},{"kind":"Member","name":"Find","usr":"c:@N@q3converter@S@entityView_t@F@Find#I#*1C#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"classname","usr":""},{"kind":"Member","name":"Equal","usr":"c:@N@q3converter@S@entityView_t@F@Equal#&1$@N@q3converter@S@entityString_t#*1C#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"classname","usr":""},{"kind":"Member","name":"Vector","usr":"c:@N@q3converter@S@entityView_t@F@Vector#I#*1C#*f#&b#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"found","usr":""},{"kind":"DeclRef","name":"found","usr":""},{"kind":"DeclRef","name":"Fabs","usr":"c:@S@idMath"},{"kind":"Member","name":"Distance","usr":"c:@S@idPlane@F@Distance#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"plane","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"Find","usr":"c:@N@q3converter@S@entityView_t@F@Find#I#*1C#1"},{"kind":"DeclRef","name":"entities","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"target","usr":""},{"kind":"Member","name":"length","usr":"c:@N@q3converter@S@entityString_t@FI@length"},{"kind":"DeclRef","name":"target","usr":""},{"kind":"DeclRef","name":"matched","usr":""},{"kind":"DeclRef","name":"matched","usr":""}]}],"previousSharing":[{"block":"presentation.portal-surface.mp.owner2","target":1,"symbol":"src/tools/q3converter/Q3Convert.cpp:BindWorldMirror","review":{"variants":["jk2sp","jk2mp","jk3sp","jk3mp"],"notes":"ExportLitScene checks coplanarity and accepts exactly one nearby untargeted portal surface for a mirror. Both titles and modes share conversion eligibility. This does not support arbitrary portal camera targets. (06612d3a5)","evidence":"jkx-implementation-sharing.md#presentation-and-client-services"}}]}
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "portal-surface",
+          "id": "presentation.portal-surface.sp.h2",
+          "mode": "sp",
+          "label": "Present the mirror or transform the remote eye",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/entity/PortalSurface.cpp:jkxPortalSurface::GetRenderView",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Present the mirror or transform the remote eye. Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/PortalSurface.cpp","function":"jkxPortalSurface::GetRenderView","usr":"c:@S@jkxPortalSurface@F@GetRenderView#","kind":"CXXMethod","context":[],"line":115,"column":1,"endLine":143,"endColumn":2,"provisional":false,"fingerprint":"f63fd559a93914355804f678a398c4c2af52e66d57f399a9bc9c0f3334134259","structure":"4d8132ac4f4edb796a018a87b01eca2c341af06d9d0d3538977c5969d1e34db5","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idPlayer@F@GetRenderView#"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"linked","usr":"c:@S@jkxPortalSurface@FI@linked"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator==","usr":"c:@S@idVec3@F@operator==#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"normal","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"CXXConstruct","name":"idVec3","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"normal","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"DeclRef","name":"normal","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"PortalPerpendicular","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"normal","usr":""},{"kind":"CXXConstruct","name":"idMat3","usr":""},{"kind":"DeclRef","name":"normal","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"Cross","usr":"c:@S@idVec3@F@Cross#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"normal","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idMat3@F@operator*#&1$@S@idMat3#1"},{"kind":"Member","name":"Transpose","usr":"c:@S@idMat3@F@Transpose#1"},{"kind":"DeclRef","name":"basis","usr":""},{"kind":"DeclRef","name":"PortalAxis","usr":"c:@N@jkx"},{"kind":"Member","name":"camera","usr":"c:@S@jkxPortalSurface@FI@camera"},{"kind":"Member","name":"time","usr":"c:@S@renderView_s@FI@time"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idEntity@F@GetRenderView#"},{"kind":"Member","name":"time","usr":"c:@S@renderView_s@FI@time"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"Member","name":"time","usr":"c:@S@renderView_s@FI@time"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"remotePortal","usr":"c:@S@renderView_s@FI@remotePortal"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"remotePortalOrigin","usr":"c:@S@renderView_s@FI@remotePortalOrigin"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"Member","name":"origin","usr":"c:@N@jkx@S@portalCamera_t@FI@origin"},{"kind":"Member","name":"camera","usr":"c:@S@jkxPortalSurface@FI@camera"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"remotePortalNormal","usr":"c:@S@renderView_s@FI@remotePortalNormal"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"Member","name":"direction","usr":"c:@N@jkx@S@portalCamera_t@FI@direction"},{"kind":"Member","name":"camera","usr":"c:@S@jkxPortalSurface@FI@camera"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"remotePortalSource","usr":"c:@S@renderView_s@FI@remotePortalSource"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"Member","name":"remotePortalTransform","usr":"c:@S@renderView_s@FI@remotePortalTransform"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"DeclRef","name":"transform","usr":""},{"kind":"Member","name":"ProjectPortalEye","usr":"c:@S@renderView_s@F@ProjectPortalEye#&1$@S@renderView_s#"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"DeclRef","name":"view","usr":""},{"kind":"DeclRef","name":"remote","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/entity/PortalSurface.cpp:jkxPortalSurface::Present",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Present the mirror or transform the remote eye. Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/PortalSurface.cpp","function":"jkxPortalSurface::Present","usr":"c:@S@jkxPortalSurface@F@Present#","kind":"CXXMethod","context":[],"line":152,"column":1,"endLine":166,"endColumn":2,"provisional":false,"fingerprint":"437ef9593a8a097b66fd861e9b65d0e6d3379d220701827e7ee7b64cd40a45f7","structure":"c7f2ea17b957a364ec3f76605a04d93484319f1137b41b66ab6a66a4455cf575","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"linked","usr":"c:@S@jkxPortalSurface@FI@linked"},{"kind":"Member","name":"IsHidden","usr":"c:@S@idEntity@F@IsHidden#1"},{"kind":"Member","name":"isNewFrame","usr":"c:@S@idGameLocal@FI@isNewFrame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsPortalMirror","usr":"c:@S@jkxPortalSurface@F@IsPortalMirror#1"},{"kind":"Member","name":"customShader","usr":"c:@S@renderEntity_s@FI@customShader"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"customShader","usr":"c:@S@renderEntity_s@FI@customShader"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"remoteRenderView","usr":"c:@S@renderEntity_s@FI@remoteRenderView"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"customShader","usr":"c:@S@renderEntity_s@FI@customShader"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"remoteRenderView","usr":"c:@S@renderEntity_s@FI@remoteRenderView"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"GetRenderView","usr":"c:@S@jkxPortalSurface@F@GetRenderView#"},{"kind":"Member","name":"BecomeActive","usr":"c:@S@idEntity@F@BecomeActive#I#"},{"kind":"DeclRef","name":"TH_UPDATEVISUALS","usr":"c:@Ea@TH_ALL@TH_UPDATEVISUALS"},{"kind":"Member","name":"Present","usr":"c:@S@idEntity@F@Present#"}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_Portal"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_Portal"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "portal-surface",
+          "id": "presentation.portal-surface.mp.h2",
+          "mode": "mp",
+          "label": "Present the mirror or transform the remote eye",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/entity/PortalSurface.cpp:jkxPortalSurface::GetRenderView",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Present the mirror or transform the remote eye. Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/PortalSurface.cpp","function":"jkxPortalSurface::GetRenderView","usr":"c:@S@jkxPortalSurface@F@GetRenderView#","kind":"CXXMethod","context":[],"line":115,"column":1,"endLine":143,"endColumn":2,"provisional":false,"fingerprint":"f63fd559a93914355804f678a398c4c2af52e66d57f399a9bc9c0f3334134259","structure":"4d8132ac4f4edb796a018a87b01eca2c341af06d9d0d3538977c5969d1e34db5","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idPlayer@F@GetRenderView#"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"linked","usr":"c:@S@jkxPortalSurface@FI@linked"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator==","usr":"c:@S@idVec3@F@operator==#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"normal","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"CXXConstruct","name":"idVec3","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"normal","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"DeclRef","name":"normal","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"PortalPerpendicular","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"normal","usr":""},{"kind":"CXXConstruct","name":"idMat3","usr":""},{"kind":"DeclRef","name":"normal","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"Cross","usr":"c:@S@idVec3@F@Cross#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"normal","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idMat3@F@operator*#&1$@S@idMat3#1"},{"kind":"Member","name":"Transpose","usr":"c:@S@idMat3@F@Transpose#1"},{"kind":"DeclRef","name":"basis","usr":""},{"kind":"DeclRef","name":"PortalAxis","usr":"c:@N@jkx"},{"kind":"Member","name":"camera","usr":"c:@S@jkxPortalSurface@FI@camera"},{"kind":"Member","name":"time","usr":"c:@S@renderView_s@FI@time"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idEntity@F@GetRenderView#"},{"kind":"Member","name":"time","usr":"c:@S@renderView_s@FI@time"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"Member","name":"time","usr":"c:@S@renderView_s@FI@time"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"remotePortal","usr":"c:@S@renderView_s@FI@remotePortal"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"remotePortalOrigin","usr":"c:@S@renderView_s@FI@remotePortalOrigin"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"Member","name":"origin","usr":"c:@N@jkx@S@portalCamera_t@FI@origin"},{"kind":"Member","name":"camera","usr":"c:@S@jkxPortalSurface@FI@camera"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"remotePortalNormal","usr":"c:@S@renderView_s@FI@remotePortalNormal"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"Member","name":"direction","usr":"c:@N@jkx@S@portalCamera_t@FI@direction"},{"kind":"Member","name":"camera","usr":"c:@S@jkxPortalSurface@FI@camera"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"remotePortalSource","usr":"c:@S@renderView_s@FI@remotePortalSource"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"DeclRef","name":"surface","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"Member","name":"remotePortalTransform","usr":"c:@S@renderView_s@FI@remotePortalTransform"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"DeclRef","name":"transform","usr":""},{"kind":"Member","name":"ProjectPortalEye","usr":"c:@S@renderView_s@F@ProjectPortalEye#&1$@S@renderView_s#"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"DeclRef","name":"view","usr":""},{"kind":"DeclRef","name":"remote","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/entity/PortalSurface.cpp:jkxPortalSurface::Present",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Present the mirror or transform the remote eye. Native subviews retain the mirror surface and project the eye using the encoded destination basis. Both titles test equal origins before requesting a remote camera. Converted mirrors and remote cameras share submission.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/PortalSurface.cpp","function":"jkxPortalSurface::Present","usr":"c:@S@jkxPortalSurface@F@Present#","kind":"CXXMethod","context":[],"line":152,"column":1,"endLine":166,"endColumn":2,"provisional":false,"fingerprint":"437ef9593a8a097b66fd861e9b65d0e6d3379d220701827e7ee7b64cd40a45f7","structure":"c7f2ea17b957a364ec3f76605a04d93484319f1137b41b66ab6a66a4455cf575","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"linked","usr":"c:@S@jkxPortalSurface@FI@linked"},{"kind":"Member","name":"IsHidden","usr":"c:@S@idEntity@F@IsHidden#1"},{"kind":"Member","name":"isNewFrame","usr":"c:@S@idGameLocal@FI@isNewFrame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsPortalMirror","usr":"c:@S@jkxPortalSurface@F@IsPortalMirror#1"},{"kind":"Member","name":"customShader","usr":"c:@S@renderEntity_s@FI@customShader"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"customShader","usr":"c:@S@renderEntity_s@FI@customShader"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"remoteRenderView","usr":"c:@S@renderEntity_s@FI@remoteRenderView"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"customShader","usr":"c:@S@renderEntity_s@FI@customShader"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"remoteRenderView","usr":"c:@S@renderEntity_s@FI@remoteRenderView"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"GetRenderView","usr":"c:@S@jkxPortalSurface@F@GetRenderView#"},{"kind":"Member","name":"BecomeActive","usr":"c:@S@idEntity@F@BecomeActive#I#"},{"kind":"DeclRef","name":"TH_UPDATEVISUALS","usr":"c:@Ea@TH_ALL@TH_UPDATEVISUALS"},{"kind":"Member","name":"Present","usr":"c:@S@idEntity@F@Present#"}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_ents.c:CG_Portal"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_ents.c:CG_Portal"
+            }
           ]
         }
       ]
@@ -2751,47 +2935,75 @@
           "excluded": "Outcast MP does not set a zoom-dependent fog range."
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#review-presentation-range-fog",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "cgi_R_SetRangeFog. cg_rangedFogging tracks when cgi_R_SetRangeFog requires reset. GetPresentationFov interpolates scope changes and the player draws the zoom mask. Neither the zoom entry nor exit sets or clears a renderer range fog override.",
-              "evidence": "jkx-presentation-source-inventory.md#review-presentation-range-fog",
+              "result": "blocked",
+              "notes": "Academy ranged fog requires independent linear start and end values. The native fog renderer owner must expose both to the view before testing zoom, authored fogstart and reset. The current single attenuation value cannot express the interval.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
               "bindings": {
                 "cgame/cg_syscalls.cpp:cgi_R_SetRangeFog": []
               }
             },
             "callTree": {
-              "result": "missing",
-              "notes": "GetPresentationFov drives zoom interpolation and the player paints its mask. Neither zoom transition commands a renderer range fog change or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#review-presentation-range-fog"
+              "result": "blocked",
+              "notes": "Academy ranged fog requires independent linear start and end values. The native fog renderer owner must expose both to the view before testing zoom, authored fogstart and reset. The current single attenuation value cannot express the interval.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "GetPresentationFov interpolates scope changes and the player draws the zoom mask. Neither the zoom entry nor exit sets or clears a renderer range fog override.",
-              "evidence": "jkx-presentation-source-inventory.md#review-presentation-range-fog"
+              "result": "blocked",
+              "notes": "Academy ranged fog requires independent linear start and end values. The native fog renderer owner must expose both to the view before testing zoom, authored fogstart and reset. The current single attenuation value cannot express the interval.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_syscalls.cpp:cgi_R_SetRangeFog"
           ],
-          "notes": "cg_rangedFogging tracks when cgi_R_SetRangeFog requires reset. GetPresentationFov interpolates scope changes and the player draws the zoom mask. Neither the zoom entry nor exit sets or clears a renderer range fog override.",
+          "notes": "cg_rangedFogging tracks when cgi_R_SetRangeFog requires reset. GetPresentationFov interpolates scope changes and the player draws the zoom mask. Neither the zoom entry nor exit sets or clears a renderer range fog override. H2. Academy ranged fog requires independent linear start and end values. The native fog renderer owner must expose both to the view before testing zoom, authored fogstart and reset. The current single attenuation value cannot express the interval.",
           "classification": "exclusive",
           "status": {
-            "rule": "missing"
+            "rule": "blocked"
           },
           "reviewed": [
             "cgame/cg_syscalls.cpp:cgi_R_SetRangeFog"
           ]
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#scope-presentation-range-fog",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
-            "behavior": "pending"
+            "structure": {
+              "result": "blocked",
+              "notes": "Academy ranged fog requires independent linear start and end values. The native fog renderer owner must expose both to the view before testing zoom, authored fogstart and reset. The current single attenuation value cannot express the interval.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
+              "bindings": {
+                "cgame/cg_view.c:CG_DrawActiveFrame": [],
+                "cgame/cg_syscalls.c:trap_R_SetRangeFog": []
+              }
+            },
+            "callTree": {
+              "result": "blocked",
+              "notes": "Academy ranged fog requires independent linear start and end values. The native fog renderer owner must expose both to the view before testing zoom, authored fogstart and reset. The current single attenuation value cannot express the interval.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
+            "behavior": {
+              "result": "blocked",
+              "notes": "Academy ranged fog requires independent linear start and end values. The native fog renderer owner must expose both to the view before testing zoom, authored fogstart and reset. The current single attenuation value cannot express the interval.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            }
           },
-          "excluded": "trap_R_SetRangeFog exists but the MP zoom view does not call it."
+          "notes": "Previous exclusion at jkx-presentation-source-inventory.md#scope-presentation-range-fog: trap_R_SetRangeFog exists but the MP zoom view does not call it. H2. Academy ranged fog requires independent linear start and end values. The native fog renderer owner must expose both to the view before testing zoom, authored fogstart and reset. The current single attenuation value cannot express the interval. Prior discovery at jkx-presentation-source-inventory.md#retail-first-presentation. Scene, font, decal and shader syscall bridge. The single-poly forwarding adapter does not choose geometry, effect count or visibility.",
+          "source": [
+            "cgame/cg_view.c:CG_DrawActiveFrame",
+            "cgame/cg_syscalls.c:trap_R_SetRangeFog"
+          ],
+          "classification": "exclusive",
+          "reviewed": [
+            "cgame/cg_view.c:CG_DrawActiveFrame",
+            "cgame/cg_syscalls.c:trap_R_SetRangeFog"
+          ],
+          "status": {
+            "rule": "blocked"
+          }
         }
       }
     },
@@ -3873,96 +4085,200 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-scene-dispatch",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/cg_ents.cpp:CG_AddCEntity": [
+                  "src/game/Entity.cpp:idEntity::Present",
+                  "src/game/jkx/entity/SeveredLimb.cpp:jkxSeveredLimb::Think"
+                ],
+                "cgame/cg_ents.cpp:CG_Think": [
+                  "src/game/Entity.cpp:idEntity::Present",
+                  "src/game/jkx/entity/SeveredLimb.cpp:jkxSeveredLimb::Think"
+                ]
+              },
+              "notes": "Submit active entities and preserve independent presentation owners. Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
             "behavior": {
-              "result": "partial",
-              "notes": "Native Think and prediction dispatch presentation through entity types and render handles. Compare special client-only callbacks individually.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-scene-dispatch"
+              "result": "matched",
+              "notes": "Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_ents.cpp:CG_AddCEntity",
             "cgame/cg_ents.cpp:CG_Think"
           ],
-          "notes": "CG_AddCEntity - Dispatch render processing by entity type and run the associated client think callback when present. Native Think and prediction dispatch presentation through entity types and render handles. Compare special client-only callbacks individually.",
+          "notes": "CG_AddCEntity - Dispatch render processing by entity type and run the associated client think callback when present. Native Think and prediction dispatch presentation through entity types and render handles. Compare special client-only callbacks individually. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-scene-dispatch. H2. Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
           "classification": "native",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/Entity.cpp:idEntity::Present",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_ents.cpp:CG_AddCEntity",
+            "cgame/cg_ents.cpp:CG_Think"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers."
+          }
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-scene-dispatch",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/cg_ents.c:CG_AddCEntity": [
+                  "src/game/Entity.cpp:idEntity::Present",
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentThrownBlade"
+                ],
+                "cgame/cg_ents.c:CG_ManualEntityRender": [
+                  "src/game/Entity.cpp:idEntity::Present",
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentThrownBlade"
+                ]
+              },
+              "notes": "Submit active entities and preserve independent presentation owners. Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
             "behavior": {
-              "result": "partial",
-              "notes": "Native Think and prediction dispatch presentation through entity types and render handles. Compare special client-only callbacks individually.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-scene-dispatch"
+              "result": "matched",
+              "notes": "Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_ents.c:CG_AddCEntity",
             "cgame/cg_ents.c:CG_ManualEntityRender"
           ],
-          "notes": "CG_ManualEntityRender - Dispatch render processing by entity type and run the associated client think callback when present. Native Think and prediction dispatch presentation through entity types and render handles. Compare special client-only callbacks individually.",
+          "notes": "CG_ManualEntityRender - Dispatch render processing by entity type and run the associated client think callback when present. Native Think and prediction dispatch presentation through entity types and render handles. Compare special client-only callbacks individually. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-scene-dispatch. H2. Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
           "classification": "native",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/Entity.cpp:idEntity::Present",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_ents.c:CG_AddCEntity",
+            "cgame/cg_ents.c:CG_ManualEntityRender"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers."
+          }
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-scene-dispatch",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/cg_ents.cpp:CG_AddCEntity": [
+                  "src/game/Entity.cpp:idEntity::Present",
+                  "src/game/jkx/entity/SeveredLimb.cpp:jkxSeveredLimb::Think"
+                ],
+                "cgame/cg_ents.cpp:CG_Think": [
+                  "src/game/Entity.cpp:idEntity::Present",
+                  "src/game/jkx/entity/SeveredLimb.cpp:jkxSeveredLimb::Think"
+                ]
+              },
+              "notes": "Submit active entities and preserve independent presentation owners. Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
             "behavior": {
-              "result": "partial",
-              "notes": "Native Think and prediction dispatch presentation through entity types and render handles. Compare special client-only callbacks individually.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-scene-dispatch"
+              "result": "matched",
+              "notes": "Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_ents.cpp:CG_AddCEntity",
             "cgame/cg_ents.cpp:CG_Think"
           ],
-          "notes": "CG_AddCEntity - Dispatch render processing by entity type and run the associated client think callback when present. Native Think and prediction dispatch presentation through entity types and render handles. Compare special client-only callbacks individually.",
+          "notes": "CG_AddCEntity - Dispatch render processing by entity type and run the associated client think callback when present. Native Think and prediction dispatch presentation through entity types and render handles. Compare special client-only callbacks individually. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-scene-dispatch. H2. Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
           "classification": "native",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/Entity.cpp:idEntity::Present",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_ents.cpp:CG_AddCEntity",
+            "cgame/cg_ents.cpp:CG_Think"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers."
+          }
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-scene-dispatch",
+          "reference": "jkx-presentation-source-inventory.md#h2-scene-and-visibility",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/cg_ents.c:CG_AddCEntity": [
+                  "src/game/Entity.cpp:idEntity::Present",
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentThrownBlade"
+                ],
+                "cgame/cg_ents.c:CG_ManualEntityRender": [
+                  "src/game/Entity.cpp:idEntity::Present",
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentThrownBlade"
+                ]
+              },
+              "notes": "Submit active entities and preserve independent presentation owners. Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+            },
             "behavior": {
-              "result": "partial",
-              "notes": "Native Think and prediction dispatch presentation through entity types and render handles. Compare special client-only callbacks individually.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-scene-dispatch"
+              "result": "matched",
+              "notes": "Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+              "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
             }
           },
           "source": [
             "cgame/cg_ents.c:CG_AddCEntity",
             "cgame/cg_ents.c:CG_ManualEntityRender"
           ],
-          "notes": "CG_ManualEntityRender - Dispatch render processing by entity type and run the associated client think callback when present. Native Think and prediction dispatch presentation through entity types and render handles. Compare special client-only callbacks individually.",
+          "notes": "CG_ManualEntityRender - Dispatch render processing by entity type and run the associated client think callback when present. Native Think and prediction dispatch presentation through entity types and render handles. Compare special client-only callbacks individually. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-scene-dispatch. H2. Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
           "classification": "native",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/Entity.cpp:idEntity::Present",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_ents.c:CG_AddCEntity",
+            "cgame/cg_ents.c:CG_ManualEntityRender"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers."
+          }
         }
       },
       "blockMap": [
@@ -4027,6 +4343,111 @@
                 "notes": "Entity Think and client prediction submit native model definitions through Present. MP skips intermediate prediction or foreign instances where applicable. Ordinary model submission covers static entities and movers. (c54fdfc3)",
                 "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
               }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_ents.c:CG_AddCEntity"
+            },
+            {
+              "symbol": "cgame/cg_ents.c:CG_ManualEntityRender"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_ents.c:CG_AddCEntity"
+            },
+            {
+              "symbol": "cgame/cg_ents.c:CG_ManualEntityRender"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "scene-dispatch",
+          "id": "presentation.scene-dispatch.sp.h2",
+          "mode": "sp",
+          "label": "Submit active entities and preserve independent presentation owners",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/game/Entity.cpp:idEntity::Present",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Submit active entities and preserve independent presentation owners. Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/game/Entity.cpp","function":"idEntity::Present","usr":"c:@S@idEntity@F@Present#","kind":"CXXMethod","context":[],"line":2141,"column":1,"endLine":2198,"endColumn":2,"provisional":false,"fingerprint":"2ab09d4d04f9d00e578c6c9cf7e129c5d0c41347bdad54f09c7aa80fe1ca6e0a","structure":"d2b8fadbd7a4f55a36172179794b610f433b896a527ae9c45bbcdf48a09e9717","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isNewFrame","usr":"c:@S@idGameLocal@FI@isNewFrame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isLastPredictFrame","usr":"c:@S@idGameLocal@FI@isLastPredictFrame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"modelDefHandle","usr":"c:@S@idEntity@FI@modelDefHandle"},{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"Member","name":"FreeModelDef","usr":"c:@S@idEntity@F@FreeModelDef#"},{"kind":"Member","name":"IsServerDemoPlaying","usr":"c:@S@idGameLocal@F@IsServerDemoPlaying#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"demoViewer","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"demoViewer","usr":""},{"kind":"Member","name":"instance","usr":"c:@S@idEntity@FI@instance"},{"kind":"DeclRef","name":"demoInstance","usr":""},{"kind":"Member","name":"FreeModelDef","usr":"c:@S@idEntity@F@FreeModelDef#"},{"kind":"Member","name":"thinkFlags","usr":"c:@S@idEntity@FI@thinkFlags"},{"kind":"DeclRef","name":"TH_UPDATEVISUALS","usr":"c:@Ea@TH_ALL@TH_UPDATEVISUALS"},{"kind":"Member","name":"BecomeInactive","usr":"c:@S@idEntity@F@BecomeInactive#I#"},{"kind":"DeclRef","name":"TH_UPDATEVISUALS","usr":"c:@Ea@TH_ALL@TH_UPDATEVISUALS"},{"kind":"Member","name":"cameraTarget","usr":"c:@S@idEntity@FI@cameraTarget"},{"kind":"Member","name":"remoteRenderView","usr":"c:@S@renderEntity_s@FI@remoteRenderView"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idEntity@F@GetRenderView#"},{"kind":"Member","name":"cameraTarget","usr":"c:@S@idEntity@FI@cameraTarget"},{"kind":"Member","name":"hModel","usr":"c:@S@renderEntity_s@FI@hModel"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"IsHidden","usr":"c:@S@idEntity@F@IsHidden#1"},{"kind":"Member","name":"modelDefHandle","usr":"c:@S@idEntity@FI@modelDefHandle"},{"kind":"Member","name":"modelDefHandle","usr":"c:@S@idEntity@FI@modelDefHandle"},{"kind":"Member","name":"AddEntityDef","usr":"c:@S@idRenderWorld@F@AddEntityDef#*1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"UpdateEntityDef","usr":"c:@S@idRenderWorld@F@UpdateEntityDef#I#*1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"Member","name":"modelDefHandle","usr":"c:@S@idEntity@FI@modelDefHandle"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"}]}
+            },
+            {
+              "symbol": "src/game/jkx/entity/SeveredLimb.cpp:jkxSeveredLimb::Think",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp"
+                ],
+                "notes": "Submit active entities and preserve independent presentation owners. Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/SeveredLimb.cpp","function":"jkxSeveredLimb::Think","usr":"c:@S@jkxSeveredLimb@F@Think#","kind":"CXXMethod","context":[],"line":890,"column":1,"endLine":920,"endColumn":2,"provisional":false,"fingerprint":"ef6b42ae212c491f746903ff86e417752532d8714afda12e4581e5865f4338d4","structure":"5d05be1a2cb47193430c1dacc2e4c35b7db83794362ac2ed034c3e023f5a6571","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"expire","usr":"c:@N@jkx@S@limbFlight_t@FI@expire"},{"kind":"Member","name":"flight","usr":"c:@S@jkxSeveredLimb@FI@flight"},{"kind":"Member","name":"LimbThinkJK2MP","usr":"c:@S@jkxSeveredLimb@F@LimbThinkJK2MP#"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"LimbThinkDelaySP","usr":"c:@N@jkx"},{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"Member","name":"SetSpawnId","usr":"c:@ST>1#T@idEntityPtr@F@SetSpawnId#I#"},{"kind":"DeclRef","name":"enemy","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"enemy","usr":""},{"kind":"DeclRef","name":"AddAlertEvent","usr":"c:@N@jkx"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"enemy","usr":""},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics_RigidBody@F@GetOrigin#I#1"},{"kind":"Member","name":"body","usr":"c:@S@jkxSeveredLimb@FI@body"},{"kind":"DeclRef","name":"DISCOVERED","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"SIGHT","usr":"c:@N@jkx"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"Member","name":"wielder","usr":"c:@S@jkxSeveredLimb@FI@wielder"},{"kind":"DeclRef","name":"RandomInteger","usr":"c:@N@jk2"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"vehicle","usr":""},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#"},{"kind":"DeclRef","name":"EV_Remove","usr":"c:@EV_Remove"},{"kind":"DeclRef","name":"LimbLifetimeSP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"vehicle","usr":""},{"kind":"DeclRef","name":"roll","usr":""},{"kind":"Member","name":"BecomeInactive","usr":"c:@S@idEntity@F@BecomeInactive#I#"},{"kind":"DeclRef","name":"TH_THINK","usr":"c:@Ea@TH_ALL@TH_THINK"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"RunLimb","usr":"c:@S@jkxSeveredLimb@F@RunLimb#"},{"kind":"Member","name":"IsAtRest","usr":"c:@S@idPhysics_RigidBody@F@IsAtRest#1"},{"kind":"Member","name":"body","usr":"c:@S@jkxSeveredLimb@FI@body"},{"kind":"Member","name":"PutToRest","usr":"c:@S@idPhysics_RigidBody@F@PutToRest#"},{"kind":"Member","name":"body","usr":"c:@S@jkxSeveredLimb@FI@body"},{"kind":"Member","name":"UpdateVisuals","usr":"c:@S@idEntity@F@UpdateVisuals#"},{"kind":"Member","name":"UpdateAnimation","usr":"c:@S@idAnimatedEntity@F@UpdateAnimation#"},{"kind":"Member","name":"Present","usr":"c:@S@idEntity@F@Present#"}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_AddCEntity"
+            },
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_Think"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_AddCEntity"
+            },
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_Think"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "scene-dispatch",
+          "id": "presentation.scene-dispatch.mp.h2",
+          "mode": "mp",
+          "label": "Submit active entities and preserve independent presentation owners",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/game/Entity.cpp:idEntity::Present",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Submit active entities and preserve independent presentation owners. Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/game/Entity.cpp","function":"idEntity::Present","usr":"c:@S@idEntity@F@Present#","kind":"CXXMethod","context":[],"line":2141,"column":1,"endLine":2198,"endColumn":2,"provisional":false,"fingerprint":"2ab09d4d04f9d00e578c6c9cf7e129c5d0c41347bdad54f09c7aa80fe1ca6e0a","structure":"d2b8fadbd7a4f55a36172179794b610f433b896a527ae9c45bbcdf48a09e9717","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isNewFrame","usr":"c:@S@idGameLocal@FI@isNewFrame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isLastPredictFrame","usr":"c:@S@idGameLocal@FI@isLastPredictFrame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"modelDefHandle","usr":"c:@S@idEntity@FI@modelDefHandle"},{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"Member","name":"FreeModelDef","usr":"c:@S@idEntity@F@FreeModelDef#"},{"kind":"Member","name":"IsServerDemoPlaying","usr":"c:@S@idGameLocal@F@IsServerDemoPlaying#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"demoViewer","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"demoViewer","usr":""},{"kind":"Member","name":"instance","usr":"c:@S@idEntity@FI@instance"},{"kind":"DeclRef","name":"demoInstance","usr":""},{"kind":"Member","name":"FreeModelDef","usr":"c:@S@idEntity@F@FreeModelDef#"},{"kind":"Member","name":"thinkFlags","usr":"c:@S@idEntity@FI@thinkFlags"},{"kind":"DeclRef","name":"TH_UPDATEVISUALS","usr":"c:@Ea@TH_ALL@TH_UPDATEVISUALS"},{"kind":"Member","name":"BecomeInactive","usr":"c:@S@idEntity@F@BecomeInactive#I#"},{"kind":"DeclRef","name":"TH_UPDATEVISUALS","usr":"c:@Ea@TH_ALL@TH_UPDATEVISUALS"},{"kind":"Member","name":"cameraTarget","usr":"c:@S@idEntity@FI@cameraTarget"},{"kind":"Member","name":"remoteRenderView","usr":"c:@S@renderEntity_s@FI@remoteRenderView"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idEntity@F@GetRenderView#"},{"kind":"Member","name":"cameraTarget","usr":"c:@S@idEntity@FI@cameraTarget"},{"kind":"Member","name":"hModel","usr":"c:@S@renderEntity_s@FI@hModel"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"IsHidden","usr":"c:@S@idEntity@F@IsHidden#1"},{"kind":"Member","name":"modelDefHandle","usr":"c:@S@idEntity@FI@modelDefHandle"},{"kind":"Member","name":"modelDefHandle","usr":"c:@S@idEntity@FI@modelDefHandle"},{"kind":"Member","name":"AddEntityDef","usr":"c:@S@idRenderWorld@F@AddEntityDef#*1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"UpdateEntityDef","usr":"c:@S@idRenderWorld@F@UpdateEntityDef#I#*1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"Member","name":"modelDefHandle","usr":"c:@S@idEntity@FI@modelDefHandle"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"}]}
+            },
+            {
+              "symbol": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentThrownBlade",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Submit active entities and preserve independent presentation owners. Q4 dispatches Think and Present by entity type. Campaign limb updates run on their own actor. Both arena manual entity calls present a thrown saber through its weapon owner. Matrix, effects and special views require their own consumers.",
+                "evidence": "jkx-presentation-source-inventory.md#h2-scene-and-visibility"
+              },
+              "descriptor": {"file":"src/game/jkx/weapon/WeaponSaber.cpp","function":"jkxWeaponSaber::PresentThrownBlade","usr":"c:@S@jkxWeaponSaber@F@PresentThrownBlade#&$@S@idAnimatedEntity#&1$@S@idVec3#&1$@S@idAngles#","kind":"CXXMethod","context":[],"line":2148,"column":1,"endLine":2198,"endColumn":2,"provisional":false,"fingerprint":"208f0797ef8acd3ea279e25489b94ce2b7a304be1f48ea0c5e9989e48e0ac40d","structure":"11ad4c8669a2a92f435c70d04a80a339a386d102d75a859834fddeebdb95fd85","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"CXXConstruct","name":"idMat3","usr":""},{"kind":"Member","name":"PresentFlyingHilt","usr":"c:@S@jkxWeaponSaber@F@PresentFlyingHilt#&$@S@idAnimatedEntity#&1$@S@idVec3#&1$@S@idAngles#&S3_#&$@S@idMat3#"},{"kind":"DeclRef","name":"hilt","usr":""},{"kind":"DeclRef","name":"position","usr":""},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@rvWeapon@FI@spawnArgs"},{"kind":"DeclRef","name":"DisplayBladeLength","usr":"c:WeaponSaber.cpp@F@DisplayBladeLength#&1$@S@idPlayer#f#"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"Member","name":"CurrentBladeLength","usr":"c:@S@jkxWeaponSaber@F@CurrentBladeLength#1"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#"},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"CXXConstruct","name":"trace_s","usr":""},{"kind":"DeclRef","name":"CompensateBladeJK3MP","usr":"c:WeaponSaber.cpp@F@CompensateBladeJK3MP#&$@S@idActor#I#&1$@S@idVec3#S2_#"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"Member","name":"TracePoint","usr":"c:@S@idGameLocal@F@TracePoint#*1$@S@idEntity#&$@S@trace_s#&1$@S@idVec3#S4_#I#S0_#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"blade","usr":""},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"SaberTint","usr":"c:WeaponSaber.cpp@F@SaberTint#&1$@S@idPlayer#I#I#"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"Member","name":"PresentScorch","usr":"c:@S@jkxSaberPresentation@F@PresentScorch#&$@S@idActor#&1$@S@trace_s#b#I#"},{"kind":"Member","name":"presentation","usr":"c:@S@jkxWeaponSaber@FI@presentation"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"blade","usr":""},{"kind":"Member","name":"LengthSqr","usr":"c:@S@idVec3@F@LengthSqr#1"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"Member","name":"endpos","usr":"c:@S@trace_s@FI@endpos"},{"kind":"DeclRef","name":"blade","usr":""},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"EquippedSaber","usr":"c:@N@jkx"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"DeclRef","name":"SABER_BLADE_LENGTH","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"Member","name":"Present","usr":"c:@S@jkxSaberPresentation@F@Present#&$@S@idActor#&1$@S@idVec3#S2_#S2_#f#I#*1$@S@renderView_s#b#b#b#f#I#b#"},{"kind":"Member","name":"presentation","usr":"c:@S@jkxWeaponSaber@FI@presentation"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"base","usr":""},{"kind":"Member","name":"endpos","usr":"c:@S@trace_s@FI@endpos"},{"kind":"DeclRef","name":"blade","usr":""},{"kind":"DeclRef","name":"tint","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"maximum","usr":""},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idPlayer@F@GetRenderView#"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"Member","name":"fraction","usr":"c:@S@trace_s@FI@fraction"},{"kind":"DeclRef","name":"blade","usr":""},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"flight","usr":"c:@S@jkxWeaponSaber@FI@flight"},{"kind":"DeclRef","name":"FLIGHT_RETURNING","usr":"c:@S@jkxWeaponSaber@E@flight_t@FLIGHT_RETURNING"},{"kind":"DeclRef","name":"SpinningReturnSP","usr":"c:@N@jkx"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SubmitThrow","usr":"c:@S@jkxSaberMoveController@F@SubmitThrow#&$@S@idActor#&1$@S@idVec3#S2_#S2_#S2_#S2_#b#b#I#"},{"kind":"Member","name":"saberMoves","usr":"c:@S@jkxWeaponSaber@FI@saberMoves"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"position","usr":""},{"kind":"DeclRef","name":"base","usr":""},{"kind":"Member","name":"endpos","usr":"c:@S@trace_s@FI@endpos"},{"kind":"DeclRef","name":"blade","usr":""},{"kind":"Member","name":"flightOldBase","usr":"c:@S@jkxWeaponSaber@FI@flightOldBase"},{"kind":"Member","name":"flightOldTip","usr":"c:@S@jkxWeaponSaber@FI@flightOldTip"},{"kind":"Member","name":"flightPrevious","usr":"c:@S@jkxWeaponSaber@FI@flightPrevious"},{"kind":"Member","name":"flight","usr":"c:@S@jkxWeaponSaber@FI@flight"},{"kind":"DeclRef","name":"FLIGHT_RETURNING","usr":"c:@S@jkxWeaponSaber@E@flight_t@FLIGHT_RETURNING"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"flightOldBase","usr":"c:@S@jkxWeaponSaber@FI@flightOldBase"},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"flightOldTip","usr":"c:@S@jkxWeaponSaber@FI@flightOldTip"},{"kind":"Member","name":"endpos","usr":"c:@S@trace_s@FI@endpos"},{"kind":"DeclRef","name":"blade","usr":""},{"kind":"Member","name":"flightPrevious","usr":"c:@S@jkxWeaponSaber@FI@flightPrevious"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"Member","name":"thrownHiltHandle","usr":"c:@S@jkxWeaponSaber@FI@thrownHiltHandle"},{"kind":"Member","name":"GetRenderEntity","usr":"c:@S@idRenderWorld@F@GetRenderEntity#I#1"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"Member","name":"thrownHiltHandle","usr":"c:@S@jkxWeaponSaber@FI@thrownHiltHandle"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"DeclRef","name":"ClampInt","usr":"c:@S@idMath"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"additionalBlades","usr":"c:@S@jkxWeaponSaber@FI@additionalBlades"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"CXXConstruct","name":"jkxSaberPresentation","usr":"c:@S@jkxSaberPresentation"},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"DeclRef","name":"PresentExtraFlightBlade","usr":"c:@N@jkx"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"hilt","usr":""},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"DeclRef","name":"model","usr":""},{"kind":"Member","name":"saberMoves","usr":"c:@S@jkxWeaponSaber@FI@saberMoves"},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"ProfileLength","usr":"c:@S@jkxWeaponSaber@F@ProfileLength#I#I#f#1"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"maxLength","usr":""},{"kind":"DeclRef","name":"SaberTint","usr":"c:WeaponSaber.cpp@F@SaberTint#&1$@S@idPlayer#I#I#"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"position","usr":""},{"kind":"Member","name":"flight","usr":"c:@S@jkxWeaponSaber@FI@flight"},{"kind":"DeclRef","name":"FLIGHT_RETURNING","usr":"c:@S@jkxWeaponSaber@E@flight_t@FLIGHT_RETURNING"},{"kind":"DeclRef","name":"count","usr":""},{"kind":"Member","name":"presentation","usr":"c:@S@jkxWeaponSaber@FI@presentation"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"additionalBlades","usr":"c:@S@jkxWeaponSaber@FI@additionalBlades"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"CombineLights","usr":"c:@S@jkxSaberPresentation"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"group","usr":""}]}
             }
           ],
           "jk2": [

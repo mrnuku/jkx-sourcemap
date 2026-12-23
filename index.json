@@ -45371,7 +45371,6 @@
         "jk3mp/cgame/cg_syscalls.c:trap_R_RenderScene",
         "jk3mp/cgame/cg_syscalls.c:trap_R_SetColor",
         "jk3mp/cgame/cg_syscalls.c:trap_R_SetLightStyle",
-        "jk3mp/cgame/cg_syscalls.c:trap_R_SetRangeFog",
         "jk3mp/cgame/cg_syscalls.c:trap_R_SetRefractProp",
         "jk3mp/cgame/cg_syscalls.c:trap_R_WeatherContentsOverride",
         "jk3mp/cgame/cg_syscalls.c:trap_R_WorldEffectCommand",
@@ -47735,15 +47734,6 @@
         "jk3mp/cgame/cg_draw.c:CG_DrawHealthBar"
       ],
       "parent": "presentation.actor-health-bars"
-    },
-    {
-      "disposition": "mapped",
-      "reason": "CG_DrawActive invokes the miscellaneous static-model pass with optional radius tests and R_InPVS filtering before scene submission. The registered retail relationship is unresolved.",
-      "evidence": "jkx-presentation-source-inventory.md#retail-first-callers",
-      "definitions": [
-        "jk3mp/cgame/cg_draw.c:CG_DrawMiscStaticModels"
-      ],
-      "parent": "presentation.static-visibility"
     },
     {
       "disposition": "mapped",
