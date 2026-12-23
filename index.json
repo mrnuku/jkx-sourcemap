@@ -58263,6 +58263,7 @@
         "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot",
+        "npc.turret-enemy",
         "npc.tusken-patrol",
         "npc.tusken-reaction",
         "npc.use-response",
@@ -58369,6 +58370,7 @@
         "world.swept-triggers"
       ],
       "systems": [
+        "systems.entity-parser",
         "systems.lifetime",
         "systems.save",
         "systems.server-commands",
@@ -58390,6 +58392,7 @@
         "mission.face-expression",
         "mission.ignition",
         "mission.location",
+        "mission.model-frames",
         "mission.model-playback",
         "mission.movement-orders",
         "mission.mover-interpolation",
@@ -58400,6 +58403,7 @@
         "mission.remote-view",
         "mission.render-flags",
         "mission.score-threat",
+        "mission.sequence-flush",
         "mission.server-variables",
         "mission.signal",
         "mission.solidity",
