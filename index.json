@@ -58387,6 +58387,7 @@
         "world.turret-death",
         "world.turret-disruption",
         "world.use-trace",
+        "world.weapon-shooter",
         "world.weapon-toss"
       ],
       "saber-n-s": [
