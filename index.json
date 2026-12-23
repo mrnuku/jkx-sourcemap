@@ -58302,7 +58302,8 @@
         "weapon.cloak",
         "weapon.concussion-sp",
         "weapon.demp",
-        "weapon.disruptor"
+        "weapon.disruptor",
+        "weapon.flechette-proximity"
       ],
       "jedi": [
         "jedi.dodge",
@@ -58357,6 +58358,7 @@
         "weapon.portable-shield",
         "weapon.powerup-expiry",
         "weapon.presentation-definitions",
+        "weapon.ricochet-fx",
         "weapon.rocket",
         "weapon.rolling-missile",
         "weapon.switch"
