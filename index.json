@@ -22364,7 +22364,7 @@
       "commit": "23a03b78d2a7",
       "caller": "idPlayer::ApplyRemoteMouseInput",
       "decision": "Consume signed command-angle deltas and clamp pitch to 75 degrees either side of level. Timed control forwards NPC commands while the ground droid receives yaw, forward speed and run state.",
-      "digest": "1c59b160afb6ff31805ebe4f94dc6585d8555789a55c154d40c95fce2e9b45c6"
+      "digest": "ea55a5bf652235b251aa5cea5bbc17b234764d30da080882b9a29b24c7746ad6"
     },
     {
       "target": "src/game/jkx/sp/script/ScriptRunner.cpp:jkxScriptRunner::Event_SetUseScript",
@@ -23511,7 +23511,7 @@
       "caller": "jkxMouseDroid::Think",
       "decision": "Mouse camera control replaces ordinary Droid_Patrol while a remoteForward command exists. JKX selects forward, reverse or idle gait, submits a native movement delta and touches triggers. Clearing remote control restores NPC think.",
       "proposal": true,
-      "digest": "d9e983a94163de38f15016a2412b2e22c2723779e78f171358ca8deba4e2cf01"
+      "digest": "84c521ab9c4069add325f0408069e4b8fd2e0611d50c86f4d266e2e74def0bcf"
     },
     {
       "target": "src/game/jkx/ai/MouseDroid.cpp:jkxMouseDroid::OnDeath",
@@ -24706,12 +24706,12 @@
         {
           "target": "src/game/jkx/jk2sp/camera/MouseCamera.cpp:jkxMouseCamera::GetViewParms",
           "commit": "1544a58551ef",
-          "digest": "eda8cba0266b31d6eae2ef9bc875ad16a086123b779eaaae8d3e59c4ce07806f"
+          "digest": "e6d22193fce9600b742a7f94723f247c0e02af077690a7e98a38fa8afd93cd9d"
         },
         {
           "target": "src/game/jkx/jk2sp/camera/MouseCamera.cpp:jkxMouseCamera::Initialize",
           "commit": "1544a58551ef",
-          "digest": "7396becc900541f57995c485d06ebd0f1b61f84a2c7f944c776c3d586f096155"
+          "digest": "ab234af951ac319834d159528c3ee22e84a3ba08eb357f593657e808571cce85"
         }
       ],
       "kind": "support",
@@ -24728,7 +24728,7 @@
         {
           "target": "src/game/jkx/jk2sp/camera/MouseCamera.cpp:jkxMouseCamera::ReleaseTarget",
           "commit": "ac399e9f709f",
-          "digest": "24a6baf8babf59b56ad3b5b15e2883c30f7cd9ccc7b9767641584e23ac6c66bb"
+          "digest": "dde8f861f42b689593cd92ba5319999bcd37183ac03ffe615bc150d4aa422bc9"
         },
         {
           "target": "src/game/jkx/jk2sp/camera/MouseCamera.cpp:jkxMouseCamera::Stop",
@@ -58355,6 +58355,7 @@
         "jedi.special-phase"
       ],
       "world-n-s": [
+        "world.object-trajectory",
         "world.panel-turret",
         "world.pendulum",
         "world.security-key-grant",
@@ -58387,12 +58388,15 @@
         "mission.face-expression",
         "mission.ignition",
         "mission.location",
+        "mission.movement-orders",
         "mission.mover-interpolation",
         "mission.named-task",
         "mission.parameters",
         "mission.property-dispatch",
+        "mission.remote-view",
         "mission.render-flags",
         "mission.score-threat",
+        "mission.solidity",
         "mission.spawn-loops",
         "mission.squad-permission",
         "mission.task-dispatch",
