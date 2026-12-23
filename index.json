@@ -21498,9 +21498,9 @@
         "jk3mp"
       ],
       "commit": "7c8ba5f8b0c1",
-      "caller": "jkxBotRoute::CTFTakesPriority",
-      "decision": "For fixed or dropped CTF flags, JKX tries nearest waypoints in trail order and splits long Q4 hull traces. Outcast UsesArenaCommands excludes CTF, so the shared file supplies no bots.outcast-ctf evidence.",
-      "digest": "6e06150bb97f3006b96c48e2628677937591ddea2a9c7e11048fef38d64ed874"
+      "caller": "FlagObjects",
+      "decision": "Both MP titles now resolve base waypoints with FlagPoint through FlagObjects. Dropped flags use GetNewFlagPoint. Prior finding: For fixed or dropped CTF flags, JKX tries nearest waypoints in trail order and splits long Q4 hull traces. Outcast UsesArenaCommands excludes CTF, so the shared file supplies no bots.outcast-ctf evidence.",
+      "digest": "e77d7dbc7f23f7359c08d922c0e70d292eadb808e038a51d56e9ee1b830384bb"
     },
     {
       "target": "src/game/jkx/jk3mp/ai/BotPopulation.h:CheckMinimumPlayersJK3",
@@ -21525,16 +21525,17 @@
       "digest": "4d1bc3734e89549f05022a3a65323805198e8ad7de6c2b27eafed1ab400ef9cf"
     },
     {
-      "target": "src/game/jkx/jk3mp/ai/BotTeam.h:BotTeamPowerJK3",
+      "target": "src/game/jkx/mp/ai/BotTeam.h:BotTeamPowerMP",
       "responsibility": "bots.team-aid",
       "variants": [
+        "jk2mp",
         "jk3mp"
       ],
       "commit": "ff4632a530ff",
       "caller": "jkxBot::CheckForFriendInLOF",
-      "decision": "StandardBotAI prefers healing at health 50 or less before replenishing Force at 50 or less. JKX requires a learned rank and energy strictly above cost. The Outcast retail branch exists but JKX gates this caller to Academy.",
+      "decision": "Both arena callers select TeamHeal before TeamForce and submit the selected power through BUTTON_FORCE. Prior finding: StandardBotAI prefers healing at health 50 or less before replenishing Force at 50 or less. JKX requires a learned rank and energy strictly above cost. The Outcast retail branch exists but JKX gates this caller to Academy.",
       "proposal": true,
-      "digest": "a7470fc6127c589e33e14a587f1d03505fe45ca49cffe696ac2a7a4e96608a23"
+      "digest": "1c4c3b416ba336aa098f7eca15c3777788d264a7d54f6bc56b4a9f115e3e36dc"
     },
     {
       "target": "src/game/jkx/mp/ai/BotSaber.h:BotWeaponBlockableMP",
@@ -41543,7 +41544,7 @@
       "target": "bots.team-aid",
       "reference": "jkx-bots-source-inventory.md#reverse-bots-team-aid",
       "definitions": [
-        "src/game/jkx/jk3mp/ai/BotTeam.h:BotTeamPowerJK3"
+        "src/game/jkx/mp/ai/BotTeam.h:BotTeamPowerMP"
       ]
     },
     "force.hold-immunity": {
@@ -58201,6 +58202,7 @@
         "force.eligibility"
       ],
       "bots": [
+        "bots.progress",
         "bots.roster"
       ],
       "presentation": [
