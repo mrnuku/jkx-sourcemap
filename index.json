@@ -21855,7 +21855,7 @@
       "commit": "e74c14aae799",
       "caller": "CheckJumpJK3",
       "decision": "The PM_CheckJump rebound gate requires rank three, more than ten power, over 250 ms airborne, less than 250 units ascent and vertical speed above -1200 before testing contact.",
-      "digest": "c0676ff416b6e944d0b3dbd8e067f6efaf9e5448fe9518eb4e0dc2dc0a9a0350"
+      "digest": "c0c61e98762f8ed96d86e8c64bb99e4d8dfeeb1b8a0eebf7a6037088a802c2e0"
     },
     {
       "target": "src/game/jkx/jk3sp/Movement.h:CanLongLeapJK3",
@@ -30678,7 +30678,7 @@
         {
           "target": "src/game/jkx/weapon/SaberLock.h:GuardLockEligible",
           "commit": "4a387e2f00e2",
-          "digest": "f806602c94c13c2f3abd1dc3e4e5cc5919b131f012572bfdb156a49d19eec459"
+          "digest": "9c57a86806ad4f0543613d2cf24197d393744be5b7442670ff58e24b0ca8be62"
         },
         {
           "target": "src/game/jkx/weapon/SaberLock.h:LockForCut",
@@ -38251,7 +38251,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::ControlCommand",
           "commit": "970317aaeec1",
-          "digest": "6b00cc9c3e493512b62a4be6cc8e406b9a1dc631a6e7428a5f14250e327d2e2d"
+          "digest": "b647012d1679cb9781621ca574cb18aee0be242e4d49f075711699208502539e"
         },
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::EndControl",
@@ -58255,6 +58255,7 @@
         "player.flight-dispatch"
       ],
       "player-n-s": [
+        "player.speed-modifiers",
         "player.step",
         "player.stride",
         "player.support"
@@ -58272,6 +58273,7 @@
         "saber.flip"
       ],
       "saber-g-m": [
+        "saber.liquid",
         "saber.lock-entry",
         "saber.lock-pose",
         "saber.lock-release",
@@ -58339,6 +58341,7 @@
         "mission.location"
       ],
       "player-t-z": [
+        "player.wall-facing",
         "player.water-events"
       ],
       "world-a-f": [
