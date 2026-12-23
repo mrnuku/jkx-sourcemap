@@ -58209,6 +58209,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.transient-fade",
         "presentation.warmup",
         "presentation.weapon-discharge"
       ],
@@ -58256,6 +58257,7 @@
         "player.channel-holds",
         "player.collision-impact",
         "player.commands",
+        "player.duck",
         "player.flight",
         "player.flight-dispatch"
       ],
@@ -58350,6 +58352,7 @@
         "mission.location"
       ],
       "player-t-z": [
+        "player.walk-classification",
         "player.wall-facing",
         "player.water-events"
       ],

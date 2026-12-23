@@ -68,14 +68,14 @@
             "cgame/cg_predict.c:CG_PredictPlayerState"
           ],
           "classification": "specialized",
-          "notes": "Replay from the accepted snapshot, filter local trigger touches, predict teleport hyperspace without relocating and prune speculative blade recovery by rejected command. Outcast has no corresponding Academy view kick producer. Clients retain ordinary teleport brushes in the current snapshot irrespective of flag 128. Pickup prediction covers the full negative X edge. Local gait samples require the command frame, player lifetime and native arena instance. Installed snapshot poses still take priority. Instance transfer cannot replay old movement intent or saber locks. Both MP clients require a matching frame, life and instance before reusing local disruptor charge or replaying an admitted, unacknowledged impulse. Authority remains responsible for acceptance. ReplayArenaInputMP covers cross-instance scope and impulse reuse at equal life and frame alongside denial, acknowledgement and ring reuse controls. A deterministic ownership check, not a live arena switch.",
+          "notes": "Replay from the accepted snapshot, filter local trigger touches, predict teleport hyperspace without relocating and prune speculative blade recovery by rejected command. Outcast has no corresponding Academy view kick producer. Clients retain ordinary teleport brushes in the current snapshot irrespective of flag 128. Pickup prediction covers the full negative X edge. Local gait samples require the command frame, player lifetime and native arena instance. Installed snapshot poses still take priority. Instance transfer cannot replay old movement intent or saber locks. Both MP clients require a matching frame, life and instance before reusing local disruptor charge or replaying an admitted, unacknowledged impulse. Authority remains responsible for acceptance. ReplayArenaInputMP covers cross-instance scope and impulse reuse at equal life and frame alongside denial, acknowledgement and ring reuse controls. A deterministic ownership check, not a live arena switch. Both titles in both modes use bit 12 for Use rather than native absolute tracked aim. Player view and delta updates preserve the authored pitch component on server and replay.",
           "status": {
             "replay": "implemented",
             "triggers": "implemented",
             "recoil": "implemented"
           },
           "owner": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ClientPredictionThink",
-          "reference": "jkx-network-source-inventory.md#r1-and-r2-foundations-qualification",
+          "reference": "jkx-network-source-inventory.md#r2-angled-use-regression",
           "reviewed": [
             "cgame/cg_predict.c:CG_PredictPlayerState"
           ],
@@ -152,13 +152,13 @@
           "classification": "specialized",
           "decisionOwner": "Q4+JKX",
           "owner": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ClientPredictionThink",
-          "notes": "Replay from the accepted snapshot, filter local trigger touches, predict teleport hyperspace without relocating and prune speculative blade recovery by rejected command. Restore Academy kick by acknowledgement and replay only an outstanding secondary concussion impulse. Capture every active emitter on the remote pose at snapshot and replay time. Keep continuity per index and select the nearest crossing before restoring the bounce. Clients retain ordinary teleport brushes in the current snapshot irrespective of flag 128. Pickup prediction covers the full negative X edge. Local gait samples require the command frame, player lifetime and native arena instance. Installed snapshot poses still take priority. Instance transfer cannot replay old movement intent or saber locks. Both MP clients require a matching frame, life and instance before reusing local disruptor charge or replaying an admitted, unacknowledged impulse. Authority remains responsible for acceptance. ReplayArenaInputMP covers cross-instance scope and impulse reuse at equal life and frame alongside denial, acknowledgement and ring reuse controls. A deterministic ownership check, not a live arena switch.",
+          "notes": "Replay from the accepted snapshot, filter local trigger touches, predict teleport hyperspace without relocating and prune speculative blade recovery by rejected command. Restore Academy kick by acknowledgement and replay only an outstanding secondary concussion impulse. Capture every active emitter on the remote pose at snapshot and replay time. Keep continuity per index and select the nearest crossing before restoring the bounce. Clients retain ordinary teleport brushes in the current snapshot irrespective of flag 128. Pickup prediction covers the full negative X edge. Local gait samples require the command frame, player lifetime and native arena instance. Installed snapshot poses still take priority. Instance transfer cannot replay old movement intent or saber locks. Both MP clients require a matching frame, life and instance before reusing local disruptor charge or replaying an admitted, unacknowledged impulse. Authority remains responsible for acceptance. ReplayArenaInputMP covers cross-instance scope and impulse reuse at equal life and frame alongside denial, acknowledgement and ring reuse controls. A deterministic ownership check, not a live arena switch. Both titles in both modes use bit 12 for Use rather than native absolute tracked aim. Player view and delta updates preserve the authored pitch component on server and replay.",
           "status": {
             "replay": "implemented",
             "triggers": "implemented",
             "recoil": "implemented"
           },
-          "reference": "jkx-network-source-inventory.md#r1-and-r2-foundations-qualification",
+          "reference": "jkx-network-source-inventory.md#r2-angled-use-regression",
           "gameplay": {
             "replay": "recorded"
           },
