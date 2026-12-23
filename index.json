@@ -41044,7 +41044,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::GetNominalShotRay",
           "commit": "8301f1b74de4",
-          "digest": "0977493aa991ae1955ad40bf1c5e9c0e866aa027847cac9eeb0585216af8aeb8"
+          "digest": "5de131aba7bf297efa60ed0097f7cd9c58269a776e570502792828ec28b6bd9d"
         },
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::TagPoint",
@@ -58410,6 +58410,7 @@
         "saber.style-persistence"
       ],
       "player-g-m": [
+        "player.mp-taunt",
         "player.mp-wall-traversal"
       ],
       "world-g-m": [
