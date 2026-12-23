@@ -38724,7 +38724,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::HostileEnemy",
           "commit": "5918f2aba343",
-          "digest": "018809afcfcdf5756f7493e1b7095b21b3275ab8c2c1a64f20c9517461010415"
+          "digest": "db2a07677a2e99ef5625638254ad9d18baeeccc88c9f6f0de909fa394d402c95"
         },
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::LeaderOpponent",
@@ -38902,7 +38902,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::SetActorWidth",
           "commit": "27578ecdcd30",
-          "digest": "20219f1d6312a4da4fa8c21704204fd29bd45aa844aa9478d8a7061bad425c64"
+          "digest": "294eb78248ee9d140266d51845f2e2001d059928f494ee32c59b7a91e610fe78"
         }
       ],
       "responsibility": "mission.actor-stats",
@@ -38919,7 +38919,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Spawn",
           "commit": "483f82373007",
-          "digest": "e3da3e652909c3f1872804a24160e67dd0cc058bb9e31948a6b0104bd0ff0c76"
+          "digest": "a841a30d01544db4ad59d5e5cc8b60c1278d69dba70cebf5a5ca8c26a73453de"
         }
       ],
       "responsibility": "vehicle.pilot",
@@ -40494,7 +40494,7 @@
         {
           "target": "src/game/jkx/sp/script/PropertyEvents.inl:idEntity::Event_SetActorUnsupported",
           "commit": "63af3d598d66",
-          "digest": "0ba48bd3b16907f16f07bfa4c239bc3d9b349b35666971972fd1ad87ec38f8ce"
+          "digest": "2258e0039ec29fa23a16b878592b51eb3a6df77483d68ec659903d80ce022b9a"
         }
       ],
       "kind": "support",
@@ -40528,7 +40528,7 @@
         {
           "target": "src/game/jkx/sp/script/PropertyEvents.inl:idEntity::Event_SetScriptOrigin",
           "commit": "f8400e7b203c",
-          "digest": "5db3c275dbd40d95eb5eaec6e91b055043c29cba1827eb2de3d9bee0b6dc8e7a"
+          "digest": "188facbe151ae8cde7e9a92e8f319a1b94ca9c4c5021222793403cb2dcfd5f2e"
         }
       ],
       "kind": "decision",
@@ -40745,7 +40745,7 @@
         {
           "target": "src/game/jkx/sp/script/VariableEvents.inl:idEntity::Event_TestFloatVar",
           "commit": "63af3d598d66",
-          "digest": "d448ca7d52b222d2a8b714020cc2abfa4d829257e62cd120f67d220584132c3d"
+          "digest": "1de9922f37aed4e5c3b3d6d89e5ebd0fda9f3a812a32ccbf3467245e9c306128"
         }
       ],
       "kind": "decision",
@@ -58228,6 +58228,7 @@
         "vehicle.walker-weapon-switch"
       ],
       "npc": [
+        "npc.boba-weapon",
         "npc.bolt-range",
         "npc.cinematic",
         "npc.confusion-speech",
@@ -58348,6 +58349,7 @@
       "world-n-s": [
         "world.panel-turret",
         "world.pendulum",
+        "world.security-key-grant",
         "world.shader-remap",
         "world.shield-station",
         "world.spectator-door",
@@ -58363,12 +58365,14 @@
         "systems.travel"
       ],
       "mission": [
+        "mission.area-portal",
         "mission.condition",
         "mission.enemy-orders",
         "mission.equip-weapon",
         "mission.face-expression",
         "mission.ignition",
         "mission.location",
+        "mission.property-dispatch",
         "mission.render-flags",
         "mission.score-threat",
         "mission.trigger"
@@ -58436,6 +58440,7 @@
         "player.mp-wall-traversal"
       ],
       "world-g-m": [
+        "world.item-launch",
         "world.jump-pad",
         "world.level-defaults",
         "world.light-switch",
