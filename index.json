@@ -40776,7 +40776,7 @@
         {
           "target": "src/game/jkx/sp/vehicle/Walker.inl:jkxMount::Damage",
           "commit": "62ddccb1a4f7",
-          "digest": "a37630fdbeb6fb07fa24bfe97b8cd03445d964b08334f498a5fa6f281fb076c7"
+          "digest": "b20f68c902004e85eda82becde3787174211e1ea612aa41b1b17c2aeccc95623"
         }
       ],
       "kind": "mixed",
@@ -40815,7 +40815,7 @@
         {
           "target": "src/game/jkx/sp/vehicle/Walker.inl:jkxMount::FireATST",
           "commit": "74b349e51de8",
-          "digest": "faa11b274a7c671164ad18b427d626fdf0c42dc4d91f21cfe17f9e8ce29da715"
+          "digest": "d0c6e22de0e16e4cff67dc1242c3de6d84868cdaf5930a21aa33de69e4aab342"
         },
         {
           "target": "src/game/jkx/vehicle/Boarding.h:ATSTMuzzle",
@@ -40973,7 +40973,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::DriveATST",
           "commit": "c7bfcd699bd7",
-          "digest": "f99b306701c1d4f3327efc56eeb34503dc6f939d5131e0270a6eefc2e362125e"
+          "digest": "2c4a91b6daddd461c8781cf7216f60e8aac166b96c8ea261c0f0d34452224880"
         }
       ],
       "kind": "decision",
