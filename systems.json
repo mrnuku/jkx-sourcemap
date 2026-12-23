@@ -145,7 +145,7 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-systems-source-inventory.md#g3-and-g4-foundations",
+          "reference": "jkx-systems-source-inventory.md#g3-and-g4-command-and-credit-checks",
           "reconciliation": {
             "structure": {
               "result": "mixed",
@@ -171,8 +171,8 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "Local campaign commands resolve the active player directly. Give accepts the complete value after the category. Neither SP tree calls the multiplayer-style recipient lookup or sanitizer.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "Local campaign commands resolve the active player directly. Give accepts the complete value after the category. Neither SP tree calls the multiplayer-style recipient lookup or sanitizer. A malformed amount with a valid numeric prefix must reject the entire tail and preserve both health and armor.",
+              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-command-and-credit-checks"
             }
           },
           "source": [
@@ -181,7 +181,7 @@
             "game/g_cmds.cpp:ConcatArgs",
             "game/g_cmds.cpp:SanitizeString"
           ],
-          "notes": "Local campaign commands resolve the active player directly. Give accepts the complete value after the category. Neither SP tree calls the multiplayer-style recipient lookup or sanitizer.",
+          "notes": "Local campaign commands resolve the active player directly. Give accepts the complete value after the category. Neither SP tree calls the multiplayer-style recipient lookup or sanitizer. A malformed amount with a valid numeric prefix must reject the entire tail and preserve both health and armor.",
           "classification": "common",
           "status": {
             "rule": "implemented"
@@ -247,7 +247,7 @@
           }
         },
         "jk3sp": {
-          "reference": "jkx-systems-source-inventory.md#g3-and-g4-foundations",
+          "reference": "jkx-systems-source-inventory.md#g3-and-g4-command-and-credit-checks",
           "reconciliation": {
             "structure": {
               "result": "mixed",
@@ -273,8 +273,8 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "Local campaign commands resolve the active player directly. Give accepts the complete value after the category. Neither SP tree calls the multiplayer-style recipient lookup or sanitizer.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "Local campaign commands resolve the active player directly. Give accepts the complete value after the category. Neither SP tree calls the multiplayer-style recipient lookup or sanitizer. A malformed amount with a valid numeric prefix must reject the entire tail and preserve both health and armor.",
+              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-command-and-credit-checks"
             }
           },
           "source": [
@@ -283,7 +283,7 @@
             "game/g_cmds.cpp:ConcatArgs",
             "game/g_cmds.cpp:SanitizeString"
           ],
-          "notes": "Local campaign commands resolve the active player directly. Give accepts the complete value after the category. Neither SP tree calls the multiplayer-style recipient lookup or sanitizer.",
+          "notes": "Local campaign commands resolve the active player directly. Give accepts the complete value after the category. Neither SP tree calls the multiplayer-style recipient lookup or sanitizer. A malformed amount with a valid numeric prefix must reject the entire tail and preserve both health and armor.",
           "classification": "common",
           "status": {
             "rule": "implemented"
@@ -771,7 +771,7 @@
           }
         },
         "jk2mp": {
-          "reference": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause",
+          "reference": "jkx-systems-source-inventory.md#g3-and-g4-command-and-credit-checks",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -793,14 +793,14 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
-              "evidence": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause"
+              "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice. The two-player pause fixture checks actual health loss, server pain decisions and remote event count across a native five-second time-in.",
+              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-command-and-credit-checks"
             }
           },
           "source": [
             "game/g_active.c:ClientEndFrame"
           ],
-          "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
+          "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice. The two-player pause fixture checks actual health loss, server pain decisions and remote event count across a native five-second time-in.",
           "classification": "common",
           "status": {
             "rule": "implemented"
@@ -855,7 +855,7 @@
           }
         },
         "jk3mp": {
-          "reference": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause",
+          "reference": "jkx-systems-source-inventory.md#g3-and-g4-command-and-credit-checks",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -877,14 +877,14 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
-              "evidence": "jkx-systems-source-inventory.md#g3-pain-clocks-on-match-pause"
+              "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice. The two-player pause fixture checks actual health loss, server pain decisions and remote event count across a native five-second time-in.",
+              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-command-and-credit-checks"
             }
           },
           "source": [
             "game/g_active.c:ClientEndFrame"
           ],
-          "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice.",
+          "notes": "After events, apply liquid hazards, finalize surviving damage feedback and update HUD health once. Frozen server ticks skip gameplay. Spectators and intermission omit world damage. Q4 predicts only local presentation on the client. Both arena players rebase quiet damage deadlines and twitch and voice time origins on the native paused frame. Replayed commands and the zero-delta view pass cannot advance them twice. The two-player pause fixture checks actual health loss, server pain decisions and remote event count across a native five-second time-in.",
           "classification": "common",
           "status": {
             "rule": "implemented"

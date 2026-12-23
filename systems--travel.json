@@ -361,7 +361,7 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit",
+          "reference": "jkx-systems-source-inventory.md#g3-and-g4-command-and-credit-checks",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -384,14 +384,14 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
-              "evidence": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit"
+              "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter. A delayed DEMP shot credited five points for the 41-health turret after selecting the E-11. The wreck earned no second award.",
+              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-command-and-credit-checks"
             }
           },
           "source": [
             "game/g_combat.cpp:G_TrackWeaponUsage"
           ],
-          "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
+          "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter. A delayed DEMP shot credited five points for the 41-health turret after selecting the E-11. The wreck earned no second award.",
           "classification": "parameterized",
           "status": {
             "rule": "implemented"
@@ -409,7 +409,7 @@
           "excluded": "MP does not populate the campaign favorite weapon counter."
         },
         "jk3sp": {
-          "reference": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit",
+          "reference": "jkx-systems-source-inventory.md#g3-and-g4-command-and-credit-checks",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -432,14 +432,14 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
-              "evidence": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit"
+              "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter. A delayed DEMP shot credited five points for the 41-health turret after selecting the E-11. The wreck earned no second award.",
+              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-command-and-credit-checks"
             }
           },
           "source": [
             "game/g_combat.cpp:G_TrackWeaponUsage"
           ],
-          "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
+          "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter. A delayed DEMP shot credited five points for the 41-health turret after selecting the E-11. The wreck earned no second award.",
           "classification": "parameterized",
           "status": {
             "rule": "implemented"
