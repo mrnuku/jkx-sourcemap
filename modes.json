@@ -2870,7 +2870,7 @@
           "excluded": "campaign scripts and objectives do not use team match rules."
         },
         "jk2mp": {
-          "reference": "jkx-systems-source-inventory.md#g0-arena-warmup-team-labels-and-rotation",
+          "reference": "jkx-modes-source-inventory.md#g0-two-client-rotation",
           "reconciliation": {
             "structure": "pending",
             "callTree": "pending",
@@ -2888,13 +2888,18 @@
             "game/g_bot.c:G_LoadArenasFromFile",
             "game/g_bot.c:G_RefreshNextMap"
           ],
-          "notes": "G_DoesMapSupportGametype - Parse arena mode eligibility and choose a compatible next map for rotation or a vote. Server setup calls PickMap to validate si_map against the requested gametype via native map declarations, retaining supported maps. The retail nextmap rotation sequence remains unverified. Both titles use installed map definitions with matching source title and mode in arena order. Explicit playlists and accepted native map picks keep precedence. Check wraparound and game type votes with actual staged ordinal metadata.",
+          "notes": "G_DoesMapSupportGametype - Parse arena mode eligibility and choose a compatible next map for rotation or a vote. Server setup calls PickMap to validate si_map against the requested gametype via native map declarations, retaining supported maps. The retail nextmap rotation sequence remains unverified. Both titles use installed map definitions with matching source title and mode in arena order. Explicit playlists and accepted native map picks keep precedence. Check wraparound and game type votes with actual staged ordinal metadata. Two clients followed the sole eligible arena through a restart.",
           "classification": "native",
           "status": {
             "rule": "partial"
           },
           "owner": "src/game/MultiplayerGame.cpp:idMultiplayerGame::PickMap",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4",
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "revision": "55badfc8e",
+          "evidence": "jkx-modes-source-inventory.md#g0-two-client-rotation"
         },
         "jk3sp": {
           "reference": "jkx-modes-source-inventory.md#scope-modes-map-rotation",
@@ -2906,7 +2911,7 @@
           "excluded": "campaign scripts and objectives do not use team match rules."
         },
         "jk3mp": {
-          "reference": "jkx-systems-source-inventory.md#g0-arena-warmup-team-labels-and-rotation",
+          "reference": "jkx-modes-source-inventory.md#g0-two-client-rotation",
           "reconciliation": {
             "structure": "pending",
             "callTree": "pending",
@@ -2925,13 +2930,18 @@
             "game/g_bot.c:G_LoadArenasFromFile",
             "game/g_bot.c:G_RefreshNextMap"
           ],
-          "notes": "BG_GetGametypeForString - Convert an arena mode string for game-type caching and vote validation. Server setup calls PickMap to validate si_map against the requested gametype via native map declarations, retaining supported maps. The retail nextmap rotation sequence remains unverified. Both titles use installed map definitions with matching source title and mode in arena order. Explicit playlists and accepted native map picks keep precedence. Check wraparound and game type votes with actual staged ordinal metadata.",
+          "notes": "BG_GetGametypeForString - Convert an arena mode string for game-type caching and vote validation. Server setup calls PickMap to validate si_map against the requested gametype via native map declarations, retaining supported maps. The retail nextmap rotation sequence remains unverified. Both titles use installed map definitions with matching source title and mode in arena order. Explicit playlists and accepted native map picks keep precedence. Check wraparound and game type votes with actual staged ordinal metadata. Two clients followed the ordinal wrap FFA2 to CTF1 and back.",
           "classification": "native",
           "status": {
             "rule": "partial"
           },
           "owner": "src/game/MultiplayerGame.cpp:idMultiplayerGame::PickMap",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4",
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "revision": "55badfc8e",
+          "evidence": "jkx-modes-source-inventory.md#g0-two-client-rotation"
         }
       },
       "blockMap": [

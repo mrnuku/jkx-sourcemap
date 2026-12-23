@@ -1664,7 +1664,7 @@
           }
         },
         "jk2mp": {
-          "reference": "jkx-systems-source-inventory.md#g0-arena-warmup-team-labels-and-rotation",
+          "reference": "jkx-systems-source-inventory.md#g0-two-client-arena-checks",
           "reconciliation": {
             "structure": "pending",
             "callTree": {
@@ -1681,7 +1681,7 @@
           "source": [
             "game/g_main.c:G_RegisterCvars"
           ],
-          "notes": "Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Both SP_worldspawn arena implementations initialize dust and breath from map data or zero. A global map restart reapplies these settings. Returning to a module with different server policy retires released declaration flags. Campaign lock odds and split animation do not enter arena execution. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch.",
+          "notes": "Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Both SP_worldspawn arena implementations initialize dust and breath from map data or zero. A global map restart reapplies these settings. Returning to a module with different server policy retires released declaration flags. Campaign lock odds and split animation do not enter arena execution. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch. Both clients received independent public team changes and the coalesced duration edit. Outcast timed its warmup.",
           "classification": "parameterized",
           "status": {
             "rule": "partial"
@@ -1691,7 +1691,12 @@
           "boundary": {
             "intent": "intentional",
             "reason": "Q4 owns registration, mode defaults and restart. JKX supplies gameplay flags and the title or mode consumer."
-          }
+          },
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "revision": "55badfc8e",
+          "evidence": "jkx-systems-source-inventory.md#g0-two-client-arena-checks"
         },
         "jk3sp": {
           "reference": "jkx-systems-source-inventory.md#g0-campaign-channel-and-mode-settings",
@@ -1725,7 +1730,7 @@
           }
         },
         "jk3mp": {
-          "reference": "jkx-systems-source-inventory.md#g0-arena-warmup-team-labels-and-rotation",
+          "reference": "jkx-systems-source-inventory.md#g0-two-client-arena-checks",
           "reconciliation": {
             "structure": "pending",
             "callTree": {
@@ -1742,7 +1747,7 @@
           "source": [
             "game/g_cvar.c:G_RegisterCvars"
           ],
-          "notes": "Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. Academy player step eligibility considers the full rise in both modes. The host publishes the switch. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Academy scales non-idle damage and sets separate idle and clash delays, using server settings in replay. Both SP_worldspawn arena implementations initialize dust and breath from map data or zero. A global map restart reapplies these settings. Returning to a module with different server policy retires released declaration flags. Campaign lock odds and split animation do not enter arena execution. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch.",
+          "notes": "Both servers use rank six by default. Rank zero means seven at use without replacing the pending request. Global restart and map load commit five Force and weapon settings. Academy publishes protected saber damage and NPC settings. Remaining registration gaps follow the consumer audit. Academy player step eligibility considers the full rise in both modes. The host publishes the switch. ClientThink_real permits attack or holdable after the death hold. The authority reads g_forcerespawn and honors DF_NO_FALLING. Duel suicide uses the active contest and title. Academy scales non-idle damage and sets separate idle and clash delays, using server settings in replay. Both SP_worldspawn arena implementations initialize dust and breath from map data or zero. A global map restart reapplies these settings. Returning to a module with different server policy retires released declaration flags. Campaign lock odds and split animation do not enter arena execution. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch. Both clients received independent public team changes and the coalesced duration edit. Academy retained the release warmup bypass.",
           "classification": "parameterized",
           "status": {
             "rule": "partial"
@@ -1752,7 +1757,12 @@
           "boundary": {
             "intent": "intentional",
             "reason": "Q4 owns registration, mode defaults and restart. JKX supplies gameplay flags and the title or mode consumer."
-          }
+          },
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "revision": "55badfc8e",
+          "evidence": "jkx-systems-source-inventory.md#g0-two-client-arena-checks"
         }
       },
       "blockMap": [
@@ -6201,34 +6211,51 @@
           "excluded": "Campaign cvars do not publish multiplayer server changes."
         },
         "jk2mp": {
-          "reference": "jkx-systems-source-inventory.md#g0-arena-warmup-team-labels-and-rotation",
+          "reference": "jkx-systems-source-inventory.md#g0-two-client-arena-checks",
           "reconciliation": {
-            "structure": "pending",
+            "structure": {
+              "result": "split",
+              "bindings": {
+                "game/g_main.c:G_UpdateCvars": [
+                  "src/game/Game_local.cpp:idGameLocal::SetServerInfo",
+                  "src/game/jkx/mp/ServerSettings.inl:UpdateServerSettings",
+                  "src/game/jkx/mp/ServerSettings.inl:EffectiveValue",
+                  "src/game/jkx/mp/ServerSettings.h:Sample"
+                ]
+              },
+              "notes": "Server publication, the tracked arena observer, effective value selection and revision sampling split G_UpdateCvars.",
+              "evidence": "jkx-systems-source-inventory.md#g0-two-client-arena-checks"
+            },
             "callTree": {
               "result": "adapted",
               "notes": "JKX selects public gameplay keys per title. Q4 owns cvar storage, reliable message routing and chat display. The public notice list compares effective restrictions. Neither a named publication nor an ordinary rescan can leak a pending setting. The next restart publishes one set of effective values. Missing mode-specific consumers still need their own notices. Shared notices now cover respawn, dmflags and the two reported-only weapon settings. Academy adds four combat switches. Remaining consumer checks are listed by owner. The arena observer counts accepted public edits independently of native save and replication flags. Active changes that return to the sampled value announce once. Latched requests follow publication. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch.",
               "evidence": "jkx-systems-source-inventory.md#g0-arena-warmup-team-labels-and-rotation"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "The public notice list compares effective restrictions. Neither a named publication nor an ordinary rescan can leak a pending setting. The next restart publishes one set of effective values. Missing mode-specific consumers still need their own notices. Shared notices now cover respawn, dmflags and the two reported-only weapon settings. Academy adds four combat switches. Remaining consumer checks are listed by owner. The arena observer counts accepted public edits independently of native save and replication flags. Active changes that return to the sampled value announce once. Latched requests follow publication. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch.",
-              "evidence": "jkx-systems-source-inventory.md#g0-arena-warmup-team-labels-and-rotation"
+              "result": "different",
+              "notes": "All 34 tracked names dispatch on effective edits. Native localization, bounded prints and ordering differ from the original command string.",
+              "evidence": "jkx-systems-source-inventory.md#g0-two-client-arena-checks"
             }
           },
           "source": [
             "game/g_main.c:G_UpdateCvars"
           ],
-          "notes": "The public notice list compares effective restrictions. Neither a named publication nor an ordinary rescan can leak a pending setting. The next restart publishes one set of effective values. Missing mode-specific consumers still need their own notices. Shared notices now cover respawn, dmflags and the two reported-only weapon settings. Academy adds four combat switches. Remaining consumer checks are listed by owner. The arena observer counts accepted public edits independently of native save and replication flags. Active changes that return to the sampled value announce once. Latched requests follow publication. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch.",
+          "notes": "The public notice list compares effective restrictions. Neither a named publication nor an ordinary rescan can leak a pending setting. The next restart publishes one set of effective values. Missing mode-specific consumers still need their own notices. Shared notices now cover respawn, dmflags and the two reported-only weapon settings. Academy adds four combat switches. Remaining consumer checks are listed by owner. The arena observer counts accepted public edits independently of native save and replication flags. Active changes that return to the sampled value announce once. Latched requests follow publication. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch. Both clients received independent public team changes and the coalesced duration edit. Outcast timed its warmup.",
           "classification": "parameterized",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/Game_local.cpp:idGameLocal::SetServerInfo",
           "decisionOwner": "Q4+JKX",
           "boundary": {
             "intent": "intentional",
             "reason": "JKX selects public gameplay keys per title. Q4 owns cvar storage, reliable message routing and chat display."
-          }
+          },
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "revision": "55badfc8e",
+          "evidence": "jkx-systems-source-inventory.md#g0-two-client-arena-checks"
         },
         "jk3sp": {
           "reference": "jkx-systems-source-inventory.md#scope-systems-server-cvar-change",
@@ -6240,9 +6267,21 @@
           "excluded": "Campaign cvars do not publish multiplayer server changes."
         },
         "jk3mp": {
-          "reference": "jkx-systems-source-inventory.md#g0-arena-warmup-team-labels-and-rotation",
+          "reference": "jkx-systems-source-inventory.md#g0-two-client-arena-checks",
           "reconciliation": {
-            "structure": "pending",
+            "structure": {
+              "result": "split",
+              "bindings": {
+                "game/g_cvar.c:G_UpdateCvars": [
+                  "src/game/Game_local.cpp:idGameLocal::SetServerInfo",
+                  "src/game/jkx/mp/ServerSettings.inl:UpdateServerSettings",
+                  "src/game/jkx/mp/ServerSettings.inl:EffectiveValue",
+                  "src/game/jkx/mp/ServerSettings.h:Sample"
+                ]
+              },
+              "notes": "Server publication, the tracked arena observer, effective value selection and revision sampling split G_UpdateCvars.",
+              "evidence": "jkx-systems-source-inventory.md#g0-two-client-arena-checks"
+            },
             "callTree": {
               "result": "adapted",
               "notes": "JKX selects public gameplay keys per title. Q4 owns cvar storage, reliable message routing and chat display. The public notice list compares effective restrictions. Neither a named publication nor an ordinary rescan can leak a pending setting. The next restart publishes one set of effective values. Missing mode-specific consumers still need their own notices. Shared notices now cover respawn, dmflags and the two reported-only weapon settings. Academy adds four combat switches. Remaining consumer checks are listed by owner. The arena observer counts accepted public edits independently of native save and replication flags. Active changes that return to the sampled value announce once. Latched requests follow publication. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch.",
@@ -6250,14 +6289,14 @@
             },
             "behavior": {
               "result": "partial",
-              "notes": "The public notice list compares effective restrictions. Neither a named publication nor an ordinary rescan can leak a pending setting. The next restart publishes one set of effective values. Missing mode-specific consumers still need their own notices. Shared notices now cover respawn, dmflags and the two reported-only weapon settings. Academy adds four combat switches. Remaining consumer checks are listed by owner. The arena observer counts accepted public edits independently of native save and replication flags. Active changes that return to the sampled value announce once. Latched requests follow publication. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch.",
+              "notes": "The public notice list compares effective restrictions. Neither a named publication nor an ordinary rescan can leak a pending setting. The next restart publishes one set of effective values. Missing mode-specific consumers still need their own notices. Shared notices now cover respawn, dmflags and the two reported-only weapon settings. Academy adds four combat switches. Remaining consumer checks are listed by owner. The arena observer counts accepted public edits independently of native save and replication flags. Active changes that return to the sampled value announce once. Latched requests follow publication. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch. Academy still lacks 19 settings.",
               "evidence": "jkx-systems-source-inventory.md#g0-arena-warmup-team-labels-and-rotation"
             }
           },
           "source": [
             "game/g_cvar.c:G_UpdateCvars"
           ],
-          "notes": "The public notice list compares effective restrictions. Neither a named publication nor an ordinary rescan can leak a pending setting. The next restart publishes one set of effective values. Missing mode-specific consumers still need their own notices. Shared notices now cover respawn, dmflags and the two reported-only weapon settings. Academy adds four combat switches. Remaining consumer checks are listed by owner. The arena observer counts accepted public edits independently of native save and replication flags. Active changes that return to the sampled value announce once. Latched requests follow publication. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch.",
+          "notes": "The public notice list compares effective restrictions. Neither a named publication nor an ordinary rescan can leak a pending setting. The next restart publishes one set of effective values. Missing mode-specific consumers still need their own notices. Shared notices now cover respawn, dmflags and the two reported-only weapon settings. Academy adds four combat switches. Remaining consumer checks are listed by owner. The arena observer counts accepted public edits independently of native save and replication flags. Active changes that return to the sampled value announce once. Latched requests follow publication. Both arena releases publish team labels and track the two warmup controls and automatic rotation. Outcast arms its own casual warmup at map start. Academy keeps the pinned disabled branch. Both clients received independent public team changes and the coalesced duration edit. Academy retained the release warmup bypass.",
           "classification": "parameterized",
           "status": {
             "rule": "partial"
@@ -6267,7 +6306,12 @@
           "boundary": {
             "intent": "intentional",
             "reason": "JKX selects public gameplay keys per title. Q4 owns cvar storage, reliable message routing and chat display."
-          }
+          },
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "revision": "55badfc8e",
+          "evidence": "jkx-systems-source-inventory.md#g0-two-client-arena-checks"
         }
       },
       "blockMap": [
