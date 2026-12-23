@@ -22376,7 +22376,7 @@
       "caller": "FormatUseScriptSwitch → jkxSetUseScript",
       "decision": "Restrict SET_USESCRIPT to converter-enabled crystal callbacks and a validated alternate function or disable request. This does not support arbitrary replacement of BSET_USE.",
       "proposal": true,
-      "digest": "4ff2cc804ae05b1d8035bd659523c1a8816348c3ed4d24775ba1e839c7b4f02a"
+      "digest": "ac352d2d5581eccd1ae71909baba87b69efdbb7d8922203d4de696258c535ce0"
     },
     {
       "target": "src/game/jkx/jk3sp/script/Campaign.cpp:ForceStatus",
@@ -40371,7 +40371,7 @@
         {
           "target": "src/game/jkx/sp/script/AffectEvents.inl:idEntity::Event_InsertLoopClear",
           "commit": "63af3d598d66",
-          "digest": "937fa49785384e69fc66d51581415e12e3f2c8e588ba1d9d611046c0ee1be10d"
+          "digest": "2411d713d17139ca0069be77280a59bdba7a1f2bc26a76ca3ad8cb01e6fcdfaf"
         }
       ],
       "kind": "decision",
@@ -40555,7 +40555,7 @@
         {
           "target": "src/game/jkx/sp/script/Relay.cpp:jkxRelay::Spawn",
           "commit": "1544a58551ef",
-          "digest": "329305cf651e3b347aa9c25d631ba5042f7853bccb8e955dd806d3776137f8b2"
+          "digest": "bf8a8a988be05584d3317ea6d9e2a137bdb443ad5c4c737ff6bdf2ceeb7403c1"
         }
       ],
       "kind": "support",
@@ -40694,7 +40694,7 @@
         {
           "target": "src/game/jkx/sp/script/ScriptRunner.cpp:jkxScriptRunner::Spawn",
           "commit": "1544a58551ef",
-          "digest": "db40d8a29ee017c1e9f05671e9c535a98c4d0d0ca3c9e9cbf15f8d4458a2e469"
+          "digest": "853dd31b6848d2a9adf22aadeaca2c220209ea937d1d42a981f1fb9a95b062b9"
         }
       ],
       "kind": "decision",
@@ -40711,7 +40711,7 @@
         {
           "target": "src/game/jkx/sp/script/TargetEvents.inl:idEntity::Event_UseNamedTarget",
           "commit": "63af3d598d66",
-          "digest": "fc5de6edbc96905fa41442e8ebaeed11c3f5dbbebfc0fdb59ed746f20e2ec23b"
+          "digest": "8f61f420f4ab776196afe3cc805468becd7fd2c0ff7a21acf24ab1dcf2a24d93"
         }
       ],
       "kind": "decision",
@@ -58216,6 +58216,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.state-transition",
         "presentation.step-camera",
         "presentation.transient-fade",
         "presentation.warmup",
@@ -58362,11 +58363,13 @@
         "systems.travel"
       ],
       "mission": [
+        "mission.condition",
         "mission.enemy-orders",
         "mission.equip-weapon",
         "mission.face-expression",
         "mission.ignition",
         "mission.location",
+        "mission.render-flags",
         "mission.score-threat",
         "mission.trigger"
       ],
