@@ -22043,7 +22043,7 @@
       "caller": "jkxMount::ProcessMoveCommandsJK3",
       "decision": "Like VEH_StartStrafeRam, a released side tap under 300 ms at speed above 400 can request a ram. JKX remembers the side and drives roll and velocity through the remaining maneuver frames.",
       "proposal": true,
-      "digest": "f5f0c4be41e19845e3f48eb3abf2d04b725f57493bb8cab2924996c6d886c353"
+      "digest": "b13c8ee47ab60099c00c502303edb6bca5028e0f7aa4be71cc330303c452c2c8"
     },
     {
       "target": "src/game/jkx/jk3sp/vehicle/Transfer.inl:jkxMount::JumpToEnemyVeh",
@@ -29072,7 +29072,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Animal.inl:jkxMount::AnimalDefault",
           "commit": "22410ad553a4",
-          "digest": "b0bf2495ab41fdc84ddaac4b3cf0b4de8b809c45d60ec47310976ddd55d46dd1"
+          "digest": "f14494200a7be5b8af98a6f10ea5adbbecf047288a5c964ae327234808188ad1"
         },
         {
           "target": "src/game/jkx/jk3sp/vehicle/Movement.h:AnimalReaction",
@@ -29241,7 +29241,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Speeder.inl:jkxMount::SetVehicleAngles",
           "commit": "d84615123b49",
-          "digest": "365e20873a7144c8cba008f3cb5670a3c2eb47d105932120f6688469c52b323f"
+          "digest": "a48f268a72295c79e9b8bedf71bab5ca705f33e348c4267a42ba8a263ab21df0"
         }
       ],
       "kind": "decision",
@@ -29262,11 +29262,12 @@
       ],
       "kind": "decision",
       "variants": [
-        "jk3sp"
+        "jk3sp",
+        "jk3mp"
       ],
       "responsibility": "vehicle.speeder",
-      "caller": "ProcessMoveCommandsJK3",
-      "decision": "Integrate signed throttle and braking increments before movement execution."
+      "caller": "ProcessMoveCommandsJK3 and ProcessGroundJK3MP",
+      "decision": "Integrate signed throttle and braking increments before movement execution. V5 extends this execution to Academy MP ground mounts through ProcessGroundJK3MP. The campaign and arena retain separate throttle and support decisions."
     },
     {
       "targets": [
@@ -40957,7 +40958,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::AttachRiders",
           "commit": "add26cedc9df",
-          "digest": "455d025e22bc6f04876a264c7e51d6058e4e26977d90f69cf79ea99f23ebab5a"
+          "digest": "41977247b3b8a65737f998eef033388dd06e1c090af724f7aa06ec2ce6d3eb40"
         }
       ],
       "kind": "decision",
@@ -41066,21 +41067,22 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::HoverSupport",
           "commit": "c301ff1c09ea",
-          "digest": "40c6169b8ee5040d50ea9039aac338c489badcb159bdcf2009ac5962af04473e"
+          "digest": "a89244de8f8600d780539de653621b0fb09217151129915dad2aa456118460a5"
         },
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::MoveSpeeder",
           "commit": "4e3ed673cf04",
-          "digest": "b16e800138eca3fc38371f889d64f66281da8d7659b93f8bccf8d6d7994771ac"
+          "digest": "846878f69dead8a7c81137a0b982dec8a29f1a161312eb67df399594d0211aec"
         }
       ],
       "kind": "mixed",
       "variants": [
-        "jk3sp"
+        "jk3sp",
+        "jk3mp"
       ],
       "responsibility": "vehicle.speeder",
-      "caller": "ProcessMoveCommandsJK3 and RunPrePhysics",
-      "decision": "JKX samples hover support and supplies intended motion. Native physics determines actual displacement and contacts."
+      "caller": "ProcessMoveCommandsJK3 and RunPrePhysics and ProcessGroundJK3MP",
+      "decision": "JKX samples hover support and supplies intended motion. Native physics determines actual displacement and contacts. V5 extends this execution to Academy MP ground mounts through ProcessGroundJK3MP. The campaign and arena retain separate throttle and support decisions."
     },
     {
       "targets": [
@@ -41130,7 +41132,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::Think",
           "commit": "2fb82fca550d",
-          "digest": "f9b3948b347b64bc74c28bff6ab5fd31ff5a4237d6cc50dc756e2522c685a661"
+          "digest": "950e1da1ffec05404a084a979f20b2d1c5cf01c6fee1bcf79fd896aeb2c545dd"
         }
       ],
       "kind": "mixed",
