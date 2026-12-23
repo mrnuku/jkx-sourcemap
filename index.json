@@ -22448,7 +22448,7 @@
       "commit": "65087a93361d",
       "caller": "idPlayer::SavePersistantInfo",
       "decision": "Preserve tier metadata and rebuild owned slot bindings. A committed loadout suppresses the default weapon grant, selects the saber and resets ammunition before applying chosen quantities. Compare UI_RecordWeapons.",
-      "digest": "a39237bd4a88124eebc6d18d744ded190fa7fd4015b6139c8ce21be8ab6a40c4"
+      "digest": "fa4e0caad417b139f27c76240b230139834e5635ff324386bfebaa8f3ebad2e3"
     },
     {
       "target": "src/game/jkx/GameTitle.h:ParseGameTitle",
@@ -22689,7 +22689,7 @@
       "commit": "2a39232e5304",
       "caller": "jkxCampaign::Draw",
       "decision": "Render the fixed saber and pistol plus two gun slots and one explosive slot. Confirm mode replaces focus feedback with mission briefing text. Compare UI_AddWeaponSelection independently of committing the loadout.",
-      "digest": "24631826d521c77846231b25809d4e54c0798b8af26138f08503fcd8a958b77e"
+      "digest": "5192fde7d8ce51a690b84a65e6928a55ab890713cd0fa71dc483f3c246eb09e8"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::BreakGrip",
@@ -28867,7 +28867,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
           "commit": "65087a93361d",
-          "digest": "d01a8284416d0f326e138df7dea77891eb406598f43cf86b4f0988483f1468ab"
+          "digest": "480355650c88a9edc4f02efae2eba73ae5ad96fdf68ea550410d15a5b9972bc5"
         }
       ],
       "kind": "decision",
@@ -28946,7 +28946,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:MenuHit",
           "commit": "2a39232e5304",
-          "digest": "9af0c1f52c8c6d45e5c99d7651508117baacc449260d58f1566d472f44dd0b84"
+          "digest": "6f5408a24e09ca3a1c61889e396997e302870b4811bf4e88ceaeb9f9e5aab236"
         },
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Rows",
@@ -58359,6 +58359,7 @@
         "world.object-trajectory",
         "world.panel-turret",
         "world.pendulum",
+        "world.security-key",
         "world.security-key-grant",
         "world.shader-remap",
         "world.shield-station",
@@ -58392,6 +58393,7 @@
         "mission.face-expression",
         "mission.ignition",
         "mission.location",
+        "mission.loop",
         "mission.model-frames",
         "mission.model-playback",
         "mission.movement-orders",
