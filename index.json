@@ -28766,7 +28766,7 @@
         {
           "target": "src/game/jkx/mp/hud/ClassicHud.cpp:RedTeam",
           "commit": "827730f2258c",
-          "digest": "cbdb06dcec52c25362e826114e68d72a279c9329040ffc40f42f9d3b4ee8449c"
+          "digest": "4f6ef80257375e9d5f57d4aa275ad36d27d9d92310d8ac7432c676204679ed56"
         }
       ],
       "responsibility": "presentation.match-board",
@@ -58186,6 +58186,7 @@
   "storage": {
     "ranges": {
       "network": [
+        "network.command-rng",
         "network.password-advertisement",
         "network.rejoin",
         "network.remote-pose",
