@@ -29255,7 +29255,7 @@
     {
       "targets": [
         {
-          "target": "src/game/jkx/jk3sp/vehicle/Movement.h:VehicleSpeedJK3",
+          "target": "src/game/jkx/vehicle/Movement.h:VehicleSpeedJK3",
           "commit": "c301ff1c09ea",
           "digest": "ee6d8981526171fc23158eb82cd566aad5a823b8026eb5d7af3ec56ca8f336b0"
         }
