@@ -21972,7 +21972,7 @@
         "jk3sp"
       ],
       "commit": "5607f1365148",
-      "caller": "jkxMount::Collide",
+      "caller": "jkxMount::CollideJK3SP",
       "decision": "The Academy SP DoImpact branch scales severity by incidence and toughness, with turbo and glancing-ground exceptions. This JKX call handles world hits by occupied or runaway speeders using native pre-step momentum. No MP vehicle policy is inferred.",
       "digest": "ac07dcca47740e10fe8033ac9792f4e03c08210ff83841dde8cf1332938524d0"
     },
@@ -29404,9 +29404,9 @@
     {
       "targets": [
         {
-          "target": "src/game/jkx/jk3sp/vehicle/Speeder.inl:jkxMount::Collide",
+          "target": "src/game/jkx/jk3sp/vehicle/Speeder.inl:jkxMount::CollideJK3SP",
           "commit": "5607f1365148",
-          "digest": "b90aed6536a7a02ddf05a8553e9a47eb1d2fb993a0bb054eed3c4e505e21198c"
+          "digest": "67aa2bbb91eb6425912e177c5b6663606dcd12a8aa10b2e8b9c8ab19dbf96357"
         }
       ],
       "kind": "decision",
@@ -29415,7 +29415,7 @@
       ],
       "responsibility": "vehicle.mp-impact",
       "caller": "Physics collision callback on jkxMount",
-      "decision": "Evaluate world impact from pre-step momentum and closing speed with a 200 ms debounce to avoid repeated wall damage."
+      "decision": "Evaluate world impact from pre-step momentum and closing speed with a 200 ms debounce to avoid repeated wall damage. V2 routes campaign contacts through CollideJK3SP after the native ground probe and legacy walker gates."
     },
     {
       "targets": [
