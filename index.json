@@ -58202,6 +58202,7 @@
         "force.eligibility"
       ],
       "bots": [
+        "bots.melee-approach",
         "bots.progress",
         "bots.roster"
       ],
