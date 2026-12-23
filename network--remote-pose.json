@@ -345,7 +345,7 @@
           "excluded": "campaign players use a local state lifecycle outside server client admission and replication."
         },
         "jk3mp": {
-          "reference": "jkx-network-source-inventory.md#r1-snapshot-ownership",
+          "reference": "jkx-network-source-inventory.md#r1-and-r2-foundations-qualification",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -367,14 +367,14 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "Quantize current and maximum for the projected crosshair from authoritative absolute health. Preserve live fractions and clamp negative values. Suppress unavailable maxima. Vehicle and carried item producers require their own replicated entities.",
-              "evidence": "jkx-network-source-inventory.md#r1-snapshot-ownership"
+              "notes": "Quantize current and maximum for the projected crosshair from authoritative absolute health. Preserve live fractions and clamp negative values. Suppress unavailable maxima. Vehicle and carried item producers require their own replicated entities. The scaling rule is independent of D10 NPC replication. An actor definition alone cannot establish showhealth, accepted maximum or teamowner on a late replica. Check Korriban and Hoth after damage at two skill settings.",
+              "evidence": "jkx-network-source-inventory.md#r1-and-r2-foundations-qualification"
             }
           },
           "source": [
             "game/g_utils.c:G_ScaleNetHealth"
           ],
-          "notes": "Quantize current and maximum for the projected crosshair from authoritative absolute health. Preserve live fractions and clamp negative values. Suppress unavailable maxima. Vehicle and carried item producers require their own replicated entities. R1 recheck confirms the 16-bit converted brush range. D10 must supply the authored NPC display flag, team and skill-adjusted maximum on first visibility. See R1 health metadata recheck in the network crosswalk.",
+          "notes": "Quantize current and maximum for the projected crosshair from authoritative absolute health. Preserve live fractions and clamp negative values. Suppress unavailable maxima. Vehicle and carried item producers require their own replicated entities. R1 recheck confirms the 16-bit converted brush range. D10 must supply the authored NPC display flag, team and skill-adjusted maximum on first visibility. See R1 health metadata recheck in the network crosswalk. The scaling rule is independent of D10 NPC replication. An actor definition alone cannot establish showhealth, accepted maximum or teamowner on a late replica. Check Korriban and Hoth after damage at two skill settings.",
           "classification": "exclusive",
           "status": {
             "rule": "implemented"

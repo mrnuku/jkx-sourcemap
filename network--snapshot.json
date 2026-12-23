@@ -908,7 +908,7 @@
           "excluded": "Outcast SP command processing lacks a server spectator timeout."
         },
         "jk2mp": {
-          "reference": "jkx-network-source-inventory.md#r2-command-replay",
+          "reference": "jkx-network-source-inventory.md#r1-and-r2-foundations-qualification",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -928,14 +928,14 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "Both G_CheckClientTimeouts use strict command age, default 70 seconds, zero off. DuplicateUsercmd advances the clock. Count consecutive substitute ticks on active humans independently from g_inactivity, retaining native spectator admission.",
-              "evidence": "jkx-network-source-inventory.md#r2-command-replay"
+              "notes": "Both G_CheckClientTimeouts use strict command age, default 70 seconds, zero off. DuplicateUsercmd advances the clock. Count consecutive substitute ticks on active humans independently from g_inactivity, retaining native spectator admission. The dedicated two-client fixture distinguishes held input from a silent transport, observes spectator ownership and checks the same slot can return to play.",
+              "evidence": "jkx-network-source-inventory.md#r1-and-r2-foundations-qualification"
             }
           },
           "source": [
             "game/g_active.c:G_CheckClientTimeouts"
           ],
-          "notes": "Both G_CheckClientTimeouts use strict command age, default 70 seconds, zero off. DuplicateUsercmd advances the clock. Count consecutive substitute ticks on active humans independently from g_inactivity, retaining native spectator admission.",
+          "notes": "Both G_CheckClientTimeouts use strict command age, default 70 seconds, zero off. DuplicateUsercmd advances the clock. Count consecutive substitute ticks on active humans independently from g_inactivity, retaining native spectator admission. The dedicated two-client fixture distinguishes held input from a silent transport, observes spectator ownership and checks the same slot can return to play.",
           "classification": "common",
           "status": {
             "rule": "implemented"
@@ -957,7 +957,7 @@
           "excluded": "Academy campaign command delays cannot change a client to TEAM_SPECTATOR."
         },
         "jk3mp": {
-          "reference": "jkx-network-source-inventory.md#r2-command-replay",
+          "reference": "jkx-network-source-inventory.md#r1-and-r2-foundations-qualification",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -977,14 +977,14 @@
             },
             "behavior": {
               "result": "matched",
-              "notes": "Both G_CheckClientTimeouts use strict command age, default 70 seconds, zero off. DuplicateUsercmd advances the clock. Count consecutive substitute ticks on active humans independently from g_inactivity, retaining native spectator admission.",
-              "evidence": "jkx-network-source-inventory.md#r2-command-replay"
+              "notes": "Both G_CheckClientTimeouts use strict command age, default 70 seconds, zero off. DuplicateUsercmd advances the clock. Count consecutive substitute ticks on active humans independently from g_inactivity, retaining native spectator admission. The dedicated two-client fixture distinguishes held input from a silent transport, observes spectator ownership and checks the same slot can return to play.",
+              "evidence": "jkx-network-source-inventory.md#r1-and-r2-foundations-qualification"
             }
           },
           "source": [
             "game/g_active.c:G_CheckClientTimeouts"
           ],
-          "notes": "Both G_CheckClientTimeouts use strict command age, default 70 seconds, zero off. DuplicateUsercmd advances the clock. Count consecutive substitute ticks on active humans independently from g_inactivity, retaining native spectator admission.",
+          "notes": "Both G_CheckClientTimeouts use strict command age, default 70 seconds, zero off. DuplicateUsercmd advances the clock. Count consecutive substitute ticks on active humans independently from g_inactivity, retaining native spectator admission. The dedicated two-client fixture distinguishes held input from a silent transport, observes spectator ownership and checks the same slot can return to play.",
           "classification": "common",
           "status": {
             "rule": "implemented"
