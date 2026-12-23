@@ -22198,7 +22198,7 @@
       "caller": "jkxScore::DynamicMusicUpdate",
       "decision": "Poll live enemy AI within 2048 units and in player PVS for combat against player or ally. G_DynamicMusicUpdate has more threat tests. This automatic choice is independent of forced music.",
       "proposal": true,
-      "digest": "5a0dbe57a5990d7e852bad7cb447a2fb7d6b13ec443756ceee617bd5e9cd7385"
+      "digest": "903a37b10784ea51e69c09cae1a5bbc79939f850d666df1da7c40200b1b1b45b"
     },
     {
       "target": "src/game/jkx/sp/script/Score.cpp:jkxScore::PassedExit",
@@ -22211,7 +22211,7 @@
       "caller": "jkxScore::DynamicMusicUpdate",
       "decision": "Choose the closest passed music marker within 300 ms across a loop wrap, excluding markers from before playback. Compare Music_AllowedToTransition rather than forced ICARUS requests.",
       "proposal": true,
-      "digest": "7845336ef24c77847032a351fd3c46999cfba93fa08399ad92b8f251ef03c5a2"
+      "digest": "37bf4cf4f3e88d5962c4e82a9b86bc7acb28c6b4d4dcfe0c40a3876a9a0bcd7a"
     },
     {
       "target": "src/game/jkx/sp/script/Score.cpp:jkxScore::Play",
@@ -22224,7 +22224,7 @@
       "caller": "jkxScore::PlayLoop",
       "decision": "Seek converted loop cues with sound diversity and crossfade native channels only after successful start. Missing or silent shaders defer retry for one second. This executes dynamic track transitions.",
       "proposal": true,
-      "digest": "7299f44ff58ced2ff7bea96549757e9c53ffdb6eee40ee1b07bd7e336711249d"
+      "digest": "1c981d8bd75338ebca94ff358c4f5b835f77a5500aae4bd08936c76fdaec77a1"
     },
     {
       "target": "src/game/jkx/hud/ClassicHud.cpp:jkxClassicHud::DrawClassicHud",
@@ -40604,7 +40604,7 @@
         {
           "target": "src/game/jkx/sp/script/Score.cpp:jkxScore::FadeCurrent",
           "commit": "1544a58551ef",
-          "digest": "98076979ed8b5997a7fcbb5fc6e46e90a29e6f7ff038fad845b31ef7edf74291"
+          "digest": "c810b8123f61adf21883600720737c78109dbcb2edcd89b69dc127866bbb1830"
         }
       ],
       "kind": "support",
@@ -40621,7 +40621,7 @@
         {
           "target": "src/game/jkx/sp/script/Score.cpp:jkxScore::PlayLoop",
           "commit": "1544a58551ef",
-          "digest": "f1cccf9ecbf33201cf7b874008cd4d6030ec3ca3bcaba86114bc29a3e4b73e8f"
+          "digest": "f4521e294ae1161b93736065d1d2f711bd9df7a2549f60cc84e6ca8bcf1f8cb3"
         }
       ],
       "kind": "decision",
@@ -58400,6 +58400,7 @@
         "mission.remote-view",
         "mission.render-flags",
         "mission.score-threat",
+        "mission.server-variables",
         "mission.signal",
         "mission.solidity",
         "mission.spawn-loops",
@@ -58469,6 +58470,7 @@
         "saber.style-persistence"
       ],
       "player-g-m": [
+        "player.movement-trace",
         "player.mp-flip-pose",
         "player.mp-taunt",
         "player.mp-wall-traversal"
