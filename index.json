@@ -21453,7 +21453,7 @@
       "caller": "rvBot::Think",
       "decision": "After WPTouchRoutine-style arrival, JKX turns toward the previous point for 30 to 45 seconds, selects standing or crouched hold and resumes navigation outside 64 units. The BotCTFGuardDuty exception is absent.",
       "proposal": true,
-      "digest": "3f810c51610af2db839634c6122aca3c8b63876107465979ffd8e8ce8b256a6f"
+      "digest": "2f8b55e00e478794b843a9c10e55244d45acbc205e335fedb362f7a02af6d6e2"
     },
     {
       "target": "src/game/jkx/jk2mp/ai/BotTactics.h:WaitForFunc",
