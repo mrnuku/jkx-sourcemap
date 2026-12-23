@@ -943,25 +943,28 @@
                   "src/game/jkx/jk2mp/ai/BotCombat.cpp:jkxBotCombat::ScanForEnemies"
                 ],
                 "game/ai_main.c:UpdateEventTracker": [
-                  "src/game/jkx/mp/ai/BotHearing.inl:UpdateEventTrackerMP"
+                  "src/game/jkx/mp/ai/BotHearing.inl:UpdateEventTrackerMP",
+                  "src/game/jkx/mp/ai/BotHearing.inl:BotSoundEventMP",
+                  "src/game/jkx/mp/ai/BotHearing.inl:BotPickupSoundMP",
+                  "src/game/jkx/mp/ai/BotHearing.h:BotPickupEventMP"
                 ]
               },
-              "notes": "Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently.",
-              "evidence": "jkx-bots-source-inventory.md#b2-arena-awareness"
+              "notes": "Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently. Follow-up: Both arena servers advance predictable events for accepted item, charge, selection and weapon actions. Only holdables and flags consult pickup userinfo. Force launch uses its own deadline. No client replay or SP alert event.",
+              "evidence": "jkx-bots-source-inventory.md#inventory-and-hearing"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Hear arena events and remember a new attacker. Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently.",
-              "evidence": "jkx-bots-source-inventory.md#b2-arena-awareness"
+              "notes": "Hear arena events and remember a new attacker. Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently. Follow-up: Both arena servers advance predictable events for accepted item, charge, selection and weapon actions. Only holdables and flags consult pickup userinfo. Force launch uses its own deadline. No client replay or SP alert event.",
+              "evidence": "jkx-bots-source-inventory.md#inventory-and-hearing"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently.",
-              "evidence": "jkx-bots-source-inventory.md#b2-arena-awareness"
+              "result": "matched",
+              "notes": "Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently. Follow-up: Both arena servers advance predictable events for accepted item, charge, selection and weapon actions. Only holdables and flags consult pickup userinfo. Force launch uses its own deadline. No client replay or SP alert event.",
+              "evidence": "jkx-bots-source-inventory.md#inventory-and-hearing"
             }
           },
           "decisionOwner": "JKX",
-          "reference": "jkx-bots-source-inventory.md#b2-arena-awareness",
+          "reference": "jkx-bots-source-inventory.md#inventory-and-hearing",
           "source": [
             "game/ai_main.c:BotDamageNotification",
             "game/ai_main.c:BotCanHear",
@@ -975,9 +978,9 @@
           "classification": "common",
           "owner": "src/game/jkx/mp/ai/BotHearing.inl:BotCanHearMP",
           "status": {
-            "decision": "partial"
+            "decision": "implemented"
           },
-          "notes": "FFA uses PVS, line of sight, facing or noise and a ten-second memory. Event-specific Raven hearing still partial. B2 review. Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently. Prior ownership: Q4 decides which noises enter bot memory. JKX filters them by range, age and concealment."
+          "notes": "FFA uses PVS, line of sight, facing or noise and a ten-second memory. Event-specific Raven hearing still partial. B2 review. Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently. Prior ownership: Q4 decides which noises enter bot memory. JKX filters them by range, age and concealment. Prior review at jkx-bots-source-inventory.md#b2-arena-awareness. Inventory and hearing review. Both arena servers advance predictable events for accepted item, charge, selection and weapon actions. Only holdables and flags consult pickup userinfo. Force launch uses its own deadline. No client replay or SP alert event."
         },
         "jk3sp": {
           "reconciliation": {
@@ -1014,24 +1017,27 @@
                   "src/game/jkx/jk2mp/ai/BotCombat.cpp:jkxBotCombat::ScanForEnemies"
                 ],
                 "game/ai_main.c:UpdateEventTracker": [
-                  "src/game/jkx/mp/ai/BotHearing.inl:UpdateEventTrackerMP"
+                  "src/game/jkx/mp/ai/BotHearing.inl:UpdateEventTrackerMP",
+                  "src/game/jkx/mp/ai/BotHearing.inl:BotSoundEventMP",
+                  "src/game/jkx/mp/ai/BotHearing.inl:BotPickupSoundMP",
+                  "src/game/jkx/mp/ai/BotHearing.h:BotPickupEventMP"
                 ]
               },
-              "notes": "Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently.",
-              "evidence": "jkx-bots-source-inventory.md#b2-arena-awareness"
+              "notes": "Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently. Follow-up: Both arena servers advance predictable events for accepted item, charge, selection and weapon actions. Only holdables and flags consult pickup userinfo. Force launch uses its own deadline. No client replay or SP alert event.",
+              "evidence": "jkx-bots-source-inventory.md#inventory-and-hearing"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Hear arena events and remember a new attacker. Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently.",
-              "evidence": "jkx-bots-source-inventory.md#b2-arena-awareness"
+              "notes": "Hear arena events and remember a new attacker. Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently. Follow-up: Both arena servers advance predictable events for accepted item, charge, selection and weapon actions. Only holdables and flags consult pickup userinfo. Force launch uses its own deadline. No client replay or SP alert event.",
+              "evidence": "jkx-bots-source-inventory.md#inventory-and-hearing"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently.",
-              "evidence": "jkx-bots-source-inventory.md#b2-arena-awareness"
+              "result": "matched",
+              "notes": "Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently. Follow-up: Both arena servers advance predictable events for accepted item, charge, selection and weapon actions. Only holdables and flags consult pickup userinfo. Force launch uses its own deadline. No client replay or SP alert event.",
+              "evidence": "jkx-bots-source-inventory.md#inventory-and-hearing"
             }
           },
-          "reference": "jkx-bots-source-inventory.md#b2-arena-awareness",
+          "reference": "jkx-bots-source-inventory.md#inventory-and-hearing",
           "source": [
             "game/ai_main.c:BotDamageNotification",
             "game/ai_main.c:BotCanHear",
@@ -1039,9 +1045,9 @@
           ],
           "classification": "common",
           "status": {
-            "decision": "partial"
+            "decision": "implemented"
           },
-          "notes": "Native noise and recent target state inform scans. The 500 ms noise window does not reproduce every Academy event deadline. B2 review. Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently.",
+          "notes": "Native noise and recent target state inform scans. The 500 ms noise window does not reproduce every Academy event deadline. B2 review. Both server paths track Force, bob and two event slots. Damage before death and nearby missiles can supply an unseen attacker. Only visible targets renew sight. Nonmovement inventory events can still shift the retail ring differently. Prior review at jkx-bots-source-inventory.md#b2-arena-awareness. Inventory and hearing review. Both arena servers advance predictable events for accepted item, charge, selection and weapon actions. Only holdables and flags consult pickup userinfo. Force launch uses its own deadline. No client replay or SP alert event.",
           "decisionOwner": "JKX",
           "owner": "src/game/jkx/mp/ai/BotHearing.inl:BotCanHearMP",
           "reviewed": [
@@ -1268,6 +1274,62 @@
             {
               "symbol": "game/ai_main.c:BotCanHear"
             },
+            {
+              "symbol": "game/ai_main.c:UpdateEventTracker"
+            }
+          ]
+        },
+        {
+          "subsystem": "bots",
+          "responsibility": "senses",
+          "id": "bots.senses.mp.events",
+          "mode": "mp",
+          "label": "Feed accepted server actions to the two-slot hearing tracker",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/ai/BotHearing.inl:BotSoundEventMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Both arena servers advance predictable events for accepted item, charge, selection and weapon actions. Only holdables and flags consult pickup userinfo. Force launch uses its own deadline. No client replay or SP alert event.",
+                "evidence": "jkx-bots-source-inventory.md#inventory-and-hearing"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/ai/BotHearing.inl","function":"jkx::BotSoundEventMP","usr":"c:@N@jkx@F@BotSoundEventMP#I#$@N@jkx@E@botSoundMP_t#","kind":"Function","context":[],"line":15,"column":1,"endLine":19,"endColumn":2,"provisional":false,"fingerprint":"e9124462c4ef4d9651ee097563590b68a1f20a08941879534812b9275e71cb1f","structure":"c9570aef35fc6259089b72acafc87d0e2fe6653fbecb360d7eb2f7495235264e","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"Member","name":"AddEvent","usr":"c:@N@jkx@S@botHearingMP_t@F@AddEvent#$@N@jkx@E@botSoundMP_t#"},{"kind":"DeclRef","name":"botHearing","usr":"c:BotHearing.inl@N@jkx@botHearing"},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"event","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/mp/ai/BotHearing.inl:BotPickupSoundMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Both arena servers advance predictable events for accepted item, charge, selection and weapon actions. Only holdables and flags consult pickup userinfo. Force launch uses its own deadline. No client replay or SP alert event.",
+                "evidence": "jkx-bots-source-inventory.md#inventory-and-hearing"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/ai/BotHearing.inl","function":"jkx::BotPickupSoundMP","usr":"c:@N@jkx@F@BotPickupSoundMP#I#$@N@jkx@E@arenaItemType_t#","kind":"Function","context":[],"line":21,"column":1,"endLine":30,"endColumn":2,"provisional":false,"fingerprint":"a1d0ab6ab67195ba8ed4139311a15a6b5a7ee6b0ba4e805bd0563c451b990206","structure":"6c1d01e901d244e7524fb057f7bae744cf213c0772cdd3f1b17faf28817ee576","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"HOLDABLE","usr":"c:@N@jkx@E@arenaItemType_t"},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"TEAM","usr":"c:@N@jkx@E@arenaItemType_t"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"userInfo","usr":"c:@S@idGameLocal@FI@userInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"POWERUP","usr":"c:@N@jkx@E@arenaItemType_t"},{"kind":"DeclRef","name":"userChoice","usr":""},{"kind":"DeclRef","name":"predict","usr":""},{"kind":"DeclRef","name":"BotSoundEventMP","usr":"c:@N@jkx@F@BotSoundEventMP#I#$@N@jkx@E@botSoundMP_t#"},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"Other","usr":"c:@N@jkx@E@botSoundMP_t"}]}
+            },
+            {
+              "symbol": "src/game/jkx/mp/ai/BotHearing.h:BotPickupEventMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Both arena servers advance predictable events for accepted item, charge, selection and weapon actions. Only holdables and flags consult pickup userinfo. Force launch uses its own deadline. No client replay or SP alert event.",
+                "evidence": "jkx-bots-source-inventory.md#inventory-and-hearing"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/ai/BotHearing.h","function":"jkx::BotPickupEventMP","usr":"c:@N@jkx@F@BotPickupEventMP#b#b#b#","kind":"Function","context":[],"line":15,"column":1,"endLine":17,"endColumn":2,"provisional":false,"fingerprint":"a11f3eca00e8f78893112939d08bb15056660ed4a5f62c1d07acec345c8c87f5","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"powerup","usr":""},{"kind":"DeclRef","name":"holdableOrTeam","usr":""},{"kind":"DeclRef","name":"predictItems","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "game/ai_main.c:UpdateEventTracker"
+            }
+          ],
+          "jk3": [
             {
               "symbol": "game/ai_main.c:UpdateEventTracker"
             }
