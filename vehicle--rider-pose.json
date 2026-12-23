@@ -1210,7 +1210,12 @@
           },
           "reviewed": [
             "game/SpeederNPC.cpp:ProcessMoveCommands"
-          ]
+          ],
+          "gameplay": {
+            "behavior": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk3mp": {
           "reconciliation": {

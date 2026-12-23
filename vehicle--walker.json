@@ -92,7 +92,12 @@
           },
           "reviewed": [
             "game/WalkerNPC.cpp:G_SetWalkerVehicleFunctions"
-          ]
+          ],
+          "gameplay": {
+            "behavior": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk3mp": {
           "reconciliation": {
@@ -420,7 +425,12 @@
             "game/wp_atst.cpp:WP_ATSTMainFire",
             "game/wp_atst.cpp:WP_ATSTSideAltFire",
             "game/wp_atst.cpp:WP_ATSTSideFire"
-          ]
+          ],
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk2mp": {
           "reference": "jkx-vehicle-source-inventory.md#scope-vehicle-walker-fire",
@@ -498,7 +508,12 @@
             "game/wp_atst.cpp:WP_ATSTMainFire",
             "game/wp_atst.cpp:WP_ATSTSideAltFire",
             "game/wp_atst.cpp:WP_ATSTSideFire"
-          ]
+          ],
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk3mp": {
           "reference": "jkx-vehicle-source-inventory.md#scope-vehicle-walker-fire",

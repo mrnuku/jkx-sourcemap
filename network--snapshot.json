@@ -1772,7 +1772,13 @@
             "intent": "intentional",
             "reason": "Q4 decides command replay order, native bind updates and snapshot lifetime. JKX resolves the Academy pilot by spawn ID and player life, then gates mount movement and releases stale owners."
           },
-          "fixture": "tools/tests/jkx_fighter_mp.py"
+          "fixture": "tools/tests/jkx_fighter_mp.py",
+          "gameplay": {
+            "pilot": "recorded",
+            "transfer": "recorded"
+          },
+          "evidence": "jkx-network-source-inventory.md#v10-mobile-replay",
+          "revision": "b02b7e5ec"
         }
       },
       "blockMap": [

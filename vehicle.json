@@ -96,7 +96,12 @@
           },
           "reviewed": [
             "game/AnimalNPC.cpp:G_SetAnimalVehicleFunctions"
-          ]
+          ],
+          "gameplay": {
+            "behavior": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk3mp": {
           "reconciliation": {
@@ -497,7 +502,12 @@
           },
           "reviewed": [
             "game/AI_Atst.cpp:NPC_BSATST_Default"
-          ]
+          ],
+          "gameplay": {
+            "behavior": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk2mp": {
           "reconciliation": {
@@ -566,7 +576,12 @@
           },
           "reviewed": [
             "game/AI_Atst.cpp:NPC_BSATST_Default"
-          ]
+          ],
+          "gameplay": {
+            "behavior": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk3mp": {
           "reconciliation": {
@@ -913,7 +928,12 @@
           "boundary": {
             "intent": "intentional",
             "reason": "JKX validates pilot identity and control. Native positions own occupancy, binding and exit clearance."
-          }
+          },
+          "gameplay": {
+            "behavior": "recorded"
+          },
+          "evidence": "jkx-network-source-inventory.md#v10-mobile-replay",
+          "revision": "b02b7e5ec"
         }
       },
       "blockMap": [
@@ -1259,7 +1279,12 @@
           "decisionOwner": "JKX",
           "reviewed": [
             "game/g_vehicles.cpp:StartDeathDelay"
-          ]
+          ],
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk3mp": {
           "reference": "jkx-vehicle-source-inventory.md#v8-vehicle-damage",
@@ -1631,7 +1656,12 @@
           "boundary": {
             "intent": "intentional",
             "reason": "JKX validates pilot identity and control. Native positions own occupancy, binding and exit clearance."
-          }
+          },
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "evidence": "jkx-network-source-inventory.md#v10-mobile-replay",
+          "revision": "b02b7e5ec"
         }
       },
       "blockMap": [
@@ -2155,7 +2185,12 @@
           "reviewed": [
             "game/FighterNPC.c:Board"
           ],
-          "decisionOwner": "JKX"
+          "decisionOwner": "JKX",
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "evidence": "jkx-network-source-inventory.md#v10-mobile-replay",
+          "revision": "b02b7e5ec"
         }
       },
       "blockMap": [
@@ -2437,7 +2472,12 @@
             "game/FighterNPC.c:ProcessMoveCommands",
             "game/FighterNPC.c:Update"
           ],
-          "decisionOwner": "JKX"
+          "decisionOwner": "JKX",
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "evidence": "jkx-network-source-inventory.md#v10-mobile-replay",
+          "revision": "b02b7e5ec"
         }
       },
       "blockMap": [
@@ -3185,7 +3225,12 @@
           "reviewed": [
             "game/FighterNPC.c:FighterIsLanded"
           ],
-          "decisionOwner": "JKX"
+          "decisionOwner": "JKX",
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "evidence": "jkx-network-source-inventory.md#v10-mobile-replay",
+          "revision": "b02b7e5ec"
         }
       },
       "blockMap": [
@@ -4124,7 +4169,12 @@
           },
           "reviewed": [
             "game/g_client.cpp:G_DriveATST"
-          ]
+          ],
+          "gameplay": {
+            "behavior": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk2mp": {
           "reconciliation": {
@@ -4196,7 +4246,12 @@
           },
           "reviewed": [
             "game/g_vehicles.cpp:G_DriveATST"
-          ]
+          ],
+          "gameplay": {
+            "behavior": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk3mp": {
           "reconciliation": {
@@ -4761,7 +4816,12 @@
           "reviewed": [
             "game/g_weapon.cpp:FireVehicleWeapon",
             "game/g_weapon.cpp:WP_FireVehicleWeapon"
-          ]
+          ],
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk3mp": {
           "reference": "jkx-vehicle-source-inventory.md#v7-mounted-weapons",
@@ -5157,7 +5217,12 @@
             "game/bg_slidemove.c:PM_VehicleImpact"
           ],
           "owner": "src/game/jkx/jk3mp/vehicle/Impact.inl:jkxMount::CollideJK3MP",
-          "decisionOwner": "JKX"
+          "decisionOwner": "JKX",
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "evidence": "jkx-network-source-inventory.md#v10-mobile-replay",
+          "revision": "b02b7e5ec"
         }
       },
       "blockMap": [

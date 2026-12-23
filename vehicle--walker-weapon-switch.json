@@ -48,7 +48,12 @@
           "decisionOwner": "JKX",
           "reviewed": [
             "cgame/cg_weapons.cpp:CG_ToggleATSTWeapon"
-          ]
+          ],
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk2mp": {
           "reference": "jkx-vehicle-source-inventory.md#scope-vehicle-walker-weapon-switch",
@@ -99,7 +104,12 @@
           "decisionOwner": "JKX",
           "reviewed": [
             "cgame/cg_weapons.cpp:CG_ToggleATSTWeapon"
-          ]
+          ],
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk3mp": {
           "reference": "jkx-vehicle-source-inventory.md#scope-vehicle-walker-weapon-switch",
@@ -284,7 +294,12 @@
             "game/g_vehicles.cpp:Update"
           ],
           "owner": "src/game/jkx/vehicle/Ordnance.inl:jkxMount::RechargeWeapons",
-          "decisionOwner": "JKX"
+          "decisionOwner": "JKX",
+          "gameplay": {
+            "rule": "recorded"
+          },
+          "evidence": "jkx-vehicle-source-inventory.md#v10-mounted-qualification",
+          "revision": "fa71f515a"
         },
         "jk3mp": {
           "reference": "jkx-vehicle-source-inventory.md#v7-mounted-weapons",
