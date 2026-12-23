@@ -22235,7 +22235,7 @@
       "caller": "idPlayer::DrawHUD",
       "decision": "Route Classic drawing by campaign or match variant. Reject datapad requests in MP and pass no boss there. This is JKX policy around the separate retail CG_DrawHUD paths.",
       "proposal": true,
-      "digest": "4e9465d8faddfe5664519c332009e5c781a510c952bfadbc9c738688afbe564f"
+      "digest": "c165ce3eb4f059695511b37a34b32738eb925ce71a599f3c1fa85266d3630f41"
     },
     {
       "target": "src/game/jkx/hud/ClassicHud.cpp:jkxClassicHud::DrawClassicHealthMeter",
@@ -44453,7 +44453,6 @@
       "reason": "vmMain dispatches engine entry identifiers to named handlers without a separate presentation rule.",
       "evidence": "jkx-presentation-source-inventory.md#retail-first-presentation",
       "definitions": [
-        "jk2mp/cgame/cg_main.c:vmMain",
         "jk2sp/cgame/cg_main.cpp:vmMain",
         "jk3mp/cgame/cg_main.c:vmMain",
         "jk3sp/cgame/cg_main.cpp:vmMain"
@@ -58211,10 +58210,12 @@
         "bots.roster"
       ],
       "presentation": [
+        "presentation.connection-progress",
         "presentation.deferred-models",
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.menu-transitions",
         "presentation.model-axis",
         "presentation.mounted-camera",
         "presentation.muzzle-charge",
@@ -58290,6 +58291,7 @@
         "player.flight-dispatch"
       ],
       "player-n-s": [
+        "player.saber-speed",
         "player.slide",
         "player.speed-modifiers",
         "player.step",
