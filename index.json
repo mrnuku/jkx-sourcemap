@@ -33756,7 +33756,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::MovementSpeed",
           "commit": "f10838cc71dd",
-          "digest": "ca1a27efa878f550c7fdbb1748d912eb5e9d2fbfb91d2808913a77728bf99e6f"
+          "digest": "98dae47d46868bf57738fc20f4a661b738fc9d8abb9c19d0b5b69406b08e5806"
         }
       ],
       "responsibility": "player.saber-speed",
@@ -34782,7 +34782,7 @@
         {
           "target": "src/game/jkx/sp/MovementSpeed.h:ClientAlterSpeed",
           "commit": "f10838cc71dd",
-          "digest": "d1182769ef1e33063467a903c8c92823c5f8c3659837c1bbad884de499eb0102"
+          "digest": "aa2737db91e7d807b9a4fd24af49a9a2cb1c426403605e8a1b588bcd26105f2f"
         }
       ],
       "kind": "decision",
