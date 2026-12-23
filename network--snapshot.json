@@ -1124,7 +1124,7 @@
           "excluded": "campaign players use a local state lifecycle outside server client admission and replication."
         },
         "jk2mp": {
-          "reference": "jkx-network-source-inventory.md#r4-match-data",
+          "reference": "jkx-network-source-inventory.md#r4-review-membership-and-notices",
           "reconciliation": {
             "structure": {
               "result": "direct",
@@ -1133,24 +1133,24 @@
                   "src/game/jkx/entity/TargetActions.h:TeamCommandRecipientMP"
                 ]
               },
-              "notes": "Both releases filter team center prints by connected session membership. A spectator following a player does not join that team. JKX checks admission, current membership and instance at activation and uses native CenterPrint on each selected slot.",
-              "evidence": "jkx-network-source-inventory.md#r4-match-data"
+              "notes": "Both releases filter team center prints by connected session membership. A spectator following a player does not join that team. JKX checks admission, current membership and instance at activation and uses native CenterPrint on each selected slot. Both arena titles filter target_print by active session team. Private and public delivery share the existing listen and remote notice path.",
+              "evidence": "jkx-network-source-inventory.md#r4-review-membership-and-notices"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Select current team members for an authored center print. Q4 supplies the connected roster and targeted reliable transport. JKX chooses which rows, instance and team members qualify and when the data expire.",
-              "evidence": "jkx-network-source-inventory.md#r4-match-data"
+              "notes": "Select current team members for an authored center print. Q4 supplies the connected roster and targeted reliable transport. JKX chooses which rows, instance and team members qualify and when the data expire. Both arena titles filter target_print by active session team. Private and public delivery share the existing listen and remote notice path.",
+              "evidence": "jkx-network-source-inventory.md#r4-review-membership-and-notices"
             },
             "behavior": {
               "result": "matched",
-              "notes": "Both releases filter team center prints by connected session membership. A spectator following a player does not join that team. JKX checks admission, current membership and instance at activation and uses native CenterPrint on each selected slot.",
-              "evidence": "jkx-network-source-inventory.md#r4-match-data"
+              "notes": "Both releases filter team center prints by connected session membership. A spectator following a player does not join that team. JKX checks admission, current membership and instance at activation and uses native CenterPrint on each selected slot. Both arena titles filter target_print by active session team. Private and public delivery share the existing listen and remote notice path.",
+              "evidence": "jkx-network-source-inventory.md#r4-review-membership-and-notices"
             }
           },
           "source": [
             "game/g_utils.c:G_TeamCommand"
           ],
-          "notes": "Both releases filter team center prints by connected session membership. A spectator following a player does not join that team. JKX checks admission, current membership and instance at activation and uses native CenterPrint on each selected slot.",
+          "notes": "Both releases filter team center prints by connected session membership. A spectator following a player does not join that team. JKX checks admission, current membership and instance at activation and uses native CenterPrint on each selected slot. Both arena titles filter target_print by active session team. Private and public delivery share the existing listen and remote notice path.",
           "classification": "common",
           "status": {
             "rule": "implemented"
@@ -1172,7 +1172,7 @@
           "excluded": "campaign players use a local state lifecycle outside server client admission and replication."
         },
         "jk3mp": {
-          "reference": "jkx-network-source-inventory.md#r4-match-data",
+          "reference": "jkx-network-source-inventory.md#r4-review-membership-and-notices",
           "reconciliation": {
             "structure": {
               "result": "direct",
@@ -1181,24 +1181,24 @@
                   "src/game/jkx/entity/TargetActions.h:TeamCommandRecipientMP"
                 ]
               },
-              "notes": "Both releases filter team center prints by connected session membership. A spectator following a player does not join that team. JKX checks admission, current membership and instance at activation and uses native CenterPrint on each selected slot.",
-              "evidence": "jkx-network-source-inventory.md#r4-match-data"
+              "notes": "Both releases filter team center prints by connected session membership. A spectator following a player does not join that team. JKX checks admission, current membership and instance at activation and uses native CenterPrint on each selected slot. Both arena titles filter target_print by active session team. Private and public delivery share the existing listen and remote notice path.",
+              "evidence": "jkx-network-source-inventory.md#r4-review-membership-and-notices"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Select current team members for an authored center print. Q4 supplies the connected roster and targeted reliable transport. JKX chooses which rows, instance and team members qualify and when the data expire.",
-              "evidence": "jkx-network-source-inventory.md#r4-match-data"
+              "notes": "Select current team members for an authored center print. Q4 supplies the connected roster and targeted reliable transport. JKX chooses which rows, instance and team members qualify and when the data expire. Both arena titles filter target_print by active session team. Private and public delivery share the existing listen and remote notice path.",
+              "evidence": "jkx-network-source-inventory.md#r4-review-membership-and-notices"
             },
             "behavior": {
               "result": "matched",
-              "notes": "Both releases filter team center prints by connected session membership. A spectator following a player does not join that team. JKX checks admission, current membership and instance at activation and uses native CenterPrint on each selected slot.",
-              "evidence": "jkx-network-source-inventory.md#r4-match-data"
+              "notes": "Both releases filter team center prints by connected session membership. A spectator following a player does not join that team. JKX checks admission, current membership and instance at activation and uses native CenterPrint on each selected slot. Both arena titles filter target_print by active session team. Private and public delivery share the existing listen and remote notice path.",
+              "evidence": "jkx-network-source-inventory.md#r4-review-membership-and-notices"
             }
           },
           "source": [
             "game/g_utils.c:G_TeamCommand"
           ],
-          "notes": "Both releases filter team center prints by connected session membership. A spectator following a player does not join that team. JKX checks admission, current membership and instance at activation and uses native CenterPrint on each selected slot.",
+          "notes": "Both releases filter team center prints by connected session membership. A spectator following a player does not join that team. JKX checks admission, current membership and instance at activation and uses native CenterPrint on each selected slot. Both arena titles filter target_print by active session team. Private and public delivery share the existing listen and remote notice path.",
           "classification": "common",
           "status": {
             "rule": "implemented"
