@@ -40726,9 +40726,9 @@
     {
       "targets": [
         {
-          "target": "src/game/jkx/sp/script/VariableEvents.inl:FloatVarKey",
+          "target": "src/game/jkx/sp/script/VariableEvents.inl:ScriptVariable",
           "commit": "63af3d598d66",
-          "digest": "a324d2b550720dd81c953cfd388275ae461b5a60a5258c29d5c6fbc5728946f6"
+          "digest": "c049c01423f513aebe436b7860a70478ae15c0d7dc7947a169b50eafd0fd862f"
         }
       ],
       "kind": "support",
@@ -40737,15 +40737,15 @@
         "jk3sp"
       ],
       "responsibility": "mission.variables",
-      "caller": "Event_FloatVar and Event_GetFloatVar",
-      "decision": "Derive a bounded campaign variable key under the icarus_var_ prefix."
+      "caller": "Event_FloatVar, Event_GetFloatVar, Event_TextVar and typed comparisons",
+      "decision": "Resolve a bounded case-sensitive name in the shared typed register, preserving the campaign scalar prefix. Server instances use an independent key prefix."
     },
     {
       "targets": [
         {
           "target": "src/game/jkx/sp/script/VariableEvents.inl:idEntity::Event_TestFloatVar",
           "commit": "63af3d598d66",
-          "digest": "023e31fa878e90e529c47715443b338252c9cb83bbe42957d602c3898424752a"
+          "digest": "d448ca7d52b222d2a8b714020cc2abfa4d829257e62cd120f67d220584132c3d"
         }
       ],
       "kind": "decision",
@@ -58216,6 +58216,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.step-camera",
         "presentation.transient-fade",
         "presentation.warmup",
         "presentation.weapon-discharge"
@@ -58361,9 +58362,11 @@
         "systems.travel"
       ],
       "mission": [
+        "mission.equip-weapon",
         "mission.face-expression",
         "mission.ignition",
-        "mission.location"
+        "mission.location",
+        "mission.trigger"
       ],
       "player-t-z": [
         "player.walk-classification",
