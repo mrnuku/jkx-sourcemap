@@ -656,7 +656,7 @@
             "game/g_ICARUS.cpp:ICARUS_RegisterScript",
             "game/g_ICARUS.cpp:ICARUS_Shutdown"
           ],
-          "notes": "Q3_Interface.cpp Q3_ReadScript. Register and retrieve compiled scripts and precache dependencies before execution. LinkIcarusRun resolves compiled dependencies and binds nested script functions before playback. Dynamic registration of arbitrary script names is not established. M0 review. Literal RUN dependencies deduplicate by canonical path. Cycles, missing children and budget exhaustion reject the translation. Runtime registration of unlinked dynamic names is still outside the converted closure.",
+          "notes": "Q3_Interface.cpp Q3_ReadScript. Register and retrieve compiled scripts and precache dependencies before execution. LinkIcarusRun resolves compiled dependencies and binds nested script functions before playback. Dynamic registration of arbitrary script names is not established. M0 review. Literal RUN dependencies deduplicate by canonical path. Cycles, missing children and budget exhaustion reject the translation. Runtime registration of unlinked dynamic names is still outside the converted closure. The Kejim Base examiner door contract now accepts both usable brushes without requiring shader frame animation. See jkx-mission-source-inventory.md#integrated-script-qualification.",
           "classification": "common",
           "status": {
             "rule": "partial"
@@ -733,7 +733,7 @@
             "game/Q3_Interface.cpp:CQuake3GameInterface::PrecacheSound",
             "game/Q3_Interface.cpp:CQuake3GameInterface::RegisterScript"
           ],
-          "notes": "Q3_Interface.cpp RegisterScript. Register and retrieve compiled scripts and precache dependencies before execution. LinkIcarusRun resolves compiled dependencies and binds nested script functions before playback. Dynamic registration of arbitrary script names is not established. M0 review. Literal RUN dependencies deduplicate by canonical path. Cycles, missing children and budget exhaustion reject the translation. Runtime registration of unlinked dynamic names is still outside the converted closure.",
+          "notes": "Q3_Interface.cpp RegisterScript. Register and retrieve compiled scripts and precache dependencies before execution. LinkIcarusRun resolves compiled dependencies and binds nested script functions before playback. Dynamic registration of arbitrary script names is not established. M0 review. Literal RUN dependencies deduplicate by canonical path. Cycles, missing children and budget exhaustion reject the translation. Runtime registration of unlinked dynamic names is still outside the converted closure. Script-only regeneration keeps public Academy skip IDs tied to their installed parent and source program. See jkx-mission-source-inventory.md#integrated-script-qualification.",
           "classification": "common",
           "status": {
             "rule": "partial"

@@ -488,7 +488,7 @@
             "game/Q3_Interface.cpp:Q3_SetCinematicSkipScript"
           ],
           "classification": "common",
-          "notes": "Each of three authored skip routes reached Yavin1b with Rosh at 100 health.",
+          "notes": "Each of three authored skip routes reached Yavin1b with Rosh at 100 health. The published map and refreshed script agree on all seven Yavin skip callbacks. See jkx-mission-source-inventory.md#integrated-script-qualification.",
           "status": {
             "callback": "implemented",
             "exit": "implemented"
