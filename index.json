@@ -58225,6 +58225,7 @@
         "presentation.weapon-discharge"
       ],
       "vehicle": [
+        "vehicle.legacy",
         "vehicle.profile",
         "vehicle.rider-pose",
         "vehicle.walker",
