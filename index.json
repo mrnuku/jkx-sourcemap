@@ -21664,7 +21664,7 @@
       "commit": "443ba3550e7d",
       "caller": "jkxMultiplayerPlayer::ReadFromSnapshot",
       "decision": "Academy CG_PredictPlayerState needs current powers before replay. JKX decodes one alignment bit and two bits per Force rank into changed spawn keys only. Outcast consumes no extension.",
-      "digest": "21642149c50c44d29045f3e5f4a759f356b6cf7eea4dacce34ba055f3c5adadf"
+      "digest": "80deee6dcbb73e087838621fd526f8b99cf8ea5e8f9b957b2b39c9128be9a12b"
     },
     {
       "target": "src/game/jkx/jk3mp/SaberLoadout.inl:ReadSabersJK3MP",
@@ -28072,7 +28072,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::WriteToSnapshot",
           "commit": "39664b0c2527",
-          "digest": "4e1430dcdaef4bcb94fa36db77d240e7e502b8f71fb2db5952a0870d70e23aa6"
+          "digest": "ffc713c3a6ed6aaca1b6ba5ed423458c383a601e4f2c7ea85848808582ba2e4a"
         }
       ],
       "responsibility": "network.snapshot",
@@ -40524,7 +40524,7 @@
         {
           "target": "src/game/jkx/sp/script/PropertyEvents.inl:idEntity::Event_SetScriptOrigin",
           "commit": "f8400e7b203c",
-          "digest": "370fa58183cb14fa2962725a78cc786b8a81f9d1ab47e7d4eab0400035c806f4"
+          "digest": "5db3c275dbd40d95eb5eaec6e91b055043c29cba1827eb2de3d9bee0b6dc8e7a"
         }
       ],
       "kind": "decision",
@@ -58186,6 +58186,7 @@
   "storage": {
     "ranges": {
       "network": [
+        "network.remote-pose",
         "network.snapshot"
       ],
       "force-a-f": [
@@ -58338,6 +58339,7 @@
         "weapon.switch"
       ],
       "world-t-z": [
+        "world.turret-disruption",
         "world.use-trace",
         "world.weapon-toss"
       ],
