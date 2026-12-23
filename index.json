@@ -27322,7 +27322,7 @@
         {
           "target": "src/game/jkx/mp/ForceLoadout.inl:InitForcePowersMP",
           "commit": "f589e822e940",
-          "digest": "e75547be41946e2ab59dbb0440e91c96ab3079307fda6f5af510b0325a159a47"
+          "digest": "4ce33ef60413676e82f1441566149da82b51dbf046b2e821baf72b0fc649b76f"
         }
       ],
       "responsibility": "bots.roster",
@@ -27588,7 +27588,7 @@
         {
           "target": "src/game/jkx/jk3mp/DuelTeam.inl:jkxMultiplayerPlayer::ServerReceiveEvent",
           "commit": "a14824e7924f",
-          "digest": "006066f38395a038334ca25940d988d8a6bb5abaef11422a20c9953e866d6905"
+          "digest": "507a7978d483f22ec0e34fa1d732b9f005aa53f835522916d67e88851dee767c"
         }
       ],
       "responsibility": "modes.power-duel-switch",
