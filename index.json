@@ -58348,12 +58348,14 @@
       ],
       "weapon-g-m": [
         "weapon.missile-impact",
+        "weapon.mp-holdable-grant",
         "weapon.mp-jetpack"
       ],
       "weapon-n-s": [
         "weapon.portable-shield",
         "weapon.powerup-expiry",
         "weapon.presentation-definitions",
+        "weapon.rocket",
         "weapon.rolling-missile",
         "weapon.switch"
       ],
