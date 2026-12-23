@@ -1587,8 +1587,8 @@
           "reconciliation": {
             "structure": {
               "result": "missing",
-              "notes": "Predicted pilot and passenger handoff. No executable counterpart in this variant.",
-              "evidence": "jkx-network-source-inventory.md#network-vehicle-replay",
+              "notes": "Predicted pilot and passenger handoff. No executable counterpart in this variant. R5 traces both release and OpenJK. V10 must supply the mobile pilot and vehicle state. Stationary gun command routing has no independent vehicle movement.",
+              "evidence": "jkx-network-source-inventory.md#r5-rider-command-routing",
               "bindings": {
                 "cgame/cg_predict.c:CG_PredictPlayerState": [],
                 "cgame/cg_predict.c:CG_Piloting": []
@@ -1596,13 +1596,13 @@
             },
             "callTree": {
               "result": "missing",
-              "notes": "CG_Piloting requires a nonzero vehicle number and a current owner equal to the predicted client. CG_PredictPlayerState runs a separate vehicle move outside intermission, restricts input during talk and attaches passengers separately.",
-              "evidence": "jkx-network-source-inventory.md#network-vehicle-replay"
+              "notes": "CG_Piloting requires a nonzero vehicle number and a current owner equal to the predicted client. CG_PredictPlayerState runs a separate vehicle move outside intermission, restricts input during talk and attaches passengers separately. R5 traces both release and OpenJK. V10 must supply the mobile pilot and vehicle state. Stationary gun command routing has no independent vehicle movement.",
+              "evidence": "jkx-network-source-inventory.md#r5-rider-command-routing"
             },
             "behavior": {
               "result": "missing",
-              "notes": "OpenJK retains the owner check. JKX has no replicated pilot state or second movement replay. After MP seating exists, switch pilot and passenger between snapshots and check that only the owner steers.",
-              "evidence": "jkx-network-source-inventory.md#network-vehicle-replay"
+              "notes": "OpenJK retains the owner check. JKX has no replicated pilot state or second movement replay. After MP seating exists, switch pilot and passenger between snapshots and check that only the owner steers. R5 traces both release and OpenJK. V10 must supply the mobile pilot and vehicle state. Stationary gun command routing has no independent vehicle movement.",
+              "evidence": "jkx-network-source-inventory.md#r5-rider-command-routing"
             }
           },
           "ownershipPlan": {
@@ -1615,12 +1615,12 @@
             "cgame/cg_predict.c:CG_Piloting"
           ],
           "classification": "specialized",
-          "notes": "Academy calls Pmove on cg_vehPmove while piloting. JKX lacks the separate predicted vehicle owner and handoff.",
+          "notes": "R5 confirms both mobile outcomes missing. The JK3MP vehicle controller owner needs V0/V1 mounts, a replicated seat generation and authoritative vehicle state. At V10 exchange pilot and passenger, drop a snapshot and eject before replay. Only the current owner may steer.",
           "status": {
             "pilot": "missing",
             "transfer": "missing"
           },
-          "reference": "jkx-network-source-inventory.md#multiplayer-prediction-ownership",
+          "reference": "jkx-network-source-inventory.md#r5-rider-command-routing",
           "reviewed": [
             "cgame/cg_predict.c:CG_PredictPlayerState",
             "cgame/cg_predict.c:CG_Piloting"

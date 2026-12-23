@@ -58335,7 +58335,8 @@
         "world.battery",
         "world.binary-mover",
         "world.ceiling-turret",
-        "world.emplacement"
+        "world.emplacement",
+        "world.friction-target"
       ],
       "force-t-z": [
         "force.throw",
