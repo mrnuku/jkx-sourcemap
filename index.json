@@ -35053,7 +35053,7 @@
         {
           "target": "src/game/jkx/sp/force/Throw.inl:ForceThrowable",
           "commit": "751590e893ed",
-          "digest": "d8f6d28b211cffa589adfde776488c227f83bafd98b31e085a05cee816aa5d3f"
+          "digest": "1489c758e893a84465a9e475e039762ec1667113fee2c5314a1d6b283cb3d9ad"
         }
       ],
       "kind": "decision",
@@ -40444,7 +40444,7 @@
         {
           "target": "src/game/jkx/sp/script/PropertyEvents.inl:idEntity::Event_CrystalProperty",
           "commit": "63af3d598d66",
-          "digest": "3b20828aab756d0363cb92d27e4f77d1ddce25fe613e79c2a674c2f071cfa104"
+          "digest": "3027237b630a907d05ab2ae17971a8a8ca68de2c52e72889893cd36c2df65f36"
         }
       ],
       "kind": "decision",
@@ -40494,7 +40494,7 @@
         {
           "target": "src/game/jkx/sp/script/PropertyEvents.inl:idEntity::Event_SetActorUnsupported",
           "commit": "63af3d598d66",
-          "digest": "2258e0039ec29fa23a16b878592b51eb3a6df77483d68ec659903d80ce022b9a"
+          "digest": "d7504519130eba02ad152fd1ac301e3e5cef283bf5033df216e67314d50825f0"
         }
       ],
       "kind": "support",
@@ -58373,6 +58373,7 @@
         "systems.travel"
       ],
       "mission": [
+        "mission.affect",
         "mission.alignment",
         "mission.animation-hold",
         "mission.area-portal",
@@ -58382,11 +58383,13 @@
         "mission.face-expression",
         "mission.ignition",
         "mission.location",
+        "mission.mover-interpolation",
         "mission.named-task",
         "mission.parameters",
         "mission.property-dispatch",
         "mission.render-flags",
         "mission.score-threat",
+        "mission.squad-permission",
         "mission.task-dispatch",
         "mission.trigger"
       ],
