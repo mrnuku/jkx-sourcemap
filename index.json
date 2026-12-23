@@ -21928,7 +21928,7 @@
       "caller": "jkxMultiplayerPlayer::ApplyThrow",
       "decision": "Both MP w_force paths call TossClientWeapon with speed 500. JKX debits the bounded ammunition packet only after pickup creation and tags spawn identity and 1500 ms reclaim time. This is directed disarmament, distinct from Drop_Item yaw launch.",
       "proposal": true,
-      "digest": "c6c9f3927e555e78b12c0ddcaa2098c1bd131c25395cad856ec975aaad16bd71"
+      "digest": "0c50e12756dc026107dceb0babb4e688f7de3855672d87a38657b1b202af81a4"
     },
     {
       "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::PickupDroppedWeapon",
@@ -22054,7 +22054,7 @@
       "commit": "8cf49b7ee8bf",
       "caller": "jkxMount::RunPrePhysics",
       "decision": "G_CanJumpToEnemyVeh checks relative alignment, side, speed and height. JKX picks the nearest eligible enemy pilot with the throwee animation and rejects locked, frozen, flipped, scripted or still-boarding mounts.",
-      "digest": "3489e5c6924152fb2ed2df9d083725bdcc564469a6aa340701b9b634bcacf16c"
+      "digest": "8028fa6590dcf66665ce9b3c2bffa341bb4b34c613a638a37c12972a42947b67"
     },
     {
       "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::UpdateWeapons",
@@ -28089,7 +28089,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::AcknowledgeSaberSelection",
           "commit": "c523ff8e23d9",
-          "digest": "d05d7675920fc322cc9d0a41105a258965c0942d327e98f2ef746a2dafed391b"
+          "digest": "54c272c4ed88ec5ae31a6fba5b8ed36340ce85fe927bcb742146f3480fdcaf8f"
         },
         {
           "target": "src/game/jkx/mp/Player.h:PredictBladeState",
@@ -29091,19 +29091,20 @@
     {
       "targets": [
         {
-          "target": "src/game/jkx/jk3sp/vehicle/Movement.h:BoardingAnimJK3",
+          "target": "src/game/jkx/vehicle/Boarding.h:BoardingAnimJK3",
           "commit": "7e8a952d30e0",
           "digest": "b6faafdd9dfaea1d364515985b3089a45b99587537279ddd1521a59d2ae4c8ea"
         },
         {
-          "target": "src/game/jkx/jk3sp/vehicle/Movement.h:BoardingDurationJK3",
+          "target": "src/game/jkx/vehicle/Boarding.h:BoardingDurationJK3",
           "commit": "7e8a952d30e0",
           "digest": "e81caf70f5893bae24f95096c26f45e8651d4f5378faf08bd99ebf79c73e52ae"
         }
       ],
       "kind": "decision",
       "variants": [
-        "jk3sp"
+        "jk3sp",
+        "jk3mp"
       ],
       "responsibility": "vehicle.boarding",
       "caller": "AddDriver",
@@ -29119,7 +29120,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Transfer.inl:jkxMount::Event_Transfer",
           "commit": "8cf49b7ee8bf",
-          "digest": "e5c994760009aeffbb564033ff65747cc00e3d980553c93c071fce556490cc62"
+          "digest": "b67fd36de75c3a095a7867700e95b26906f38e84fec2632bf49a5ca0ce392846"
         }
       ],
       "kind": "decision",
@@ -40956,7 +40957,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::AttachRiders",
           "commit": "add26cedc9df",
-          "digest": "2a14ad986742e89f1fecd55450a50abfa07fda33c1e6995b397b0cca0401e19a"
+          "digest": "455d025e22bc6f04876a264c7e51d6058e4e26977d90f69cf79ea99f23ebab5a"
         }
       ],
       "kind": "decision",
@@ -41113,7 +41114,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::~jkxMount",
           "commit": "7a6530634ad8",
-          "digest": "75a2ab061f178e43678497e9c1a2cc186dcbc46a9b111555e2ff3a137de3f37a"
+          "digest": "deb5e57a133f26455c475a24f37255eb0e903855e3c546a400ad00d218ba5f17"
         }
       ],
       "kind": "support",
@@ -41129,7 +41130,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::Think",
           "commit": "2fb82fca550d",
-          "digest": "56711cc49a459053b32de12b2330e308d03f087bbd6a4cce3b574760c3ce283e"
+          "digest": "f9b3948b347b64bc74c28bff6ab5fd31ff5a4237d6cc50dc756e2522c685a661"
         }
       ],
       "kind": "mixed",
@@ -58336,11 +58337,13 @@
         "world.pendulum",
         "world.shader-remap",
         "world.shield-station",
+        "world.spectator-door",
         "world.static-model",
         "world.submap",
         "world.swept-triggers"
       ],
       "systems": [
+        "systems.server-commands",
         "systems.timer-cleanup",
         "systems.timer-expiry",
         "systems.trajectory-sampling",
@@ -58362,6 +58365,7 @@
         "world.binary-mover",
         "world.ceiling-turret",
         "world.emplacement",
+        "world.eweb-use",
         "world.fighter-flyby",
         "world.friction-target"
       ],
@@ -58405,6 +58409,9 @@
         "saber.style-cycle",
         "saber.style-persistence"
       ],
+      "player-g-m": [
+        "player.mp-wall-traversal"
+      ],
       "world-g-m": [
         "world.jump-pad",
         "world.level-defaults",
@@ -58416,6 +58423,7 @@
     "fragments": {
       "modes.siege-class": 2,
       "presentation.break-effects": 2,
+      "player.commands": 2,
       "player.force-jump": 2,
       "mission.autosave": 3,
       "force.throw": 2,
