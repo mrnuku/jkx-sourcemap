@@ -1243,11 +1243,80 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-mission-source-inventory.md#implementation-mission-ibi-decoding",
+          "reference": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
-            "behavior": "pending"
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "icarus/BlockStream.cpp:CBlock::AddMember": [],
+                "icarus/BlockStream.cpp:CBlock::CBlock": [],
+                "icarus/BlockStream.cpp:CBlock::Create": [],
+                "icarus/BlockStream.cpp:CBlock::Duplicate": [],
+                "icarus/BlockStream.cpp:CBlock::Free": [],
+                "icarus/BlockStream.cpp:CBlock::GetMember": [],
+                "icarus/BlockStream.cpp:CBlock::GetMemberData": [],
+                "icarus/BlockStream.cpp:CBlock::Init": [],
+                "icarus/BlockStream.cpp:CBlock::Write@1": [],
+                "icarus/BlockStream.cpp:CBlock::Write@2": [],
+                "icarus/BlockStream.cpp:CBlock::Write@3": [],
+                "icarus/BlockStream.cpp:CBlock::Write@4": [],
+                "icarus/BlockStream.cpp:CBlock::Write@5": [],
+                "icarus/BlockStream.cpp:CBlock::~CBlock": [],
+                "icarus/BlockStream.cpp:CBlockMember::CBlockMember": [],
+                "icarus/BlockStream.cpp:CBlockMember::Duplicate": [],
+                "icarus/BlockStream.cpp:CBlockMember::Free": [],
+                "icarus/BlockStream.cpp:CBlockMember::GetInfo": [],
+                "icarus/BlockStream.cpp:CBlockMember::ReadMember": [
+                  "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::DecodeMember"
+                ],
+                "icarus/BlockStream.cpp:CBlockMember::SetData@1": [],
+                "icarus/BlockStream.cpp:CBlockMember::SetData@2": [],
+                "icarus/BlockStream.cpp:CBlockMember::SetData@3": [],
+                "icarus/BlockStream.cpp:CBlockMember::~CBlockMember": [],
+                "icarus/BlockStream.cpp:CBlockStream::BlockAvailable": [],
+                "icarus/BlockStream.cpp:CBlockStream::CBlockStream": [],
+                "icarus/BlockStream.cpp:CBlockStream::Create": [],
+                "icarus/BlockStream.cpp:CBlockStream::Free": [],
+                "icarus/BlockStream.cpp:CBlockStream::GetChar": [],
+                "icarus/BlockStream.cpp:CBlockStream::GetFloat": [],
+                "icarus/BlockStream.cpp:CBlockStream::GetInteger": [],
+                "icarus/BlockStream.cpp:CBlockStream::GetLong": [],
+                "icarus/BlockStream.cpp:CBlockStream::GetUnsignedInteger": [],
+                "icarus/BlockStream.cpp:CBlockStream::Init": [],
+                "icarus/BlockStream.cpp:CBlockStream::Open": [
+                  "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::Open"
+                ],
+                "icarus/BlockStream.cpp:CBlockStream::ReadBlock": [
+                  "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::DecodeInstruction"
+                ],
+                "icarus/BlockStream.cpp:CBlockStream::~CBlockStream": [],
+                "icarus/blockstream.h:GetBlockID": [],
+                "icarus/blockstream.h:GetData": [],
+                "icarus/blockstream.h:GetFlags": [],
+                "icarus/blockstream.h:GetID": [],
+                "icarus/blockstream.h:GetNumMembers": [],
+                "icarus/blockstream.h:GetSize": [],
+                "icarus/blockstream.h:HasFlag": [],
+                "icarus/blockstream.h:SetFlag": [],
+                "icarus/blockstream.h:SetFlags": [],
+                "icarus/blockstream.h:SetID": [],
+                "icarus/blockstream.h:SetSize": [],
+                "icarus/blockstream.h:WriteData": [],
+                "icarus/blockstream.h:WriteDataPointer": []
+              },
+              "notes": "Both Raven releases and OpenJK read one float for RANDOM regardless of the stored size. The native converter bounds each member and reads source title from the translation context. In-memory block editing is outside playback. Empty bindings denote internal allocation, inactive load hooks or operations outside this playback path.",
+              "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Open validates the IBI stream before translation. A child inherits AcademySource from its caller. Campaign conversion and native map script compilation precede runner activation. AFFECT selects its receiver independently of the script source.",
+              "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "Both Raven releases and OpenJK read one float for RANDOM regardless of the stored size. The native converter bounds each member and reads source title from the translation context. In-memory block editing is outside playback.",
+              "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
+            }
           },
           "source": [
             "icarus/BlockStream.cpp:CBlock::AddMember",
@@ -1300,13 +1369,64 @@
             "icarus/blockstream.h:WriteData",
             "icarus/blockstream.h:WriteDataPointer"
           ],
-          "notes": "BlockStream.cpp ReadBlock. Read the compiled IBI stream and own decoded typed command blocks, member payloads and flags for sequence dispatch. icarusView_t checks the IBI header and decodes typed members for WriteIcarusBody during conversion (48f808091). It does not expose a runtime block editor.",
+          "notes": "BlockStream.cpp ReadBlock. Read the compiled IBI stream and own decoded typed command blocks, member payloads and flags for sequence dispatch. icarusView_t checks the IBI header and decodes typed members for WriteIcarusBody during conversion (48f808091). It does not expose a runtime block editor. M0 review. Both Raven releases and OpenJK read one float for RANDOM regardless of the stored size. The native converter bounds each member and reads source title from the translation context. In-memory block editing is outside playback.",
           "classification": "common",
           "status": {
             "rule": "implemented"
           },
           "owner": "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::DecodeInstruction",
-          "decisionOwner": "JKX"
+          "decisionOwner": "JKX",
+          "reviewed": [
+            "icarus/BlockStream.cpp:CBlock::AddMember",
+            "icarus/BlockStream.cpp:CBlock::CBlock",
+            "icarus/BlockStream.cpp:CBlock::Create",
+            "icarus/BlockStream.cpp:CBlock::Duplicate",
+            "icarus/BlockStream.cpp:CBlock::Free",
+            "icarus/BlockStream.cpp:CBlock::GetMember",
+            "icarus/BlockStream.cpp:CBlock::GetMemberData",
+            "icarus/BlockStream.cpp:CBlock::Init",
+            "icarus/BlockStream.cpp:CBlock::Write@1",
+            "icarus/BlockStream.cpp:CBlock::Write@2",
+            "icarus/BlockStream.cpp:CBlock::Write@3",
+            "icarus/BlockStream.cpp:CBlock::Write@4",
+            "icarus/BlockStream.cpp:CBlock::Write@5",
+            "icarus/BlockStream.cpp:CBlock::~CBlock",
+            "icarus/BlockStream.cpp:CBlockMember::CBlockMember",
+            "icarus/BlockStream.cpp:CBlockMember::Duplicate",
+            "icarus/BlockStream.cpp:CBlockMember::Free",
+            "icarus/BlockStream.cpp:CBlockMember::GetInfo",
+            "icarus/BlockStream.cpp:CBlockMember::ReadMember",
+            "icarus/BlockStream.cpp:CBlockMember::SetData@1",
+            "icarus/BlockStream.cpp:CBlockMember::SetData@2",
+            "icarus/BlockStream.cpp:CBlockMember::SetData@3",
+            "icarus/BlockStream.cpp:CBlockMember::~CBlockMember",
+            "icarus/BlockStream.cpp:CBlockStream::BlockAvailable",
+            "icarus/BlockStream.cpp:CBlockStream::CBlockStream",
+            "icarus/BlockStream.cpp:CBlockStream::Create",
+            "icarus/BlockStream.cpp:CBlockStream::Free",
+            "icarus/BlockStream.cpp:CBlockStream::GetChar",
+            "icarus/BlockStream.cpp:CBlockStream::GetFloat",
+            "icarus/BlockStream.cpp:CBlockStream::GetInteger",
+            "icarus/BlockStream.cpp:CBlockStream::GetLong",
+            "icarus/BlockStream.cpp:CBlockStream::GetUnsignedInteger",
+            "icarus/BlockStream.cpp:CBlockStream::Init",
+            "icarus/BlockStream.cpp:CBlockStream::Open",
+            "icarus/BlockStream.cpp:CBlockStream::ReadBlock",
+            "icarus/BlockStream.cpp:CBlockStream::~CBlockStream",
+            "icarus/blockstream.h:GetBlockID",
+            "icarus/blockstream.h:GetData",
+            "icarus/blockstream.h:GetFlags",
+            "icarus/blockstream.h:GetID",
+            "icarus/blockstream.h:GetNumMembers",
+            "icarus/blockstream.h:GetSize",
+            "icarus/blockstream.h:HasFlag",
+            "icarus/blockstream.h:SetFlag",
+            "icarus/blockstream.h:SetFlags",
+            "icarus/blockstream.h:SetID",
+            "icarus/blockstream.h:SetSize",
+            "icarus/blockstream.h:WriteData",
+            "icarus/blockstream.h:WriteDataPointer"
+          ]
         },
         "jk2mp": {
           "reference": "jkx-mission-source-inventory.md#scope-mission-ibi-decoding",
@@ -1318,11 +1438,81 @@
           "excluded": "Outcast MP uses player and bot commands without an ICARUS game interface."
         },
         "jk3sp": {
-          "reference": "jkx-mission-source-inventory.md#implementation-mission-ibi-decoding",
+          "reference": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
-            "behavior": "pending"
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "icarus/BlockStream.cpp:CBlock::AddMember": [],
+                "icarus/BlockStream.cpp:CBlock::Create": [],
+                "icarus/BlockStream.cpp:CBlock::Duplicate": [],
+                "icarus/BlockStream.cpp:CBlock::Free": [],
+                "icarus/BlockStream.cpp:CBlock::GetMember": [],
+                "icarus/BlockStream.cpp:CBlock::GetMemberData": [],
+                "icarus/BlockStream.cpp:CBlock::Init": [],
+                "icarus/BlockStream.cpp:CBlock::Write@1": [],
+                "icarus/BlockStream.cpp:CBlock::Write@2": [],
+                "icarus/BlockStream.cpp:CBlock::Write@3": [],
+                "icarus/BlockStream.cpp:CBlock::Write@4": [],
+                "icarus/BlockStream.cpp:CBlock::Write@5": [],
+                "icarus/BlockStream.cpp:CBlockMember::CBlockMember": [],
+                "icarus/BlockStream.cpp:CBlockMember::Duplicate": [],
+                "icarus/BlockStream.cpp:CBlockMember::Free": [],
+                "icarus/BlockStream.cpp:CBlockMember::GetInfo": [],
+                "icarus/BlockStream.cpp:CBlockMember::ReadMember": [
+                  "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::DecodeMember"
+                ],
+                "icarus/BlockStream.cpp:CBlockMember::SetData@1": [],
+                "icarus/BlockStream.cpp:CBlockMember::SetData@2": [],
+                "icarus/BlockStream.cpp:CBlockMember::SetData@3": [],
+                "icarus/BlockStream.cpp:CBlockMember::~CBlockMember": [],
+                "icarus/BlockStream.cpp:CBlockStream::BlockAvailable": [],
+                "icarus/BlockStream.cpp:CBlockStream::Create": [],
+                "icarus/BlockStream.cpp:CBlockStream::Free": [],
+                "icarus/BlockStream.cpp:CBlockStream::Init": [],
+                "icarus/BlockStream.cpp:CBlockStream::Open": [
+                  "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::Open"
+                ],
+                "icarus/BlockStream.cpp:CBlockStream::ReadBlock": [
+                  "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::DecodeInstruction"
+                ],
+                "icarus/blockstream.h:CBlock": [],
+                "icarus/blockstream.h:CBlockStream": [],
+                "icarus/blockstream.h:GetBlockID": [],
+                "icarus/blockstream.h:GetData": [],
+                "icarus/blockstream.h:GetFlags": [],
+                "icarus/blockstream.h:GetID": [],
+                "icarus/blockstream.h:GetNumMembers": [],
+                "icarus/blockstream.h:GetSize": [],
+                "icarus/blockstream.h:HasFlag": [],
+                "icarus/blockstream.h:SetFlag": [],
+                "icarus/blockstream.h:SetFlags": [],
+                "icarus/blockstream.h:SetID": [],
+                "icarus/blockstream.h:SetSize": [],
+                "icarus/blockstream.h:WriteData": [],
+                "icarus/blockstream.h:WriteDataPointer": [],
+                "icarus/blockstream.h:operator delete@1": [],
+                "icarus/blockstream.h:operator delete@2": [],
+                "icarus/blockstream.h:operator delete@3": [],
+                "icarus/blockstream.h:operator new@1": [],
+                "icarus/blockstream.h:operator new@2": [],
+                "icarus/blockstream.h:operator new@3": [],
+                "icarus/blockstream.h:~CBlock": [],
+                "icarus/blockstream.h:~CBlockStream": []
+              },
+              "notes": "Both Raven releases and OpenJK read one float for RANDOM regardless of the stored size. The native converter bounds each member and reads source title from the translation context. In-memory block editing is outside playback. Empty bindings denote internal allocation, inactive load hooks or operations outside this playback path.",
+              "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Open validates the IBI stream before translation. A child inherits AcademySource from its caller. Campaign conversion and native map script compilation precede runner activation. AFFECT selects its receiver independently of the script source.",
+              "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "Both Raven releases and OpenJK read one float for RANDOM regardless of the stored size. The native converter bounds each member and reads source title from the translation context. In-memory block editing is outside playback.",
+              "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
+            }
           },
           "source": [
             "icarus/BlockStream.cpp:CBlock::AddMember",
@@ -1376,21 +1566,71 @@
             "icarus/blockstream.h:~CBlock",
             "icarus/blockstream.h:~CBlockStream"
           ],
-          "notes": "BlockStream.cpp ReadBlock. Read the compiled IBI stream and own decoded typed command blocks, member payloads and flags for sequence dispatch. icarusView_t checks the IBI header and decodes typed members for WriteIcarusBody during conversion (48f808091). It does not expose a runtime block editor.",
+          "notes": "BlockStream.cpp ReadBlock. Read the compiled IBI stream and own decoded typed command blocks, member payloads and flags for sequence dispatch. icarusView_t checks the IBI header and decodes typed members for WriteIcarusBody during conversion (48f808091). It does not expose a runtime block editor. M0 review. Both Raven releases and OpenJK read one float for RANDOM regardless of the stored size. The native converter bounds each member and reads source title from the translation context. In-memory block editing is outside playback.",
           "classification": "common",
           "status": {
             "rule": "implemented"
           },
           "owner": "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::DecodeInstruction",
-          "decisionOwner": "JKX"
+          "decisionOwner": "JKX",
+          "reviewed": [
+            "icarus/BlockStream.cpp:CBlock::AddMember",
+            "icarus/BlockStream.cpp:CBlock::Create",
+            "icarus/BlockStream.cpp:CBlock::Duplicate",
+            "icarus/BlockStream.cpp:CBlock::Free",
+            "icarus/BlockStream.cpp:CBlock::GetMember",
+            "icarus/BlockStream.cpp:CBlock::GetMemberData",
+            "icarus/BlockStream.cpp:CBlock::Init",
+            "icarus/BlockStream.cpp:CBlock::Write@1",
+            "icarus/BlockStream.cpp:CBlock::Write@2",
+            "icarus/BlockStream.cpp:CBlock::Write@3",
+            "icarus/BlockStream.cpp:CBlock::Write@4",
+            "icarus/BlockStream.cpp:CBlock::Write@5",
+            "icarus/BlockStream.cpp:CBlockMember::CBlockMember",
+            "icarus/BlockStream.cpp:CBlockMember::Duplicate",
+            "icarus/BlockStream.cpp:CBlockMember::Free",
+            "icarus/BlockStream.cpp:CBlockMember::GetInfo",
+            "icarus/BlockStream.cpp:CBlockMember::ReadMember",
+            "icarus/BlockStream.cpp:CBlockMember::SetData@1",
+            "icarus/BlockStream.cpp:CBlockMember::SetData@2",
+            "icarus/BlockStream.cpp:CBlockMember::SetData@3",
+            "icarus/BlockStream.cpp:CBlockMember::~CBlockMember",
+            "icarus/BlockStream.cpp:CBlockStream::BlockAvailable",
+            "icarus/BlockStream.cpp:CBlockStream::Create",
+            "icarus/BlockStream.cpp:CBlockStream::Free",
+            "icarus/BlockStream.cpp:CBlockStream::Init",
+            "icarus/BlockStream.cpp:CBlockStream::Open",
+            "icarus/BlockStream.cpp:CBlockStream::ReadBlock",
+            "icarus/blockstream.h:CBlock",
+            "icarus/blockstream.h:CBlockStream",
+            "icarus/blockstream.h:GetBlockID",
+            "icarus/blockstream.h:GetData",
+            "icarus/blockstream.h:GetFlags",
+            "icarus/blockstream.h:GetID",
+            "icarus/blockstream.h:GetNumMembers",
+            "icarus/blockstream.h:GetSize",
+            "icarus/blockstream.h:HasFlag",
+            "icarus/blockstream.h:SetFlag",
+            "icarus/blockstream.h:SetFlags",
+            "icarus/blockstream.h:SetID",
+            "icarus/blockstream.h:SetSize",
+            "icarus/blockstream.h:WriteData",
+            "icarus/blockstream.h:WriteDataPointer",
+            "icarus/blockstream.h:operator delete@1",
+            "icarus/blockstream.h:operator delete@2",
+            "icarus/blockstream.h:operator delete@3",
+            "icarus/blockstream.h:operator new@1",
+            "icarus/blockstream.h:operator new@2",
+            "icarus/blockstream.h:operator new@3",
+            "icarus/blockstream.h:~CBlock",
+            "icarus/blockstream.h:~CBlockStream"
+          ]
         },
         "jk3mp": {
-          "reference": "jkx-mission-source-inventory.md#implementation-mission-ibi-decoding",
+          "reference": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "AddMember, CBlock, Create, Duplicate, Free, GetMember, GetMemberData, Init, Write@1, Write@2, Write@3, Write@4, Write@5, ~CBlock, CBlockMember, GetInfo, ReadMember, SetData@1, SetData@2, SetData@3, ~CBlockMember, BlockAvailable, CBlockStream, GetChar, GetFloat, GetInteger, GetLong, GetUnsignedInteger, Open, ReadBlock, ~CBlockStream, GetBlockID, GetData, GetFlags, GetID, GetNumMembers, GetSize, HasFlag, SetFlag, SetFlags, SetID, SetSize, WriteData, WriteDataPointer, operator delete, operator new. BlockStream.cpp ReadBlock. Read the compiled IBI stream and own decoded typed command blocks, member payloads and flags for sequence dispatch. CBlock::AddMember — jkxScriptRunner rejects MP. No alternate server ICARUS dispatch can decode typed IBI blocks. Siege relay activation is independent.",
-              "evidence": "jkx-mission-source-inventory.md#implementation-mission-ibi-decoding",
+              "result": "mixed",
               "bindings": {
                 "icarus/BlockStream.cpp:CBlock::AddMember": [],
                 "icarus/BlockStream.cpp:CBlock::CBlock": [],
@@ -1410,7 +1650,9 @@
                 "icarus/BlockStream.cpp:CBlockMember::Duplicate": [],
                 "icarus/BlockStream.cpp:CBlockMember::Free": [],
                 "icarus/BlockStream.cpp:CBlockMember::GetInfo": [],
-                "icarus/BlockStream.cpp:CBlockMember::ReadMember": [],
+                "icarus/BlockStream.cpp:CBlockMember::ReadMember": [
+                  "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::DecodeMember"
+                ],
                 "icarus/BlockStream.cpp:CBlockMember::SetData@1": [],
                 "icarus/BlockStream.cpp:CBlockMember::SetData@2": [],
                 "icarus/BlockStream.cpp:CBlockMember::SetData@3": [],
@@ -1425,8 +1667,12 @@
                 "icarus/BlockStream.cpp:CBlockStream::GetLong": [],
                 "icarus/BlockStream.cpp:CBlockStream::GetUnsignedInteger": [],
                 "icarus/BlockStream.cpp:CBlockStream::Init": [],
-                "icarus/BlockStream.cpp:CBlockStream::Open": [],
-                "icarus/BlockStream.cpp:CBlockStream::ReadBlock": [],
+                "icarus/BlockStream.cpp:CBlockStream::Open": [
+                  "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::Open"
+                ],
+                "icarus/BlockStream.cpp:CBlockStream::ReadBlock": [
+                  "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::DecodeInstruction"
+                ],
                 "icarus/BlockStream.cpp:CBlockStream::~CBlockStream": [],
                 "icarus/blockstream.h:GetBlockID": [],
                 "icarus/blockstream.h:GetData": [],
@@ -1443,17 +1689,19 @@
                 "icarus/blockstream.h:WriteDataPointer": [],
                 "icarus/blockstream.h:operator delete": [],
                 "icarus/blockstream.h:operator new": []
-              }
+              },
+              "notes": "Both Raven releases and OpenJK read one float for RANDOM regardless of the stored size. The native converter bounds each member and reads source title from the translation context. In-memory block editing is outside playback. Empty bindings denote internal allocation, inactive load hooks or operations outside this playback path.",
+              "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "Worldspawn returns before compiling JK campaign scripts in MP (dc505dc90). The native converter reads IBI offline. No MP execution path was found from decoded server blocks to an active owner.",
-              "evidence": "jkx-mission-source-inventory.md#implementation-mission-ibi-decoding"
+              "result": "adapted",
+              "notes": "Open validates the IBI stream before translation. A child inherits AcademySource from its caller. The arena world key compiles server callbacks for converted usable brushes and world targets. Clients and JK2MP bypass this path.",
+              "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "CBlock::AddMember — jkxScriptRunner rejects MP. No alternate server ICARUS dispatch can decode typed IBI blocks. Siege relay activation is independent.",
-              "evidence": "jkx-mission-source-inventory.md#implementation-mission-ibi-decoding"
+              "result": "matched",
+              "notes": "Both Raven releases and OpenJK read one float for RANDOM regardless of the stored size. The native converter bounds each member and reads source title from the translation context. In-memory block editing is outside playback.",
+              "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
             }
           },
           "source": [
@@ -1509,11 +1757,66 @@
             "icarus/blockstream.h:operator delete",
             "icarus/blockstream.h:operator new"
           ],
-          "notes": "BlockStream.cpp ReadBlock. Read the compiled IBI stream and own decoded typed command blocks, member payloads and flags for sequence dispatch. CBlock::AddMember — jkxScriptRunner rejects MP. No alternate server ICARUS dispatch can decode typed IBI blocks. Siege relay activation is independent.",
-          "classification": "unresolved",
+          "notes": "BlockStream.cpp ReadBlock. Read the compiled IBI stream and own decoded typed command blocks, member payloads and flags for sequence dispatch. CBlock::AddMember — jkxScriptRunner rejects MP. No alternate server ICARUS dispatch can decode typed IBI blocks. Siege relay activation is independent. M0 review. Both Raven releases and OpenJK read one float for RANDOM regardless of the stored size. The native converter bounds each member and reads source title from the translation context. In-memory block editing is outside playback.",
+          "classification": "exclusive",
           "status": {
-            "rule": "missing"
-          }
+            "rule": "implemented"
+          },
+          "owner": "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::DecodeInstruction",
+          "reviewed": [
+            "icarus/BlockStream.cpp:CBlock::AddMember",
+            "icarus/BlockStream.cpp:CBlock::CBlock",
+            "icarus/BlockStream.cpp:CBlock::Create",
+            "icarus/BlockStream.cpp:CBlock::Duplicate",
+            "icarus/BlockStream.cpp:CBlock::Free",
+            "icarus/BlockStream.cpp:CBlock::GetMember",
+            "icarus/BlockStream.cpp:CBlock::GetMemberData",
+            "icarus/BlockStream.cpp:CBlock::Init",
+            "icarus/BlockStream.cpp:CBlock::Write@1",
+            "icarus/BlockStream.cpp:CBlock::Write@2",
+            "icarus/BlockStream.cpp:CBlock::Write@3",
+            "icarus/BlockStream.cpp:CBlock::Write@4",
+            "icarus/BlockStream.cpp:CBlock::Write@5",
+            "icarus/BlockStream.cpp:CBlock::~CBlock",
+            "icarus/BlockStream.cpp:CBlockMember::CBlockMember",
+            "icarus/BlockStream.cpp:CBlockMember::Duplicate",
+            "icarus/BlockStream.cpp:CBlockMember::Free",
+            "icarus/BlockStream.cpp:CBlockMember::GetInfo",
+            "icarus/BlockStream.cpp:CBlockMember::ReadMember",
+            "icarus/BlockStream.cpp:CBlockMember::SetData@1",
+            "icarus/BlockStream.cpp:CBlockMember::SetData@2",
+            "icarus/BlockStream.cpp:CBlockMember::SetData@3",
+            "icarus/BlockStream.cpp:CBlockMember::~CBlockMember",
+            "icarus/BlockStream.cpp:CBlockStream::BlockAvailable",
+            "icarus/BlockStream.cpp:CBlockStream::CBlockStream",
+            "icarus/BlockStream.cpp:CBlockStream::Create",
+            "icarus/BlockStream.cpp:CBlockStream::Free",
+            "icarus/BlockStream.cpp:CBlockStream::GetChar",
+            "icarus/BlockStream.cpp:CBlockStream::GetFloat",
+            "icarus/BlockStream.cpp:CBlockStream::GetInteger",
+            "icarus/BlockStream.cpp:CBlockStream::GetLong",
+            "icarus/BlockStream.cpp:CBlockStream::GetUnsignedInteger",
+            "icarus/BlockStream.cpp:CBlockStream::Init",
+            "icarus/BlockStream.cpp:CBlockStream::Open",
+            "icarus/BlockStream.cpp:CBlockStream::ReadBlock",
+            "icarus/BlockStream.cpp:CBlockStream::~CBlockStream",
+            "icarus/blockstream.h:GetBlockID",
+            "icarus/blockstream.h:GetData",
+            "icarus/blockstream.h:GetFlags",
+            "icarus/blockstream.h:GetID",
+            "icarus/blockstream.h:GetNumMembers",
+            "icarus/blockstream.h:GetSize",
+            "icarus/blockstream.h:HasFlag",
+            "icarus/blockstream.h:SetFlag",
+            "icarus/blockstream.h:SetFlags",
+            "icarus/blockstream.h:SetID",
+            "icarus/blockstream.h:SetSize",
+            "icarus/blockstream.h:WriteData",
+            "icarus/blockstream.h:WriteDataPointer",
+            "icarus/blockstream.h:operator delete",
+            "icarus/blockstream.h:operator new"
+          ],
+          "decisionOwner": "JKX"
         }
       },
       "blockMap": [
@@ -1531,11 +1834,38 @@
               "sharing": {
                 "variants": [
                   "jk2sp",
-                  "jk3sp"
+                  "jk3sp",
+                  "jk3mp"
                 ],
-                "notes": "ICARUS Open and ReadInstruction validate instruction offsets and member bounds through DecodeInstruction, returning an error location for malformed input. (48f808091)",
-                "evidence": "jkx-implementation-sharing.md#campaign-scripting"
+                "notes": "Both campaigns and Academy authoritative callbacks use this decision. JK2MP has no interpreter. Decode before checking command permissions.",
+                "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
               }
+            },
+            {
+              "symbol": "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::DecodeMember",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Both campaigns and Academy authoritative callbacks use this decision. JK2MP has no interpreter. Decode before checking command permissions.",
+                "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
+              },
+              "descriptor": {"file":"src/tools/q3converter/Q3Icarus.cpp","function":"q3converter::icarusView_t::DecodeMember","usr":"c:@N@q3converter@S@icarusView_t@F@DecodeMember#&I#&$@N@q3converter@S@icarusMember_t#1","kind":"CXXMethod","context":[],"line":229,"column":1,"endLine":251,"endColumn":2,"provisional":false,"fingerprint":"e9aa24527e69890fbbbad8a47ab56efc824c0cbdbc630011fc418bab2574a8fb","structure":"22f73205a0d8cb9df04a2097f725de6e6047011cc316358aec920ca9afadb70c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"FIRST_INSTRUCTION","usr":"c:@N@q3converter@S@icarusView_t@FIRST_INSTRUCTION"},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"Member","name":"size","usr":"c:@N@q3converter@S@icarusView_t@FI@size"},{"kind":"DeclRef","name":"ReadU32","usr":"c:Q3Icarus.cpp@N@q3converter@aN@F@ReadU32#*1c#"},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"ID_RANDOM","usr":"c:@N@q3converter@N@ravenIcarus@E@opcode_t@ID_RANDOM"},{"kind":"DeclRef","name":"ReadU32","usr":"c:Q3Icarus.cpp@N@q3converter@aN@F@ReadU32#*1c#"},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"Member","name":"size","usr":"c:@N@q3converter@S@icarusView_t@FI@size"},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"TK_INT","usr":"c:@N@q3converter@N@ravenIcarus@E@token_t@TK_INT"},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"TK_FLOAT","usr":"c:@N@q3converter@N@ravenIcarus@E@token_t@TK_FLOAT"},{"kind":"DeclRef","name":"length","usr":""},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"TK_STRING","usr":"c:@N@q3converter@N@ravenIcarus@E@token_t@TK_STRING"},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"TK_IDENTIFIER","usr":"c:@N@q3converter@N@ravenIcarus@E@token_t@TK_IDENTIFIER"},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"memchr","usr":"c:@F@memchr"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@q3converter@S@icarusMember_t@F@operator=#&&$@N@q3converter@S@icarusMember_t#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"length","usr":""}]}
+            },
+            {
+              "symbol": "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::Open",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Both campaigns and Academy authoritative callbacks use this decision. JK2MP has no interpreter. Decode before checking command permissions.",
+                "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
+              },
+              "descriptor": {"file":"src/tools/q3converter/Q3Icarus.cpp","function":"q3converter::icarusView_t::Open","usr":"c:@N@q3converter@S@icarusView_t@F@Open#*1c#I#&1$@N@q3converter@S@bspSettings_t#b#","kind":"CXXMethod","context":[],"line":188,"column":1,"endLine":227,"endColumn":2,"provisional":false,"fingerprint":"6ac475e95290bd5c0f060e774bbc87474ed5634742cf580f12ed02c7b70b9c8b","structure":"64b16a538847f48d98efd15234387bc23f2a1e0bfb41b99c17817639d3e17f05","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"academy","usr":"c:@N@q3converter@S@icarusView_t@FI@academy"},{"kind":"DeclRef","name":"academySource","usr":""},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"Member","name":"size","usr":"c:@N@q3converter@S@icarusView_t@FI@size"},{"kind":"Member","name":"count","usr":"c:@N@q3converter@S@icarusView_t@FI@count"},{"kind":"Member","name":"errorOffset","usr":"c:@N@q3converter@S@icarusView_t@FI@errorOffset"},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@icarusView_t@FI@error"},{"kind":"DeclRef","name":"ICARUS_BAD_HEADER","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_BAD_HEADER"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"FIRST_INSTRUCTION","usr":"c:@N@q3converter@S@icarusView_t@FIRST_INSTRUCTION"},{"kind":"DeclRef","name":"memcmp","usr":"c:@F@memcmp"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"ReadU32","usr":"c:Q3Icarus.cpp@N@q3converter@aN@F@ReadU32#*1c#"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"MAX_BYTES","usr":"c:@N@q3converter@S@icarusView_t@MAX_BYTES"},{"kind":"DeclRef","name":"length","usr":""},{"kind":"Member","name":"memoryLimit","usr":"c:@N@q3converter@S@bspSettings_t@FI@memoryLimit"},{"kind":"DeclRef","name":"limits","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"FIRST_INSTRUCTION","usr":"c:@N@q3converter@S@icarusView_t@FIRST_INSTRUCTION"},{"kind":"Member","name":"maximumReferences","usr":"c:@N@q3converter@S@bspSettings_t@FI@maximumReferences"},{"kind":"DeclRef","name":"limits","usr":""},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@icarusView_t@FI@error"},{"kind":"DeclRef","name":"ICARUS_LIMIT","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_LIMIT"},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"Member","name":"size","usr":"c:@N@q3converter@S@icarusView_t@FI@size"},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"FIRST_INSTRUCTION","usr":"c:@N@q3converter@S@icarusView_t@FIRST_INSTRUCTION"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"Member","name":"size","usr":"c:@N@q3converter@S@icarusView_t@FI@size"},{"kind":"Member","name":"errorOffset","usr":"c:@N@q3converter@S@icarusView_t@FI@errorOffset"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"Member","name":"cancelled","usr":"c:@N@q3converter@S@bspSettings_t@FI@cancelled"},{"kind":"DeclRef","name":"limits","usr":""},{"kind":"Member","name":"cancelled","usr":"c:@N@q3converter@S@bspSettings_t@FI@cancelled"},{"kind":"DeclRef","name":"limits","usr":""},{"kind":"Member","name":"context","usr":"c:@N@q3converter@S@bspSettings_t@FI@context"},{"kind":"DeclRef","name":"limits","usr":""},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@icarusView_t@FI@error"},{"kind":"DeclRef","name":"ICARUS_CANCELLED","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_CANCELLED"},{"kind":"Member","name":"count","usr":"c:@N@q3converter@S@icarusView_t@FI@count"},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@icarusView_t@FI@error"},{"kind":"DeclRef","name":"ICARUS_LIMIT","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_LIMIT"},{"kind":"CXXConstruct","name":"icarusInstruction_t","usr":""},{"kind":"Member","name":"DecodeInstruction","usr":"c:@N@q3converter@S@icarusView_t@F@DecodeInstruction#I#&$@N@q3converter@S@icarusInstruction_t#&I#&$@N@q3converter@E@icarusError_t#1"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"instruction","usr":""},{"kind":"Member","name":"errorOffset","usr":"c:@N@q3converter@S@icarusView_t@FI@errorOffset"},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@icarusView_t@FI@error"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"Member","name":"nextOffset","usr":"c:@N@q3converter@S@icarusInstruction_t@FI@nextOffset"},{"kind":"DeclRef","name":"instruction","usr":""},{"kind":"Member","name":"count","usr":"c:@N@q3converter@S@icarusView_t@FI@count"},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@icarusView_t@FI@error"},{"kind":"DeclRef","name":"ICARUS_OK","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_OK"},{"kind":"Member","name":"errorOffset","usr":"c:@N@q3converter@S@icarusView_t@FI@errorOffset"}]}
             }
           ],
           "jk2": [
@@ -1837,6 +2167,210 @@
             },
             {
               "symbol": "icarus/blockstream.h:~CBlockStream"
+            }
+          ]
+        },
+        {
+          "subsystem": "mission",
+          "responsibility": "ibi-decoding",
+          "id": "mission.ibi-decoding.mp.m0",
+          "mode": "mp",
+          "label": "Read Academy arena callback blocks",
+          "relationship": "exclusive",
+          "jk3": [
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::AddMember"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::CBlock"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::Create"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::Duplicate"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::Free"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::GetMember"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::GetMemberData"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::Init"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::Write@1"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::Write@2"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::Write@3"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::Write@4"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::Write@5"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlock::~CBlock"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockMember::CBlockMember"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockMember::Duplicate"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockMember::Free"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockMember::GetInfo"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockMember::ReadMember"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockMember::SetData@1"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockMember::SetData@2"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockMember::SetData@3"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockMember::~CBlockMember"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::BlockAvailable"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::CBlockStream"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::Create"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::Free"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::GetChar"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::GetFloat"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::GetInteger"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::GetLong"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::GetUnsignedInteger"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::Init"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::Open"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::ReadBlock"
+            },
+            {
+              "symbol": "icarus/BlockStream.cpp:CBlockStream::~CBlockStream"
+            },
+            {
+              "symbol": "icarus/blockstream.h:GetBlockID"
+            },
+            {
+              "symbol": "icarus/blockstream.h:GetData"
+            },
+            {
+              "symbol": "icarus/blockstream.h:GetFlags"
+            },
+            {
+              "symbol": "icarus/blockstream.h:GetID"
+            },
+            {
+              "symbol": "icarus/blockstream.h:GetNumMembers"
+            },
+            {
+              "symbol": "icarus/blockstream.h:GetSize"
+            },
+            {
+              "symbol": "icarus/blockstream.h:HasFlag"
+            },
+            {
+              "symbol": "icarus/blockstream.h:SetFlag"
+            },
+            {
+              "symbol": "icarus/blockstream.h:SetFlags"
+            },
+            {
+              "symbol": "icarus/blockstream.h:SetID"
+            },
+            {
+              "symbol": "icarus/blockstream.h:SetSize"
+            },
+            {
+              "symbol": "icarus/blockstream.h:WriteData"
+            },
+            {
+              "symbol": "icarus/blockstream.h:WriteDataPointer"
+            },
+            {
+              "symbol": "icarus/blockstream.h:operator delete"
+            },
+            {
+              "symbol": "icarus/blockstream.h:operator new"
+            }
+          ],
+          "jkx": [
+            {
+              "symbol": "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::DecodeInstruction",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Both campaigns and Academy authoritative callbacks use this decision. JK2MP has no interpreter. Decode before checking command permissions.",
+                "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
+              },
+              "descriptor": {"file":"src/tools/q3converter/Q3Icarus.cpp","function":"q3converter::icarusView_t::DecodeInstruction","usr":"c:@N@q3converter@S@icarusView_t@F@DecodeInstruction#I#&$@N@q3converter@S@icarusInstruction_t#&I#&$@N@q3converter@E@icarusError_t#1","kind":"CXXMethod","context":[],"line":253,"column":1,"endLine":276,"endColumn":2,"provisional":false,"fingerprint":"5b0851c3b0fa623f7cf5d24dc70cdd3424ad33d6063b1b5b97675cf06059f628","structure":"d29bfffbd29668b12bcf192302593f55595b0848ee945deb32396e2129145edd","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"badOffset","usr":""},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"FIRST_INSTRUCTION","usr":"c:@N@q3converter@S@icarusView_t@FIRST_INSTRUCTION"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"Member","name":"size","usr":"c:@N@q3converter@S@icarusView_t@FI@size"},{"kind":"DeclRef","name":"failure","usr":""},{"kind":"DeclRef","name":"ICARUS_BAD_BLOCK","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_BAD_BLOCK"},{"kind":"DeclRef","name":"ReadU32","usr":"c:Q3Icarus.cpp@N@q3converter@aN@F@ReadU32#*1c#"},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"memberCount","usr":""},{"kind":"DeclRef","name":"memberCount","usr":""},{"kind":"Member","name":"size","usr":"c:@N@q3converter@S@icarusView_t@FI@size"},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"failure","usr":""},{"kind":"DeclRef","name":"memberCount","usr":""},{"kind":"DeclRef","name":"ICARUS_LIMIT","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_LIMIT"},{"kind":"DeclRef","name":"ICARUS_BAD_BLOCK","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_BAD_BLOCK"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"memberCount","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"badOffset","usr":""},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"CXXConstruct","name":"icarusMember_t","usr":""},{"kind":"Member","name":"DecodeMember","usr":"c:@N@q3converter@S@icarusView_t@F@DecodeMember#&I#&$@N@q3converter@S@icarusMember_t#1"},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"member","usr":""},{"kind":"DeclRef","name":"failure","usr":""},{"kind":"DeclRef","name":"ICARUS_BAD_MEMBER","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_BAD_MEMBER"},{"kind":"DeclRef","name":"operator=","usr":"c:@N@q3converter@S@icarusInstruction_t@F@operator=#&&$@N@q3converter@S@icarusInstruction_t#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"ReadU32","usr":"c:Q3Icarus.cpp@N@q3converter@aN@F@ReadU32#*1c#"},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"memberCount","usr":""},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"DeclRef","name":"offset","usr":""}]}
+            },
+            {
+              "symbol": "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::DecodeMember",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Both campaigns and Academy authoritative callbacks use this decision. JK2MP has no interpreter. Decode before checking command permissions.",
+                "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
+              },
+              "descriptor": {"file":"src/tools/q3converter/Q3Icarus.cpp","function":"q3converter::icarusView_t::DecodeMember","usr":"c:@N@q3converter@S@icarusView_t@F@DecodeMember#&I#&$@N@q3converter@S@icarusMember_t#1","kind":"CXXMethod","context":[],"line":229,"column":1,"endLine":251,"endColumn":2,"provisional":false,"fingerprint":"e9aa24527e69890fbbbad8a47ab56efc824c0cbdbc630011fc418bab2574a8fb","structure":"22f73205a0d8cb9df04a2097f725de6e6047011cc316358aec920ca9afadb70c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"FIRST_INSTRUCTION","usr":"c:@N@q3converter@S@icarusView_t@FIRST_INSTRUCTION"},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"Member","name":"size","usr":"c:@N@q3converter@S@icarusView_t@FI@size"},{"kind":"DeclRef","name":"ReadU32","usr":"c:Q3Icarus.cpp@N@q3converter@aN@F@ReadU32#*1c#"},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"ID_RANDOM","usr":"c:@N@q3converter@N@ravenIcarus@E@opcode_t@ID_RANDOM"},{"kind":"DeclRef","name":"ReadU32","usr":"c:Q3Icarus.cpp@N@q3converter@aN@F@ReadU32#*1c#"},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"Member","name":"size","usr":"c:@N@q3converter@S@icarusView_t@FI@size"},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"TK_INT","usr":"c:@N@q3converter@N@ravenIcarus@E@token_t@TK_INT"},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"TK_FLOAT","usr":"c:@N@q3converter@N@ravenIcarus@E@token_t@TK_FLOAT"},{"kind":"DeclRef","name":"length","usr":""},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"TK_STRING","usr":"c:@N@q3converter@N@ravenIcarus@E@token_t@TK_STRING"},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"TK_IDENTIFIER","usr":"c:@N@q3converter@N@ravenIcarus@E@token_t@TK_IDENTIFIER"},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"memchr","usr":"c:@F@memchr"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@q3converter@S@icarusMember_t@F@operator=#&&$@N@q3converter@S@icarusMember_t#"},{"kind":"DeclRef","name":"out","usr":""},{"kind":"DeclRef","name":"type","usr":""},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"cursor","usr":""},{"kind":"DeclRef","name":"length","usr":""}]}
+            },
+            {
+              "symbol": "src/tools/q3converter/Q3Icarus.cpp:icarusView_t::Open",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Both campaigns and Academy authoritative callbacks use this decision. JK2MP has no interpreter. Decode before checking command permissions.",
+                "evidence": "jkx-mission-source-inventory.md#m0-script-loading-and-receiver-lifetime"
+              },
+              "descriptor": {"file":"src/tools/q3converter/Q3Icarus.cpp","function":"q3converter::icarusView_t::Open","usr":"c:@N@q3converter@S@icarusView_t@F@Open#*1c#I#&1$@N@q3converter@S@bspSettings_t#b#","kind":"CXXMethod","context":[],"line":188,"column":1,"endLine":227,"endColumn":2,"provisional":false,"fingerprint":"6ac475e95290bd5c0f060e774bbc87474ed5634742cf580f12ed02c7b70b9c8b","structure":"64b16a538847f48d98efd15234387bc23f2a1e0bfb41b99c17817639d3e17f05","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"academy","usr":"c:@N@q3converter@S@icarusView_t@FI@academy"},{"kind":"DeclRef","name":"academySource","usr":""},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"Member","name":"size","usr":"c:@N@q3converter@S@icarusView_t@FI@size"},{"kind":"Member","name":"count","usr":"c:@N@q3converter@S@icarusView_t@FI@count"},{"kind":"Member","name":"errorOffset","usr":"c:@N@q3converter@S@icarusView_t@FI@errorOffset"},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@icarusView_t@FI@error"},{"kind":"DeclRef","name":"ICARUS_BAD_HEADER","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_BAD_HEADER"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"FIRST_INSTRUCTION","usr":"c:@N@q3converter@S@icarusView_t@FIRST_INSTRUCTION"},{"kind":"DeclRef","name":"memcmp","usr":"c:@F@memcmp"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"ReadU32","usr":"c:Q3Icarus.cpp@N@q3converter@aN@F@ReadU32#*1c#"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"MAX_BYTES","usr":"c:@N@q3converter@S@icarusView_t@MAX_BYTES"},{"kind":"DeclRef","name":"length","usr":""},{"kind":"Member","name":"memoryLimit","usr":"c:@N@q3converter@S@bspSettings_t@FI@memoryLimit"},{"kind":"DeclRef","name":"limits","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"FIRST_INSTRUCTION","usr":"c:@N@q3converter@S@icarusView_t@FIRST_INSTRUCTION"},{"kind":"Member","name":"maximumReferences","usr":"c:@N@q3converter@S@bspSettings_t@FI@maximumReferences"},{"kind":"DeclRef","name":"limits","usr":""},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@icarusView_t@FI@error"},{"kind":"DeclRef","name":"ICARUS_LIMIT","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_LIMIT"},{"kind":"Member","name":"bytes","usr":"c:@N@q3converter@S@icarusView_t@FI@bytes"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"Member","name":"size","usr":"c:@N@q3converter@S@icarusView_t@FI@size"},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"FIRST_INSTRUCTION","usr":"c:@N@q3converter@S@icarusView_t@FIRST_INSTRUCTION"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"Member","name":"size","usr":"c:@N@q3converter@S@icarusView_t@FI@size"},{"kind":"Member","name":"errorOffset","usr":"c:@N@q3converter@S@icarusView_t@FI@errorOffset"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"Member","name":"cancelled","usr":"c:@N@q3converter@S@bspSettings_t@FI@cancelled"},{"kind":"DeclRef","name":"limits","usr":""},{"kind":"Member","name":"cancelled","usr":"c:@N@q3converter@S@bspSettings_t@FI@cancelled"},{"kind":"DeclRef","name":"limits","usr":""},{"kind":"Member","name":"context","usr":"c:@N@q3converter@S@bspSettings_t@FI@context"},{"kind":"DeclRef","name":"limits","usr":""},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@icarusView_t@FI@error"},{"kind":"DeclRef","name":"ICARUS_CANCELLED","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_CANCELLED"},{"kind":"Member","name":"count","usr":"c:@N@q3converter@S@icarusView_t@FI@count"},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@icarusView_t@FI@error"},{"kind":"DeclRef","name":"ICARUS_LIMIT","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_LIMIT"},{"kind":"CXXConstruct","name":"icarusInstruction_t","usr":""},{"kind":"Member","name":"DecodeInstruction","usr":"c:@N@q3converter@S@icarusView_t@F@DecodeInstruction#I#&$@N@q3converter@S@icarusInstruction_t#&I#&$@N@q3converter@E@icarusError_t#1"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"instruction","usr":""},{"kind":"Member","name":"errorOffset","usr":"c:@N@q3converter@S@icarusView_t@FI@errorOffset"},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@icarusView_t@FI@error"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"Member","name":"nextOffset","usr":"c:@N@q3converter@S@icarusInstruction_t@FI@nextOffset"},{"kind":"DeclRef","name":"instruction","usr":""},{"kind":"Member","name":"count","usr":"c:@N@q3converter@S@icarusView_t@FI@count"},{"kind":"Member","name":"error","usr":"c:@N@q3converter@S@icarusView_t@FI@error"},{"kind":"DeclRef","name":"ICARUS_OK","usr":"c:@N@q3converter@E@icarusError_t@ICARUS_OK"},{"kind":"Member","name":"errorOffset","usr":"c:@N@q3converter@S@icarusView_t@FI@errorOffset"}]}
             }
           ]
         }
