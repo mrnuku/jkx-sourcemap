@@ -22521,7 +22521,7 @@
       "caller": "WriteIcarusBody → removeNamedTarget",
       "decision": "REMOVE resolves self or every matching source_targetname, protects player and world, disables AAS obstacles and hides actors before delayed removal. The translator rejects Raven enemy removal.",
       "proposal": true,
-      "digest": "1fa6822efbbe445fd045d1740dcd7851f7876612492c118f1381257e849db4f0"
+      "digest": "f069592dc7543270948273ab71bb4f7730da7a4a039be518ac7e39d7f5bd3192"
     },
     {
       "target": "src/game/jkx/sp/script/TargetEvents.inl:idEntity::Event_Kill",
@@ -22534,7 +22534,7 @@
       "caller": "WriteIcarusBody → jkxKill",
       "decision": "Resolve self, current AI enemy or first named victim. A live actor receives authored_kill and suppressed knockback before Killed. Compare Q3_Kill and CQuake3GameInterface::Kill separately from REMOVE.",
       "proposal": true,
-      "digest": "7d247dade11b518e0e28b054110b1be838edd915a8a9605a6a91b529ff1c11c7"
+      "digest": "8e40535d9d3395592176c85d4fc792d31f5c8c22f9e1ab5599358b3f089b47fc"
     },
     {
       "target": "src/game/jkx/jk3sp/script/ForceRanks.h:ForceRankJK3",
@@ -38583,7 +38583,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Event_SetNamedEnemy",
           "commit": "27578ecdcd30",
-          "digest": "1d35e1273015f03a932e549572502abd3c9ddf8511288345f924ee7d77bdf385"
+          "digest": "a785e5ca3334ee50a97f559ef68ebd445815a30e8f72b98e8a1560d9b5dab21c"
         }
       ],
       "responsibility": "npc.enemy-assignment",
@@ -39207,7 +39207,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::PerformAction",
           "commit": "ba2611d76daa",
-          "digest": "e9011a0520c1e902e908e3979dcd7ef5cfdc9cf008765a5cd9d7abb43a0dc311"
+          "digest": "991d6ae384305ed6496c505c5647f43aa70efa31fdfb6e68e7acdf57941d35ce"
         }
       ],
       "responsibility": "weapon.npc-fire",
@@ -39258,12 +39258,12 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::Event_CombatE11Shot",
           "commit": "ba2611d76daa",
-          "digest": "638efa698c931aa3189149e1755934a6df9533f5369c1ab1f53531b03263b216"
+          "digest": "52e17078dc3baea2be91e528e5a02049a321a37ad111237527c7befb5d73ab55"
         },
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::Event_ScriptedE11Shot",
           "commit": "ba2611d76daa",
-          "digest": "b197170a3a47d26219abd60f5f336da2830fb93501255d5c733adbe4cb6fd510"
+          "digest": "6a2319bb8d0b2d1a24a37fc417a1231c527b47b22e0b24b7f5d3a255481d4075"
         }
       ],
       "responsibility": "weapon.npc-fire",
@@ -40711,7 +40711,7 @@
         {
           "target": "src/game/jkx/sp/script/TargetEvents.inl:idEntity::Event_UseNamedTarget",
           "commit": "63af3d598d66",
-          "digest": "8f61f420f4ab776196afe3cc805468becd7fd2c0ff7a21acf24ab1dcf2a24d93"
+          "digest": "8988d89862704fa4001c985f459aa3d03dc619d4161b2a8ea2b77e784b8e0d0c"
         }
       ],
       "kind": "decision",
@@ -58216,6 +58216,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.server-command-dispatch",
         "presentation.sight-reveal",
         "presentation.state-transition",
         "presentation.step-camera",
@@ -58262,6 +58263,7 @@
         "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot",
+        "npc.tusken-reaction",
         "npc.use-response",
         "npc.visibility",
         "npc.walker-pursuit",
@@ -58316,6 +58318,7 @@
       "combat": [
         "combat.campaign-team",
         "combat.corpse-damage",
+        "combat.death-pose",
         "combat.detach",
         "combat.hit-region",
         "combat.pain",
@@ -58337,6 +58340,7 @@
         "weapon.flechette-proximity"
       ],
       "jedi": [
+        "jedi.distance",
         "jedi.dodge",
         "jedi.evade",
         "jedi.facing",
@@ -58354,12 +58358,14 @@
         "world.security-key-grant",
         "world.shader-remap",
         "world.shield-station",
+        "world.speaker",
         "world.spectator-door",
         "world.static-model",
         "world.submap",
         "world.swept-triggers"
       ],
       "systems": [
+        "systems.save",
         "systems.server-commands",
         "systems.timer-cleanup",
         "systems.timer-expiry",
@@ -58367,6 +58373,7 @@
         "systems.travel"
       ],
       "mission": [
+        "mission.alignment",
         "mission.animation-hold",
         "mission.area-portal",
         "mission.condition",
@@ -58375,10 +58382,12 @@
         "mission.face-expression",
         "mission.ignition",
         "mission.location",
+        "mission.named-task",
         "mission.parameters",
         "mission.property-dispatch",
         "mission.render-flags",
         "mission.score-threat",
+        "mission.task-dispatch",
         "mission.trigger"
       ],
       "player-t-z": [
@@ -58390,6 +58399,7 @@
         "world.arena-fall",
         "world.battery",
         "world.binary-mover",
+        "world.breakable-model",
         "world.ceiling-turret",
         "world.emplacement",
         "world.eweb-use",
@@ -58446,6 +58456,7 @@
         "player.mp-wall-traversal"
       ],
       "world-g-m": [
+        "world.hurt-trigger",
         "world.item-launch",
         "world.jump-pad",
         "world.level-defaults",
