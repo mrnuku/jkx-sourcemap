@@ -21453,7 +21453,7 @@
       "caller": "rvBot::Think",
       "decision": "After WPTouchRoutine-style arrival, JKX turns toward the previous point for 30 to 45 seconds, selects standing or crouched hold and resumes navigation outside 64 units. The BotCTFGuardDuty exception is absent.",
       "proposal": true,
-      "digest": "2f8b55e00e478794b843a9c10e55244d45acbc205e335fedb362f7a02af6d6e2"
+      "digest": "c291afba2ad3c2fe3da3fa0e9db96f2f39d2e05fc7d58497bb59c070154db7fc"
     },
     {
       "target": "src/game/jkx/jk2mp/ai/BotTactics.h:WaitForFunc",
@@ -21537,7 +21537,7 @@
       "digest": "a7470fc6127c589e33e14a587f1d03505fe45ca49cffe696ac2a7a4e96608a23"
     },
     {
-      "target": "src/game/jkx/jk3mp/ai/BotSaber.h:BotWeaponBlockableJK3",
+      "target": "src/game/jkx/mp/ai/BotSaber.h:BotWeaponBlockableMP",
       "responsibility": "bots.duel",
       "variants": [
         "jk3mp"
@@ -21545,10 +21545,10 @@
       "commit": "1a8d7ea0766b",
       "caller": "jkxBot::StandardBotAI",
       "decision": "BotWeaponBlockable vetoes a close primary strike during timed defense. JKX translates excluded weapons to slots 3, 6, 8 through 12. This is a tactical veto, not a confirmed guard.",
-      "digest": "1888bdda9a73b89e445c1887349c7614b09da99d629a26209ed26f0cf656bf58"
+      "digest": "d9ad7740e83d17801dc2a4ddd9c14c78af498804deb5de4cba85f5e967ae8edb"
     },
     {
-      "target": "src/game/jkx/jk3mp/ai/BotSaber.h:BotCanThrowJK3",
+      "target": "src/game/jkx/mp/ai/BotSaber.h:BotCanThrowMP",
       "responsibility": "bots.duel",
       "variants": [
         "jk3mp"
@@ -21556,7 +21556,7 @@
       "commit": "1a8d7ea0766b",
       "caller": "jkxBot::StandardBotAI",
       "decision": "Academy StandardBotAI excludes staff from a new throw and requires the throw timer to have expired. JKX allows continued flight above 300 inside its 128 to 800 range.",
-      "digest": "fbc25bcc09eda345d8d5b5df8c06649df82dd9209800222cf648e987174c52c2"
+      "digest": "b1dfb15461706b9dbb6397b300923878cf040e622d3b1f0e774c2a7ea88d9063"
     },
     {
       "target": "src/game/jkx/jk3mp/PowerDuel.h:InitialTeam",
@@ -26263,7 +26263,7 @@
         {
           "target": "src/game/jkx/jk2mp/BotRoute.cpp:jkxBotRoute::Reset",
           "commit": "e63e3248a088",
-          "digest": "472a32117c2237cbd9e4bb72d31acadf8fef737f02e9054fe43838f7cfaca5ac"
+          "digest": "1d6fcff9f01d266a7783e108c5487775a265294a88f439d12e15153f9e51df53"
         }
       ],
       "responsibility": "bots.reset",
@@ -26280,7 +26280,7 @@
         {
           "target": "src/game/jkx/jk2mp/BotRoute.cpp:jkxBotRoute::IsCamping",
           "commit": "ffa6ce147da2",
-          "digest": "2be4e3a1eda64016254cb650f4a86f8d76f816aa5769b3aec7bf445ff22a7165"
+          "digest": "8e680a8d2ec52edec48e55e4d6604be743d76b0efab341bc31874c13b6ee9f19"
         }
       ],
       "responsibility": "bots.camp-hold",
@@ -27438,12 +27438,12 @@
         {
           "target": "src/game/jkx/jk2mp/ai/BotTactics.h:CanCampWithWeapon",
           "commit": "ffa6ce147da2",
-          "digest": "af9d69815efd98901ed798a97a1c0c144b23afc71b9f9d888fceaa21f18d7906"
+          "digest": "191a948b252e141c3e92a7c868bd104ce3d2817a1bbeef59ebd066b917379037"
         },
         {
           "target": "src/game/jkx/jk2mp/ai/BotTactics.h:ContinueCamping",
           "commit": "ffa6ce147da2",
-          "digest": "5620fb7bf593aafbd4fbb7b0b8e6f942bc6abb70cbe666fc44a0303c362686c7"
+          "digest": "85eebbac87f2aa21533f5d0e1457b5866082fb86740acbb958cd5d10cb1a7c0b"
         }
       ],
       "responsibility": "bots.camp-hold",
@@ -58199,6 +58199,9 @@
         "force.dispatch",
         "force.drain",
         "force.eligibility"
+      ],
+      "bots": [
+        "bots.roster"
       ],
       "presentation": [
         "presentation.deferred-models",
