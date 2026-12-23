@@ -49906,14 +49906,6 @@
     },
     {
       "disposition": "excluded",
-      "reason": "The Academy teamtask command table entry is commented out.",
-      "evidence": "jkx-network-source-inventory.md#retail-first-netplay",
-      "definitions": [
-        "jk3mp/game/g_cmds.c:Cmd_TeamTask_f"
-      ]
-    },
-    {
-      "disposition": "excluded",
       "reason": "Developer and cheat commands bypass ordinary client inputs, inventory grants or mission activation. Presence in ClientCommand alone is not gameplay equivalence.",
       "evidence": "jkx-network-source-inventory.md#retail-first-netplay",
       "definitions": [
