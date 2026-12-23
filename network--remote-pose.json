@@ -345,7 +345,7 @@
           "source": [
             "game/g_utils.c:G_ScaleNetHealth"
           ],
-          "notes": "Quantize current and maximum for the projected crosshair from authoritative absolute health. Preserve live fractions and clamp negative values. Suppress unavailable maxima. Vehicle and carried item producers require their own replicated entities.",
+          "notes": "Quantize current and maximum for the projected crosshair from authoritative absolute health. Preserve live fractions and clamp negative values. Suppress unavailable maxima. Vehicle and carried item producers require their own replicated entities. R1 recheck confirms the 16-bit converted brush range. D10 must supply the authored NPC display flag, team and skill-adjusted maximum on first visibility. See R1 health metadata recheck in the network crosswalk.",
           "classification": "exclusive",
           "status": {
             "rule": "implemented"

@@ -58186,6 +58186,7 @@
   "storage": {
     "ranges": {
       "network": [
+        "network.command-phases",
         "network.command-replay",
         "network.command-rng",
         "network.password-advertisement",
@@ -58194,6 +58195,7 @@
         "network.snapshot"
       ],
       "force-a-f": [
+        "force.dispatch",
         "force.drain",
         "force.eligibility"
       ],
@@ -58252,6 +58254,7 @@
         "player.channel-holds",
         "player.collision-impact",
         "player.commands",
+        "player.flight",
         "player.flight-dispatch"
       ],
       "player-n-s": [
