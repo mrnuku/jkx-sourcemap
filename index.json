@@ -21952,7 +21952,7 @@
       "commit": "12e3b5bf3b81",
       "caller": "rvVehicle::Damage",
       "decision": "JKX schedules one native death event 4000 to 5500 ms after depletion and resolves legacy walkers and animals immediately. This covers one G_Damage path, not arbitrary StartDeathDelay profile defaults or overrides.",
-      "digest": "3034d329738afc8da333083ef66bd211e3d13f3eea15cf9c0fe5762101ee642b"
+      "digest": "1ef6ae88e2357c36f21f972d3b860744ba33a9ba04066c25cd9b201f05b9edbd"
     },
     {
       "target": "src/game/jkx/jk3sp/vehicle/Transfer.inl:jkxMount::AbandonSpeeder",
@@ -22067,7 +22067,7 @@
       "caller": "jkxMount::RunPrePhysics",
       "decision": "Academy g_vehicles weaponStatus lastAmmoInc governs replenishment. JKX increments each equipped slot by one on expiry and separately gates firing by rider saber, driver health, cooldown, ammunition and shooting permission. This excludes legacy AT-ST guns.",
       "proposal": true,
-      "digest": "c2f168bffa16f2e8040ad4f17e7146272ede1680b62152a569ebfd97d17601c1"
+      "digest": "ddf1b883f47c5f8bc7acc86a821d785fd43244fff07cb4f5e2d60a09771bb723"
     },
     {
       "target": "src/game/jkx/jk3sp/vehicle/Pilot.inl:jkxNPC::PilotUpdateEnemy",
@@ -58221,6 +58221,7 @@
         "presentation.weapon-discharge"
       ],
       "vehicle": [
+        "vehicle.rider-pose",
         "vehicle.walker",
         "vehicle.walker-weapon-switch"
       ],
@@ -58402,6 +58403,7 @@
         "weapon.switch"
       ],
       "world-t-z": [
+        "world.teleporter",
         "world.train-route",
         "world.turret-death",
         "world.turret-disruption",
