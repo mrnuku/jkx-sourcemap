@@ -361,7 +361,7 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-systems-source-inventory.md#g3-and-g4-foundations",
+          "reference": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -370,27 +370,28 @@
                   "src/game/jkx/sp/WeaponStats.inl:TrackWeaponUsageSP",
                   "src/game/jkx/sp/WeaponStats.inl:WeaponDamageIndexSP",
                   "src/game/Actor.cpp:idActor::Damage",
-                  "src/game/Entity.cpp:idEntity::Damage"
+                  "src/game/Entity.cpp:idEntity::Damage",
+                  "src/game/jkx/ai/CeilingTurret.cpp:jkxCeilingTurret::Damage"
                 ]
               },
-              "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
+              "evidence": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "The SP player owns mission counters. Q4 provides native damage calls, elapsed time and spawn argument storage.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "The SP player owns mission counters. Q4 provides native damage calls, elapsed time and spawn argument storage. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
+              "evidence": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit"
             },
             "behavior": {
               "result": "matched",
-              "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
+              "evidence": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit"
             }
           },
           "source": [
             "game/g_combat.cpp:G_TrackWeaponUsage"
           ],
-          "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit.",
+          "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
           "classification": "parameterized",
           "status": {
             "rule": "implemented"
@@ -408,7 +409,7 @@
           "excluded": "MP does not populate the campaign favorite weapon counter."
         },
         "jk3sp": {
-          "reference": "jkx-systems-source-inventory.md#g3-and-g4-foundations",
+          "reference": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit",
           "reconciliation": {
             "structure": {
               "result": "split",
@@ -417,27 +418,28 @@
                   "src/game/jkx/sp/WeaponStats.inl:TrackWeaponUsageSP",
                   "src/game/jkx/sp/WeaponStats.inl:WeaponDamageIndexSP",
                   "src/game/Actor.cpp:idActor::Damage",
-                  "src/game/Entity.cpp:idEntity::Damage"
+                  "src/game/Entity.cpp:idEntity::Damage",
+                  "src/game/jkx/ai/CeilingTurret.cpp:jkxCeilingTurret::Damage"
                 ]
               },
-              "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
+              "evidence": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "The SP player owns mission counters. Q4 provides native damage calls, elapsed time and spawn argument storage.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "The SP player owns mission counters. Q4 provides native damage calls, elapsed time and spawn argument storage. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
+              "evidence": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit"
             },
             "behavior": {
               "result": "matched",
-              "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit.",
-              "evidence": "jkx-systems-source-inventory.md#g3-and-g4-foundations"
+              "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
+              "evidence": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit"
             }
           },
           "source": [
             "game/g_combat.cpp:G_TrackWeaponUsage"
           ],
-          "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit.",
+          "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit. Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
           "classification": "parameterized",
           "status": {
             "rule": "implemented"
@@ -511,6 +513,18 @@
                 "notes": "Use the credited damage method or reflected projectile owner, include armor and cap overkill. Award the kill bonus only on a first lethal actor hit."
               },
               "descriptor": {"file":"src/game/Entity.cpp","function":"idEntity::Damage","usr":"c:@S@idEntity@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#","kind":"CXXMethod","context":[],"line":4619,"column":1,"endLine":4664,"endColumn":2,"provisional":false,"fingerprint":"bb779bb651c6c357b6c675dd2f68b466485d5dac454b4d85c65cda7590e30061","structure":"03417071efba08745639ec5e93001eb1cba0c4339cef0c60562e6d4a1e33cca5","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsGameplayFrozen","usr":"c:@S@idMultiplayerGame@F@IsGameplayFrozen#1"},{"kind":"Member","name":"mpGame","usr":"c:@S@idGameLocal@FI@mpGame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsValid","usr":"c:@ST>1#T@idEntityPtr@F@IsValid#1"},{"kind":"Member","name":"forwardDamageEnt","usr":"c:@S@idEntity@FI@forwardDamageEnt"},{"kind":"Member","name":"Damage","usr":"c:@S@idEntity@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"forwardDamageEnt","usr":"c:@S@idEntity@FI@forwardDamageEnt"},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"DeclRef","name":"damageScale","usr":""},{"kind":"DeclRef","name":"location","usr":""},{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"DeclRef","name":"damageDef","usr":""},{"kind":"Member","name":"Error","usr":"c:@S@idGameLocal@F@Error#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"Member","name":"SpawnDamageEntity","usr":"c:@S@idEntity@F@SpawnDamageEntity#*1$@S@idDict#*$@S@idEntity#I#"},{"kind":"DeclRef","name":"damageDef","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"location","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"damageDef","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"DeclRef","name":"damageDef","usr":""},{"kind":"DeclRef","name":"damage","usr":""},{"kind":"DeclRef","name":"damage","usr":""},{"kind":"DeclRef","name":"damageScale","usr":""},{"kind":"Member","name":"DamageFeedback","usr":"c:@S@idEntity@F@DamageFeedback#*$@S@idEntity#S0_#&I#"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"damage","usr":""},{"kind":"DeclRef","name":"gameDebugLogDamage","usr":"c:@F@gameDebugLogDamage#*1C#*$@S@idEntity#S1_#S1_#*1$@S@idDict#S0_#&1$@S@idVec3#f#I#I#I#I#I#I#"},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"damageDef","usr":""},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"damageScale","usr":""},{"kind":"DeclRef","name":"location","usr":""},{"kind":"DeclRef","name":"damage","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"damage","usr":""},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"damage","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"TrackWeaponUsageSP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"DeclRef","name":"WeaponDamageScoreSP","usr":"c:@N@jkx"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"damage","usr":""},{"kind":"Member","name":"ApplyDamage","usr":"c:@S@idEntity@F@ApplyDamage#*$@S@idEntity#S0_#&1$@S@idVec3#I#I#"},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"damage","usr":""},{"kind":"DeclRef","name":"location","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/CeilingTurret.cpp:jkxCeilingTurret::Damage",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Both campaigns credit remaining health after the ceiling turret DEMP multiplier through the common player-only damage counter. No actor bonus or MP counter.",
+                "evidence": "jkx-systems-source-inventory.md#g4-ceiling-turret-credit"
+              },
+              "descriptor": {"file":"src/game/jkx/ai/CeilingTurret.cpp","function":"jkxCeilingTurret::Damage","usr":"c:@S@jkxCeilingTurret@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#","kind":"CXXMethod","context":[],"line":520,"column":1,"endLine":559,"endColumn":2,"provisional":false,"fingerprint":"cf864c132222118f24ade987651cbf324dc9b468187db5e93bf6e2ba39a7bd58","structure":"71cd4b22a236e93b465e9303022760e5633f5def6feb3acba9a8cd83671f2626","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"damageScale","usr":""},{"kind":"DeclRef","name":"demp","usr":""},{"kind":"DeclRef","name":"amount","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"DamageFeedback","usr":"c:@S@idEntity@F@DamageFeedback#*$@S@idEntity#S0_#&I#"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"amount","usr":""},{"kind":"DeclRef","name":"TrackWeaponUsageSP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"DeclRef","name":"WeaponDamageScoreSP","usr":"c:@N@jkx"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"amount","usr":""},{"kind":"Member","name":"ApplyDamage","usr":"c:@S@idEntity@F@ApplyDamage#*$@S@idEntity#S0_#&1$@S@idVec3#I#I#"},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"amount","usr":""},{"kind":"DeclRef","name":"location","usr":""},{"kind":"DeclRef","name":"RecordPlayerOpponent","usr":"c:@S@jkxNPC"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"GetAbsBounds","usr":"c:@S@idPhysics@F@GetAbsBounds#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"Member","name":"GetCenter","usr":"c:@S@idBounds@F@GetCenter#1"},{"kind":"DeclRef","name":"bounds","usr":""},{"kind":"Member","name":"Clamp","usr":"c:@S@idVec3@F@Clamp#&1$@S@idVec3#S0_#"},{"kind":"DeclRef","name":"point","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idBounds@F@operator[]#I#1"},{"kind":"DeclRef","name":"bounds","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idBounds@F@operator[]#I#1"},{"kind":"DeclRef","name":"bounds","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"point","usr":""},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"Normalize","usr":"c:@S@idVec3@F@Normalize#"},{"kind":"DeclRef","name":"outward","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idVec3@F@Set#f#f#f#"},{"kind":"DeclRef","name":"outward","usr":""},{"kind":"Member","name":"pitchSign","usr":"c:@S@jkxCeilingTurret@FI@pitchSign"},{"kind":"Member","name":"FindType","usr":"c:@S@idDeclManager@F@FindType#$@EA@declType_t#*1C#b#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"DECL_EFFECT","usr":"c:@EA@declType_t@DECL_EFFECT"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"demp","usr":""},{"kind":"Member","name":"nextFireCheck","usr":"c:@S@jkxCeilingTurret@FI@nextFireCheck"},{"kind":"DeclRef","name":"TurretDisruptedUntil","usr":"c:@N@jkx"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#*1$@S@idDecl#&1$@S@idVec3#&1$@S@idMat3#b#S2_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"sparks","usr":""},{"kind":"DeclRef","name":"point","usr":""},{"kind":"Member","name":"ToMat3","usr":"c:@S@idVec3@F@ToMat3#1"},{"kind":"DeclRef","name":"outward","usr":""},{"kind":"DeclRef","name":"TurretRetaliatesSP","usr":"c:@N@jkx"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"Member","name":"enemy","usr":"c:@S@jkxCeilingTurret@FI@enemy"},{"kind":"Member","name":"SetTurretEnemy","usr":"c:@S@jkxCeilingTurret@F@SetTurretEnemy#*$@S@idEntity#"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#*1$@S@idDecl#&1$@S@idVec3#&1$@S@idMat3#b#S2_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"sparks","usr":""},{"kind":"DeclRef","name":"point","usr":""},{"kind":"Member","name":"ToMat3","usr":"c:@S@idVec3@F@ToMat3#1"},{"kind":"DeclRef","name":"outward","usr":""}]}
             }
           ],
           "jk2": [

@@ -23569,7 +23569,7 @@
       "caller": "jkxBoltProjectile::AltRadiusDamage",
       "decision": "Outcast G_Damage multiplies electrical turret damage by six. TurretPain adds a firing delay and extra sparks for surviving DEMP2 hits. JKX delays nextFireCheck by 800 to 1299 ms independently of normal target acquisition.",
       "proposal": true,
-      "digest": "fa4fbbba0c141eda2c462bebf94fc2d1cef295da07bc3a7c116876d8d812f34d"
+      "digest": "92f5a088e3adaa289b86c8a047ec851f916c295c8e5db3652248adfb27c0f745"
     },
     {
       "target": "src/game/jkx/ai/CeilingTurret.cpp:jkxCeilingTurret::ExplosionDamage",
