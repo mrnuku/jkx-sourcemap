@@ -329,14 +329,44 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-tag-placement",
+          "reference": "jkx-presentation-source-inventory.md#h3-entity-poses",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/cg_ents.cpp:CG_PositionEntityOnTag": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ],
+                "cgame/cg_ents.cpp:CG_PositionRotatedEntityOnTag": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ],
+                "cgame/cg_ents.cpp:G2_BoltToGhoul2Model": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ],
+                "cgame/cg_players.cpp:CG_GetTagWorldPosition": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ]
+              },
+              "notes": "Compose binding from the sampled parent pose. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+              "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+              "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+            },
             "behavior": {
-              "result": "partial",
-              "notes": "Bound physics evaluates the master animator joint in world space. Tag interpolation and child-local rotation across all converted rigs still require review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-tag-placement"
+              "result": "matched",
+              "notes": "Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+              "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
             }
           },
           "source": [
@@ -345,23 +375,58 @@
             "cgame/cg_ents.cpp:G2_BoltToGhoul2Model",
             "cgame/cg_players.cpp:CG_GetTagWorldPosition"
           ],
-          "notes": "CG_PositionEntityOnTag - Attach a child to an interpolated tag or Ghoul2 bolt and optionally compose local rotation. Bound physics evaluates the master animator joint in world space. Tag interpolation and child-local rotation across all converted rigs still require review.",
-          "classification": "native",
+          "notes": "CG_PositionEntityOnTag - Attach a child to an interpolated tag or Ghoul2 bolt and optionally compose local rotation. Bound physics evaluates the master animator joint in world space. Tag interpolation and child-local rotation across all converted rigs still require review. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-tag-placement. H3. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+          "classification": "common",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/Entity.cpp:idEntity::GetMasterPosition",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_ents.cpp:CG_PositionEntityOnTag",
+            "cgame/cg_ents.cpp:CG_PositionRotatedEntityOnTag",
+            "cgame/cg_ents.cpp:G2_BoltToGhoul2Model",
+            "cgame/cg_players.cpp:CG_GetTagWorldPosition"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction."
+          }
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-tag-placement",
+          "reference": "jkx-presentation-source-inventory.md#h3-entity-poses",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/cg_ents.c:CG_PositionEntityOnTag": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ],
+                "cgame/cg_ents.c:CG_PositionRotatedEntityOnTag": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ],
+                "cgame/cg_main.c:C_GetBoltPos": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ]
+              },
+              "notes": "Compose binding from the sampled parent pose. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+              "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+              "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+            },
             "behavior": {
-              "result": "partial",
-              "notes": "Bound physics evaluates the master animator joint in world space. Tag interpolation and child-local rotation across all converted rigs still require review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-tag-placement"
+              "result": "matched",
+              "notes": "Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+              "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
             }
           },
           "source": [
@@ -369,23 +434,62 @@
             "cgame/cg_ents.c:CG_PositionRotatedEntityOnTag",
             "cgame/cg_main.c:C_GetBoltPos"
           ],
-          "notes": "CG_PositionEntityOnTag - Attach a child to an interpolated tag or Ghoul2 bolt and optionally compose local rotation. Bound physics evaluates the master animator joint in world space. Tag interpolation and child-local rotation across all converted rigs still require review.",
-          "classification": "native",
+          "notes": "CG_PositionEntityOnTag - Attach a child to an interpolated tag or Ghoul2 bolt and optionally compose local rotation. Bound physics evaluates the master animator joint in world space. Tag interpolation and child-local rotation across all converted rigs still require review. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-tag-placement. H3. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+          "classification": "common",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/Entity.cpp:idEntity::GetMasterPosition",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_ents.c:CG_PositionEntityOnTag",
+            "cgame/cg_ents.c:CG_PositionRotatedEntityOnTag",
+            "cgame/cg_main.c:C_GetBoltPos"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction."
+          }
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-tag-placement",
+          "reference": "jkx-presentation-source-inventory.md#h3-entity-poses",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/cg_ents.cpp:CG_PositionEntityOnTag": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ],
+                "cgame/cg_ents.cpp:CG_PositionRotatedEntityOnTag": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ],
+                "cgame/cg_ents.cpp:G2_BoltToGhoul2Model": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ],
+                "cgame/cg_players.cpp:CG_GetTagWorldPosition": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ]
+              },
+              "notes": "Compose binding from the sampled parent pose. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+              "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+              "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+            },
             "behavior": {
-              "result": "partial",
-              "notes": "Bound physics evaluates the master animator joint in world space. Tag interpolation and child-local rotation across all converted rigs still require review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-tag-placement"
+              "result": "matched",
+              "notes": "Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+              "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
             }
           },
           "source": [
@@ -394,23 +498,58 @@
             "cgame/cg_ents.cpp:G2_BoltToGhoul2Model",
             "cgame/cg_players.cpp:CG_GetTagWorldPosition"
           ],
-          "notes": "CG_PositionEntityOnTag - Attach a child to an interpolated tag or Ghoul2 bolt and optionally compose local rotation. Bound physics evaluates the master animator joint in world space. Tag interpolation and child-local rotation across all converted rigs still require review.",
-          "classification": "native",
+          "notes": "CG_PositionEntityOnTag - Attach a child to an interpolated tag or Ghoul2 bolt and optionally compose local rotation. Bound physics evaluates the master animator joint in world space. Tag interpolation and child-local rotation across all converted rigs still require review. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-tag-placement. H3. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+          "classification": "common",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/Entity.cpp:idEntity::GetMasterPosition",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_ents.cpp:CG_PositionEntityOnTag",
+            "cgame/cg_ents.cpp:CG_PositionRotatedEntityOnTag",
+            "cgame/cg_ents.cpp:G2_BoltToGhoul2Model",
+            "cgame/cg_players.cpp:CG_GetTagWorldPosition"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction."
+          }
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-tag-placement",
+          "reference": "jkx-presentation-source-inventory.md#h3-entity-poses",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/cg_ents.c:CG_PositionEntityOnTag": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ],
+                "cgame/cg_ents.c:CG_PositionRotatedEntityOnTag": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ],
+                "cgame/cg_ents.c:CG_RenderTimeEntBolt": [
+                  "src/game/Entity.cpp:idEntity::GetMasterPosition",
+                  "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+                  "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind"
+                ]
+              },
+              "notes": "Compose binding from the sampled parent pose. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+              "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+              "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+            },
             "behavior": {
-              "result": "partial",
-              "notes": "Bound physics evaluates the master animator joint in world space. Tag interpolation and child-local rotation across all converted rigs still require review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-tag-placement"
+              "result": "matched",
+              "notes": "Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+              "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
             }
           },
           "source": [
@@ -418,13 +557,22 @@
             "cgame/cg_ents.c:CG_PositionRotatedEntityOnTag",
             "cgame/cg_ents.c:CG_RenderTimeEntBolt"
           ],
-          "notes": "CG_PositionEntityOnTag - Attach a child to an interpolated tag or Ghoul2 bolt and optionally compose local rotation. Bound physics evaluates the master animator joint in world space. Tag interpolation and child-local rotation across all converted rigs still require review.",
-          "classification": "native",
+          "notes": "CG_PositionEntityOnTag - Attach a child to an interpolated tag or Ghoul2 bolt and optionally compose local rotation. Bound physics evaluates the master animator joint in world space. Tag interpolation and child-local rotation across all converted rigs still require review. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-tag-placement. H3. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+          "classification": "common",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/Entity.cpp:idEntity::GetMasterPosition",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_ents.c:CG_PositionEntityOnTag",
+            "cgame/cg_ents.c:CG_PositionRotatedEntityOnTag",
+            "cgame/cg_ents.c:CG_RenderTimeEntBolt"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction."
+          }
         }
       },
       "blockMap": [
@@ -501,6 +649,160 @@
                 "notes": "Bound physics Evaluate uses GetMasterPosition to compose the joint transform or select a body or master transform. Native binding follows the same transform hierarchy for all actors. (c54fdfc3)",
                 "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
               }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_ents.c:CG_PositionEntityOnTag"
+            },
+            {
+              "symbol": "cgame/cg_ents.c:CG_PositionRotatedEntityOnTag"
+            },
+            {
+              "symbol": "cgame/cg_main.c:C_GetBoltPos"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_ents.c:CG_PositionEntityOnTag"
+            },
+            {
+              "symbol": "cgame/cg_ents.c:CG_PositionRotatedEntityOnTag"
+            },
+            {
+              "symbol": "cgame/cg_ents.c:CG_RenderTimeEntBolt"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "tag-placement",
+          "id": "presentation.tag-placement.sp.h3",
+          "mode": "sp",
+          "label": "Compose binding from the sampled parent pose",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/Entity.cpp:idEntity::GetMasterPosition",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Compose binding from the sampled parent pose. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+                "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+              },
+              "descriptor": {"file":"src/game/Entity.cpp","function":"idEntity::GetMasterPosition","usr":"c:@S@idEntity@F@GetMasterPosition#&$@S@idVec3#&$@S@idMat3#1","kind":"CXXMethod","context":[],"line":3793,"column":1,"endLine":3830,"endColumn":2,"provisional":false,"fingerprint":"22a6d8850fb663560036687f614af8e5ea1c58f0d39832a212d4ad6518b6bdfb","structure":"496fd7b9e569ac478de7ea5d84dc1efeae1fe2a32039a4a7d1faa06238268702","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"CXXConstruct","name":"idMat3","usr":""},{"kind":"Member","name":"operator idEntity *","usr":""},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"Member","name":"UpdateModelTransform","usr":"c:@S@idEntity@F@UpdateModelTransform#"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"Member","name":"bindJoint","usr":"c:@S@idEntity@FI@bindJoint"},{"kind":"DeclRef","name":"INVALID_JOINT","usr":"c:@E@jointHandle_t@INVALID_JOINT"},{"kind":"DeclRef","name":"masterAnimator","usr":""},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idEntity@F@GetAnimator#"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"masterAnimator","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"DeclRef","name":"mat3_identity","usr":"c:@mat3_identity"},{"kind":"Member","name":"GetJointTransform","usr":"c:@S@idAnimator@F@GetJointTransform#$@E@jointHandle_t#I#&$@S@idVec3#&$@S@idMat3#"},{"kind":"DeclRef","name":"masterAnimator","usr":""},{"kind":"Member","name":"bindJoint","usr":"c:@S@idEntity@FI@bindJoint"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"Member","name":"origin","usr":"c:@S@renderEntity_s@FI@origin"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"Member","name":"axis","usr":"c:@S@renderEntity_s@FI@axis"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator*=","usr":"c:@S@idMat3@F@operator*=#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"Member","name":"axis","usr":"c:@S@renderEntity_s@FI@axis"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"Member","name":"origin","usr":"c:@S@renderEntity_s@FI@origin"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator*","usr":"c:@F@operator*#&1$@S@idVec3#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"Member","name":"axis","usr":"c:@S@renderEntity_s@FI@axis"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"Member","name":"bindBody","usr":"c:@S@idEntity@FI@bindBody"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"Member","name":"bindBody","usr":"c:@S@idEntity@FI@bindBody"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"Member","name":"GetAxis","usr":"c:@S@idPhysics@F@GetAxis#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"Member","name":"bindBody","usr":"c:@S@idEntity@FI@bindBody"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"Member","name":"origin","usr":"c:@S@renderEntity_s@FI@origin"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"Member","name":"axis","usr":"c:@S@renderEntity_s@FI@axis"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"DeclRef","name":"mat3_identity","usr":"c:@mat3_identity"}]}
+            },
+            {
+              "symbol": "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Compose binding from the sampled parent pose. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+                "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+              },
+              "descriptor": {"file":"src/game/Entity.cpp","function":"idAnimatedEntity::GetPresentationJointWorldTransform","usr":"c:@S@idAnimatedEntity@F@GetPresentationJointWorldTransform#$@E@jointHandle_t#&$@S@idVec3#&$@S@idMat3#","kind":"CXXMethod","context":[],"line":8084,"column":1,"endLine":8092,"endColumn":2,"provisional":false,"fingerprint":"ff5d8988eb20e31f8f4f29e97b06de791b36cf6b04d1126db32066a8132ba744","structure":"77611b28cb91ec474d659515b174ffc7db60d179c096a88453786fb64a223219","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"presentationPoseHeld","usr":"c:@S@idEntity@FI@presentationPoseHeld"},{"kind":"Member","name":"GetPresentationAnimationTimeMsec","usr":"c:@S@idGameLocal@F@GetPresentationAnimationTimeMsec#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetPresentationJointTransform","usr":"c:@S@idAnimator@F@GetPresentationJointTransform#$@E@jointHandle_t#&$@S@idVec3#&$@S@idMat3#1"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"DeclRef","name":"jointHandle","usr":""},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"Member","name":"ConvertLocalToWorldTransform","usr":"c:@S@idEntity@F@ConvertLocalToWorldTransform#&$@S@idVec3#&$@S@idMat3#"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"axis","usr":""}]}
+            },
+            {
+              "symbol": "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Compose binding from the sampled parent pose. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+                "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+              },
+              "descriptor": {"file":"src/game/client/ClientEntity.cpp","function":"rvClientEntity::UpdateBind","usr":"c:@S@rvClientEntity@F@UpdateBind#I#","kind":"CXXMethod","context":[],"line":208,"column":1,"endLine":228,"endColumn":2,"provisional":false,"fingerprint":"2a239be58b3fb01cd6371eaf31297edad9f74b008502ef3f504a40c7a23de490","structure":"4023c4af4c066de85e6d6b1e69b3f855df3f8a8369d492b852acfcebd7f53848","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"operator idEntity *","usr":""},{"kind":"Member","name":"bindMaster","usr":"c:@S@rvClientEntity@FI@bindMaster"},{"kind":"Member","name":"bindJoint","usr":"c:@S@rvClientEntity@FI@bindJoint"},{"kind":"DeclRef","name":"INVALID_JOINT","usr":"c:@E@jointHandle_t@INVALID_JOINT"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@rvClientEntity@FI@bindMaster"},{"kind":"DeclRef","name":"presentationTime","usr":""},{"kind":"Member","name":"GetPresentationJointWorldTransform","usr":"c:@S@idAnimatedEntity@F@GetPresentationJointWorldTransform#$@E@jointHandle_t#&$@S@idVec3#&$@S@idMat3#"},{"kind":"DeclRef","name":"animatedMaster","usr":""},{"kind":"Member","name":"bindJoint","usr":"c:@S@rvClientEntity@FI@bindJoint"},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"},{"kind":"Member","name":"GetJointWorldTransform","usr":"c:@S@idAnimatedEntity@F@GetJointWorldTransform#$@E@jointHandle_t#I#&$@S@idVec3#&$@S@idMat3#"},{"kind":"DeclRef","name":"animatedMaster","usr":""},{"kind":"Member","name":"bindJoint","usr":"c:@S@rvClientEntity@FI@bindJoint"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"},{"kind":"Member","name":"GetPosition","usr":"c:@S@idEntity@F@GetPosition#&$@S@idVec3#&$@S@idMat3#1"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@rvClientEntity@FI@bindMaster"},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idVec3@F@operator+=#&1$@S@idVec3#"},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"DeclRef","name":"operator*","usr":"c:@F@operator*#&1$@S@idVec3#&1$@S@idMat3#"},{"kind":"Member","name":"bindOrigin","usr":"c:@S@rvClientEntity@FI@bindOrigin"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&&$@S@idMat3#"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idMat3@F@operator*#&1$@S@idMat3#1"},{"kind":"Member","name":"bindAxis","usr":"c:@S@rvClientEntity@FI@bindAxis"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_PositionEntityOnTag"
+            },
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_PositionRotatedEntityOnTag"
+            },
+            {
+              "symbol": "cgame/cg_ents.cpp:G2_BoltToGhoul2Model"
+            },
+            {
+              "symbol": "cgame/cg_players.cpp:CG_GetTagWorldPosition"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_PositionEntityOnTag"
+            },
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_PositionRotatedEntityOnTag"
+            },
+            {
+              "symbol": "cgame/cg_ents.cpp:G2_BoltToGhoul2Model"
+            },
+            {
+              "symbol": "cgame/cg_players.cpp:CG_GetTagWorldPosition"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "tag-placement",
+          "id": "presentation.tag-placement.mp.h3",
+          "mode": "mp",
+          "label": "Compose binding from the sampled parent pose",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/Entity.cpp:idEntity::GetMasterPosition",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Compose binding from the sampled parent pose. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+                "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+              },
+              "descriptor": {"file":"src/game/Entity.cpp","function":"idEntity::GetMasterPosition","usr":"c:@S@idEntity@F@GetMasterPosition#&$@S@idVec3#&$@S@idMat3#1","kind":"CXXMethod","context":[],"line":3793,"column":1,"endLine":3830,"endColumn":2,"provisional":false,"fingerprint":"22a6d8850fb663560036687f614af8e5ea1c58f0d39832a212d4ad6518b6bdfb","structure":"496fd7b9e569ac478de7ea5d84dc1efeae1fe2a32039a4a7d1faa06238268702","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"CXXConstruct","name":"idMat3","usr":""},{"kind":"Member","name":"operator idEntity *","usr":""},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"Member","name":"UpdateModelTransform","usr":"c:@S@idEntity@F@UpdateModelTransform#"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"Member","name":"bindJoint","usr":"c:@S@idEntity@FI@bindJoint"},{"kind":"DeclRef","name":"INVALID_JOINT","usr":"c:@E@jointHandle_t@INVALID_JOINT"},{"kind":"DeclRef","name":"masterAnimator","usr":""},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idEntity@F@GetAnimator#"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"masterAnimator","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"DeclRef","name":"mat3_identity","usr":"c:@mat3_identity"},{"kind":"Member","name":"GetJointTransform","usr":"c:@S@idAnimator@F@GetJointTransform#$@E@jointHandle_t#I#&$@S@idVec3#&$@S@idMat3#"},{"kind":"DeclRef","name":"masterAnimator","usr":""},{"kind":"Member","name":"bindJoint","usr":"c:@S@idEntity@FI@bindJoint"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"Member","name":"origin","usr":"c:@S@renderEntity_s@FI@origin"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"Member","name":"axis","usr":"c:@S@renderEntity_s@FI@axis"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator*=","usr":"c:@S@idMat3@F@operator*=#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"Member","name":"axis","usr":"c:@S@renderEntity_s@FI@axis"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"Member","name":"origin","usr":"c:@S@renderEntity_s@FI@origin"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator*","usr":"c:@F@operator*#&1$@S@idVec3#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"Member","name":"axis","usr":"c:@S@renderEntity_s@FI@axis"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"Member","name":"bindBody","usr":"c:@S@idEntity@FI@bindBody"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"Member","name":"bindBody","usr":"c:@S@idEntity@FI@bindBody"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"Member","name":"GetAxis","usr":"c:@S@idPhysics@F@GetAxis#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"Member","name":"bindBody","usr":"c:@S@idEntity@FI@bindBody"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"Member","name":"origin","usr":"c:@S@renderEntity_s@FI@origin"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"Member","name":"axis","usr":"c:@S@renderEntity_s@FI@axis"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@idEntity@FI@bindMaster"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"masterOrigin","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"DeclRef","name":"masterAxis","usr":""},{"kind":"DeclRef","name":"mat3_identity","usr":"c:@mat3_identity"}]}
+            },
+            {
+              "symbol": "src/game/Entity.cpp:idAnimatedEntity::GetPresentationJointWorldTransform",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Compose binding from the sampled parent pose. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+                "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+              },
+              "descriptor": {"file":"src/game/Entity.cpp","function":"idAnimatedEntity::GetPresentationJointWorldTransform","usr":"c:@S@idAnimatedEntity@F@GetPresentationJointWorldTransform#$@E@jointHandle_t#&$@S@idVec3#&$@S@idMat3#","kind":"CXXMethod","context":[],"line":8084,"column":1,"endLine":8092,"endColumn":2,"provisional":false,"fingerprint":"ff5d8988eb20e31f8f4f29e97b06de791b36cf6b04d1126db32066a8132ba744","structure":"77611b28cb91ec474d659515b174ffc7db60d179c096a88453786fb64a223219","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"presentationPoseHeld","usr":"c:@S@idEntity@FI@presentationPoseHeld"},{"kind":"Member","name":"GetPresentationAnimationTimeMsec","usr":"c:@S@idGameLocal@F@GetPresentationAnimationTimeMsec#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetPresentationJointTransform","usr":"c:@S@idAnimator@F@GetPresentationJointTransform#$@E@jointHandle_t#&$@S@idVec3#&$@S@idMat3#1"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"DeclRef","name":"jointHandle","usr":""},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"Member","name":"ConvertLocalToWorldTransform","usr":"c:@S@idEntity@F@ConvertLocalToWorldTransform#&$@S@idVec3#&$@S@idMat3#"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"axis","usr":""}]}
+            },
+            {
+              "symbol": "src/game/client/ClientEntity.cpp:rvClientEntity::UpdateBind",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Compose binding from the sampled parent pose. Native joint transforms supply world origin and axis before the bound local offset and rotation. Verify animated hilt swaps during correction.",
+                "evidence": "jkx-presentation-source-inventory.md#h3-entity-poses"
+              },
+              "descriptor": {"file":"src/game/client/ClientEntity.cpp","function":"rvClientEntity::UpdateBind","usr":"c:@S@rvClientEntity@F@UpdateBind#I#","kind":"CXXMethod","context":[],"line":208,"column":1,"endLine":228,"endColumn":2,"provisional":false,"fingerprint":"2a239be58b3fb01cd6371eaf31297edad9f74b008502ef3f504a40c7a23de490","structure":"4023c4af4c066de85e6d6b1e69b3f855df3f8a8369d492b852acfcebd7f53848","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"operator idEntity *","usr":""},{"kind":"Member","name":"bindMaster","usr":"c:@S@rvClientEntity@FI@bindMaster"},{"kind":"Member","name":"bindJoint","usr":"c:@S@rvClientEntity@FI@bindJoint"},{"kind":"DeclRef","name":"INVALID_JOINT","usr":"c:@E@jointHandle_t@INVALID_JOINT"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@rvClientEntity@FI@bindMaster"},{"kind":"DeclRef","name":"presentationTime","usr":""},{"kind":"Member","name":"GetPresentationJointWorldTransform","usr":"c:@S@idAnimatedEntity@F@GetPresentationJointWorldTransform#$@E@jointHandle_t#&$@S@idVec3#&$@S@idMat3#"},{"kind":"DeclRef","name":"animatedMaster","usr":""},{"kind":"Member","name":"bindJoint","usr":"c:@S@rvClientEntity@FI@bindJoint"},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"},{"kind":"Member","name":"GetJointWorldTransform","usr":"c:@S@idAnimatedEntity@F@GetJointWorldTransform#$@E@jointHandle_t#I#&$@S@idVec3#&$@S@idMat3#"},{"kind":"DeclRef","name":"animatedMaster","usr":""},{"kind":"Member","name":"bindJoint","usr":"c:@S@rvClientEntity@FI@bindJoint"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"},{"kind":"Member","name":"GetPosition","usr":"c:@S@idEntity@F@GetPosition#&$@S@idVec3#&$@S@idMat3#1"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@idEntityPtr@F@operator->#1"},{"kind":"Member","name":"bindMaster","usr":"c:@S@rvClientEntity@FI@bindMaster"},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idVec3@F@operator+=#&1$@S@idVec3#"},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"DeclRef","name":"operator*","usr":"c:@F@operator*#&1$@S@idVec3#&1$@S@idMat3#"},{"kind":"Member","name":"bindOrigin","usr":"c:@S@rvClientEntity@FI@bindOrigin"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&&$@S@idMat3#"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idMat3@F@operator*#&1$@S@idMat3#1"},{"kind":"Member","name":"bindAxis","usr":"c:@S@rvClientEntity@FI@bindAxis"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"}]}
             }
           ],
           "jk2": [

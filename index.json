@@ -58196,6 +58196,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.menu-conditions",
         "presentation.menu-text",
         "presentation.menu-transitions",
         "presentation.model-axis",
@@ -58491,6 +58492,7 @@
     "fragments": {
       "modes.siege-class": 2,
       "presentation.break-effects": 2,
+      "player.channel-holds": 2,
       "player.commands": 2,
       "player.force-jump": 2,
       "world.shield-station": 2,
