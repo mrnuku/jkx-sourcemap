@@ -230,22 +230,42 @@
           "excluded": "Outcast MP has no campaign effect save stream."
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#review-presentation-looped-fx-restore",
+          "reference": "jkx-presentation-source-inventory.md#h8-effect-lifetime",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/FxScheduler.cpp:FX_Read": [
+                  "src/game/Effect.cpp:rvEffect::Restore",
+                  "src/game/jkx/jk3sp/ai/RocketTrooper.inl:RestoreJetLoopsJK3SP",
+                  "src/game/client/ClientEffect.cpp:rvClientEffect::Restore"
+                ],
+                "cgame/FxScheduler.cpp:FX_Write": [
+                  "src/game/Effect.cpp:rvEffect::Restore",
+                  "src/game/jkx/jk3sp/ai/RocketTrooper.inl:RestoreJetLoopsJK3SP",
+                  "src/game/client/ClientEffect.cpp:rvClientEffect::Restore"
+                ]
+              },
+              "notes": "Rebuild campaign loop clocks. Native effects restore declaration, start and binding. Academy campaign reconstructs the remaining jet window relative to the saved next pulse on the first actor tick without adding a save field. Arbitrary scheduled effects remain partial.",
+              "evidence": "jkx-presentation-source-inventory.md#h8-effect-lifetime"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native effects restore declaration, start and binding. Academy campaign reconstructs the remaining jet window relative to the saved next pulse on the first actor tick without adding a save field. Arbitrary scheduled effects remain partial.",
+              "evidence": "jkx-presentation-source-inventory.md#h8-effect-lifetime"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "rvEffect::Save records loop, effect name, endpoint and client effect reference. Restore resolves the declaration by name and restores the client reference. Verify attachment and repeat phase after reload.",
-              "evidence": "jkx-presentation-source-inventory.md#review-presentation-looped-fx-restore"
+              "notes": "Native effects restore declaration, start and binding. Academy campaign reconstructs the remaining jet window relative to the saved next pulse on the first actor tick without adding a save field. Arbitrary scheduled effects remain partial.",
+              "evidence": "jkx-presentation-source-inventory.md#h8-effect-lifetime"
             }
           },
           "source": [
             "cgame/FxScheduler.cpp:FX_Read",
             "cgame/FxScheduler.cpp:FX_Write"
           ],
-          "notes": "FX_Write saves looping names for FX_Read restoration. rvEffect::Save records loop, effect name, endpoint and client effect reference. Restore resolves the declaration by name and restores the client reference. Verify attachment and repeat phase after reload.",
-          "classification": "native",
+          "notes": "FX_Write saves looping names for FX_Read restoration. rvEffect::Save records loop, effect name, endpoint and client effect reference. Restore resolves the declaration by name and restores the client reference. Verify attachment and repeat phase after reload. Prior review at jkx-presentation-source-inventory.md#review-presentation-looped-fx-restore. H8. Native effects restore declaration, start and binding. Academy campaign reconstructs the remaining jet window relative to the saved next pulse on the first actor tick without adding a save field. Arbitrary scheduled effects remain partial.",
+          "classification": "exclusive",
           "status": {
             "rule": "partial"
           },
@@ -253,8 +273,12 @@
             "cgame/FxScheduler.cpp:FX_Read",
             "cgame/FxScheduler.cpp:FX_Write"
           ],
-          "owner": "src/game/Effect.cpp:rvEffect::Restore",
-          "decisionOwner": "Q4"
+          "owner": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:RestoreJetLoopsJK3SP",
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native effects restore declaration, start and binding. Academy campaign reconstructs the remaining jet window relative to the saved next pulse on the first actor tick without adding a save field. Arbitrary scheduled effects remain partial."
+          }
         },
         "jk3mp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-looped-fx-restore",
@@ -285,6 +309,46 @@
                 "notes": "The registered Academy loop restore runs through rvEffect save restoration. It resolves the named declaration, restores the endpoint and client effect reference and clears the transient look-at target. The native routine itself has no title test. (22159d559)",
                 "evidence": "jkx-implementation-sharing.md#world-and-presentation-boundaries"
               }
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/FxScheduler.cpp:FX_Read"
+            },
+            {
+              "symbol": "cgame/FxScheduler.cpp:FX_Write"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "looped-fx-restore",
+          "id": "presentation.looped-fx-restore.sp.h8",
+          "mode": "sp",
+          "label": "Rebuild campaign loop clocks",
+          "relationship": "exclusive",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:RestoreJetLoopsJK3SP",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Rebuild campaign loop clocks. Native effects restore declaration, start and binding. Academy campaign reconstructs the remaining jet window relative to the saved next pulse on the first actor tick without adding a save field. Arbitrary scheduled effects remain partial.",
+                "evidence": "jkx-presentation-source-inventory.md#h8-effect-lifetime"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3sp/ai/RocketTrooper.inl","function":"RestoreJetLoopsJK3SP","usr":"c:RocketTrooper.inl@F@RestoreJetLoopsJK3SP#&$@S@idDict#","kind":"Function","context":[],"line":155,"column":1,"endLine":173,"endColumn":2,"provisional":false,"fingerprint":"8aa80b83b675eaf65bdb56168c14e1653e240c6ef2e7e73bff8c40cf272fbb18","structure":"ac98b48cf5bad006c1fe90d6447c3b2d2587517dfc586da921235a3bbc778835","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"right","usr":""},{"kind":"DeclRef","name":"stop","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"RestoredLoopStopJK3SP","usr":"c:@N@jkx"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"stop","usr":""},{"kind":"DeclRef","name":"left","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"right","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"args","usr":""}]}
+            },
+            {
+              "symbol": "src/game/client/ClientEffect.cpp:rvClientEffect::Restore",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Rebuild campaign loop clocks. Native effects restore declaration, start and binding. Academy campaign reconstructs the remaining jet window relative to the saved next pulse on the first actor tick without adding a save field. Arbitrary scheduled effects remain partial.",
+                "evidence": "jkx-presentation-source-inventory.md#h8-effect-lifetime"
+              },
+              "descriptor": {"file":"src/game/client/ClientEffect.cpp","function":"rvClientEffect::Restore","usr":"c:@S@rvClientEffect@F@Restore#*$@S@idRestoreGame#","kind":"CXXMethod","context":[],"line":402,"column":1,"endLine":406,"endColumn":2,"provisional":false,"fingerprint":"eb7d9bfe49d4160ed58891845f52c2c5045e11eb9d931f46bd8c119001a590a2","structure":"5c0693aa52ae384ee223e6729f5ab07f88340e82c283aa54e9a9f8c87574b348","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"ReadRenderEffect","usr":"c:@S@idRestoreGame@F@ReadRenderEffect#&$@S@renderEffect_s#"},{"kind":"DeclRef","name":"savefile","usr":""},{"kind":"Member","name":"renderEffect","usr":"c:@S@rvClientEffect@FI@renderEffect"},{"kind":"Member","name":"effectDefHandle","usr":"c:@S@rvClientEffect@FI@effectDefHandle"},{"kind":"Member","name":"ReadJoint","usr":"c:@S@idRestoreGame@F@ReadJoint#&$@E@jointHandle_t#"},{"kind":"DeclRef","name":"savefile","usr":""},{"kind":"Member","name":"endOriginJoint","usr":"c:@S@rvClientEffect@FI@endOriginJoint"}]}
             }
           ],
           "jk3": [

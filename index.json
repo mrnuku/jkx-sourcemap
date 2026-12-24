@@ -24975,7 +24975,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::BobaUpdate",
           "commit": "0ff0d321d28f",
-          "digest": "3eadb9606862bd8c7ef8cfeb5f1590057e8ee89962b7b3efd07470c9d9a14bfa"
+          "digest": "e8f034b7a5295c519612c305f05342eb39a2dc6285a0b84dbdaa475ed9e23ae4"
         }
       ],
       "kind": "decision",
@@ -25218,7 +25218,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::CheckJetJump",
           "commit": "d54677cdcce9",
-          "digest": "869a1ced623358aa02db2fdeefafd31c95cb23b1a32cfe5408933d92903a9a40"
+          "digest": "4e299eccb91e165d3282fa40780136931be4c1b113235a20df25406743db025e"
         }
       ],
       "kind": "decision",
@@ -25784,7 +25784,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:JetEffect",
           "commit": "a9399f8d49c4",
-          "digest": "1d86ce99af2c7c02426c859cb9f2db2bc621a70117c0fda776163f1b693b6fc4"
+          "digest": "85a9d18df3fe6d9730457cc00ad42384980317bcd089e5433bce1be315fc4771"
         }
       ],
       "kind": "support",
@@ -25816,12 +25816,12 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::FlyStartJK3",
           "commit": "74952fda3e92",
-          "digest": "497861f4659d2744bbc6ba1a2879cc0b2c6b5db12dbea2485975fa00bd420e14"
+          "digest": "ac99e8b6d6d4953649185bef84168aebb745b4ae626f8cc8a4b034c6d4b9d7f2"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::FlyStopJK3",
           "commit": "74952fda3e92",
-          "digest": "bebb3455a31be0dfa715445e94c24f3196b2f77a5d1f1c16fbba3c59b8f40d37"
+          "digest": "3f664c947f8580a4392a4e959623d0fa781d9100a6b25ed700f5bb2ee9b6a98a"
         }
       ],
       "kind": "decision",
@@ -40124,7 +40124,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::Think",
           "commit": "253b17a21eb0",
-          "digest": "9cbccd029d239c327733bcb224f9b520976eacc9186243f93f6a8ff336cbb767"
+          "digest": "90ae095f02b78ca4d12148de81e9d0ca1a5d25d21cdaa0eb25200901ce732119"
         }
       ],
       "responsibility": "npc.specialist-bounty",
@@ -58159,6 +58159,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.goggles",
         "presentation.lightning-arcs",
         "presentation.loading",
         "presentation.localized-token",
@@ -58200,6 +58201,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.leader",
         "npc.match-player-weapon",
         "npc.mine-monster-pain",
         "npc.mp-flight-stop",
@@ -58212,6 +58214,7 @@
         "npc.orders",
         "npc.pain",
         "npc.reactive-gaze",
+        "npc.seeker-fire",
         "npc.server-saber-toggle",
         "npc.sleep-shuffle",
         "npc.sleep-wake",
