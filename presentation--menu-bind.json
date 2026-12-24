@@ -1,0 +1,623 @@
+{
+  "responsibilities": [
+    {
+      "id": "presentation.menu-bind",
+      "area": "presentation",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Capture and update input bindings"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
+          "reconciliation": {
+            "structure": {
+              "result": "native",
+              "notes": "Native execution through HandleRetainedControlsRequest, RetainedControlsKey.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
+              "bindings": {
+                "ui/ui_shared.cpp:Item_Bind_HandleKey": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
+                ],
+                "ui/ui_shared.cpp:Controls_SetConfig": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
+                ]
+              }
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
+            },
+            "behavior": {
+              "result": "partial",
+              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
+            }
+          },
+          "source": [
+            "ui/ui_shared.cpp:Item_Bind_HandleKey",
+            "ui/ui_shared.cpp:Controls_SetConfig"
+          ],
+          "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+          "decisionOwner": "Q4"
+        },
+        "jk2mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
+          "reconciliation": {
+            "structure": {
+              "result": "mixed",
+              "notes": "Native execution through HandleRetainedControlsRequest, RetainedControlsKey. Unbound in this comparison: BindingFromName, BindingIDFromName, Controls_GetConfig, Controls_GetKeyAssignment, Display_KeyBindPending, Item_Bind_Paint.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
+              "bindings": {
+                "ui/ui_shared.c:BindingFromName": [],
+                "ui/ui_shared.c:BindingIDFromName": [],
+                "ui/ui_shared.c:Controls_GetConfig": [],
+                "ui/ui_shared.c:Controls_GetKeyAssignment": [],
+                "ui/ui_shared.c:Controls_SetConfig": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
+                ],
+                "ui/ui_shared.c:Controls_SetDefaults": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
+                ],
+                "ui/ui_shared.c:Display_KeyBindPending": [],
+                "ui/ui_shared.c:Item_Bind_HandleKey": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
+                ],
+                "ui/ui_shared.c:Item_Bind_Paint": []
+              }
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
+            },
+            "behavior": {
+              "result": "partial",
+              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
+            }
+          },
+          "source": [
+            "ui/ui_shared.c:BindingFromName",
+            "ui/ui_shared.c:BindingIDFromName",
+            "ui/ui_shared.c:Controls_GetConfig",
+            "ui/ui_shared.c:Controls_GetKeyAssignment",
+            "ui/ui_shared.c:Controls_SetConfig",
+            "ui/ui_shared.c:Controls_SetDefaults",
+            "ui/ui_shared.c:Display_KeyBindPending",
+            "ui/ui_shared.c:Item_Bind_HandleKey",
+            "ui/ui_shared.c:Item_Bind_Paint"
+          ],
+          "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+          "decisionOwner": "Q4"
+        },
+        "jk3sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
+          "reconciliation": {
+            "structure": {
+              "result": "mixed",
+              "notes": "Native execution through HandleRetainedControlsRequest, RetainedControlsKey. Unbound in this comparison: BindingFromName, BindingIDFromName, Controls_GetConfig, Controls_GetKeyAssignment, Display_KeyBindPending, Item_Bind_Paint, Item_Bind_Ungrey.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
+              "bindings": {
+                "ui/ui_shared.cpp:BindingFromName": [],
+                "ui/ui_shared.cpp:BindingIDFromName": [],
+                "ui/ui_shared.cpp:Controls_GetConfig": [],
+                "ui/ui_shared.cpp:Controls_GetKeyAssignment": [],
+                "ui/ui_shared.cpp:Controls_SetConfig": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
+                ],
+                "ui/ui_shared.cpp:Controls_SetDefaults": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
+                ],
+                "ui/ui_shared.cpp:Display_KeyBindPending": [],
+                "ui/ui_shared.cpp:Item_Bind_HandleKey": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
+                ],
+                "ui/ui_shared.cpp:Item_Bind_Paint": [],
+                "ui/ui_shared.cpp:Item_Bind_Ungrey": []
+              }
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
+            },
+            "behavior": {
+              "result": "partial",
+              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
+            }
+          },
+          "source": [
+            "ui/ui_shared.cpp:BindingFromName",
+            "ui/ui_shared.cpp:BindingIDFromName",
+            "ui/ui_shared.cpp:Controls_GetConfig",
+            "ui/ui_shared.cpp:Controls_GetKeyAssignment",
+            "ui/ui_shared.cpp:Controls_SetConfig",
+            "ui/ui_shared.cpp:Controls_SetDefaults",
+            "ui/ui_shared.cpp:Display_KeyBindPending",
+            "ui/ui_shared.cpp:Item_Bind_HandleKey",
+            "ui/ui_shared.cpp:Item_Bind_Paint",
+            "ui/ui_shared.cpp:Item_Bind_Ungrey"
+          ],
+          "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+          "decisionOwner": "Q4"
+        },
+        "jk3mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
+          "reconciliation": {
+            "structure": {
+              "result": "mixed",
+              "notes": "Native execution through HandleRetainedControlsRequest, RetainedControlsKey. Unbound in this comparison: BindingFromName, BindingIDFromName, Controls_GetConfig, Controls_GetKeyAssignment, Display_KeyBindPending, Item_Bind_Paint.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
+              "bindings": {
+                "ui/ui_shared.c:BindingFromName": [],
+                "ui/ui_shared.c:BindingIDFromName": [],
+                "ui/ui_shared.c:Controls_GetConfig": [],
+                "ui/ui_shared.c:Controls_GetKeyAssignment": [],
+                "ui/ui_shared.c:Controls_SetConfig": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
+                ],
+                "ui/ui_shared.c:Controls_SetDefaults": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
+                ],
+                "ui/ui_shared.c:Display_KeyBindPending": [],
+                "ui/ui_shared.c:Item_Bind_HandleKey": [
+                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
+                ],
+                "ui/ui_shared.c:Item_Bind_Paint": []
+              }
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
+            },
+            "behavior": {
+              "result": "partial",
+              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
+            }
+          },
+          "source": [
+            "ui/ui_shared.c:BindingFromName",
+            "ui/ui_shared.c:BindingIDFromName",
+            "ui/ui_shared.c:Controls_GetConfig",
+            "ui/ui_shared.c:Controls_GetKeyAssignment",
+            "ui/ui_shared.c:Controls_SetConfig",
+            "ui/ui_shared.c:Controls_SetDefaults",
+            "ui/ui_shared.c:Display_KeyBindPending",
+            "ui/ui_shared.c:Item_Bind_HandleKey",
+            "ui/ui_shared.c:Item_Bind_Paint"
+          ],
+          "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
+          "classification": "native",
+          "status": {
+            "rule": "partial"
+          },
+          "owner": "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+          "decisionOwner": "Q4"
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "menu-bind",
+          "id": "presentation.menu-bind.sp.native",
+          "mode": "sp",
+          "label": "Native menu bind path",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"idSessionLocal::HandleRetainedControlsRequest","usr":"c:@S@idSessionLocal@F@HandleRetainedControlsRequest#*$@S@idUserInterface#*1C#","kind":"CXXMethod","context":[],"line":3458,"column":1,"endLine":3510,"endColumn":2,"provisional":false,"fingerprint":"2318d737a84c5284be6602427424d553b68803630f3c6b1f8a5400f6f1953eaf","structure":"239b90f17bd046c2a932f5fadbb26c7ba603490e5019c64866aed2e6804e3fff","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"ReturnRetainedControls","usr":"c:@S@idSessionLocal@F@ReturnRetainedControls#"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Session_AndroidSetupAvailable","usr":"c:Session_menu.cpp@F@Session_AndroidSetupAvailable#"},{"kind":"DeclRef","name":"Session_OpenAndroidSetup","usr":"c:Session_menu.cpp@F@Session_OpenAndroidSetup#I#"},{"kind":"DeclRef","name":"ANDROID_SETUP_TOUCH_LAYOUT","usr":"c:@Ea@ANDROID_SETUP_HOME@ANDROID_SETUP_TOUCH_LAYOUT"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"resetController","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"BufferCommandText","usr":"c:@S@idCmdSystem@F@BufferCommandText#$@EA@cmdExecution_t#*1C#"},{"kind":"DeclRef","name":"cmdSystem","usr":"c:@cmdSystem"},{"kind":"DeclRef","name":"CMD_EXEC_NOW","usr":"c:@EA@cmdExecution_t@CMD_EXEC_NOW"},{"kind":"DeclRef","name":"resetController","usr":""},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"SetKeyBindingNames","usr":"c:@S@idUserInterface@F@SetKeyBindingNames#"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"PublishRetainedControls","usr":"c:@S@idSessionLocal@F@PublishRetainedControls#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"BufferCommandText","usr":"c:@S@idCmdSystem@F@BufferCommandText#$@EA@cmdExecution_t#*1C#"},{"kind":"DeclRef","name":"cmdSystem","usr":"c:@cmdSystem"},{"kind":"DeclRef","name":"CMD_EXEC_NOW","usr":"c:@EA@cmdExecution_t@CMD_EXEC_NOW"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Sys_StartControllerRumbleTest","usr":"c:@F@Sys_StartControllerRumbleTest#"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"bind","usr":""},{"kind":"DeclRef","name":"clear","usr":""},{"kind":"DeclRef","name":"Session_RetainedControlsRow","usr":"c:Session_menu.cpp@F@Session_RetainedControlsRow#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"bind","usr":""},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"DeclRef","name":"UnbindBinding","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"RETAINED_CONTROLS_BINDINGS","usr":"c:Session_menu.cpp@RETAINED_CONTROLS_BINDINGS"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"SetKeyBindingNames","usr":"c:@S@idUserInterface@F@SetKeyBindingNames#"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"PublishRetainedControls","usr":"c:@S@idSessionLocal@F@PublishRetainedControls#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "HandleRetainedSessionRequest dispatches controlsBind or controlsClear, validates the selected row and starts capture or unbinds before publishing the refreshed settings across the shared client menu. (05d56ec92)",
+                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+              }
+            },
+            {
+              "symbol": "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey",
+              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"idSessionLocal::RetainedControlsKey","usr":"c:@S@idSessionLocal@F@RetainedControlsKey#*1$@S@sysEvent_s#","kind":"CXXMethod","context":[],"line":3524,"column":1,"endLine":3571,"endColumn":2,"provisional":false,"fingerprint":"038c27f28aaa918489c57856ca7becdeedfd7ae9e31c759071f719f590294b86","structure":"4cc5f4956c7b7fbecb793cdb4990ff0f7987f3dcb812438218aa52ee3069735c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"guiActive","usr":"c:@S@idSessionLocal@FI@guiActive"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_DEL","usr":"c:@EA@keyNum_t@K_DEL"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_BACKSPACE","usr":"c:@EA@keyNum_t@K_BACKSPACE"},{"kind":"DeclRef","name":"Session_RetainedControlsRow","usr":"c:Session_menu.cpp@F@Session_RetainedControlsRow#*$@S@idUserInterface#"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"HandleMainMenuCommands","usr":"c:@S@idSessionLocal@F@HandleMainMenuCommands#*1C#"},{"kind":"Member","name":"HandleRetainedControlsRequest","usr":"c:@S@idSessionLocal@F@HandleRetainedControlsRequest#*$@S@idUserInterface#*1C#"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_CHAR","usr":"c:@EA@sysEventType_t@SE_CHAR"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"RETAINED_CONTROLS_BINDINGS","usr":"c:Session_menu.cpp@RETAINED_CONTROLS_BINDINGS"},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_BACKSPACE","usr":"c:@EA@keyNum_t@K_BACKSPACE"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_DEL","usr":"c:@EA@keyNum_t@K_DEL"},{"kind":"DeclRef","name":"UnbindBinding","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"binding","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_ESCAPE","usr":"c:@EA@keyNum_t@K_ESCAPE"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY7","usr":"c:@EA@keyNum_t@K_JOY7"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY8","usr":"c:@EA@keyNum_t@K_JOY8"},{"kind":"DeclRef","name":"BindForMenu","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"binding","usr":""},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"SetKeyBindingNames","usr":"c:@S@idUserInterface@F@SetKeyBindingNames#"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"HandleMainMenuCommands","usr":"c:@S@idSessionLocal@F@HandleMainMenuCommands#*1C#"},{"kind":"Member","name":"PublishRetainedControls","usr":"c:@S@idSessionLocal@F@PublishRetainedControls#*$@S@idUserInterface#"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "MenuEvent asks RetainedControlsKey to handle active capture. It consumes captured key release, handles unbind, cancel and binding, then refreshes names regardless of campaign or server. (05d56ec92)",
+                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_shared.cpp:Item_Bind_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Controls_SetConfig"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_shared.cpp:BindingFromName"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:BindingIDFromName"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Controls_GetConfig"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Controls_GetKeyAssignment"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Controls_SetConfig"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Controls_SetDefaults"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Display_KeyBindPending"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Item_Bind_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Item_Bind_Paint"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Item_Bind_Ungrey"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "menu-bind",
+          "id": "presentation.menu-bind.mp.native",
+          "mode": "mp",
+          "label": "Native menu bind path",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
+              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"idSessionLocal::HandleRetainedControlsRequest","usr":"c:@S@idSessionLocal@F@HandleRetainedControlsRequest#*$@S@idUserInterface#*1C#","kind":"CXXMethod","context":[],"line":3458,"column":1,"endLine":3510,"endColumn":2,"provisional":false,"fingerprint":"2318d737a84c5284be6602427424d553b68803630f3c6b1f8a5400f6f1953eaf","structure":"239b90f17bd046c2a932f5fadbb26c7ba603490e5019c64866aed2e6804e3fff","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"ReturnRetainedControls","usr":"c:@S@idSessionLocal@F@ReturnRetainedControls#"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Session_AndroidSetupAvailable","usr":"c:Session_menu.cpp@F@Session_AndroidSetupAvailable#"},{"kind":"DeclRef","name":"Session_OpenAndroidSetup","usr":"c:Session_menu.cpp@F@Session_OpenAndroidSetup#I#"},{"kind":"DeclRef","name":"ANDROID_SETUP_TOUCH_LAYOUT","usr":"c:@Ea@ANDROID_SETUP_HOME@ANDROID_SETUP_TOUCH_LAYOUT"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"resetController","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"BufferCommandText","usr":"c:@S@idCmdSystem@F@BufferCommandText#$@EA@cmdExecution_t#*1C#"},{"kind":"DeclRef","name":"cmdSystem","usr":"c:@cmdSystem"},{"kind":"DeclRef","name":"CMD_EXEC_NOW","usr":"c:@EA@cmdExecution_t@CMD_EXEC_NOW"},{"kind":"DeclRef","name":"resetController","usr":""},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"SetKeyBindingNames","usr":"c:@S@idUserInterface@F@SetKeyBindingNames#"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"PublishRetainedControls","usr":"c:@S@idSessionLocal@F@PublishRetainedControls#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"BufferCommandText","usr":"c:@S@idCmdSystem@F@BufferCommandText#$@EA@cmdExecution_t#*1C#"},{"kind":"DeclRef","name":"cmdSystem","usr":"c:@cmdSystem"},{"kind":"DeclRef","name":"CMD_EXEC_NOW","usr":"c:@EA@cmdExecution_t@CMD_EXEC_NOW"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Sys_StartControllerRumbleTest","usr":"c:@F@Sys_StartControllerRumbleTest#"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"bind","usr":""},{"kind":"DeclRef","name":"clear","usr":""},{"kind":"DeclRef","name":"Session_RetainedControlsRow","usr":"c:Session_menu.cpp@F@Session_RetainedControlsRow#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"bind","usr":""},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"DeclRef","name":"UnbindBinding","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"RETAINED_CONTROLS_BINDINGS","usr":"c:Session_menu.cpp@RETAINED_CONTROLS_BINDINGS"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"SetKeyBindingNames","usr":"c:@S@idUserInterface@F@SetKeyBindingNames#"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"PublishRetainedControls","usr":"c:@S@idSessionLocal@F@PublishRetainedControls#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "HandleRetainedSessionRequest dispatches controlsBind or controlsClear, validates the selected row and starts capture or unbinds before publishing the refreshed settings across the shared client menu. (05d56ec92)",
+                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+              }
+            },
+            {
+              "symbol": "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey",
+              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"idSessionLocal::RetainedControlsKey","usr":"c:@S@idSessionLocal@F@RetainedControlsKey#*1$@S@sysEvent_s#","kind":"CXXMethod","context":[],"line":3524,"column":1,"endLine":3571,"endColumn":2,"provisional":false,"fingerprint":"038c27f28aaa918489c57856ca7becdeedfd7ae9e31c759071f719f590294b86","structure":"4cc5f4956c7b7fbecb793cdb4990ff0f7987f3dcb812438218aa52ee3069735c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"guiActive","usr":"c:@S@idSessionLocal@FI@guiActive"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_DEL","usr":"c:@EA@keyNum_t@K_DEL"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_BACKSPACE","usr":"c:@EA@keyNum_t@K_BACKSPACE"},{"kind":"DeclRef","name":"Session_RetainedControlsRow","usr":"c:Session_menu.cpp@F@Session_RetainedControlsRow#*$@S@idUserInterface#"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"HandleMainMenuCommands","usr":"c:@S@idSessionLocal@F@HandleMainMenuCommands#*1C#"},{"kind":"Member","name":"HandleRetainedControlsRequest","usr":"c:@S@idSessionLocal@F@HandleRetainedControlsRequest#*$@S@idUserInterface#*1C#"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_CHAR","usr":"c:@EA@sysEventType_t@SE_CHAR"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"RETAINED_CONTROLS_BINDINGS","usr":"c:Session_menu.cpp@RETAINED_CONTROLS_BINDINGS"},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_BACKSPACE","usr":"c:@EA@keyNum_t@K_BACKSPACE"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_DEL","usr":"c:@EA@keyNum_t@K_DEL"},{"kind":"DeclRef","name":"UnbindBinding","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"binding","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_ESCAPE","usr":"c:@EA@keyNum_t@K_ESCAPE"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY7","usr":"c:@EA@keyNum_t@K_JOY7"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY8","usr":"c:@EA@keyNum_t@K_JOY8"},{"kind":"DeclRef","name":"BindForMenu","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"binding","usr":""},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"SetKeyBindingNames","usr":"c:@S@idUserInterface@F@SetKeyBindingNames#"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"HandleMainMenuCommands","usr":"c:@S@idSessionLocal@F@HandleMainMenuCommands#*1C#"},{"kind":"Member","name":"PublishRetainedControls","usr":"c:@S@idSessionLocal@F@PublishRetainedControls#*$@S@idUserInterface#"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "MenuEvent asks RetainedControlsKey to handle active capture. It consumes captured key release, handles unbind, cancel and binding, then refreshes names regardless of campaign or server. (05d56ec92)",
+                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+              }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_shared.c:BindingFromName"
+            },
+            {
+              "symbol": "ui/ui_shared.c:BindingIDFromName"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Controls_GetConfig"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Controls_GetKeyAssignment"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Controls_SetConfig"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Controls_SetDefaults"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Display_KeyBindPending"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Item_Bind_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Item_Bind_Paint"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_shared.c:BindingFromName"
+            },
+            {
+              "symbol": "ui/ui_shared.c:BindingIDFromName"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Controls_GetConfig"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Controls_GetKeyAssignment"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Controls_SetConfig"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Controls_SetDefaults"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Display_KeyBindPending"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Item_Bind_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Item_Bind_Paint"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presentation.menu-cinematic",
+      "area": "presentation",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Play movies inside menu rectangles"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
+          "reconciliation": {
+            "structure": {
+              "result": "missing",
+              "notes": "MenuParse_cinematic, Window_CloseCinematic, UI_StopCinematic. Full-screen campaign RoQs are independent of menu rectangles.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
+              "bindings": {
+                "ui/ui_shared.cpp:MenuParse_cinematic": [],
+                "ui/ui_shared.cpp:Window_CloseCinematic": [],
+                "ui/ui_main.cpp:UI_StopCinematic": []
+              }
+            },
+            "callTree": {
+              "result": "missing",
+              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
+            },
+            "behavior": {
+              "result": "missing",
+              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
+            }
+          },
+          "source": [
+            "ui/ui_shared.cpp:MenuParse_cinematic",
+            "ui/ui_shared.cpp:Window_CloseCinematic",
+            "ui/ui_main.cpp:UI_StopCinematic"
+          ],
+          "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "missing"
+          }
+        },
+        "jk2mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
+          "reconciliation": {
+            "structure": {
+              "result": "missing",
+              "notes": "CG_DrawCinematic, CG_PlayCinematic, CG_RunCinematicFrame, CG_StopCinematic, UI_DrawCinematic, UI_DrawClanCinematic, UI_DrawMapCinematic, UI_DrawNetMapCinematic, UI_DrawPreviewCinematic, UI_LoadMovies, UI_PlayCinematic, UI_RunCinematicFrame, UI_StopCinematic, Display_CloseCinematics, ItemParse_cinematic, MenuParse_cinematic, Menu_CloseCinematics, Window_CloseCinematic. Full-screen campaign RoQs are independent of menu rectangles.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
+              "bindings": {
+                "cgame/cg_main.c:CG_DrawCinematic": [],
+                "cgame/cg_main.c:CG_PlayCinematic": [],
+                "cgame/cg_main.c:CG_RunCinematicFrame": [],
+                "cgame/cg_main.c:CG_StopCinematic": [],
+                "ui/ui_main.c:UI_DrawCinematic": [],
+                "ui/ui_main.c:UI_DrawClanCinematic": [],
+                "ui/ui_main.c:UI_DrawMapCinematic": [],
+                "ui/ui_main.c:UI_DrawNetMapCinematic": [],
+                "ui/ui_main.c:UI_DrawPreviewCinematic": [],
+                "ui/ui_main.c:UI_LoadMovies": [],
+                "ui/ui_main.c:UI_PlayCinematic": [],
+                "ui/ui_main.c:UI_RunCinematicFrame": [],
+                "ui/ui_main.c:UI_StopCinematic": [],
+                "ui/ui_shared.c:Display_CloseCinematics": [],
+                "ui/ui_shared.c:ItemParse_cinematic": [],
+                "ui/ui_shared.c:MenuParse_cinematic": [],
+                "ui/ui_shared.c:Menu_CloseCinematics": [],
+                "ui/ui_shared.c:Window_CloseCinematic": []
+              }
+            },
+            "callTree": {
+              "result": "missing",
+              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
+            },
+            "behavior": {
+              "result": "missing",
+              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
+            }
+          },
+          "source": [
+            "cgame/cg_main.c:CG_DrawCinematic",
+            "cgame/cg_main.c:CG_PlayCinematic",
+            "cgame/cg_main.c:CG_RunCinematicFrame",
+            "cgame/cg_main.c:CG_StopCinematic",
+            "ui/ui_main.c:UI_DrawCinematic",
+            "ui/ui_main.c:UI_DrawClanCinematic",
+            "ui/ui_main.c:UI_DrawMapCinematic",
+            "ui/ui_main.c:UI_DrawNetMapCinematic",
+            "ui/ui_main.c:UI_DrawPreviewCinematic",
+            "ui/ui_main.c:UI_LoadMovies",
+            "ui/ui_main.c:UI_PlayCinematic",
+            "ui/ui_main.c:UI_RunCinematicFrame",
+            "ui/ui_main.c:UI_StopCinematic",
+            "ui/ui_shared.c:Display_CloseCinematics",
+            "ui/ui_shared.c:ItemParse_cinematic",
+            "ui/ui_shared.c:MenuParse_cinematic",
+            "ui/ui_shared.c:Menu_CloseCinematics",
+            "ui/ui_shared.c:Window_CloseCinematic"
+          ],
+          "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "missing"
+          }
+        },
+        "jk3sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
+          "reconciliation": {
+            "structure": {
+              "result": "missing",
+              "notes": "UI_StopCinematic, Display_CloseCinematics, ItemParse_cinematic, MenuParse_cinematic, Menu_CloseCinematics, Window_CloseCinematic. Full-screen campaign RoQs are independent of menu rectangles.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
+              "bindings": {
+                "ui/ui_main.cpp:UI_StopCinematic": [],
+                "ui/ui_shared.cpp:Display_CloseCinematics": [],
+                "ui/ui_shared.cpp:ItemParse_cinematic": [],
+                "ui/ui_shared.cpp:MenuParse_cinematic": [],
+                "ui/ui_shared.cpp:Menu_CloseCinematics": [],
+                "ui/ui_shared.cpp:Window_CloseCinematic": []
+              }
+            },
+            "callTree": {
+              "result": "missing",
+              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
+            },
+            "behavior": {
+              "result": "missing",
+              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
+            }
+          },
+          "source": [
+            "ui/ui_main.cpp:UI_StopCinematic",
+            "ui/ui_shared.cpp:Display_CloseCinematics",
+            "ui/ui_shared.cpp:ItemParse_cinematic",
+            "ui/ui_shared.cpp:MenuParse_cinematic",
+            "ui/ui_shared.cpp:Menu_CloseCinematics",
+            "ui/ui_shared.cpp:Window_CloseCinematic"
+          ],
+          "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "missing"
+          }
+        },
+        "jk3mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
+          "reconciliation": {
+            "structure": {
+              "result": "missing",
+              "notes": "CG_DrawCinematic, CG_PlayCinematic, CG_RunCinematicFrame, CG_StopCinematic, UI_DrawCinematic, UI_DrawClanCinematic, UI_DrawMapCinematic, UI_DrawNetMapCinematic, UI_DrawPreviewCinematic, UI_LoadMovies, UI_PlayCinematic, UI_RunCinematicFrame, UI_StopCinematic, Display_CloseCinematics, ItemParse_cinematic, MenuParse_cinematic, Menu_CloseCinematics, Window_CloseCinematic. Full-screen campaign RoQs are independent of menu rectangles.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
+              "bindings": {
+                "cgame/cg_main.c:CG_DrawCinematic": [],
+                "cgame/cg_main.c:CG_PlayCinematic": [],
+                "cgame/cg_main.c:CG_RunCinematicFrame": [],
+                "cgame/cg_main.c:CG_StopCinematic": [],
+                "ui/ui_main.c:UI_DrawCinematic": [],
+                "ui/ui_main.c:UI_DrawClanCinematic": [],
+                "ui/ui_main.c:UI_DrawMapCinematic": [],
+                "ui/ui_main.c:UI_DrawNetMapCinematic": [],
+                "ui/ui_main.c:UI_DrawPreviewCinematic": [],
+                "ui/ui_main.c:UI_LoadMovies": [],
+                "ui/ui_main.c:UI_PlayCinematic": [],
+                "ui/ui_main.c:UI_RunCinematicFrame": [],
+                "ui/ui_main.c:UI_StopCinematic": [],
+                "ui/ui_shared.c:Display_CloseCinematics": [],
+                "ui/ui_shared.c:ItemParse_cinematic": [],
+                "ui/ui_shared.c:MenuParse_cinematic": [],
+                "ui/ui_shared.c:Menu_CloseCinematics": [],
+                "ui/ui_shared.c:Window_CloseCinematic": []
+              }
+            },
+            "callTree": {
+              "result": "missing",
+              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
+            },
+            "behavior": {
+              "result": "missing",
+              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
+            }
+          },
+          "source": [
+            "cgame/cg_main.c:CG_DrawCinematic",
+            "cgame/cg_main.c:CG_PlayCinematic",
+            "cgame/cg_main.c:CG_RunCinematicFrame",
+            "cgame/cg_main.c:CG_StopCinematic",
+            "ui/ui_main.c:UI_DrawCinematic",
+            "ui/ui_main.c:UI_DrawClanCinematic",
+            "ui/ui_main.c:UI_DrawMapCinematic",
+            "ui/ui_main.c:UI_DrawNetMapCinematic",
+            "ui/ui_main.c:UI_DrawPreviewCinematic",
+            "ui/ui_main.c:UI_LoadMovies",
+            "ui/ui_main.c:UI_PlayCinematic",
+            "ui/ui_main.c:UI_RunCinematicFrame",
+            "ui/ui_main.c:UI_StopCinematic",
+            "ui/ui_shared.c:Display_CloseCinematics",
+            "ui/ui_shared.c:ItemParse_cinematic",
+            "ui/ui_shared.c:MenuParse_cinematic",
+            "ui/ui_shared.c:Menu_CloseCinematics",
+            "ui/ui_shared.c:Window_CloseCinematic"
+          ],
+          "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "missing"
+          }
+        }
+      }
+    }
+  ]
+}

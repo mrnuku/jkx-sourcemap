@@ -22134,7 +22134,7 @@
       "commit": "42a4c33cc4f7",
       "caller": "jkxJedi::VictorySpeech",
       "decision": "Resolve numbered lines against the converted sound shader, falling back to its first sample. Unlike CG_RegisterCustomSounds this decision happens after chatter suppression.",
-      "digest": "d9eae9b6b9e4418da26f22dbd27d82b2c83bbe557f79495d562a8866ed95c40f"
+      "digest": "581e6dba3fec3fb3c29541af7f874828f92fda0394530a040e26da18b908f545"
     },
     {
       "target": "src/game/jkx/jk3sp/Character.cpp:CharacterSound",
@@ -39044,17 +39044,18 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::UpdateFace",
           "commit": "27578ecdcd30",
-          "digest": "a4bf4a697d1a666c40e7516dd7abfe0169ca262f61ed4139e3efcb5cd9626c3a"
+          "digest": "2a11fe1f390f2103f9d550999cd9df0d25e320b9eaceb4bb3437c0fafe462f01"
         }
       ],
       "responsibility": "mission.voice",
       "variants": [
         "jk2sp",
-        "jk3sp"
+        "jk3sp",
+        "jk3mp"
       ],
       "kind": "support",
-      "caller": "Actor face update through UpdateFace",
-      "decision": "Require a visible campaign model with a native head-channel face joint and no external head before facial playback."
+      "caller": "idAI::Think and jkxNPC::ClientPredictionThink",
+      "decision": "Require a visible campaign model with a native head-channel face joint and no external head before facial playback. H4 extends the same head check to Academy arena replicas and limits speech nods to campaign actors."
     },
     {
       "targets": [
@@ -56467,24 +56468,6 @@
     },
     {
       "disposition": "mapped",
-      "parent": "presentation.client-notetrack",
-      "reason": "SP ROFF playback forwards embedded notes to the client callback. Also supports mission.roff. Parse client notetrack commands and offsets for the current ROFF path.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-client-notetrack",
-      "definitions": [
-        "jk2sp/cgame/cg_ents.cpp:CG_ROFF_NotetrackCallback"
-      ]
-    },
-    {
-      "disposition": "mapped",
-      "parent": "presentation.client-notetrack",
-      "reason": "SP ROFF playback forwards embedded notes to the client callback. Also supports mission.roff. Parse client notetrack commands and offsets for the current ROFF path.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-client-notetrack",
-      "definitions": [
-        "jk3sp/cgame/cg_ents.cpp:CG_ROFF_NotetrackCallback"
-      ]
-    },
-    {
-      "disposition": "mapped",
       "parent": "presentation.character-choice",
       "reason": "OpenJK builds code/ui under JK2_MODE. Shared OpenJK UI_Init builds the species list even in JK2_MODE and registers a character cvar action. Count the compiled menu adapter only. Outcast's fixed Kyle campaign does not imply Academy customization.",
       "evidence": "jkx-presentation-source-inventory.md#scope-presentation-character-choice",
@@ -58190,12 +58173,14 @@
         "bots.roster"
       ],
       "presentation": [
+        "presentation.client-world",
         "presentation.concussion-beam",
         "presentation.connection-progress",
         "presentation.deferred-models",
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.menu-bind",
         "presentation.menu-conditions",
         "presentation.menu-text",
         "presentation.menu-transitions",
@@ -58204,6 +58189,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.selector-timing",
         "presentation.server-command-dispatch",
         "presentation.sight-reveal",
         "presentation.state-transition",
@@ -58314,6 +58300,7 @@
       "combat": [
         "combat.campaign-team",
         "combat.corpse-damage",
+        "combat.death-drops",
         "combat.death-pose",
         "combat.detach",
         "combat.hit-region",

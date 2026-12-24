@@ -5302,94 +5302,188 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-entity-events",
+          "reference": "jkx-presentation-source-inventory.md#h4-actor-events",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "split",
+              "bindings": {
+                "cgame/cg_event.cpp:CG_CheckEvents": [
+                  "src/game/anim/Anim_Blend.cpp:idAnimator::ServiceAnims",
+                  "src/game/Mover.cpp:idMover::UpdateRoff"
+                ]
+              },
+              "notes": "Advance one nonreplayed animation interval. The animator and mover note cursor each own delivery at their source. A full event-only and embedded event producer audit remains open.",
+              "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "The animator and mover note cursor each own delivery at their source. A full event-only and embedded event producer audit remains open.",
+              "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "idAnimatedEntity::UpdateAnimation submits the previous-to-current time interval. Each active blend dispatches crossed frame commands. This replaces a subset of one-shot entity feedback without implementing general event-number deduplication.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-entity-events"
+              "notes": "The animator and mover note cursor each own delivery at their source. A full event-only and embedded event producer audit remains open.",
+              "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
             }
           },
           "source": [
             "cgame/cg_event.cpp:CG_CheckEvents"
           ],
-          "notes": "CG_CheckEvents - Filter repeated and event-only entity events before dispatching client feedback. idAnimatedEntity::UpdateAnimation submits the previous-to-current time interval. Each active blend dispatches crossed frame commands. This replaces a subset of one-shot entity feedback without implementing general event-number deduplication.",
-          "classification": "native",
+          "notes": "CG_CheckEvents - Filter repeated and event-only entity events before dispatching client feedback. idAnimatedEntity::UpdateAnimation submits the previous-to-current time interval. Each active blend dispatches crossed frame commands. This replaces a subset of one-shot entity feedback without implementing general event-number deduplication. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-entity-events. H4. The animator and mover note cursor each own delivery at their source. A full event-only and embedded event producer audit remains open.",
+          "classification": "common",
           "status": {
             "rule": "partial"
           },
           "owner": "src/game/anim/Anim_Blend.cpp:idAnimator::ServiceAnims",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_event.cpp:CG_CheckEvents"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "The animator and mover note cursor each own delivery at their source. A full event-only and embedded event producer audit remains open."
+          }
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-entity-events",
+          "reference": "jkx-presentation-source-inventory.md#h4-actor-events",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/cg_event.c:CG_CheckEvents": [
+                  "src/game/Game_network.cpp:idGameLocal::ClientProcessEntityNetworkEventQueue",
+                  "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ClientReceiveEvent"
+                ],
+                "cgame/cg_event.c:CG_InClientBitflags": [
+                  "src/game/Game_network.cpp:idGameLocal::ClientProcessEntityNetworkEventQueue",
+                  "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ClientReceiveEvent"
+                ]
+              },
+              "notes": "Admit lifetime-scoped arena entity cues. Native entity delivery checks generation and time. Both arenas reject repeated pain and Outcast preserves the prior jump on replay. Remaining audience masks and temporary events need separate coverage.",
+              "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native entity delivery checks generation and time. Both arenas reject repeated pain and Outcast preserves the prior jump on replay. Remaining audience masks and temporary events need separate coverage.",
+              "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "ClientPrediction and ClientReadSnapshot dequeue events and check entity lifetime before ClientReceiveEvent. Compare repeat suppression separately.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-entity-events"
+              "notes": "Native entity delivery checks generation and time. Both arenas reject repeated pain and Outcast preserves the prior jump on replay. Remaining audience masks and temporary events need separate coverage.",
+              "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
             }
           },
           "source": [
             "cgame/cg_event.c:CG_CheckEvents",
             "cgame/cg_event.c:CG_InClientBitflags"
           ],
-          "notes": "CG_InClientBitflags - Check whether the client falls within the replicated event recipient mask. ClientPrediction and ClientReadSnapshot dequeue events and check entity lifetime before ClientReceiveEvent. Compare repeat suppression separately.",
-          "classification": "native",
+          "notes": "CG_InClientBitflags - Check whether the client falls within the replicated event recipient mask. ClientPrediction and ClientReadSnapshot dequeue events and check entity lifetime before ClientReceiveEvent. Compare repeat suppression separately. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-entity-events. H4. Native entity delivery checks generation and time. Both arenas reject repeated pain and Outcast preserves the prior jump on replay. Remaining audience masks and temporary events need separate coverage.",
+          "classification": "specialized",
           "status": {
             "rule": "partial"
           },
           "owner": "src/game/Game_network.cpp:idGameLocal::ClientProcessEntityNetworkEventQueue",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_event.c:CG_CheckEvents",
+            "cgame/cg_event.c:CG_InClientBitflags"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native entity delivery checks generation and time. Both arenas reject repeated pain and Outcast preserves the prior jump on replay. Remaining audience masks and temporary events need separate coverage."
+          }
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-entity-events",
+          "reference": "jkx-presentation-source-inventory.md#h4-actor-events",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "split",
+              "bindings": {
+                "cgame/cg_event.cpp:CG_CheckEvents": [
+                  "src/game/anim/Anim_Blend.cpp:idAnimator::ServiceAnims",
+                  "src/game/Mover.cpp:idMover::UpdateRoff"
+                ]
+              },
+              "notes": "Advance one nonreplayed animation interval. The animator and mover note cursor each own delivery at their source. A full event-only and embedded event producer audit remains open.",
+              "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "The animator and mover note cursor each own delivery at their source. A full event-only and embedded event producer audit remains open.",
+              "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "idAnimatedEntity::UpdateAnimation submits the previous-to-current time interval. Each active blend dispatches crossed frame commands. This replaces a subset of one-shot entity feedback without implementing general event-number deduplication.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-entity-events"
+              "notes": "The animator and mover note cursor each own delivery at their source. A full event-only and embedded event producer audit remains open.",
+              "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
             }
           },
           "source": [
             "cgame/cg_event.cpp:CG_CheckEvents"
           ],
-          "notes": "CG_CheckEvents - Filter repeated and event-only entity events before dispatching client feedback. idAnimatedEntity::UpdateAnimation submits the previous-to-current time interval. Each active blend dispatches crossed frame commands. This replaces a subset of one-shot entity feedback without implementing general event-number deduplication.",
-          "classification": "native",
+          "notes": "CG_CheckEvents - Filter repeated and event-only entity events before dispatching client feedback. idAnimatedEntity::UpdateAnimation submits the previous-to-current time interval. Each active blend dispatches crossed frame commands. This replaces a subset of one-shot entity feedback without implementing general event-number deduplication. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-entity-events. H4. The animator and mover note cursor each own delivery at their source. A full event-only and embedded event producer audit remains open.",
+          "classification": "common",
           "status": {
             "rule": "partial"
           },
           "owner": "src/game/anim/Anim_Blend.cpp:idAnimator::ServiceAnims",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_event.cpp:CG_CheckEvents"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "The animator and mover note cursor each own delivery at their source. A full event-only and embedded event producer audit remains open."
+          }
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-entity-events",
+          "reference": "jkx-presentation-source-inventory.md#h4-actor-events",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/cg_event.c:CG_CheckEvents": [
+                  "src/game/Game_network.cpp:idGameLocal::ClientProcessEntityNetworkEventQueue",
+                  "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ClientReceiveEvent"
+                ],
+                "cgame/cg_event.c:CG_InClientBitflags": [
+                  "src/game/Game_network.cpp:idGameLocal::ClientProcessEntityNetworkEventQueue",
+                  "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ClientReceiveEvent"
+                ]
+              },
+              "notes": "Admit lifetime-scoped arena entity cues. Native entity delivery checks generation and time. Both arenas reject repeated pain and Outcast preserves the prior jump on replay. Remaining audience masks and temporary events need separate coverage.",
+              "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native entity delivery checks generation and time. Both arenas reject repeated pain and Outcast preserves the prior jump on replay. Remaining audience masks and temporary events need separate coverage.",
+              "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "ClientPrediction and ClientReadSnapshot dequeue events and check entity lifetime before ClientReceiveEvent. Compare repeat suppression separately.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-entity-events"
+              "notes": "Native entity delivery checks generation and time. Both arenas reject repeated pain and Outcast preserves the prior jump on replay. Remaining audience masks and temporary events need separate coverage.",
+              "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
             }
           },
           "source": [
             "cgame/cg_event.c:CG_CheckEvents",
             "cgame/cg_event.c:CG_InClientBitflags"
           ],
-          "notes": "CG_InClientBitflags - Check whether the client falls within the replicated event recipient mask. ClientPrediction and ClientReadSnapshot dequeue events and check entity lifetime before ClientReceiveEvent. Compare repeat suppression separately.",
-          "classification": "native",
+          "notes": "CG_InClientBitflags - Check whether the client falls within the replicated event recipient mask. ClientPrediction and ClientReadSnapshot dequeue events and check entity lifetime before ClientReceiveEvent. Compare repeat suppression separately. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-entity-events. H4. Native entity delivery checks generation and time. Both arenas reject repeated pain and Outcast preserves the prior jump on replay. Remaining audience masks and temporary events need separate coverage.",
+          "classification": "specialized",
           "status": {
             "rule": "partial"
           },
           "owner": "src/game/Game_network.cpp:idGameLocal::ClientProcessEntityNetworkEventQueue",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_event.c:CG_CheckEvents",
+            "cgame/cg_event.c:CG_InClientBitflags"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native entity delivery checks generation and time. Both arenas reject repeated pain and Outcast preserves the prior jump on replay. Remaining audience masks and temporary events need separate coverage."
+          }
         }
       },
       "blockMap": [
@@ -5451,6 +5545,104 @@
                 "notes": "ClientReadSnapshot and ClientPrediction process the entity event queue only through the current time, validate the spawn ID and dispatch the payload to the receiving entity. (c54fdfc3e)",
                 "evidence": "jkx-implementation-sharing.md#multiplayer-presentation"
               }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_event.c:CG_CheckEvents"
+            },
+            {
+              "symbol": "cgame/cg_event.c:CG_InClientBitflags"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_event.c:CG_CheckEvents"
+            },
+            {
+              "symbol": "cgame/cg_event.c:CG_InClientBitflags"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "entity-events",
+          "id": "presentation.entity-events.sp.h4",
+          "mode": "sp",
+          "label": "Advance one nonreplayed animation interval",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/anim/Anim_Blend.cpp:idAnimator::ServiceAnims",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Advance one nonreplayed animation interval. The animator and mover note cursor each own delivery at their source. A full event-only and embedded event producer audit remains open.",
+                "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
+              },
+              "descriptor": {"file":"src/game/anim/Anim_Blend.cpp","function":"idAnimator::ServiceAnims","usr":"c:@S@idAnimator@F@ServiceAnims#I#I#","kind":"CXXMethod","context":[],"line":5751,"column":1,"endLine":5792,"endColumn":2,"provisional":false,"fingerprint":"124643399d12398ed210493769fe0937e8faeaf87a3778db92eef8965e2720f9","structure":"868d41bb2ff1522e481415779ac4feb941b64bca035756108105830137f56aa3","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"modelDef","usr":"c:@S@idAnimator@FI@modelDef"},{"kind":"Member","name":"ModelHandle","usr":"c:@S@idDeclModelDef@F@ModelHandle#1"},{"kind":"Member","name":"modelDef","usr":"c:@S@idAnimator@FI@modelDef"},{"kind":"DeclRef","name":"blend","usr":""},{"kind":"Member","name":"channels","usr":"c:@S@idAnimator@FI@channels"},{"kind":"Member","name":"entity","usr":"c:@S@idAnimator@FI@entity"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"Member","name":"entity","usr":"c:@S@idAnimator@FI@entity"},{"kind":"DeclRef","name":"Type","usr":"c:@S@idPlayer"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"Member","name":"entity","usr":"c:@S@idAnimator@FI@entity"},{"kind":"DeclRef","name":"TITLE_UNSET","usr":"c:@N@jkx"},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"Member","name":"entity","usr":"c:@S@idAnimator@FI@entity"},{"kind":"DeclRef","name":"Type","usr":"c:@S@idActor"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"Member","name":"entity","usr":"c:@S@idAnimator@FI@entity"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"totime","usr":""},{"kind":"DeclRef","name":"fromtime","usr":""},{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isNewFrame","usr":"c:@S@idGameLocal@FI@isNewFrame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"AnimNum","usr":"c:@S@idAnimBlend@F@AnimNum#1"},{"kind":"DeclRef","name":"blend","usr":""},{"kind":"Member","name":"GetWeight","usr":"c:@S@idAnimBlend@F@GetWeight#I#1"},{"kind":"DeclRef","name":"blend","usr":""},{"kind":"DeclRef","name":"totime","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"ANIM_NumAnimChannels","usr":"c:Anim.h@ANIM_NumAnimChannels"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"ANIMCHANNEL_ALL","usr":"c:Anim.h@ANIMCHANNEL_ALL"},{"kind":"DeclRef","name":"fullBody","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"ANIMCHANNEL_TORSO","usr":"c:Anim.h@ANIMCHANNEL_TORSO"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"ANIMCHANNEL_ALL","usr":"c:Anim.h@ANIMCHANNEL_ALL"},{"kind":"DeclRef","name":"fullBody","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"ANIMCHANNEL_LEGS","usr":"c:Anim.h@ANIMCHANNEL_LEGS"},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"ANIM_MaxAnimsPerChannel","usr":"c:Anim.h@ANIM_MaxAnimsPerChannel"},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"blend","usr":""},{"kind":"DeclRef","name":"FrameCommandOwner","usr":"c:@N@jkx"},{"kind":"Member","name":"allowFrameCommands","usr":"c:@S@idAnimBlend@FI@allowFrameCommands"},{"kind":"DeclRef","name":"blend","usr":""},{"kind":"DeclRef","name":"leading","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"upper","usr":""},{"kind":"DeclRef","name":"lower","usr":""},{"kind":"DeclRef","name":"lowerSteps","usr":""},{"kind":"Member","name":"GetFinalWeight","usr":"c:@S@idAnimBlend@F@GetFinalWeight#1"},{"kind":"DeclRef","name":"blend","usr":""},{"kind":"Member","name":"CallFrameCommands","usr":"c:@S@idAnimBlend@F@CallFrameCommands#*$@S@idEntity#I#I#$@N@jkx@S@frameCommandOwner_t#1"},{"kind":"DeclRef","name":"blend","usr":""},{"kind":"Member","name":"entity","usr":"c:@S@idAnimator@FI@entity"},{"kind":"DeclRef","name":"fromtime","usr":""},{"kind":"DeclRef","name":"totime","usr":""},{"kind":"CXXConstruct","name":"frameCommandOwner_t","usr":""},{"kind":"DeclRef","name":"owner","usr":""},{"kind":"Member","name":"IsAnimating","usr":"c:@S@idAnimator@F@IsAnimating#I#b#1"},{"kind":"DeclRef","name":"totime","usr":""},{"kind":"Member","name":"stoppedAnimatingUpdate","usr":"c:@S@idAnimator@FI@stoppedAnimatingUpdate"},{"kind":"Member","name":"entity","usr":"c:@S@idAnimator@FI@entity"},{"kind":"Member","name":"BecomeInactive","usr":"c:@S@idEntity@F@BecomeInactive#I#"},{"kind":"Member","name":"entity","usr":"c:@S@idAnimator@FI@entity"},{"kind":"DeclRef","name":"TH_ANIMATE","usr":"c:@Ea@TH_ALL@TH_ANIMATE"},{"kind":"Member","name":"BecomeActive","usr":"c:@S@idEntity@F@BecomeActive#I#"},{"kind":"Member","name":"entity","usr":"c:@S@idAnimator@FI@entity"},{"kind":"DeclRef","name":"TH_UPDATEVISUALS","usr":"c:@Ea@TH_ALL@TH_UPDATEVISUALS"}]}
+            },
+            {
+              "symbol": "src/game/Mover.cpp:idMover::UpdateRoff",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Advance one nonreplayed animation interval. The animator and mover note cursor each own delivery at their source. A full event-only and embedded event producer audit remains open.",
+                "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
+              },
+              "descriptor": {"file":"src/game/Mover.cpp","function":"idMover::UpdateRoff","usr":"c:@S@idMover@F@UpdateRoff#","kind":"CXXMethod","context":[],"line":1588,"column":1,"endLine":1660,"endColumn":2,"provisional":false,"fingerprint":"1e990442010b0c45ae179e7cbd864f831645f8fde6a1a396699fdfa64a614eee","structure":"d98344414d7299e4e89e8a10c664f57c9eb7c35e71e207be3dc8f0b4b7543185","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"RoffTrackValid","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"frames","usr":""},{"kind":"DeclRef","name":"interval","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"RoffEndSample","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"frames","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"interval","usr":""},{"kind":"DeclRef","name":"ClampInt","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"DeclRef","name":"interval","usr":""},{"kind":"DeclRef","name":"Min","usr":"c:@FT@>1#TMin#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"DeclRef","name":"interval","usr":""},{"kind":"DeclRef","name":"interval","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetAngles","usr":"c:@S@idDict@F@GetAngles#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"RoffTranslate","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"translated","usr":""},{"kind":"Member","name":"ToMat3","usr":"c:@S@idAngles@F@ToMat3#1"},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"CXXConstruct","name":"idMat3","usr":"c:@mat3_identity"},{"kind":"DeclRef","name":"mat3_identity","usr":"c:@mat3_identity"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"frames","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"RoffNoteCount","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK2","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"limit","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"RoffLoop","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"note","usr":""},{"kind":"DeclRef","name":"loop","usr":""},{"kind":"DeclRef","name":"RoffClientCues","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK2","usr":"c:@N@jkx"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"PlayRoffNote","usr":"c:Mover.cpp@F@PlayRoffNote#&$@S@idMover#*1C#&1$@S@idVec3#&1$@S@idAngles#"},{"kind":"DeclRef","name":"note","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"base","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"previous","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idAngles@F@operator+#&1$@S@idAngles#1"},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"Member","name":"GetAngles","usr":"c:@S@idDict@F@GetAngles#*1C#S0_#1"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"previous","usr":""},{"kind":"DeclRef","name":"loop","usr":""},{"kind":"DeclRef","name":"loop","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@F@operator*#&1$@S@idVec3#&1$@S@idMat3#"},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"DeclRef","name":"loop","usr":""},{"kind":"Member","name":"GetAngles","usr":"c:@S@idDict@F@GetAngles#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idAngles@F@operator+#&1$@S@idAngles#1"},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"Member","name":"GetAngles","usr":"c:@S@idDict@F@GetAngles#*1C#S0_#1"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"SetVector","usr":"c:@S@idDict@F@SetVector#*1C#&1$@S@idVec3#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"restart","usr":""},{"kind":"Member","name":"SetAngles","usr":"c:@S@idDict@F@SetAngles#*1C#&1$@S@idAngles#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"facing","usr":""},{"kind":"Member","name":"SetBool","usr":"c:@S@idDict@F@SetBool#*1C#b#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"SetOrigin","usr":"c:@S@idEntity@F@SetOrigin#&1$@S@idVec3#"},{"kind":"DeclRef","name":"restart","usr":""},{"kind":"Member","name":"SetAngles","usr":"c:@S@idEntity@F@SetAngles#&1$@S@idAngles#"},{"kind":"DeclRef","name":"facing","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"Member","name":"Lerp","usr":"c:@S@idVec3@F@Lerp#&1$@S@idVec3#S0_#f#"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"first","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"second","usr":""},{"kind":"DeclRef","name":"fraction","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"Member","name":"Lerp","usr":"c:@S@idVec3@F@Lerp#&1$@S@idVec3#S0_#f#"},{"kind":"DeclRef","name":"angle","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"first","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"DeclRef","name":"data","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"second","usr":""},{"kind":"DeclRef","name":"fraction","usr":""},{"kind":"Member","name":"SetOrigin","usr":"c:@S@idEntity@F@SetOrigin#&1$@S@idVec3#"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@F@operator*#&1$@S@idVec3#&1$@S@idMat3#"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"Member","name":"SetAngles","usr":"c:@S@idEntity@F@SetAngles#&1$@S@idAngles#"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idAngles@F@operator+#&1$@S@idAngles#1"},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec3@FI@x"},{"kind":"DeclRef","name":"angle","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec3@FI@y"},{"kind":"DeclRef","name":"angle","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"angle","usr":""},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_event.cpp:CG_CheckEvents"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_event.cpp:CG_CheckEvents"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "entity-events",
+          "id": "presentation.entity-events.mp.h4",
+          "mode": "mp",
+          "label": "Admit lifetime-scoped arena entity cues",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ClientReceiveEvent",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Admit lifetime-scoped arena entity cues. Native entity delivery checks generation and time. Both arenas reject repeated pain and Outcast preserves the prior jump on replay. Remaining audience masks and temporary events need separate coverage.",
+                "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/Player.cpp","function":"jkxMultiplayerPlayer::ClientReceiveEvent","usr":"c:@S@jkxMultiplayerPlayer@F@ClientReceiveEvent#I#I#&1$@S@idBitMsg#","kind":"CXXMethod","context":[],"line":1947,"column":1,"endLine":2223,"endColumn":2,"provisional":false,"fingerprint":"d82ce56df7f5c3ebe81d5f861bc0be33543d9a3f720c1a939102a71b41a77976","structure":"cd2c28b04a1d32cd4bc568aba23923c8a0e83bef2e32a413b5dbce3adc7ea158","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_SCRIPT_ANIMATION","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_SCRIPT_ANIMATION"},{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"scriptAnimationBytes","usr":"c:ScriptAnimation.inl@scriptAnimationBytes"},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@scriptPoseJK3MP_t@FI@life"},{"kind":"DeclRef","name":"next","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"channels","usr":"c:@N@jkx@S@scriptPoseJK3MP_t@FI@channels"},{"kind":"DeclRef","name":"next","usr":""},{"kind":"Member","name":"animation","usr":"c:@N@jkx@S@scriptChannelJK3MP_t@FI@animation"},{"kind":"DeclRef","name":"channel","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"start","usr":"c:@N@jkx@S@scriptChannelJK3MP_t@FI@start"},{"kind":"DeclRef","name":"channel","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"end","usr":"c:@N@jkx@S@scriptChannelJK3MP_t@FI@end"},{"kind":"DeclRef","name":"channel","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"IsReadOverflowed","usr":"c:@S@idBitMsg@F@IsReadOverflowed#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"Accept","usr":"c:@N@jkx@S@scriptPoseJK3MP_t@F@Accept#I#I#I#1"},{"kind":"DeclRef","name":"next","usr":""},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@scriptPoseJK3MP_t@FI@life"},{"kind":"Member","name":"scriptPose","usr":"c:@S@jkxMultiplayerPlayer@FI@scriptPose"},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@jkx@S@scriptPoseJK3MP_t@F@operator=#&1$@N@jkx@S@scriptPoseJK3MP_t#"},{"kind":"Member","name":"scriptPose","usr":"c:@S@jkxMultiplayerPlayer@FI@scriptPose"},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_GRAPPLE","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_GRAPPLE"},{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"IsReadOverflowed","usr":"c:@S@idBitMsg@F@IsReadOverflowed#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"grappleLife","usr":"c:@S@jkxMultiplayerPlayer@FI@grappleLife"},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"grappleClipCountMP","usr":"c:Grapple.inl@grappleClipCountMP"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"grappleLife","usr":"c:@S@jkxMultiplayerPlayer@FI@grappleLife"},{"kind":"Member","name":"predictedKickMP","usr":"c:@S@jkxMultiplayerPlayer@FI@predictedKickMP"},{"kind":"DeclRef","name":"start","usr":""},{"kind":"Member","name":"grappleStart","usr":"c:@S@jkxMultiplayerPlayer@FI@grappleStart"},{"kind":"Member","name":"predictedKickMP","usr":"c:@S@jkxMultiplayerPlayer@FI@predictedKickMP"},{"kind":"Member","name":"grappleLife","usr":"c:@S@jkxMultiplayerPlayer@FI@grappleLife"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"grappleStart","usr":"c:@S@jkxMultiplayerPlayer@FI@grappleStart"},{"kind":"DeclRef","name":"start","usr":""},{"kind":"Member","name":"grappleUntil","usr":"c:@S@jkxMultiplayerPlayer@FI@grappleUntil"},{"kind":"DeclRef","name":"end","usr":""},{"kind":"Member","name":"grapplePose","usr":"c:@S@jkxMultiplayerPlayer@FI@grapplePose"},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_PRIVATE_DUEL","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_PRIVATE_DUEL"},{"kind":"Member","name":"IsReadOverflowed","usr":"c:@S@idBitMsg@F@IsReadOverflowed#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"duelBytes","usr":"c:Player.cpp@duelBytes"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"PresentDuelMP","usr":"c:@S@jkxMultiplayerPlayer@F@PresentDuelMP#1"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_ITEM_FAILURE","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_ITEM_FAILURE"},{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsLocalClient","usr":"c:@S@idPlayer@F@IsLocalClient#1"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"spectating","usr":"c:@S@idPlayer@FI@spectating"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"ItemFailureMP","usr":"c:@S@jkxMultiplayerPlayer@F@ItemFailureMP#$@N@jkx@E@itemFailureMP_t#"},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_AMMO_TIMER","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_AMMO_TIMER"},{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsLocalClient","usr":"c:@S@idPlayer@F@IsLocalClient#1"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"ammoTimerLife","usr":"c:@S@jkxMultiplayerPlayer@FI@ammoTimerLife"},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"INT_MAX","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"TOSS_DEBOUNCE_TIME","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"TOSS_DEBOUNCE_TIME","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"ammoTimerLife","usr":"c:@S@jkxMultiplayerPlayer@FI@ammoTimerLife"},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"Member","name":"tossableItemDebounce","usr":"c:@S@jkxMultiplayerPlayer@FI@tossableItemDebounce"},{"kind":"Member","name":"ammoTimerLife","usr":"c:@S@jkxMultiplayerPlayer@FI@ammoTimerLife"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"tossableItemDebounce","usr":"c:@S@jkxMultiplayerPlayer@FI@tossableItemDebounce"},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_TEAM_POWER","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_TEAM_POWER"},{"kind":"Member","name":"ReceiveTeamPowerMP","usr":"c:@S@jkxMultiplayerPlayer@F@ReceiveTeamPowerMP#&1$@S@idBitMsg#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_ENHANCEMENT","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_ENHANCEMENT"},{"kind":"Member","name":"ReceiveEnhancementMP","usr":"c:@S@jkxMultiplayerPlayer@F@ReceiveEnhancementMP#&1$@S@idBitMsg#I#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_DRAIN","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_DRAIN"},{"kind":"Member","name":"ReceiveDrainMP","usr":"c:@S@jkxMultiplayerPlayer@F@ReceiveDrainMP#&1$@S@idBitMsg#I#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_EQUIPMENT","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_EQUIPMENT"},{"kind":"Member","name":"ReceiveEquipmentMP","usr":"c:@S@jkxMultiplayerPlayer@F@ReceiveEquipmentMP#&1$@S@idBitMsg#I#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_HAZARD","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_HAZARD"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"HAZARD_FALL","usr":"c:@Ea@HAZARD_FALL@HAZARD_FALL"},{"kind":"Member","name":"fallTime","usr":"c:@S@jkxMultiplayerPlayer@FI@fallTime"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"fallLife","usr":"c:@S@jkxMultiplayerPlayer@FI@fallLife"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"fallOrigin","usr":"c:@S@jkxMultiplayerPlayer@FI@fallOrigin"},{"kind":"DeclRef","name":"OutcastActorOrigin","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"HAZARD_SPACE","usr":"c:@Ea@HAZARD_FALL@HAZARD_SPACE"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"spaceLife","usr":"c:@S@jkxMultiplayerPlayer@FI@spaceLife"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@ST>1#T@idEntityPtr@F@operator=#*t0.0#"},{"kind":"Member","name":"spaceVolume","usr":"c:@S@jkxMultiplayerPlayer@FI@spaceVolume"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"SetSpawnId","usr":"c:@ST>1#T@idEntityPtr@F@SetSpawnId#I#"},{"kind":"Member","name":"spaceVolume","usr":"c:@S@jkxMultiplayerPlayer@FI@spaceVolume"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_BUTTON_HOLD","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_BUTTON_HOLD"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_REPAIR_HOLD","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_REPAIR_HOLD"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_BUTTON_HOLD","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_BUTTON_HOLD"},{"kind":"Member","name":"buttonHold","usr":"c:@S@jkxMultiplayerPlayer@FI@buttonHold"},{"kind":"Member","name":"repairHold","usr":"c:@S@jkxMultiplayerPlayer@FI@repairHold"},{"kind":"Member","name":"Receive","usr":"c:@N@jkx@S@buttonHoldJK3MP_t@F@Receive#I#I#I#I#"},{"kind":"DeclRef","name":"hold","usr":""},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"Member","name":"ReadShort","usr":"c:@S@idBitMsg@F@ReadShort#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_PAIN_MP","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_PAIN_MP"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"UsesLocalPainMP","usr":"c:@S@jkxMultiplayerPlayer@F@UsesLocalPainMP#1"},{"kind":"Member","name":"Changed","usr":"c:@N@jkx@S@painEventMP_t@F@Changed#I#"},{"kind":"Member","name":"painEvent","usr":"c:@S@jkxMultiplayerPlayer@FI@painEvent"},{"kind":"DeclRef","name":"time","usr":""},{"kind":"Member","name":"PainEventMP","usr":"c:@S@jkxMultiplayerPlayer@F@PainEventMP#I#"},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_ARM_INJURY","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_ARM_INJURY"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"Receive","usr":"c:@N@jkx@S@armInjuryJK3MP_t@F@Receive#I#I#I#I#I#"},{"kind":"Member","name":"armInjury","usr":"c:@S@jkxMultiplayerPlayer@FI@armInjury"},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"limbs","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_LOOK_TARGET","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_LOOK_TARGET"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@lookTargetJK3MP_t@FI@life"},{"kind":"Member","name":"lookTarget","usr":"c:@S@jkxMultiplayerPlayer@FI@lookTarget"},{"kind":"DeclRef","name":"operator=","usr":"c:@N@jkx@S@lookTargetJK3MP_t@F@operator=#&&$@N@jkx@S@lookTargetJK3MP_t#"},{"kind":"Member","name":"lookTarget","usr":"c:@S@jkxMultiplayerPlayer@FI@lookTarget"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"spawn","usr":""},{"kind":"DeclRef","name":"targetLife","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_LOAD_DEFERRED","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_LOAD_DEFERRED"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"LoadDeferredPlayers","usr":"c:@S@jkxMultiplayerPlayer@F@LoadDeferredPlayers#S"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_SPEED_JUMP","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_SPEED_JUMP"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK2","usr":"c:@N@jkx"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"move","usr":""},{"kind":"DeclRef","name":"None","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"move","usr":""},{"kind":"DeclRef","name":"RollRight","usr":"c:@N@jkx"},{"kind":"Member","name":"Admit","usr":"c:@N@jkx@S@speedJumpJK2MP_t@F@Admit#&$@N@jkx@S@speedJumpJK2MP_t#I#I#I#$@N@jkx@E@jumpMove_t#"},{"kind":"Member","name":"speedJump","usr":"c:@S@jkxMultiplayerPlayer@FI@speedJump"},{"kind":"Member","name":"previousSpeedJump","usr":"c:@S@jkxMultiplayerPlayer@FI@previousSpeedJump"},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"move","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"d_predictionLog","usr":"c:Player.cpp@d_predictionLog"},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"JumpClip","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"move","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_IDLE_POSE","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_IDLE_POSE"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"bits","usr":""},{"kind":"DeclRef","name":"bits","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"bits","usr":""},{"kind":"Member","name":"Initial","usr":"c:@N@jkx@S@idlePoseJK3MP_t@F@Initial#I#I#I#I#I#"},{"kind":"Member","name":"idlePose","usr":"c:@S@jkxMultiplayerPlayer@FI@idlePose"},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"Queue","usr":"c:@N@jkx@S@idlePoseJK3MP_t@F@Queue#I#I#I#I#"},{"kind":"Member","name":"idlePose","usr":"c:@S@jkxMultiplayerPlayer@FI@idlePose"},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_BODY_DIE","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_BODY_DIE"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"disintegratedLife","usr":"c:@S@jkxMultiplayerPlayer@FI@disintegratedLife"},{"kind":"DeclRef","name":"began","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"Member","name":"disintegratedLife","usr":"c:@S@jkxMultiplayerPlayer@FI@disintegratedLife"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"disintegratedTime","usr":"c:@S@jkxMultiplayerPlayer@FI@disintegratedTime"},{"kind":"DeclRef","name":"began","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_INITIAL_LIMB_JK2","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_INITIAL_LIMB_JK2"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK2","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"LimbInitialSizeJK2MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"bits","usr":""},{"kind":"DeclRef","name":"initialBytes","usr":"c:@N@jkx"},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"CXXConstruct","name":"limbFlight_t","usr":""},{"kind":"Member","name":"ReadInitialJK2","usr":"c:@N@jkx@S@limbFlight_t@F@ReadInitialJK2#&1$@S@idBitMsg#I#"},{"kind":"DeclRef","name":"flight","usr":""},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"Member","name":"Queue","usr":"c:@N@jkx@S@limbEventMP_t@F@Queue#I#I#I#"},{"kind":"Member","name":"limbEvent","usr":"c:@S@jkxMultiplayerPlayer@FI@limbEvent"},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"region","usr":""},{"kind":"Member","name":"initialLimb","usr":"c:@S@jkxMultiplayerPlayer@FI@initialLimb"},{"kind":"DeclRef","name":"operator=","usr":"c:@N@jkx@S@limbFlight_t@F@operator=#&1$@N@jkx@S@limbFlight_t#"},{"kind":"Member","name":"initialFlight","usr":"c:@S@jkxMultiplayerPlayer@FI@initialFlight"},{"kind":"DeclRef","name":"flight","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"limbPoint","usr":"c:@S@jkxMultiplayerPlayer@FI@limbPoint"},{"kind":"Member","name":"worldOrigin","usr":"c:@N@jkx@S@limbFlight_t@FI@worldOrigin"},{"kind":"DeclRef","name":"flight","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"limbVelocity","usr":"c:@S@jkxMultiplayerPlayer@FI@limbVelocity"},{"kind":"Member","name":"worldVelocity","usr":"c:@N@jkx@S@limbFlight_t@FI@worldVelocity"},{"kind":"DeclRef","name":"flight","usr":""},{"kind":"Member","name":"PresentLimbMP","usr":"c:@S@jkxMultiplayerPlayer@F@PresentLimbMP#"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_SEVER_LIMB","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_SEVER_LIMB"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"limbMessageSize","usr":"c:Player.cpp@limbMessageSize"},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"Queue","usr":"c:@N@jkx@S@limbEventMP_t@F@Queue#I#I#I#"},{"kind":"Member","name":"limbEvent","usr":"c:@S@jkxMultiplayerPlayer@FI@limbEvent"},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"initialLimb","usr":"c:@S@jkxMultiplayerPlayer@FI@initialLimb"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idVec3@F@operator[]#I#"},{"kind":"Member","name":"limbPoint","usr":"c:@S@jkxMultiplayerPlayer@FI@limbPoint"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"ReadFloat","usr":"c:@S@idBitMsg@F@ReadFloat#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idVec3@F@operator[]#I#"},{"kind":"Member","name":"limbVelocity","usr":"c:@S@jkxMultiplayerPlayer@FI@limbVelocity"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"ReadFloat","usr":"c:@S@idBitMsg@F@ReadFloat#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"PresentLimbMP","usr":"c:@S@jkxMultiplayerPlayer@F@PresentLimbMP#"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_INITIAL_DEATH_POSE","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_INITIAL_DEATH_POSE"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"Initial","usr":"c:@N@jkx@S@deathPose_t@F@Initial#I#I#I#I#I#"},{"kind":"Member","name":"deathPose","usr":"c:@S@jkxMultiplayerPlayer@FI@deathPose"},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"PresentDeathPose","usr":"c:@S@jkxMultiplayerPlayer@F@PresentDeathPose#"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_DEATH_POSE","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_DEATH_POSE"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"Queue","usr":"c:@N@jkx@S@deathPose_t@F@Queue#I#I#I#I#"},{"kind":"Member","name":"deathPose","usr":"c:@S@jkxMultiplayerPlayer@FI@deathPose"},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"life","usr":""},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"Member","name":"PresentDeathPose","usr":"c:@S@jkxMultiplayerPlayer@F@PresentDeathPose#"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_SENTRY_EXPLOSION","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_SENTRY_EXPLOSION"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idVec3@F@operator[]#I#"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"ReadFloat","usr":"c:@S@idBitMsg@F@ReadFloat#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"SentryExplosion","usr":"c:@S@jkxMultiplayerPlayer@F@SentryExplosion#I#&1$@S@idVec3#"},{"kind":"DeclRef","name":"spawnId","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_SABER_CLASH","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_SABER_CLASH"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_SABER_HIT","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_SABER_HIT"},{"kind":"Member","name":"ClientReceiveEvent","usr":"c:@S@idPlayer@F@ClientReceiveEvent#I#I#&1$@S@idBitMsg#"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"EVENT_SABER_CLASH","usr":"c:@S@jkxMultiplayerPlayer@Ea@EVENT_SABER_CLASH@EVENT_SABER_CLASH"},{"kind":"Member","name":"GetRemainingReadBits","usr":"c:@S@idBitMsg@F@GetRemainingReadBits#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"clash","usr":""},{"kind":"Member","name":"time","usr":"c:@S@jkxMultiplayerPlayer@S@saberFeedback_t@FI@time"},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"DeclRef","name":"time","usr":""},{"kind":"Member","name":"life","usr":"c:@S@jkxMultiplayerPlayer@S@saberFeedback_t@FI@life"},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"victimSpawn","usr":"c:@S@jkxMultiplayerPlayer@S@saberFeedback_t@FI@victimSpawn"},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"DeclRef","name":"clash","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"sequence","usr":"c:@S@jkxMultiplayerPlayer@S@saberFeedback_t@FI@sequence"},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"DeclRef","name":"clash","usr":""},{"kind":"Member","name":"ReadLong","usr":"c:@S@idBitMsg@F@ReadLong#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idVec3@F@Set#f#f#f#"},{"kind":"Member","name":"normal","usr":"c:@S@jkxMultiplayerPlayer@S@saberFeedback_t@FI@normal"},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idVec3@F@operator[]#I#"},{"kind":"Member","name":"point","usr":"c:@S@jkxMultiplayerPlayer@S@saberFeedback_t@FI@point"},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"ReadFloat","usr":"c:@S@idBitMsg@F@ReadFloat#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"clash","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idVec3@F@operator[]#I#"},{"kind":"Member","name":"normal","usr":"c:@S@jkxMultiplayerPlayer@S@saberFeedback_t@FI@normal"},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"ReadFloat","usr":"c:@S@idBitMsg@F@ReadFloat#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"tier","usr":"c:@S@jkxMultiplayerPlayer@S@saberFeedback_t@FI@tier"},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"DeclRef","name":"clash","usr":""},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"flare","usr":"c:@S@jkxMultiplayerPlayer@S@saberFeedback_t@FI@flare"},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"DeclRef","name":"clash","usr":""},{"kind":"Member","name":"ReadByte","usr":"c:@S@idBitMsg@F@ReadByte#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"IsReadOverflowed","usr":"c:@S@idBitMsg@F@IsReadOverflowed#1"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"tier","usr":"c:@S@jkxMultiplayerPlayer@S@saberFeedback_t@FI@tier"},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"Member","name":"tier","usr":"c:@S@jkxMultiplayerPlayer@S@saberFeedback_t@FI@tier"},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"Member","name":"QueueSaberFeedbackMP","usr":"c:@S@jkxMultiplayerPlayer@F@QueueSaberFeedbackMP#&1$@S@jkxMultiplayerPlayer@S@saberFeedback_t#"},{"kind":"DeclRef","name":"hit","usr":""}]}
+            },
+            {
+              "symbol": "src/game/Game_network.cpp:idGameLocal::ClientProcessEntityNetworkEventQueue",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Admit lifetime-scoped arena entity cues. Native entity delivery checks generation and time. Both arenas reject repeated pain and Outcast preserves the prior jump on replay. Remaining audience masks and temporary events need separate coverage.",
+                "evidence": "jkx-presentation-source-inventory.md#h4-actor-events"
+              },
+              "descriptor": {"file":"src/game/Game_network.cpp","function":"idGameLocal::ClientProcessEntityNetworkEventQueue","usr":"c:@S@idGameLocal@F@ClientProcessEntityNetworkEventQueue#","kind":"CXXMethod","context":[],"line":3331,"column":1,"endLine":3372,"endColumn":2,"provisional":false,"fingerprint":"12591f9f323acc471df82d2d4e9815e294e07935fc10cf8690cd6abf73fc54f6","structure":"17c80384627053bd9f10613a9bccc9454e204667cbcb93267005e61b67355184","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idBitMsg","usr":""},{"kind":"Member","name":"Start","usr":"c:@S@idEventQueue@F@Start#"},{"kind":"Member","name":"eventQueue","usr":"c:@S@idGameLocal@FI@eventQueue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"Start","usr":"c:@S@idEventQueue@F@Start#"},{"kind":"Member","name":"eventQueue","usr":"c:@S@idGameLocal@FI@eventQueue"},{"kind":"Member","name":"time","usr":"c:@S@entityNetEvent_s@FI@time"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"Member","name":"SetSpawnId","usr":"c:@ST>1#T@idEntityPtr@F@SetSpawnId#I#"},{"kind":"DeclRef","name":"entPtr","usr":""},{"kind":"Member","name":"spawnId","usr":"c:@S@entityNetEvent_s@FI@spawnId"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"entities","usr":"c:@S@idGameLocal@FI@entities"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"spawnId","usr":"c:@S@entityNetEvent_s@FI@spawnId"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"NetworkEventWarning","usr":"c:@S@idGameLocal@F@NetworkEventWarning#*1$@S@entityNetEvent_s#*1C.#"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"entPtr","usr":""},{"kind":"Member","name":"NetworkEventWarning","usr":"c:@S@idGameLocal@F@NetworkEventWarning#*1$@S@entityNetEvent_s#*1C.#"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"Init","usr":"c:@S@idBitMsg@F@Init#*c#I#"},{"kind":"DeclRef","name":"eventMsg","usr":""},{"kind":"Member","name":"paramsBuf","usr":"c:@S@entityNetEvent_s@FI@paramsBuf"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"paramsBuf","usr":"c:@S@entityNetEvent_s@FI@paramsBuf"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"SetSize","usr":"c:@S@idBitMsg@F@SetSize#I#"},{"kind":"DeclRef","name":"eventMsg","usr":""},{"kind":"Member","name":"paramsSize","usr":"c:@S@entityNetEvent_s@FI@paramsSize"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"BeginReading","usr":"c:@S@idBitMsg@F@BeginReading#1"},{"kind":"DeclRef","name":"eventMsg","usr":""},{"kind":"Member","name":"ClientReceiveEvent","usr":"c:@S@idEntity@F@ClientReceiveEvent#I#I#&1$@S@idBitMsg#"},{"kind":"DeclRef","name":"ent","usr":""},{"kind":"Member","name":"event","usr":"c:@S@entityNetEvent_s@FI@event"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"time","usr":"c:@S@entityNetEvent_s@FI@time"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"eventMsg","usr":""},{"kind":"Member","name":"NetworkEventWarning","usr":"c:@S@idGameLocal@F@NetworkEventWarning#*1$@S@entityNetEvent_s#*1C.#"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"Dequeue","usr":"c:@S@idEventQueue@F@Dequeue#"},{"kind":"Member","name":"eventQueue","usr":"c:@S@idGameLocal@FI@eventQueue"},{"kind":"Member","name":"Free","usr":"c:@S@idEventQueue@F@Free#*$@S@entityNetEvent_s#"},{"kind":"Member","name":"eventQueue","usr":"c:@S@idGameLocal@FI@eventQueue"},{"kind":"DeclRef","name":"event","usr":""}]}
             }
           ],
           "jk2": [
@@ -15255,625 +15447,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "presentation.menu-bind",
-      "area": "presentation",
-      "weight": 1,
-      "outcomes": {
-        "rule": "Capture and update input bindings"
-      },
-      "variants": {
-        "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
-          "reconciliation": {
-            "structure": {
-              "result": "native",
-              "notes": "Native execution through HandleRetainedControlsRequest, RetainedControlsKey.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
-              "bindings": {
-                "ui/ui_shared.cpp:Item_Bind_HandleKey": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
-                ],
-                "ui/ui_shared.cpp:Controls_SetConfig": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
-                ]
-              }
-            },
-            "callTree": {
-              "result": "adapted",
-              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
-            },
-            "behavior": {
-              "result": "partial",
-              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
-            }
-          },
-          "source": [
-            "ui/ui_shared.cpp:Item_Bind_HandleKey",
-            "ui/ui_shared.cpp:Controls_SetConfig"
-          ],
-          "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
-          "classification": "native",
-          "status": {
-            "rule": "partial"
-          },
-          "owner": "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-          "decisionOwner": "Q4"
-        },
-        "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
-          "reconciliation": {
-            "structure": {
-              "result": "mixed",
-              "notes": "Native execution through HandleRetainedControlsRequest, RetainedControlsKey. Unbound in this comparison: BindingFromName, BindingIDFromName, Controls_GetConfig, Controls_GetKeyAssignment, Display_KeyBindPending, Item_Bind_Paint.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
-              "bindings": {
-                "ui/ui_shared.c:BindingFromName": [],
-                "ui/ui_shared.c:BindingIDFromName": [],
-                "ui/ui_shared.c:Controls_GetConfig": [],
-                "ui/ui_shared.c:Controls_GetKeyAssignment": [],
-                "ui/ui_shared.c:Controls_SetConfig": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
-                ],
-                "ui/ui_shared.c:Controls_SetDefaults": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
-                ],
-                "ui/ui_shared.c:Display_KeyBindPending": [],
-                "ui/ui_shared.c:Item_Bind_HandleKey": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
-                ],
-                "ui/ui_shared.c:Item_Bind_Paint": []
-              }
-            },
-            "callTree": {
-              "result": "adapted",
-              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
-            },
-            "behavior": {
-              "result": "partial",
-              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
-            }
-          },
-          "source": [
-            "ui/ui_shared.c:BindingFromName",
-            "ui/ui_shared.c:BindingIDFromName",
-            "ui/ui_shared.c:Controls_GetConfig",
-            "ui/ui_shared.c:Controls_GetKeyAssignment",
-            "ui/ui_shared.c:Controls_SetConfig",
-            "ui/ui_shared.c:Controls_SetDefaults",
-            "ui/ui_shared.c:Display_KeyBindPending",
-            "ui/ui_shared.c:Item_Bind_HandleKey",
-            "ui/ui_shared.c:Item_Bind_Paint"
-          ],
-          "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
-          "classification": "native",
-          "status": {
-            "rule": "partial"
-          },
-          "owner": "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-          "decisionOwner": "Q4"
-        },
-        "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
-          "reconciliation": {
-            "structure": {
-              "result": "mixed",
-              "notes": "Native execution through HandleRetainedControlsRequest, RetainedControlsKey. Unbound in this comparison: BindingFromName, BindingIDFromName, Controls_GetConfig, Controls_GetKeyAssignment, Display_KeyBindPending, Item_Bind_Paint, Item_Bind_Ungrey.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
-              "bindings": {
-                "ui/ui_shared.cpp:BindingFromName": [],
-                "ui/ui_shared.cpp:BindingIDFromName": [],
-                "ui/ui_shared.cpp:Controls_GetConfig": [],
-                "ui/ui_shared.cpp:Controls_GetKeyAssignment": [],
-                "ui/ui_shared.cpp:Controls_SetConfig": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
-                ],
-                "ui/ui_shared.cpp:Controls_SetDefaults": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
-                ],
-                "ui/ui_shared.cpp:Display_KeyBindPending": [],
-                "ui/ui_shared.cpp:Item_Bind_HandleKey": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
-                ],
-                "ui/ui_shared.cpp:Item_Bind_Paint": [],
-                "ui/ui_shared.cpp:Item_Bind_Ungrey": []
-              }
-            },
-            "callTree": {
-              "result": "adapted",
-              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
-            },
-            "behavior": {
-              "result": "partial",
-              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
-            }
-          },
-          "source": [
-            "ui/ui_shared.cpp:BindingFromName",
-            "ui/ui_shared.cpp:BindingIDFromName",
-            "ui/ui_shared.cpp:Controls_GetConfig",
-            "ui/ui_shared.cpp:Controls_GetKeyAssignment",
-            "ui/ui_shared.cpp:Controls_SetConfig",
-            "ui/ui_shared.cpp:Controls_SetDefaults",
-            "ui/ui_shared.cpp:Display_KeyBindPending",
-            "ui/ui_shared.cpp:Item_Bind_HandleKey",
-            "ui/ui_shared.cpp:Item_Bind_Paint",
-            "ui/ui_shared.cpp:Item_Bind_Ungrey"
-          ],
-          "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
-          "classification": "native",
-          "status": {
-            "rule": "partial"
-          },
-          "owner": "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-          "decisionOwner": "Q4"
-        },
-        "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
-          "reconciliation": {
-            "structure": {
-              "result": "mixed",
-              "notes": "Native execution through HandleRetainedControlsRequest, RetainedControlsKey. Unbound in this comparison: BindingFromName, BindingIDFromName, Controls_GetConfig, Controls_GetKeyAssignment, Display_KeyBindPending, Item_Bind_Paint.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind",
-              "bindings": {
-                "ui/ui_shared.c:BindingFromName": [],
-                "ui/ui_shared.c:BindingIDFromName": [],
-                "ui/ui_shared.c:Controls_GetConfig": [],
-                "ui/ui_shared.c:Controls_GetKeyAssignment": [],
-                "ui/ui_shared.c:Controls_SetConfig": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
-                ],
-                "ui/ui_shared.c:Controls_SetDefaults": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
-                ],
-                "ui/ui_shared.c:Display_KeyBindPending": [],
-                "ui/ui_shared.c:Item_Bind_HandleKey": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey"
-                ],
-                "ui/ui_shared.c:Item_Bind_Paint": []
-              }
-            },
-            "callTree": {
-              "result": "adapted",
-              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
-            },
-            "behavior": {
-              "result": "partial",
-              "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-bind"
-            }
-          },
-          "source": [
-            "ui/ui_shared.c:BindingFromName",
-            "ui/ui_shared.c:BindingIDFromName",
-            "ui/ui_shared.c:Controls_GetConfig",
-            "ui/ui_shared.c:Controls_GetKeyAssignment",
-            "ui/ui_shared.c:Controls_SetConfig",
-            "ui/ui_shared.c:Controls_SetDefaults",
-            "ui/ui_shared.c:Display_KeyBindPending",
-            "ui/ui_shared.c:Item_Bind_HandleKey",
-            "ui/ui_shared.c:Item_Bind_Paint"
-          ],
-          "notes": "Session_menu.cpp HandleRetainedControlsRequest arms a focused binding row or requests defaults. RetainedControlsKey then calls idKeyInput::UnbindBinding and BindForMenu and refreshes binding names. Native conflict and default policy need an engine-index review.",
-          "classification": "native",
-          "status": {
-            "rule": "partial"
-          },
-          "owner": "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-          "decisionOwner": "Q4"
-        }
-      },
-      "blockMap": [
-        {
-          "subsystem": "presentation",
-          "responsibility": "menu-bind",
-          "id": "presentation.menu-bind.sp.native",
-          "mode": "sp",
-          "label": "Native menu bind path",
-          "relationship": "native",
-          "jkx": [
-            {
-              "symbol": "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"idSessionLocal::HandleRetainedControlsRequest","usr":"c:@S@idSessionLocal@F@HandleRetainedControlsRequest#*$@S@idUserInterface#*1C#","kind":"CXXMethod","context":[],"line":3458,"column":1,"endLine":3510,"endColumn":2,"provisional":false,"fingerprint":"2318d737a84c5284be6602427424d553b68803630f3c6b1f8a5400f6f1953eaf","structure":"239b90f17bd046c2a932f5fadbb26c7ba603490e5019c64866aed2e6804e3fff","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"ReturnRetainedControls","usr":"c:@S@idSessionLocal@F@ReturnRetainedControls#"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Session_AndroidSetupAvailable","usr":"c:Session_menu.cpp@F@Session_AndroidSetupAvailable#"},{"kind":"DeclRef","name":"Session_OpenAndroidSetup","usr":"c:Session_menu.cpp@F@Session_OpenAndroidSetup#I#"},{"kind":"DeclRef","name":"ANDROID_SETUP_TOUCH_LAYOUT","usr":"c:@Ea@ANDROID_SETUP_HOME@ANDROID_SETUP_TOUCH_LAYOUT"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"resetController","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"BufferCommandText","usr":"c:@S@idCmdSystem@F@BufferCommandText#$@EA@cmdExecution_t#*1C#"},{"kind":"DeclRef","name":"cmdSystem","usr":"c:@cmdSystem"},{"kind":"DeclRef","name":"CMD_EXEC_NOW","usr":"c:@EA@cmdExecution_t@CMD_EXEC_NOW"},{"kind":"DeclRef","name":"resetController","usr":""},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"SetKeyBindingNames","usr":"c:@S@idUserInterface@F@SetKeyBindingNames#"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"PublishRetainedControls","usr":"c:@S@idSessionLocal@F@PublishRetainedControls#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"BufferCommandText","usr":"c:@S@idCmdSystem@F@BufferCommandText#$@EA@cmdExecution_t#*1C#"},{"kind":"DeclRef","name":"cmdSystem","usr":"c:@cmdSystem"},{"kind":"DeclRef","name":"CMD_EXEC_NOW","usr":"c:@EA@cmdExecution_t@CMD_EXEC_NOW"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Sys_StartControllerRumbleTest","usr":"c:@F@Sys_StartControllerRumbleTest#"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"bind","usr":""},{"kind":"DeclRef","name":"clear","usr":""},{"kind":"DeclRef","name":"Session_RetainedControlsRow","usr":"c:Session_menu.cpp@F@Session_RetainedControlsRow#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"bind","usr":""},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"DeclRef","name":"UnbindBinding","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"RETAINED_CONTROLS_BINDINGS","usr":"c:Session_menu.cpp@RETAINED_CONTROLS_BINDINGS"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"SetKeyBindingNames","usr":"c:@S@idUserInterface@F@SetKeyBindingNames#"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"PublishRetainedControls","usr":"c:@S@idSessionLocal@F@PublishRetainedControls#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""}]},
-              "sharing": {
-                "variants": [
-                  "jk2sp",
-                  "jk2mp",
-                  "jk3sp",
-                  "jk3mp"
-                ],
-                "notes": "HandleRetainedSessionRequest dispatches controlsBind or controlsClear, validates the selected row and starts capture or unbinds before publishing the refreshed settings across the shared client menu. (05d56ec92)",
-                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
-              }
-            },
-            {
-              "symbol": "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey",
-              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"idSessionLocal::RetainedControlsKey","usr":"c:@S@idSessionLocal@F@RetainedControlsKey#*1$@S@sysEvent_s#","kind":"CXXMethod","context":[],"line":3524,"column":1,"endLine":3571,"endColumn":2,"provisional":false,"fingerprint":"038c27f28aaa918489c57856ca7becdeedfd7ae9e31c759071f719f590294b86","structure":"4cc5f4956c7b7fbecb793cdb4990ff0f7987f3dcb812438218aa52ee3069735c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"guiActive","usr":"c:@S@idSessionLocal@FI@guiActive"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_DEL","usr":"c:@EA@keyNum_t@K_DEL"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_BACKSPACE","usr":"c:@EA@keyNum_t@K_BACKSPACE"},{"kind":"DeclRef","name":"Session_RetainedControlsRow","usr":"c:Session_menu.cpp@F@Session_RetainedControlsRow#*$@S@idUserInterface#"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"HandleMainMenuCommands","usr":"c:@S@idSessionLocal@F@HandleMainMenuCommands#*1C#"},{"kind":"Member","name":"HandleRetainedControlsRequest","usr":"c:@S@idSessionLocal@F@HandleRetainedControlsRequest#*$@S@idUserInterface#*1C#"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_CHAR","usr":"c:@EA@sysEventType_t@SE_CHAR"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"RETAINED_CONTROLS_BINDINGS","usr":"c:Session_menu.cpp@RETAINED_CONTROLS_BINDINGS"},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_BACKSPACE","usr":"c:@EA@keyNum_t@K_BACKSPACE"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_DEL","usr":"c:@EA@keyNum_t@K_DEL"},{"kind":"DeclRef","name":"UnbindBinding","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"binding","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_ESCAPE","usr":"c:@EA@keyNum_t@K_ESCAPE"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY7","usr":"c:@EA@keyNum_t@K_JOY7"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY8","usr":"c:@EA@keyNum_t@K_JOY8"},{"kind":"DeclRef","name":"BindForMenu","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"binding","usr":""},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"SetKeyBindingNames","usr":"c:@S@idUserInterface@F@SetKeyBindingNames#"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"HandleMainMenuCommands","usr":"c:@S@idSessionLocal@F@HandleMainMenuCommands#*1C#"},{"kind":"Member","name":"PublishRetainedControls","usr":"c:@S@idSessionLocal@F@PublishRetainedControls#*$@S@idUserInterface#"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"}]},
-              "sharing": {
-                "variants": [
-                  "jk2sp",
-                  "jk2mp",
-                  "jk3sp",
-                  "jk3mp"
-                ],
-                "notes": "MenuEvent asks RetainedControlsKey to handle active capture. It consumes captured key release, handles unbind, cancel and binding, then refreshes names regardless of campaign or server. (05d56ec92)",
-                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
-              }
-            }
-          ],
-          "jk2": [
-            {
-              "symbol": "ui/ui_shared.cpp:Item_Bind_HandleKey"
-            },
-            {
-              "symbol": "ui/ui_shared.cpp:Controls_SetConfig"
-            }
-          ],
-          "jk3": [
-            {
-              "symbol": "ui/ui_shared.cpp:BindingFromName"
-            },
-            {
-              "symbol": "ui/ui_shared.cpp:BindingIDFromName"
-            },
-            {
-              "symbol": "ui/ui_shared.cpp:Controls_GetConfig"
-            },
-            {
-              "symbol": "ui/ui_shared.cpp:Controls_GetKeyAssignment"
-            },
-            {
-              "symbol": "ui/ui_shared.cpp:Controls_SetConfig"
-            },
-            {
-              "symbol": "ui/ui_shared.cpp:Controls_SetDefaults"
-            },
-            {
-              "symbol": "ui/ui_shared.cpp:Display_KeyBindPending"
-            },
-            {
-              "symbol": "ui/ui_shared.cpp:Item_Bind_HandleKey"
-            },
-            {
-              "symbol": "ui/ui_shared.cpp:Item_Bind_Paint"
-            },
-            {
-              "symbol": "ui/ui_shared.cpp:Item_Bind_Ungrey"
-            }
-          ]
-        },
-        {
-          "subsystem": "presentation",
-          "responsibility": "menu-bind",
-          "id": "presentation.menu-bind.mp.native",
-          "mode": "mp",
-          "label": "Native menu bind path",
-          "relationship": "native",
-          "jkx": [
-            {
-              "symbol": "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedControlsRequest",
-              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"idSessionLocal::HandleRetainedControlsRequest","usr":"c:@S@idSessionLocal@F@HandleRetainedControlsRequest#*$@S@idUserInterface#*1C#","kind":"CXXMethod","context":[],"line":3458,"column":1,"endLine":3510,"endColumn":2,"provisional":false,"fingerprint":"2318d737a84c5284be6602427424d553b68803630f3c6b1f8a5400f6f1953eaf","structure":"239b90f17bd046c2a932f5fadbb26c7ba603490e5019c64866aed2e6804e3fff","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"ReturnRetainedControls","usr":"c:@S@idSessionLocal@F@ReturnRetainedControls#"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Session_AndroidSetupAvailable","usr":"c:Session_menu.cpp@F@Session_AndroidSetupAvailable#"},{"kind":"DeclRef","name":"Session_OpenAndroidSetup","usr":"c:Session_menu.cpp@F@Session_OpenAndroidSetup#I#"},{"kind":"DeclRef","name":"ANDROID_SETUP_TOUCH_LAYOUT","usr":"c:@Ea@ANDROID_SETUP_HOME@ANDROID_SETUP_TOUCH_LAYOUT"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"resetController","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"BufferCommandText","usr":"c:@S@idCmdSystem@F@BufferCommandText#$@EA@cmdExecution_t#*1C#"},{"kind":"DeclRef","name":"cmdSystem","usr":"c:@cmdSystem"},{"kind":"DeclRef","name":"CMD_EXEC_NOW","usr":"c:@EA@cmdExecution_t@CMD_EXEC_NOW"},{"kind":"DeclRef","name":"resetController","usr":""},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"SetKeyBindingNames","usr":"c:@S@idUserInterface@F@SetKeyBindingNames#"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"PublishRetainedControls","usr":"c:@S@idSessionLocal@F@PublishRetainedControls#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"BufferCommandText","usr":"c:@S@idCmdSystem@F@BufferCommandText#$@EA@cmdExecution_t#*1C#"},{"kind":"DeclRef","name":"cmdSystem","usr":"c:@cmdSystem"},{"kind":"DeclRef","name":"CMD_EXEC_NOW","usr":"c:@EA@cmdExecution_t@CMD_EXEC_NOW"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Sys_StartControllerRumbleTest","usr":"c:@F@Sys_StartControllerRumbleTest#"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"bind","usr":""},{"kind":"DeclRef","name":"clear","usr":""},{"kind":"DeclRef","name":"Session_RetainedControlsRow","usr":"c:Session_menu.cpp@F@Session_RetainedControlsRow#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"bind","usr":""},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"DeclRef","name":"UnbindBinding","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"RETAINED_CONTROLS_BINDINGS","usr":"c:Session_menu.cpp@RETAINED_CONTROLS_BINDINGS"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"SetKeyBindingNames","usr":"c:@S@idUserInterface@F@SetKeyBindingNames#"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"PublishRetainedControls","usr":"c:@S@idSessionLocal@F@PublishRetainedControls#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""}]},
-              "sharing": {
-                "variants": [
-                  "jk2sp",
-                  "jk2mp",
-                  "jk3sp",
-                  "jk3mp"
-                ],
-                "notes": "HandleRetainedSessionRequest dispatches controlsBind or controlsClear, validates the selected row and starts capture or unbinds before publishing the refreshed settings across the shared client menu. (05d56ec92)",
-                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
-              }
-            },
-            {
-              "symbol": "src/framework/Session_menu.cpp:idSessionLocal::RetainedControlsKey",
-              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"idSessionLocal::RetainedControlsKey","usr":"c:@S@idSessionLocal@F@RetainedControlsKey#*1$@S@sysEvent_s#","kind":"CXXMethod","context":[],"line":3524,"column":1,"endLine":3571,"endColumn":2,"provisional":false,"fingerprint":"038c27f28aaa918489c57856ca7becdeedfd7ae9e31c759071f719f590294b86","structure":"4cc5f4956c7b7fbecb793cdb4990ff0f7987f3dcb812438218aa52ee3069735c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"guiActive","usr":"c:@S@idSessionLocal@FI@guiActive"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_DEL","usr":"c:@EA@keyNum_t@K_DEL"},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"K_BACKSPACE","usr":"c:@EA@keyNum_t@K_BACKSPACE"},{"kind":"DeclRef","name":"Session_RetainedControlsRow","usr":"c:Session_menu.cpp@F@Session_RetainedControlsRow#*$@S@idUserInterface#"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"HandleMainMenuCommands","usr":"c:@S@idSessionLocal@F@HandleMainMenuCommands#*1C#"},{"kind":"Member","name":"HandleRetainedControlsRequest","usr":"c:@S@idSessionLocal@F@HandleRetainedControlsRequest#*$@S@idUserInterface#*1C#"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_CHAR","usr":"c:@EA@sysEventType_t@SE_CHAR"},{"kind":"Member","name":"evType","usr":"c:@S@sysEvent_s@FI@evType"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"SE_KEY","usr":"c:@EA@sysEventType_t@SE_KEY"},{"kind":"Member","name":"evValue2","usr":"c:@S@sysEvent_s@FI@evValue2"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"Member","name":"evValue","usr":"c:@S@sysEvent_s@FI@evValue"},{"kind":"DeclRef","name":"event","usr":""},{"kind":"DeclRef","name":"RETAINED_CONTROLS_BINDINGS","usr":"c:Session_menu.cpp@RETAINED_CONTROLS_BINDINGS"},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_BACKSPACE","usr":"c:@EA@keyNum_t@K_BACKSPACE"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_DEL","usr":"c:@EA@keyNum_t@K_DEL"},{"kind":"DeclRef","name":"UnbindBinding","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"binding","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_ESCAPE","usr":"c:@EA@keyNum_t@K_ESCAPE"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY7","usr":"c:@EA@keyNum_t@K_JOY7"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY8","usr":"c:@EA@keyNum_t@K_JOY8"},{"kind":"DeclRef","name":"BindForMenu","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"binding","usr":""},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"SetKeyBindingNames","usr":"c:@S@idUserInterface@F@SetKeyBindingNames#"},{"kind":"Member","name":"guiMainMenu","usr":"c:@S@idSessionLocal@FI@guiMainMenu"},{"kind":"Member","name":"retainedControlsCapture","usr":"c:@S@idSessionLocal@FI@retainedControlsCapture"},{"kind":"Member","name":"retainedControlsCaptured","usr":"c:@S@idSessionLocal@FI@retainedControlsCaptured"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"HandleMainMenuCommands","usr":"c:@S@idSessionLocal@F@HandleMainMenuCommands#*1C#"},{"kind":"Member","name":"PublishRetainedControls","usr":"c:@S@idSessionLocal@F@PublishRetainedControls#*$@S@idUserInterface#"},{"kind":"Member","name":"guiRetainedControls","usr":"c:@S@idSessionLocal@FI@guiRetainedControls"}]},
-              "sharing": {
-                "variants": [
-                  "jk2sp",
-                  "jk2mp",
-                  "jk3sp",
-                  "jk3mp"
-                ],
-                "notes": "MenuEvent asks RetainedControlsKey to handle active capture. It consumes captured key release, handles unbind, cancel and binding, then refreshes names regardless of campaign or server. (05d56ec92)",
-                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
-              }
-            }
-          ],
-          "jk2": [
-            {
-              "symbol": "ui/ui_shared.c:BindingFromName"
-            },
-            {
-              "symbol": "ui/ui_shared.c:BindingIDFromName"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Controls_GetConfig"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Controls_GetKeyAssignment"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Controls_SetConfig"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Controls_SetDefaults"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Display_KeyBindPending"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Item_Bind_HandleKey"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Item_Bind_Paint"
-            }
-          ],
-          "jk3": [
-            {
-              "symbol": "ui/ui_shared.c:BindingFromName"
-            },
-            {
-              "symbol": "ui/ui_shared.c:BindingIDFromName"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Controls_GetConfig"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Controls_GetKeyAssignment"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Controls_SetConfig"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Controls_SetDefaults"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Display_KeyBindPending"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Item_Bind_HandleKey"
-            },
-            {
-              "symbol": "ui/ui_shared.c:Item_Bind_Paint"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "presentation.menu-cinematic",
-      "area": "presentation",
-      "weight": 1,
-      "outcomes": {
-        "rule": "Play movies inside menu rectangles"
-      },
-      "variants": {
-        "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
-          "reconciliation": {
-            "structure": {
-              "result": "missing",
-              "notes": "MenuParse_cinematic, Window_CloseCinematic, UI_StopCinematic. Full-screen campaign RoQs are independent of menu rectangles.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
-              "bindings": {
-                "ui/ui_shared.cpp:MenuParse_cinematic": [],
-                "ui/ui_shared.cpp:Window_CloseCinematic": [],
-                "ui/ui_main.cpp:UI_StopCinematic": []
-              }
-            },
-            "callTree": {
-              "result": "missing",
-              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
-            },
-            "behavior": {
-              "result": "missing",
-              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
-            }
-          },
-          "source": [
-            "ui/ui_shared.cpp:MenuParse_cinematic",
-            "ui/ui_shared.cpp:Window_CloseCinematic",
-            "ui/ui_main.cpp:UI_StopCinematic"
-          ],
-          "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
-          "classification": "unresolved",
-          "status": {
-            "rule": "missing"
-          }
-        },
-        "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
-          "reconciliation": {
-            "structure": {
-              "result": "missing",
-              "notes": "CG_DrawCinematic, CG_PlayCinematic, CG_RunCinematicFrame, CG_StopCinematic, UI_DrawCinematic, UI_DrawClanCinematic, UI_DrawMapCinematic, UI_DrawNetMapCinematic, UI_DrawPreviewCinematic, UI_LoadMovies, UI_PlayCinematic, UI_RunCinematicFrame, UI_StopCinematic, Display_CloseCinematics, ItemParse_cinematic, MenuParse_cinematic, Menu_CloseCinematics, Window_CloseCinematic. Full-screen campaign RoQs are independent of menu rectangles.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
-              "bindings": {
-                "cgame/cg_main.c:CG_DrawCinematic": [],
-                "cgame/cg_main.c:CG_PlayCinematic": [],
-                "cgame/cg_main.c:CG_RunCinematicFrame": [],
-                "cgame/cg_main.c:CG_StopCinematic": [],
-                "ui/ui_main.c:UI_DrawCinematic": [],
-                "ui/ui_main.c:UI_DrawClanCinematic": [],
-                "ui/ui_main.c:UI_DrawMapCinematic": [],
-                "ui/ui_main.c:UI_DrawNetMapCinematic": [],
-                "ui/ui_main.c:UI_DrawPreviewCinematic": [],
-                "ui/ui_main.c:UI_LoadMovies": [],
-                "ui/ui_main.c:UI_PlayCinematic": [],
-                "ui/ui_main.c:UI_RunCinematicFrame": [],
-                "ui/ui_main.c:UI_StopCinematic": [],
-                "ui/ui_shared.c:Display_CloseCinematics": [],
-                "ui/ui_shared.c:ItemParse_cinematic": [],
-                "ui/ui_shared.c:MenuParse_cinematic": [],
-                "ui/ui_shared.c:Menu_CloseCinematics": [],
-                "ui/ui_shared.c:Window_CloseCinematic": []
-              }
-            },
-            "callTree": {
-              "result": "missing",
-              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
-            },
-            "behavior": {
-              "result": "missing",
-              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
-            }
-          },
-          "source": [
-            "cgame/cg_main.c:CG_DrawCinematic",
-            "cgame/cg_main.c:CG_PlayCinematic",
-            "cgame/cg_main.c:CG_RunCinematicFrame",
-            "cgame/cg_main.c:CG_StopCinematic",
-            "ui/ui_main.c:UI_DrawCinematic",
-            "ui/ui_main.c:UI_DrawClanCinematic",
-            "ui/ui_main.c:UI_DrawMapCinematic",
-            "ui/ui_main.c:UI_DrawNetMapCinematic",
-            "ui/ui_main.c:UI_DrawPreviewCinematic",
-            "ui/ui_main.c:UI_LoadMovies",
-            "ui/ui_main.c:UI_PlayCinematic",
-            "ui/ui_main.c:UI_RunCinematicFrame",
-            "ui/ui_main.c:UI_StopCinematic",
-            "ui/ui_shared.c:Display_CloseCinematics",
-            "ui/ui_shared.c:ItemParse_cinematic",
-            "ui/ui_shared.c:MenuParse_cinematic",
-            "ui/ui_shared.c:Menu_CloseCinematics",
-            "ui/ui_shared.c:Window_CloseCinematic"
-          ],
-          "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
-          "classification": "unresolved",
-          "status": {
-            "rule": "missing"
-          }
-        },
-        "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
-          "reconciliation": {
-            "structure": {
-              "result": "missing",
-              "notes": "UI_StopCinematic, Display_CloseCinematics, ItemParse_cinematic, MenuParse_cinematic, Menu_CloseCinematics, Window_CloseCinematic. Full-screen campaign RoQs are independent of menu rectangles.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
-              "bindings": {
-                "ui/ui_main.cpp:UI_StopCinematic": [],
-                "ui/ui_shared.cpp:Display_CloseCinematics": [],
-                "ui/ui_shared.cpp:ItemParse_cinematic": [],
-                "ui/ui_shared.cpp:MenuParse_cinematic": [],
-                "ui/ui_shared.cpp:Menu_CloseCinematics": [],
-                "ui/ui_shared.cpp:Window_CloseCinematic": []
-              }
-            },
-            "callTree": {
-              "result": "missing",
-              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
-            },
-            "behavior": {
-              "result": "missing",
-              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
-            }
-          },
-          "source": [
-            "ui/ui_main.cpp:UI_StopCinematic",
-            "ui/ui_shared.cpp:Display_CloseCinematics",
-            "ui/ui_shared.cpp:ItemParse_cinematic",
-            "ui/ui_shared.cpp:MenuParse_cinematic",
-            "ui/ui_shared.cpp:Menu_CloseCinematics",
-            "ui/ui_shared.cpp:Window_CloseCinematic"
-          ],
-          "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
-          "classification": "unresolved",
-          "status": {
-            "rule": "missing"
-          }
-        },
-        "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
-          "reconciliation": {
-            "structure": {
-              "result": "missing",
-              "notes": "CG_DrawCinematic, CG_PlayCinematic, CG_RunCinematicFrame, CG_StopCinematic, UI_DrawCinematic, UI_DrawClanCinematic, UI_DrawMapCinematic, UI_DrawNetMapCinematic, UI_DrawPreviewCinematic, UI_LoadMovies, UI_PlayCinematic, UI_RunCinematicFrame, UI_StopCinematic, Display_CloseCinematics, ItemParse_cinematic, MenuParse_cinematic, Menu_CloseCinematics, Window_CloseCinematic. Full-screen campaign RoQs are independent of menu rectangles.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic",
-              "bindings": {
-                "cgame/cg_main.c:CG_DrawCinematic": [],
-                "cgame/cg_main.c:CG_PlayCinematic": [],
-                "cgame/cg_main.c:CG_RunCinematicFrame": [],
-                "cgame/cg_main.c:CG_StopCinematic": [],
-                "ui/ui_main.c:UI_DrawCinematic": [],
-                "ui/ui_main.c:UI_DrawClanCinematic": [],
-                "ui/ui_main.c:UI_DrawMapCinematic": [],
-                "ui/ui_main.c:UI_DrawNetMapCinematic": [],
-                "ui/ui_main.c:UI_DrawPreviewCinematic": [],
-                "ui/ui_main.c:UI_LoadMovies": [],
-                "ui/ui_main.c:UI_PlayCinematic": [],
-                "ui/ui_main.c:UI_RunCinematicFrame": [],
-                "ui/ui_main.c:UI_StopCinematic": [],
-                "ui/ui_shared.c:Display_CloseCinematics": [],
-                "ui/ui_shared.c:ItemParse_cinematic": [],
-                "ui/ui_shared.c:MenuParse_cinematic": [],
-                "ui/ui_shared.c:Menu_CloseCinematics": [],
-                "ui/ui_shared.c:Window_CloseCinematic": []
-              }
-            },
-            "callTree": {
-              "result": "missing",
-              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
-            },
-            "behavior": {
-              "result": "missing",
-              "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-cinematic"
-            }
-          },
-          "source": [
-            "cgame/cg_main.c:CG_DrawCinematic",
-            "cgame/cg_main.c:CG_PlayCinematic",
-            "cgame/cg_main.c:CG_RunCinematicFrame",
-            "cgame/cg_main.c:CG_StopCinematic",
-            "ui/ui_main.c:UI_DrawCinematic",
-            "ui/ui_main.c:UI_DrawClanCinematic",
-            "ui/ui_main.c:UI_DrawMapCinematic",
-            "ui/ui_main.c:UI_DrawNetMapCinematic",
-            "ui/ui_main.c:UI_DrawPreviewCinematic",
-            "ui/ui_main.c:UI_LoadMovies",
-            "ui/ui_main.c:UI_PlayCinematic",
-            "ui/ui_main.c:UI_RunCinematicFrame",
-            "ui/ui_main.c:UI_StopCinematic",
-            "ui/ui_shared.c:Display_CloseCinematics",
-            "ui/ui_shared.c:ItemParse_cinematic",
-            "ui/ui_shared.c:MenuParse_cinematic",
-            "ui/ui_shared.c:Menu_CloseCinematics",
-            "ui/ui_shared.c:Window_CloseCinematic"
-          ],
-          "notes": "EngineHost::LoadMaterial in RetainedUI.cpp accepts direct images, additive images and leased model scenes. It explicitly requires a separate draw operation for movies. The retained menu document has no cinematic item to play and stop a window movie.",
-          "classification": "unresolved",
-          "status": {
-            "rule": "missing"
-          }
-        }
-      }
     }
   ]
 }
