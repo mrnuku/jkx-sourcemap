@@ -22116,7 +22116,7 @@
       "commit": "27578ecdcd30",
       "caller": "idAI::Spawn",
       "decision": "Resolve voice_profile into pain, death and chatter cue bindings before playback. The campaign path substitutes converted profiles for CG_RegisterCustomSounds and skips MP.",
-      "digest": "56ccfd638b87747844563a1a0ba4f82504b664f39cea20187e1ba97f02183a06"
+      "digest": "43949c8e46e55df22e469601ac812a8a780ccb9e414a4bd834c8ff025d3c44d5"
     },
     {
       "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::PlayNumberedVoice",
@@ -35492,7 +35492,7 @@
         {
           "target": "src/game/jkx/ai/ImperialProbe.cpp:jkxImperialProbe::Chatter",
           "commit": "4c69f23cf369",
-          "digest": "6dbaa24bb3fdbb20fdd2a28c27bc2707f208e618a3297a0c0725c270e4014fe5"
+          "digest": "47bf647c647ce57aa748c9f03404b2ac3efb04a57016e42df51b533511af23d3"
         }
       ],
       "responsibility": "npc.probe-chatter",
@@ -36722,12 +36722,12 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::RecordOpponentDeath",
           "commit": "3507ba0c0ddd",
-          "digest": "36754e9f9689e1f01e1829df6a6c53b88b10a85c4357e22447cb1369390f503f"
+          "digest": "c81fcd021164eff24ea954a3c932eb07b6f445660d10817c95f53fc90906e5ab"
         },
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::VictorySpeech",
           "commit": "3507ba0c0ddd",
-          "digest": "7ea6b3d38be218b40b6e569ea49c832d2f2f8a71d03f0e20437163279c0836c8"
+          "digest": "34655dbbd0a1d59b8a67f841d1508a35e004e761614be16227fac68c7e58915d"
         }
       ],
       "responsibility": "jedi.victory",
@@ -58026,6 +58026,7 @@
         "bots.roster"
       ],
       "presentation": [
+        "presentation.animation-cues",
         "presentation.attack-camera",
         "presentation.bolt-flight",
         "presentation.buffered-announcements",
@@ -58117,6 +58118,7 @@
         "npc.node-proximity",
         "npc.orders",
         "npc.pain",
+        "npc.rancor-attack",
         "npc.rancor-contact",
         "npc.rancor-pursuit",
         "npc.reactive-gaze",
@@ -58229,6 +58231,7 @@
         "weapon.flechette-proximity"
       ],
       "jedi": [
+        "jedi.confusion-cue",
         "jedi.deflect-cue",
         "jedi.destroyer",
         "jedi.direction",
@@ -58355,6 +58358,7 @@
         "weapon.switch"
       ],
       "world-t-z": [
+        "world.target-teleport",
         "world.team-locations",
         "world.teleport-mover",
         "world.teleporter",

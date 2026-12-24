@@ -1019,14 +1019,17 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-mission-source-inventory.md#m10-dialogue-and-interface",
+          "reference": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing",
           "reconciliation": {
             "structure": {
               "result": "mixed",
+              "notes": "Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display. Earlier review jkx-mission-source-inventory.md#m10-dialogue-and-interface. X5 dialogue and voice routing. Campaign color slots and center, LCARS and scroll dispatch confirmed against pinned sources. Retail IBI scan found the literal failure message and no qualified keys.",
+              "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing",
               "bindings": {
                 "game/Q3_Interface.cpp:Q3_CenterPrint": [
                   "src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText",
-                  "src/game/jkx/sp/camera/Display.inl:DrawCenterTextSP"
+                  "src/game/jkx/sp/camera/Display.inl:DrawCenterTextSP",
+                  "src/game/jkx/sp/camera/Interface.inl:ScriptTextLookup"
                 ],
                 "game/Q3_Interface.cpp:Q3_LCARSText": [
                   "src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText"
@@ -1034,7 +1037,8 @@
                 "game/Q3_Interface.cpp:Q3_ScrollText": [
                   "src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText",
                   "src/game/jkx/sp/camera/Interface.inl:StartScrollTextSP",
-                  "src/game/jkx/sp/camera/Display.inl:DrawScrollTextSP"
+                  "src/game/jkx/sp/camera/Display.inl:DrawScrollTextSP",
+                  "src/game/jkx/sp/camera/Interface.inl:ScriptTextLookup"
                 ],
                 "game/Q3_Interface.cpp:Q3_SetCaptionTextColor": [
                   "src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText",
@@ -1053,19 +1057,17 @@
                   "src/tools/q3converter/Q3Icarus.cpp:FormatPrint",
                   "src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText"
                 ]
-              },
-              "notes": "Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display.",
-              "evidence": "jkx-mission-source-inventory.md#m10-dialogue-and-interface"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Campaign dispatch retains native playback and interface execution. Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display.",
-              "evidence": "jkx-mission-source-inventory.md#m10-dialogue-and-interface"
+              "notes": "Campaign dispatch retains native playback and interface execution. Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display. Earlier review jkx-mission-source-inventory.md#m10-dialogue-and-interface. X5 dialogue and voice routing. Campaign color slots and center, LCARS and scroll dispatch confirmed against pinned sources. Retail IBI scan found the literal failure message and no qualified keys.",
+              "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display.",
-              "evidence": "jkx-mission-source-inventory.md#m10-dialogue-and-interface"
+              "result": "matched",
+              "notes": "Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display. Earlier review jkx-mission-source-inventory.md#m10-dialogue-and-interface. X5 dialogue and voice routing. Campaign color slots and center, LCARS and scroll dispatch confirmed against pinned sources. Retail IBI scan found the literal failure message and no qualified keys.",
+              "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing"
             }
           },
           "source": [
@@ -1078,10 +1080,10 @@
             "game/Q3_Interface.cpp:SetTextColor",
             "icarus/TaskManager.cpp:CTaskManager::Print"
           ],
-          "notes": "Q3_Interface.cpp Q3_CenterPrint. Send centered or scrolling messages and select separate script text colors. ID_PRINT formats sys.println for diagnostics. Center, scroll and independent scripted text colors are not supplied by that route. M10 review. Campaign dispatch retains native playback and interface execution. Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display.",
+          "notes": "Q3_Interface.cpp Q3_CenterPrint. Send centered or scrolling messages and select separate script text colors. ID_PRINT formats sys.println for diagnostics. Center, scroll and independent scripted text colors are not supplied by that route. M10 review. Campaign dispatch retains native playback and interface execution. Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display. Earlier review jkx-mission-source-inventory.md#m10-dialogue-and-interface. X5 dialogue and voice routing. Campaign color slots and center, LCARS and scroll dispatch confirmed against pinned sources. Retail IBI scan found the literal failure message and no qualified keys.",
           "classification": "specialized",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText",
           "reviewed": [
@@ -1106,14 +1108,17 @@
           "excluded": "Outcast MP uses player and bot commands without an ICARUS game interface."
         },
         "jk3sp": {
-          "reference": "jkx-mission-source-inventory.md#m10-dialogue-and-interface",
+          "reference": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing",
           "reconciliation": {
             "structure": {
               "result": "mixed",
+              "notes": "Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display. Earlier review jkx-mission-source-inventory.md#m10-dialogue-and-interface. X5 dialogue and voice routing. Campaign color slots and center, LCARS and scroll dispatch confirmed against pinned sources. The HUD import already covers all four qualified retail IBI prompts.",
+              "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing",
               "bindings": {
                 "game/Q3_Interface.cpp:CQuake3GameInterface::CenterPrint": [
                   "src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText",
-                  "src/game/jkx/sp/camera/Display.inl:DrawCenterTextSP"
+                  "src/game/jkx/sp/camera/Display.inl:DrawCenterTextSP",
+                  "src/game/jkx/sp/camera/Interface.inl:ScriptTextLookup"
                 ],
                 "game/Q3_Interface.cpp:Q3_LCARSText": [
                   "src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText"
@@ -1121,7 +1126,8 @@
                 "game/Q3_Interface.cpp:Q3_ScrollText": [
                   "src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText",
                   "src/game/jkx/sp/camera/Interface.inl:StartScrollTextSP",
-                  "src/game/jkx/sp/camera/Display.inl:DrawScrollTextSP"
+                  "src/game/jkx/sp/camera/Display.inl:DrawScrollTextSP",
+                  "src/game/jkx/sp/camera/Interface.inl:ScriptTextLookup"
                 ],
                 "game/Q3_Interface.cpp:Q3_SetCaptionTextColor": [
                   "src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText",
@@ -1140,19 +1146,17 @@
                   "src/tools/q3converter/Q3Icarus.cpp:FormatPrint",
                   "src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText"
                 ]
-              },
-              "notes": "Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display.",
-              "evidence": "jkx-mission-source-inventory.md#m10-dialogue-and-interface"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Campaign dispatch retains native playback and interface execution. Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display.",
-              "evidence": "jkx-mission-source-inventory.md#m10-dialogue-and-interface"
+              "notes": "Campaign dispatch retains native playback and interface execution. Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display. Earlier review jkx-mission-source-inventory.md#m10-dialogue-and-interface. X5 dialogue and voice routing. Campaign color slots and center, LCARS and scroll dispatch confirmed against pinned sources. The HUD import already covers all four qualified retail IBI prompts.",
+              "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display.",
-              "evidence": "jkx-mission-source-inventory.md#m10-dialogue-and-interface"
+              "result": "matched",
+              "notes": "Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display. Earlier review jkx-mission-source-inventory.md#m10-dialogue-and-interface. X5 dialogue and voice routing. Campaign color slots and center, LCARS and scroll dispatch confirmed against pinned sources. The HUD import already covers all four qualified retail IBI prompts.",
+              "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing"
             }
           },
           "source": [
@@ -1165,10 +1169,10 @@
             "game/Q3_Interface.cpp:SetTextColor",
             "icarus/TaskManager.cpp:CTaskManager::Print"
           ],
-          "notes": "Q3_Interface.cpp CenterPrint. Send centered or scrolling messages and select separate script text colors. ID_PRINT formats sys.println for diagnostics. Center, scroll and independent scripted text colors are not supplied by that route. M10 review. Campaign dispatch retains native playback and interface execution. Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display.",
+          "notes": "Q3_Interface.cpp CenterPrint. Send centered or scrolling messages and select separate script text colors. ID_PRINT formats sys.println for diagnostics. Center, scroll and independent scripted text colors are not supplied by that route. M10 review. Campaign dispatch retains native playback and interface execution. Both campaigns use separate text colors, native language aliases, center and scroll timing. Academy additionally handles the center setter. Unmapped retail package aliases limit display. Earlier review jkx-mission-source-inventory.md#m10-dialogue-and-interface. X5 dialogue and voice routing. Campaign color slots and center, LCARS and scroll dispatch confirmed against pinned sources. The HUD import already covers all four qualified retail IBI prompts.",
           "classification": "specialized",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText",
           "reviewed": [
@@ -1184,41 +1188,44 @@
           "decisionOwner": "JKX"
         },
         "jk3mp": {
-          "reference": "jkx-mission-source-inventory.md#m10-dialogue-and-interface",
+          "reference": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing",
           "reconciliation": {
             "structure": {
               "result": "mixed",
+              "notes": "Server prints address clients in the same instance. Native numeric language keys resolve. MP_SVGAME aliases still need importing. Earlier review jkx-mission-source-inventory.md#m10-dialogue-and-interface. X5 dialogue and voice routing. Distinguish cp tokens from qualified target_print, including Stock. The arena server table is already imported. Test literal, token and qualified key on two clients.",
+              "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing",
               "bindings": {
                 "icarus/Q3_Interface.cpp:Q3_CenterPrint": [
-                  "src/game/jkx/jk3mp/ScriptSound.inl:idEntity::Event_ArenaPrint"
+                  "src/game/jkx/jk3mp/ScriptSound.inl:idEntity::Event_ArenaPrint",
+                  "src/game/MultiplayerGame.cpp:MPFormatNotice",
+                  "src/game/jkx/mp/hud/CenterPrint.inl:jkxClassicMatchHud::ServerText",
+                  "src/game/jkx/entity/TargetActions.h:TargetPrintPackage"
                 ],
                 "icarus/TaskManager.cpp:CTaskManager::Print": [
                   "src/tools/q3converter/Q3Icarus.cpp:FormatPrint",
                   "src/game/jkx/jk3mp/ScriptSound.inl:idEntity::Event_ArenaPrint"
                 ]
-              },
-              "notes": "Server prints address clients in the same instance. Native numeric language keys resolve. MP_SVGAME aliases still need importing.",
-              "evidence": "jkx-mission-source-inventory.md#m10-dialogue-and-interface"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Server authority owns this arena script. Server prints address clients in the same instance. Native numeric language keys resolve. MP_SVGAME aliases still need importing.",
-              "evidence": "jkx-mission-source-inventory.md#m10-dialogue-and-interface"
+              "notes": "Server authority owns this arena script. Server prints address clients in the same instance. Native numeric language keys resolve. MP_SVGAME aliases still need importing. Earlier review jkx-mission-source-inventory.md#m10-dialogue-and-interface. X5 dialogue and voice routing. Distinguish cp tokens from qualified target_print, including Stock. The arena server table is already imported. Test literal, token and qualified key on two clients.",
+              "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Server prints address clients in the same instance. Native numeric language keys resolve. MP_SVGAME aliases still need importing.",
-              "evidence": "jkx-mission-source-inventory.md#m10-dialogue-and-interface"
+              "result": "matched",
+              "notes": "Server prints address clients in the same instance. Native numeric language keys resolve. MP_SVGAME aliases still need importing. Earlier review jkx-mission-source-inventory.md#m10-dialogue-and-interface. X5 dialogue and voice routing. Distinguish cp tokens from qualified target_print, including Stock. The arena server table is already imported. Test literal, token and qualified key on two clients.",
+              "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing"
             }
           },
           "source": [
             "icarus/Q3_Interface.cpp:Q3_CenterPrint",
             "icarus/TaskManager.cpp:CTaskManager::Print"
           ],
-          "notes": "Q3_CenterPrint sends cp. Scroll and color operations remain separate. Q3_CenterPrint — jkxScriptRunner rejects MP. No alternate server ICARUS dispatch can send scripted text and select colors. Siege relay activation is independent. M10 review. Server authority owns this arena script. Server prints address clients in the same instance. Native numeric language keys resolve. MP_SVGAME aliases still need importing.",
+          "notes": "Q3_CenterPrint sends cp. Scroll and color operations remain separate. Q3_CenterPrint — jkxScriptRunner rejects MP. No alternate server ICARUS dispatch can send scripted text and select colors. Siege relay activation is independent. M10 review. Server authority owns this arena script. Server prints address clients in the same instance. Native numeric language keys resolve. MP_SVGAME aliases still need importing. Earlier review jkx-mission-source-inventory.md#m10-dialogue-and-interface. X5 dialogue and voice routing. Distinguish cp tokens from qualified target_print, including Stock. The arena server table is already imported. Test literal, token and qualified key on two clients.",
           "classification": "exclusive",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/jkx/jk3mp/ScriptSound.inl:idEntity::Event_ArenaPrint",
           "reviewed": [
@@ -1321,6 +1328,18 @@
                 "evidence": "jkx-mission-source-inventory.md#m10-dialogue-and-interface"
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"at","usr":""},{"kind":"DeclRef","name":"at","usr":""},{"kind":"DeclRef","name":"at","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"memcpy","usr":"c:@F@memcpy"},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"at","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"snPrintf","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"line","usr":""},{"kind":"DeclRef","name":"line","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"message","usr":""}],"endColumn":2,"endLine":394,"file":"src/tools/q3converter/Q3Icarus.cpp","fingerprint":"2c8bc5a852dd91518ef51f5427474fe2de720770e3ef4e4f08a5e0cd4e2515d4","function":"q3converter::(anonymous namespace)::FormatPrint","guards":[],"kind":"Function","line":364,"provisional":false,"structure":"2f300b5dd9bd59e32510c021cec9c1fe441b9110058b4cc625e207bac2c19b72","usr":"c:Q3Icarus.cpp@N@q3converter@aN@F@FormatPrint#*1C#&{n384C#b#"}
+            },
+            {
+              "symbol": "src/game/jkx/sp/camera/Interface.inl:ScriptTextLookup",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Campaign scripts look up native language IDs before storing their scroll or center message.",
+                "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing"
+              },
+              "descriptor": {"file":"src/game/jkx/sp/camera/Interface.inl","function":"ScriptTextLookup","usr":"c:Interface.inl@F@ScriptTextLookup#*1C#","kind":"Function","context":[],"line":28,"column":1,"endLine":58,"endColumn":2,"provisional":false,"fingerprint":"88cfa9afaec55cc3ab81367ad3489b9c47e823be6d5d88f5b8b92ec9ebee89e2","structure":"baa978de0608eeafe50e2366bc30799dee0ab4132bfdc4e698a41336ed250d92","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"reference","usr":""},{"kind":"DeclRef","name":"reference","usr":""},{"kind":"DeclRef","name":"reference","usr":""},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"aliases","usr":""},{"kind":"Member","name":"FindKey","usr":"c:@S@idDict@F@FindKey#*1C#1"},{"kind":"DeclRef","name":"aliases","usr":""},{"kind":"DeclRef","name":"reference","usr":""},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"aliases","usr":""},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"aliases","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"aliases","usr":""},{"kind":"DeclRef","name":"reference","usr":""},{"kind":"DeclRef","name":"reference","usr":""},{"kind":"DeclRef","name":"reference","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"Icmpn","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"Length","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"digits","usr":""},{"kind":"DeclRef","name":"digits","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"digits","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"FindString","usr":"c:@S@idLangDict@F@FindString#*1C#1"},{"kind":"Member","name":"GetLanguageDict","usr":"c:@S@idCommon@F@GetLanguageDict#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"key","usr":""}]}
             }
           ],
           "jk2": [
@@ -1412,6 +1431,39 @@
                 "evidence": "jkx-mission-source-inventory.md#m10-dialogue-and-interface"
               },
               "descriptor": {"file":"src/tools/q3converter/Q3Icarus.cpp","function":"q3converter::(anonymous namespace)::FormatPrint","usr":"c:Q3Icarus.cpp@N@q3converter@aN@F@FormatPrint#*1C#&{n384C#b#","kind":"Function","context":[],"line":352,"column":1,"endLine":382,"endColumn":2,"provisional":false,"fingerprint":"2c8bc5a852dd91518ef51f5427474fe2de720770e3ef4e4f08a5e0cd4e2515d4","structure":"2f300b5dd9bd59e32510c021cec9c1fe441b9110058b4cc625e207bac2c19b72","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"at","usr":""},{"kind":"DeclRef","name":"at","usr":""},{"kind":"DeclRef","name":"at","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"memcpy","usr":"c:@F@memcpy"},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"at","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"snPrintf","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"line","usr":""},{"kind":"DeclRef","name":"line","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"message","usr":""}]}
+            },
+            {
+              "symbol": "src/game/MultiplayerGame.cpp:MPFormatNotice",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Academy ICARUS cp passes the existing arena token parser. Only target_print uses the single-prefix package. Outcast MP has no corresponding scripted dispatch.",
+                "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing"
+              },
+              "descriptor": {"file":"src/game/MultiplayerGame.cpp","function":"MPFormatNotice","usr":"c:MultiplayerGame.cpp@F@MPFormatNotice#*1C#I#I#I#I#","kind":"Function","context":[],"line":27317,"column":1,"endLine":27332,"endColumn":2,"provisional":false,"fingerprint":"586d7e48d2b9913665b29cd67bee0837aaf5ae663188392875649424a4d12ee4","structure":"ca143f3d6725c0669463d1bc15d44ea9ae7255d33b923209a850203177398571","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"type1","usr":""},{"kind":"DeclRef","name":"CPARM_TEAM","usr":"c:@S@idMultiplayerGame"},{"kind":"DeclRef","name":"type2","usr":""},{"kind":"DeclRef","name":"CPARM_INT","usr":"c:@S@idMultiplayerGame"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"strId","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"strId","usr":""},{"kind":"Member","name":"ObjectiveRoundMP","usr":"c:@S@idMultiplayerGame@F@ObjectiveRoundMP#1"},{"kind":"Member","name":"mpGame","usr":"c:@S@idGameLocal@FI@mpGame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"ObjectiveMessageMP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"parm1","usr":""},{"kind":"DeclRef","name":"parm2","usr":""},{"kind":"DeclRef","name":"type1","usr":""},{"kind":"DeclRef","name":"CPARM_NONE","usr":"c:@S@idMultiplayerGame"},{"kind":"DeclRef","name":"type2","usr":""},{"kind":"DeclRef","name":"CPARM_NONE","usr":"c:@S@idMultiplayerGame"},{"kind":"DeclRef","name":"strId","usr":""},{"kind":"DeclRef","name":"strchr","usr":"c:@F@strchr"},{"kind":"DeclRef","name":"strId","usr":""},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK2MP","usr":"c:@N@jkx"},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"ServerText","usr":"c:@S@jkxClassicMatchHud"},{"kind":"DeclRef","name":"strId","usr":""},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"strId","usr":""},{"kind":"DeclRef","name":"MPFormatLocalizedTemplate","usr":"c:MultiplayerGame.cpp@F@MPFormatLocalizedTemplate#*1C#S0_#S0_#"},{"kind":"DeclRef","name":"localized","usr":""},{"kind":"DeclRef","name":"MPFormatCenterPrintParm","usr":"c:MultiplayerGame.cpp@F@MPFormatCenterPrintParm#I#I#"},{"kind":"DeclRef","name":"type1","usr":""},{"kind":"DeclRef","name":"parm1","usr":""},{"kind":"DeclRef","name":"MPFormatCenterPrintParm","usr":"c:MultiplayerGame.cpp@F@MPFormatCenterPrintParm#I#I#"},{"kind":"DeclRef","name":"type2","usr":""},{"kind":"DeclRef","name":"parm2","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/mp/hud/CenterPrint.inl:jkxClassicMatchHud::ServerText",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Academy ICARUS cp passes the existing arena token parser. Only target_print uses the single-prefix package. Outcast MP has no corresponding scripted dispatch.",
+                "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/hud/CenterPrint.inl","function":"jkxClassicMatchHud::ServerText","usr":"c:@S@jkxClassicMatchHud@F@ServerText#*1C#S","kind":"CXXMethod","context":[],"line":4,"column":1,"endLine":38,"endColumn":2,"provisional":false,"fingerprint":"e999cfcb530e53b39fa4e4b5d1067fbf96f1003dda0ac889d78240c8eedd480f","structure":"b0a29ed789b4c191d26742d4b49f7b1223a349e11aac10f8dfd67c24b463896f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"Length","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"table","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"Member","name":"Append","usr":"c:@S@idStr@F@Append#C#"},{"kind":"DeclRef","name":"result","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"ServerTokenStopMP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#S0_#"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"token","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"token","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"table","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"result","usr":""},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"Append","usr":"c:@S@idStr@F@Append#*1C#I#"},{"kind":"DeclRef","name":"result","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"result","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/entity/TargetActions.h:TargetPrintPackage",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Academy ICARUS cp passes the existing arena token parser. Only target_print uses the single-prefix package. Outcast MP has no corresponding scripted dispatch.",
+                "evidence": "jkx-mission-source-inventory.md#x5-dialogue-and-voice-routing"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/TargetActions.h","function":"jkx::TargetPrintPackage","usr":"c:@N@jkx@F@TargetPrintPackage#$@N@jkx@E@gameVariant_t#*1C#","kind":"Function","context":[],"line":92,"column":1,"endLine":94,"endColumn":2,"provisional":false,"fingerprint":"5182d124c2b76fc98179c5eda9e27e567e21c996c4abc45dac26dcab1aed52b0","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"JK3MP","usr":"c:@N@jkx@E@gameVariant_t"},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"message","usr":""}]}
             }
           ],
           "jk3": [
