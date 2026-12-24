@@ -22659,7 +22659,7 @@
       "commit": "54e09ae3c542",
       "caller": "jkxDatapad::HandleDatapadInput",
       "decision": "Use the Outcast two-row hit regions for all four pages, cycling and exit. The caller consumes only a fresh attack press.",
-      "digest": "2fa7bef054d5c244672c48b5df7be967186c1847eda47f2f370ffa5fdba34beb"
+      "digest": "866422271af274292c4548601a89125fff6ca41cb41e69d2cead84d7ff681f37"
     },
     {
       "target": "src/game/jkx/sp/hud/DatapadJK3.cpp:jkxDatapad::ClickJK3",
@@ -22670,7 +22670,7 @@
       "commit": "54e09ae3c542",
       "caller": "jkxDatapad::HandleDatapadInput",
       "decision": "Map Academy tabs to shared indices 0, 1 and 3. Scrolling arrows operate outside the mission page. Moves has no selectable tab.",
-      "digest": "77dda922149df5a8430ec39dd819b4ce57e8b5eaf7123e5d94ea5e20eefda110"
+      "digest": "7c5600fdd2cdd30227a380d813ac8b2e33379520d99b8fb2791e53b32a69bdbf"
     },
     {
       "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Weapons",
@@ -28860,7 +28860,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
           "commit": "65087a93361d",
-          "digest": "f6b0c869ae823c2eae7ff7989c81fc61eda222d5d39a4d0ef8741c3f3bbf5101"
+          "digest": "8c2067982cc43f779dafdbe9e00add2509a16a7e4ad7fc3a19393cab2f3b3385"
         }
       ],
       "kind": "decision",
@@ -28897,7 +28897,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Missions",
           "commit": "2a39232e5304",
-          "digest": "452c22b751e5e5ab1495d31d8dd76f0f4639dc87edb1ddc3bd5aaa76a3cc77c2"
+          "digest": "8f1c653c75e8a4acea2601ab8ee3946242487faa9e8403347d07b98a623c2abc"
         }
       ],
       "kind": "decision",
@@ -28913,7 +28913,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Help",
           "commit": "641a732a0609",
-          "digest": "6efb1c013313b7276f6783f39bd5194943076ef91db87fc7e40beb954db1ab0b"
+          "digest": "96e07a60ee2120c97c2818f597e950c02ce930be6febcc84d1cdcfcee23d3d12"
         },
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:HelpRect",
@@ -28923,7 +28923,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Hit",
           "commit": "2a39232e5304",
-          "digest": "6f1e33079c050ab0b7a975895a0a003c2e43ced49e53b6aea55b853cd26ff759"
+          "digest": "5b5ca9ee9776578157da6c7018b1183ad3273ad3c9b2c4b8c8552ea2c51295b4"
         }
       ],
       "kind": "support",
@@ -28949,7 +28949,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:UpdatePointer",
           "commit": "2a39232e5304",
-          "digest": "a5e4590acd893046971999ec31dca5d35df76bbde3c2f5ce5d23399f99d68cf0"
+          "digest": "9b42184ba87919da4b055b6ff747be4b9cc3a64a194effa98168e5e6f4e11f69"
         }
       ],
       "kind": "decision",
@@ -58051,6 +58051,7 @@
         "presentation.fighter-camera",
         "presentation.flight-sound",
         "presentation.goggles",
+        "presentation.inventory-command",
         "presentation.inventory-strip",
         "presentation.jetpack-model",
         "presentation.lightning-arcs",
