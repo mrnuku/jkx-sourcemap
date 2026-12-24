@@ -58000,6 +58000,7 @@
         "network.snapshot"
       ],
       "modes": [
+        "modes.objective-notice",
         "modes.power-duel",
         "modes.rank-refresh",
         "modes.respawn",
@@ -58049,6 +58050,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.picture",
         "presentation.player-events",
         "presentation.pose-aim",
         "presentation.remote-weapon-binding",
@@ -58066,6 +58068,7 @@
         "presentation.weapon-discharge"
       ],
       "vehicle": [
+        "vehicle.fighter-turn",
         "vehicle.flight-control",
         "vehicle.legacy",
         "vehicle.profile",
@@ -58074,6 +58077,7 @@
         "vehicle.walker-weapon-switch"
       ],
       "npc": [
+        "npc.boba-knockdown",
         "npc.boba-survival",
         "npc.boba-weapon",
         "npc.bolt-range",
@@ -58086,6 +58090,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.jump-order",
         "npc.leader",
         "npc.match-player-weapon",
         "npc.mine-monster-pain",
@@ -58099,6 +58104,7 @@
         "npc.orders",
         "npc.pain",
         "npc.reactive-gaze",
+        "npc.search",
         "npc.seeker-fire",
         "npc.server-saber-toggle",
         "npc.sleep-shuffle",
@@ -58162,6 +58168,7 @@
         "saber.missile-deflection"
       ],
       "force-g-m": [
+        "force.holocron-grant",
         "force.initial",
         "force.lifecycle",
         "force.lightning-pose",
@@ -58180,6 +58187,7 @@
         "combat.death-pose",
         "combat.detach",
         "combat.hit-region",
+        "combat.overmax-decay",
         "combat.pain",
         "combat.radius",
         "combat.reattach"
@@ -58366,6 +58374,7 @@
       "player.channel-holds": 2,
       "player.commands": 2,
       "player.force-jump": 2,
+      "weapon.bryar": 2,
       "world.shader-remap": 2,
       "world.shield-station": 2,
       "mission.autosave": 3,
