@@ -957,34 +957,45 @@
           "excluded": "rank configuration here requires a multiplayer server request."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-force-rank-event",
+          "reference": "jkx-presentation-source-inventory.md#h17-powers-and-targeting",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_ServerCommand. The newForceRank command validates arguments and updates ui_rankChange inside the server command switch. The multiplayer HUD and loadout command paths do not set ui_rankChange and open the Force response menu from a newForceRank notification. A rank limit alone cannot trigger that event.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-force-rank-event",
+              "result": "direct",
               "bindings": {
-                "cgame/cg_servercmds.c:CG_ServerCommand": []
-              }
+                "cgame/cg_servercmds.c:CG_ServerCommand": [
+                  "src/game/jkx/mp/ForceLoadout.inl:jkxMultiplayerPlayer::PresentForceRankMP"
+                ]
+              },
+              "notes": "Local mastery prompt. JKX updates local menu rank and side from native team and server info, gating invalid allocations on menu and demo ownership. No replicated first-selection flag.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "A match rank limit can restrict a build. It does not notify the client via newForceRank or cause the corresponding rank-change prompt. Neither the loadout receiver nor DrawMatch presents that event.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-force-rank-event"
+              "result": "adapted",
+              "notes": "JKX updates local menu rank and side from native team and server info, gating invalid allocations on menu and demo ownership. No replicated first-selection flag.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "The multiplayer HUD and loadout command paths do not set ui_rankChange and open the Force response menu from a newForceRank notification. A rank limit alone cannot trigger that event.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-force-rank-event"
+              "result": "partial",
+              "notes": "JKX updates local menu rank and side from native team and server info, gating invalid allocations on menu and demo ownership. No replicated first-selection flag.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             }
           },
           "source": [
             "cgame/cg_servercmds.c:CG_ServerCommand"
           ],
-          "notes": "The newForceRank command validates arguments and updates ui_rankChange inside the server command switch. The multiplayer HUD and loadout command paths do not set ui_rankChange and open the Force response menu from a newForceRank notification. A rank limit alone cannot trigger that event.",
-          "classification": "unresolved",
+          "notes": "The newForceRank command validates arguments and updates ui_rankChange inside the server command switch. The multiplayer HUD and loadout command paths do not set ui_rankChange and open the Force response menu from a newForceRank notification. A rank limit alone cannot trigger that event. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-force-rank-event. H17. JKX updates local menu rank and side from native team and server info, gating invalid allocations on menu and demo ownership. No replicated first-selection flag.",
+          "classification": "common",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/mp/ForceLoadout.inl:jkxMultiplayerPlayer::PresentForceRankMP",
+          "reviewed": [
+            "cgame/cg_servercmds.c:CG_ServerCommand"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "JKX updates local menu rank and side from native team and server info, gating invalid allocations on menu and demo ownership. No replicated first-selection flag."
           }
         },
         "jk3sp": {
@@ -997,37 +1008,82 @@
           "excluded": "rank configuration here requires a multiplayer server request."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-force-rank-event",
+          "reference": "jkx-presentation-source-inventory.md#h17-powers-and-targeting",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_NewForceRank_f. CG_NewForceRank_f - Handle a server Force rank change and its optional team or menu request. The Academy server rank cvar constrains gameplay. No Classic menu-opening or team response for CG_NewForceRank_f was found in the HUD dispatch.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-force-rank-event",
+              "result": "direct",
               "bindings": {
-                "cgame/cg_servercmds.c:CG_NewForceRank_f": []
-              }
+                "cgame/cg_servercmds.c:CG_NewForceRank_f": [
+                  "src/game/jkx/mp/ForceLoadout.inl:jkxMultiplayerPlayer::PresentForceRankMP"
+                ]
+              },
+              "notes": "Local mastery prompt. JKX updates local menu rank and side from native team and server info, gating invalid allocations on menu and demo ownership. No replicated first-selection flag.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "A match rank limit can restrict a build. It does not notify the client via newForceRank or cause the corresponding rank-change prompt. Neither the loadout receiver nor DrawMatch presents that event.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-force-rank-event"
+              "result": "adapted",
+              "notes": "JKX updates local menu rank and side from native team and server info, gating invalid allocations on menu and demo ownership. No replicated first-selection flag.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "The Academy server rank cvar constrains gameplay. No Classic menu-opening or team response for CG_NewForceRank_f was found in the HUD dispatch.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-force-rank-event"
+              "result": "partial",
+              "notes": "JKX updates local menu rank and side from native team and server info, gating invalid allocations on menu and demo ownership. No replicated first-selection flag.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             }
           },
           "source": [
             "cgame/cg_servercmds.c:CG_NewForceRank_f"
           ],
-          "notes": "CG_NewForceRank_f - Handle a server Force rank change and its optional team or menu request. The Academy server rank cvar constrains gameplay. No Classic menu-opening or team response for CG_NewForceRank_f was found in the HUD dispatch.",
-          "classification": "unresolved",
+          "notes": "CG_NewForceRank_f - Handle a server Force rank change and its optional team or menu request. The Academy server rank cvar constrains gameplay. No Classic menu-opening or team response for CG_NewForceRank_f was found in the HUD dispatch. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-force-rank-event. H17. JKX updates local menu rank and side from native team and server info, gating invalid allocations on menu and demo ownership. No replicated first-selection flag.",
+          "classification": "common",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/mp/ForceLoadout.inl:jkxMultiplayerPlayer::PresentForceRankMP",
+          "reviewed": [
+            "cgame/cg_servercmds.c:CG_NewForceRank_f"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "JKX updates local menu rank and side from native team and server info, gating invalid allocations on menu and demo ownership. No replicated first-selection flag."
           }
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "force-rank-event",
+          "id": "presentation.force-rank-event.mp.h17",
+          "mode": "mp",
+          "label": "Local mastery prompt",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/ForceLoadout.inl:jkxMultiplayerPlayer::PresentForceRankMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Local mastery prompt. JKX updates local menu rank and side from native team and server info, gating invalid allocations on menu and demo ownership. No replicated first-selection flag.",
+                "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/ForceLoadout.inl","function":"jkxMultiplayerPlayer::PresentForceRankMP","usr":"c:@S@jkxMultiplayerPlayer@F@PresentForceRankMP#","kind":"CXXMethod","context":[],"line":55,"column":1,"endLine":77,"endColumn":2,"provisional":false,"fingerprint":"dc6018717b7e90fe48adf33137b58930d2617bb3f273744858da223b4ed690b2","structure":"eaadaa634e6b2e23775509def0a6c285f8f606477d60a509af2f5d9e6ef1a045","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isNewFrame","usr":"c:@S@idGameLocal@FI@isNewFrame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"SiegeJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"HolocronMP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"JediMasterMP","usr":"c:@N@jkx"},{"kind":"Member","name":"GetUserInfo","usr":"c:@S@idPlayer@F@GetUserInfo#"},{"kind":"Member","name":"spectating","usr":"c:@S@idPlayer@FI@spectating"},{"kind":"Member","name":"IsTeamGame","usr":"c:@S@idGameLocal@F@IsTeamGame#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"DeclRef","name":"MasteryRankMP","usr":"c:@N@jkx"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"serverInfo","usr":"c:@S@idGameLocal@FI@serverInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"defaultMaxForceRankMP","usr":"c:@N@jkx"},{"kind":"Member","name":"rankLife","usr":"c:@S@jkxMultiplayerPlayer@FI@rankLife"},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"rankTeam","usr":"c:@S@jkxMultiplayerPlayer@FI@rankTeam"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"lastMastery","usr":"c:@S@jkxMultiplayerPlayer@FI@lastMastery"},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"Member","name":"rankLife","usr":"c:@S@jkxMultiplayerPlayer@FI@rankLife"},{"kind":"Member","name":"life","usr":"c:@N@jkx@S@predictionState_t@FI@life"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"rankTeam","usr":"c:@S@jkxMultiplayerPlayer@FI@rankTeam"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"lastMastery","usr":"c:@S@jkxMultiplayerPlayer@FI@lastMastery"},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"Member","name":"SetInteger","usr":"c:@S@idCVar@F@SetInteger#I#"},{"kind":"DeclRef","name":"ui_rankChange","usr":"c:Player.cpp@ui_rankChange"},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"Member","name":"SetInteger","usr":"c:@S@idCVar@F@SetInteger#I#"},{"kind":"DeclRef","name":"ui_myteam","usr":"c:Player.cpp@ui_myteam"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"GetCurrentMenu","usr":"c:@S@idMultiplayerGame@F@GetCurrentMenu#"},{"kind":"Member","name":"mpGame","usr":"c:@S@idGameLocal@FI@mpGame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"RetainedMenuCovered","usr":"c:@S@idMultiplayerGame@F@RetainedMenuCovered#1"},{"kind":"Member","name":"mpGame","usr":"c:@S@idGameLocal@FI@mpGame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"CurrentForceMenuMP","usr":"c:@N@jkx"},{"kind":"Member","name":"valid","usr":"c:@N@jkx@S@forceLoadout_t@FI@valid"},{"kind":"DeclRef","name":"SpawnPowersMP","usr":"c:Player.cpp@F@SpawnPowersMP#&$@S@jkxMultiplayerPlayer#b#&I#"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"DeclRef","name":"PromptForceRankMP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"valid","usr":""},{"kind":"DeclRef","name":"covered","usr":""},{"kind":"Member","name":"GetDemoState","usr":"c:@S@idGameLocal@F@GetDemoState#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"DEMO_PLAYING","usr":"c:@E@demoState_t@DEMO_PLAYING"},{"kind":"Member","name":"BufferCommandText","usr":"c:@S@idCmdSystem@F@BufferCommandText#$@EA@cmdExecution_t#*1C#"},{"kind":"DeclRef","name":"cmdSystem","usr":"c:@cmdSystem"},{"kind":"DeclRef","name":"CMD_EXEC_APPEND","usr":"c:@EA@cmdExecution_t@CMD_EXEC_APPEND"}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_servercmds.c:CG_ServerCommand"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_servercmds.c:CG_NewForceRank_f"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.fragments",

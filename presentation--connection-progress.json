@@ -1096,128 +1096,184 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice",
+          "reference": "jkx-presentation-source-inventory.md#h17-powers-and-targeting",
           "reconciliation": {
             "structure": {
-              "result": "native",
-              "notes": "Native execution through MainMenuPublishCrosshair, HandleRetainedGameRequest.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice",
+              "result": "mixed",
               "bindings": {
                 "ui/ui_main.cpp:UI_Crosshair_HandleKey": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedGameRequest"
+                  "src/framework/Session_menu.cpp:MainMenuPublishCrosshair",
+                  "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial"
                 ],
                 "ui/ui_main.cpp:UI_DrawCrosshair": [
-                  "src/framework/Session_menu.cpp:MainMenuPublishCrosshair"
+                  "src/framework/Session_menu.cpp:MainMenuPublishCrosshair",
+                  "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial"
                 ]
-              }
+              },
+              "notes": "Select the registered reticle. JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "HandleRetainedGameRequest selects a material from the stock dictionary. MainMenuPublishCrosshair updates crossImage and g_crosshairCustomFile (5db388656). This handles menu selection and preview, without proof of a matching Classic reticle or Raven indices.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice"
+              "notes": "JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             },
             "behavior": {
               "result": "partial",
-              "notes": "HandleRetainedGameRequest selects a material from the stock dictionary. MainMenuPublishCrosshair updates crossImage and g_crosshairCustomFile (5db388656). This handles menu selection and preview, without proof of a matching Classic reticle or Raven indices.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice"
+              "notes": "JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             }
           },
           "source": [
             "ui/ui_main.cpp:UI_Crosshair_HandleKey",
             "ui/ui_main.cpp:UI_DrawCrosshair"
           ],
-          "notes": "HandleRetainedGameRequest selects a material from the stock dictionary. MainMenuPublishCrosshair updates crossImage and g_crosshairCustomFile (5db388656). This handles menu selection and preview, without proof of a matching Classic reticle or Raven indices.",
-          "classification": "native",
+          "notes": "HandleRetainedGameRequest selects a material from the stock dictionary. MainMenuPublishCrosshair updates crossImage and g_crosshairCustomFile (5db388656). This handles menu selection and preview, without proof of a matching Classic reticle or Raven indices. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice. H17. JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate. Prior discovery at jkx-presentation-source-inventory.md#scope-presentation-crosshair-choice. OpenJK builds code/ui under JK2_MODE. UI_OwnerDrawHandleKey wraps the current index and updates cg_drawCrosshair. UI_OwnerDraw paints the selected shader in the JK2_MODE build too. Prior discovery at jkx-presentation-source-inventory.md#scope-presentation-crosshair-choice. OpenJK builds code/ui under JK2_MODE. UI_OwnerDrawHandleKey wraps the current index and updates cg_drawCrosshair. UI_OwnerDraw paints the selected shader in the JK2_MODE build too.",
+          "classification": "parameterized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/framework/Session_menu.cpp:MainMenuPublishCrosshair",
-          "decisionOwner": "Q4"
+          "owner": "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial",
+          "decisionOwner": "JKX",
+          "reviewed": [
+            "ui/ui_main.cpp:UI_Crosshair_HandleKey",
+            "ui/ui_main.cpp:UI_DrawCrosshair"
+          ]
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice",
+          "reference": "jkx-presentation-source-inventory.md#h17-powers-and-targeting",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "ui/ui_main.c:UI_Crosshair_HandleKey": [
+                  "src/game/MultiplayerGame.cpp:idMultiplayerGame::HandleRetainedMenuCommand",
+                  "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial"
+                ],
+                "ui/ui_main.c:UI_DrawCrosshair": [
+                  "src/game/MultiplayerGame.cpp:idMultiplayerGame::HandleRetainedMenuCommand",
+                  "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial"
+                ]
+              },
+              "notes": "Select the registered reticle. JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "PublishRetainedSettings lists crosshair materials. The crosshair command validates the index, uses zero for weapon defaults and updates g_crosshairCustomFile for the selected art. Classic rendering may substitute title art.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice"
+              "notes": "JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             }
           },
           "source": [
             "ui/ui_main.c:UI_Crosshair_HandleKey",
             "ui/ui_main.c:UI_DrawCrosshair"
           ],
-          "notes": "UI_Crosshair_HandleKey - Cycle and preview the user-selected reticle. PublishRetainedSettings lists crosshair materials. The crosshair command validates the index, uses zero for weapon defaults and updates g_crosshairCustomFile for the selected art. Classic rendering may substitute title art.",
-          "classification": "native",
+          "notes": "UI_Crosshair_HandleKey - Cycle and preview the user-selected reticle. PublishRetainedSettings lists crosshair materials. The crosshair command validates the index, uses zero for weapon defaults and updates g_crosshairCustomFile for the selected art. Classic rendering may substitute title art. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice. H17. JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+          "classification": "parameterized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/game/MultiplayerGame.cpp:idMultiplayerGame::HandleRetainedMenuCommand",
-          "decisionOwner": "Q4"
+          "owner": "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial",
+          "decisionOwner": "JKX",
+          "reviewed": [
+            "ui/ui_main.c:UI_Crosshair_HandleKey",
+            "ui/ui_main.c:UI_DrawCrosshair"
+          ]
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice",
+          "reference": "jkx-presentation-source-inventory.md#h17-powers-and-targeting",
           "reconciliation": {
             "structure": {
-              "result": "native",
-              "notes": "Native execution through MainMenuPublishCrosshair, HandleRetainedGameRequest.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice",
+              "result": "mixed",
               "bindings": {
                 "ui/ui_main.cpp:UI_Crosshair_HandleKey": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::HandleRetainedGameRequest"
+                  "src/framework/Session_menu.cpp:MainMenuPublishCrosshair",
+                  "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial"
                 ],
                 "ui/ui_main.cpp:UI_DrawCrosshair": [
-                  "src/framework/Session_menu.cpp:MainMenuPublishCrosshair"
+                  "src/framework/Session_menu.cpp:MainMenuPublishCrosshair",
+                  "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial"
                 ]
-              }
+              },
+              "notes": "Select the registered reticle. JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "HandleRetainedGameRequest selects a material from the stock dictionary. MainMenuPublishCrosshair updates crossImage and g_crosshairCustomFile (5db388656). This handles menu selection and preview, without proof of a matching Classic reticle or Raven indices.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice"
+              "notes": "JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             },
             "behavior": {
               "result": "partial",
-              "notes": "HandleRetainedGameRequest selects a material from the stock dictionary. MainMenuPublishCrosshair updates crossImage and g_crosshairCustomFile (5db388656). This handles menu selection and preview, without proof of a matching Classic reticle or Raven indices.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice"
+              "notes": "JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             }
           },
           "source": [
             "ui/ui_main.cpp:UI_Crosshair_HandleKey",
             "ui/ui_main.cpp:UI_DrawCrosshair"
           ],
-          "notes": "HandleRetainedGameRequest selects a material from the stock dictionary. MainMenuPublishCrosshair updates crossImage and g_crosshairCustomFile (5db388656). This handles menu selection and preview, without proof of a matching Classic reticle or Raven indices.",
-          "classification": "native",
+          "notes": "HandleRetainedGameRequest selects a material from the stock dictionary. MainMenuPublishCrosshair updates crossImage and g_crosshairCustomFile (5db388656). This handles menu selection and preview, without proof of a matching Classic reticle or Raven indices. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice. H17. JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+          "classification": "parameterized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/framework/Session_menu.cpp:MainMenuPublishCrosshair",
-          "decisionOwner": "Q4"
+          "owner": "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial",
+          "decisionOwner": "JKX",
+          "reviewed": [
+            "ui/ui_main.cpp:UI_Crosshair_HandleKey",
+            "ui/ui_main.cpp:UI_DrawCrosshair"
+          ]
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice",
+          "reference": "jkx-presentation-source-inventory.md#h17-powers-and-targeting",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "ui/ui_main.c:UI_Crosshair_HandleKey": [
+                  "src/game/MultiplayerGame.cpp:idMultiplayerGame::HandleRetainedMenuCommand",
+                  "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial"
+                ],
+                "ui/ui_main.c:UI_DrawCrosshair": [
+                  "src/game/MultiplayerGame.cpp:idMultiplayerGame::HandleRetainedMenuCommand",
+                  "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial"
+                ]
+              },
+              "notes": "Select the registered reticle. JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "PublishRetainedSettings lists crosshair materials. The crosshair command validates the index, uses zero for weapon defaults and updates g_crosshairCustomFile for the selected art. Classic rendering may substitute title art.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice"
+              "notes": "JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
             }
           },
           "source": [
             "ui/ui_main.c:UI_Crosshair_HandleKey",
             "ui/ui_main.c:UI_DrawCrosshair"
           ],
-          "notes": "UI_Crosshair_HandleKey - Cycle and preview the user-selected reticle. PublishRetainedSettings lists crosshair materials. The crosshair command validates the index, uses zero for weapon defaults and updates g_crosshairCustomFile for the selected art. Classic rendering may substitute title art.",
-          "classification": "native",
+          "notes": "UI_Crosshair_HandleKey - Cycle and preview the user-selected reticle. PublishRetainedSettings lists crosshair materials. The crosshair command validates the index, uses zero for weapon defaults and updates g_crosshairCustomFile for the selected art. Classic rendering may substitute title art. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-crosshair-choice. H17. JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+          "classification": "parameterized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/game/MultiplayerGame.cpp:idMultiplayerGame::HandleRetainedMenuCommand",
-          "decisionOwner": "Q4"
+          "owner": "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial",
+          "decisionOwner": "JKX",
+          "reviewed": [
+            "ui/ui_main.c:UI_Crosshair_HandleKey",
+            "ui/ui_main.c:UI_DrawCrosshair"
+          ]
         }
       },
       "blockMap": [
@@ -1313,6 +1369,86 @@
             },
             {
               "symbol": "ui/ui_main.cpp:UI_DrawCrosshair"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "crosshair-choice",
+          "id": "presentation.crosshair-choice.sp.h17",
+          "mode": "sp",
+          "label": "Select the registered reticle",
+          "relationship": "parameterized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Select the registered reticle. JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+                "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
+              },
+              "descriptor": {"file":"src/game/jkx/gamesys/Crosshair.inl","function":"ReticleMaterial","usr":"c:Crosshair.inl@F@ReticleMaterial#","kind":"Function","context":[],"line":55,"column":1,"endLine":65,"endColumn":2,"provisional":false,"fingerprint":"3cca877691c5976a2d5e59d4bf3a4c9f745e97fb03a362a78459de5e3aede0e4","structure":"5b266979aeb2e4bc8b3952d30af48ad46da24661d1ae894d2bbba53de20b1656","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"ReticleDef","usr":"c:Crosshair.inl@F@ReticleDef#"},{"kind":"DeclRef","name":"definitions","usr":""},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"CrosshairIndex","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"cg_drawCrosshair","usr":"c:Crosshair.inl@cg_drawCrosshair"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definitions","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"name","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_main.cpp:UI_Crosshair_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_DrawCrosshair"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.cpp:UI_Crosshair_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_DrawCrosshair"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "crosshair-choice",
+          "id": "presentation.crosshair-choice.mp.h17",
+          "mode": "mp",
+          "label": "Select the registered reticle",
+          "relationship": "parameterized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Select the registered reticle. JKX resolves title choices from Classic media, including OpenJK Academy alternates. Original preview controls and mounted shader overrides remain separate.",
+                "evidence": "jkx-presentation-source-inventory.md#h17-powers-and-targeting"
+              },
+              "descriptor": {"file":"src/game/jkx/gamesys/Crosshair.inl","function":"ReticleMaterial","usr":"c:Crosshair.inl@F@ReticleMaterial#","kind":"Function","context":[],"line":55,"column":1,"endLine":65,"endColumn":2,"provisional":false,"fingerprint":"3cca877691c5976a2d5e59d4bf3a4c9f745e97fb03a362a78459de5e3aede0e4","structure":"5b266979aeb2e4bc8b3952d30af48ad46da24661d1ae894d2bbba53de20b1656","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"ReticleDef","usr":"c:Crosshair.inl@F@ReticleDef#"},{"kind":"DeclRef","name":"definitions","usr":""},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"CrosshairIndex","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"cg_drawCrosshair","usr":"c:Crosshair.inl@cg_drawCrosshair"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definitions","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"name","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_main.c:UI_Crosshair_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawCrosshair"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.c:UI_Crosshair_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawCrosshair"
             }
           ]
         }

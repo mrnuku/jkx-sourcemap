@@ -24226,7 +24226,7 @@
         {
           "target": "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial",
           "commit": "3f2461df47d2",
-          "digest": "39233c4eef62241c8b626f1af6cd53b96364ec83fed2469689885281716fd683"
+          "digest": "dcae2f85956e0e66818e8ebe14b8d42c14b841d86e2b9f1c528758c4b702c9db"
         }
       ],
       "kind": "decision",
@@ -24320,7 +24320,7 @@
         {
           "target": "src/game/jkx/gamesys/LightAmpGoggles.inl:idPlayerView::DrawGoggles",
           "commit": "e0e4ebbb388b",
-          "digest": "0b9e37c27da8a68532b267f376dc7ecfdc672929603dbbfa26e02944c9923e86"
+          "digest": "9d472108e19ce2fc2a95b6e005f53b97eaf33dad103f17b57c66161233cfce96"
         },
         {
           "target": "src/game/jkx/gamesys/LightAmpGoggles.inl:idPlayerView::FreeGogglesLight",
@@ -28166,7 +28166,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::Present",
           "commit": "1d370b52f9eb",
-          "digest": "184060f3c089c0d444b7b4821a69c07d08e75c0a23246b2253f2f4fd9ecd9a1d"
+          "digest": "d52a1a2853b6860aa848e9b297cafe57ed89e03e4c5d155caa516bf1f2935df2"
         },
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::~jkxMultiplayerPlayer",
@@ -33287,7 +33287,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponRocket.cpp:jkxWeaponRocket::IsLockCandidate",
           "commit": "1544a58551ef",
-          "digest": "916fc7c575fa34afced3819860772c12cbb834e2daba99d534bf3666d4ef921f"
+          "digest": "7cfde06da94254d839c778f514f129f52ca17de456c787c46c71fc3c697ac2d4"
         }
       ],
       "responsibility": "weapon.rocket",
@@ -56429,16 +56429,6 @@
     },
     {
       "disposition": "mapped",
-      "parent": "presentation.crosshair-choice",
-      "reason": "OpenJK builds code/ui under JK2_MODE. UI_OwnerDrawHandleKey wraps the current index and updates cg_drawCrosshair. UI_OwnerDraw paints the selected shader in the JK2_MODE build too.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-crosshair-choice",
-      "definitions": [
-        "jk2sp/ui/ui_main.cpp:UI_Crosshair_HandleKey",
-        "jk2sp/ui/ui_main.cpp:UI_DrawCrosshair"
-      ]
-    },
-    {
-      "disposition": "mapped",
       "parent": "presentation.display-input",
       "reason": "OpenJK builds code/ui under JK2_MODE. Shared SP UI captures key and mouse events through its menu input callbacks instead of a separate MP cgame event handler.",
       "evidence": "jkx-presentation-source-inventory.md#scope-presentation-display-input",
@@ -58418,6 +58408,7 @@
         "weapon.switch"
       ],
       "world-t-z": [
+        "world.team-locations",
         "world.teleport-mover",
         "world.teleporter",
         "world.train-route",
