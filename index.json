@@ -22229,7 +22229,7 @@
       "caller": "idPlayer::DrawHUD",
       "decision": "Route Classic drawing by campaign or match variant. Reject datapad requests in MP and pass no boss there. This is JKX policy around the separate retail CG_DrawHUD paths.",
       "proposal": true,
-      "digest": "c165ce3eb4f059695511b37a34b32738eb925ce71a599f3c1fa85266d3630f41"
+      "digest": "1dfb62082ec9ae273b5abdf355016e13dbbfae32ee21d60b404d0e76b309cc7a"
     },
     {
       "target": "src/game/jkx/hud/ClassicHud.cpp:jkxClassicHud::DrawClassicHealthMeter",
@@ -58140,6 +58140,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.pose-aim",
         "presentation.remote-weapon-binding",
         "presentation.reticle",
         "presentation.scene-dispatch",
@@ -58263,6 +58264,7 @@
       "combat": [
         "combat.campaign-team",
         "combat.corpse-damage",
+        "combat.death",
         "combat.death-drops",
         "combat.death-pose",
         "combat.detach",
