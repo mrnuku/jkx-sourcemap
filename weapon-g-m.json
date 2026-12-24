@@ -1769,34 +1769,34 @@
           "decisionOwner": "JKX"
         },
         "jk3mp": {
-          "reference": "jkx-weapon-source-inventory.md#implementation-weapon-lob-solution",
+          "reference": "jkx-weapon-source-inventory.md#x1-projectile-decisions",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "WP_LobFire. WP_LobFire - Choose a ballistic launch path and check its clearance before accepting the lob.",
-              "evidence": "jkx-weapon-source-inventory.md#implementation-weapon-lob-solution",
+              "result": "inactive",
+              "notes": "WP_LobFire. WP_LobFire - Choose a ballistic launch path and check its clearance before accepting the lob. Earlier review jkx-weapon-source-inventory.md#implementation-weapon-lob-solution. X1.4 Release d71d53e8 codemp defines WP_LobFire without a caller. The Galak behavior is disabled. OpenJK 14cea1563 has a later caller.",
+              "evidence": "jkx-weapon-source-inventory.md#x1-projectile-decisions",
               "bindings": {
                 "game/g_weapon.c:WP_LobFire": []
               }
             },
             "callTree": {
-              "result": "missing",
-              "notes": "NPC_AI_GalakMech.c is the sole consumer. No MP Galak actor exists in JKX.",
-              "evidence": "jkx-weapon-source-inventory.md#a3-lob-selection-and-support-dispatch"
+              "result": "inactive",
+              "notes": "NPC_AI_GalakMech.c is the sole consumer. No MP Galak actor exists in JKX. Earlier review jkx-weapon-source-inventory.md#a3-lob-selection-and-support-dispatch. X1.4 Release d71d53e8 codemp defines WP_LobFire without a caller. The Galak behavior is disabled. OpenJK 14cea1563 has a later caller.",
+              "evidence": "jkx-weapon-source-inventory.md#x1-projectile-decisions"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Blocked by the absent Academy MP Galak Mech server AI. Its repeater decision is the only WP_LobFire caller. Verify a blocked 1500-speed attempt when the actor can request it.",
-              "evidence": "jkx-weapon-source-inventory.md#a3-lob-selection-and-support-dispatch"
+              "result": "inactive",
+              "notes": "Blocked by the absent Academy MP Galak Mech server AI. Its repeater decision is the only WP_LobFire caller. Verify a blocked 1500-speed attempt when the actor can request it. Earlier review jkx-weapon-source-inventory.md#a3-lob-selection-and-support-dispatch. X1.4 Release d71d53e8 codemp defines WP_LobFire without a caller. The Galak behavior is disabled. OpenJK 14cea1563 has a later caller.",
+              "evidence": "jkx-weapon-source-inventory.md#x1-projectile-decisions"
             }
           },
           "source": [
             "game/g_weapon.c:WP_LobFire"
           ],
-          "notes": "Blocked by the absent Academy MP Galak Mech server AI. Its repeater decision is the only WP_LobFire caller. Verify a blocked 1500-speed attempt when the actor can request it.",
+          "notes": "Blocked by the absent Academy MP Galak Mech server AI. Its repeater decision is the only WP_LobFire caller. Verify a blocked 1500-speed attempt when the actor can request it. Earlier review jkx-weapon-source-inventory.md#implementation-weapon-lob-solution. X1.4 Release d71d53e8 codemp defines WP_LobFire without a caller. The Galak behavior is disabled. OpenJK 14cea1563 has a later caller.",
           "classification": "unresolved",
           "status": {
-            "rule": "missing"
+            "rule": "inactive"
           }
         }
       },

@@ -312,38 +312,38 @@
           "excluded": "FX_RepeaterAltProjectileThink schedules repeater/alt_projectile along the velocity without testing or rendering a distortion orb."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#h10-weapon-presentation",
+          "reference": "jkx-presentation-source-inventory.md#x1-projectile-presentation",
           "reconciliation": {
             "structure": {
               "result": "split",
+              "notes": "Optional Academy repeater capture. The alternate bolt requests the optional spun shell against a clamped current-render crop. The authored half-sphere and distance thresholds are separate from base projectile layers. Verify frame copies and orientation under Vulkan. Earlier review jkx-presentation-source-inventory.md#h10-weapon-presentation. X1.4 The gated secondary shell spins and clamps its screen copy, including at rest.",
+              "evidence": "jkx-presentation-source-inventory.md#x1-projectile-presentation",
               "bindings": {
                 "cgame/fx_heavyrepeater.c:CG_DistortionOrb": [
                   "src/game/jkx/jk3mp/RepeaterOrb.inl:jkxBoltProjectile::presentation_t::DistortionOrbJK3MP",
                   "src/game/jkx/jk3mp/RepeaterOrb.h:RepeaterCaptureJK3MP",
                   "src/tools/q3converter/Q3Orb.inl:ExportRepeaterOrb"
                 ]
-              },
-              "notes": "Optional Academy repeater capture. The alternate bolt requests the optional spun shell against a clamped current-render crop. The authored half-sphere and distance thresholds are separate from base projectile layers. Verify frame copies and orientation under Vulkan.",
-              "evidence": "jkx-presentation-source-inventory.md#h10-weapon-presentation"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "The alternate bolt requests the optional spun shell against a clamped current-render crop. The authored half-sphere and distance thresholds are separate from base projectile layers. Verify frame copies and orientation under Vulkan.",
-              "evidence": "jkx-presentation-source-inventory.md#h10-weapon-presentation"
+              "notes": "The alternate bolt requests the optional spun shell against a clamped current-render crop. The authored half-sphere and distance thresholds are separate from base projectile layers. Verify frame copies and orientation under Vulkan. Earlier review jkx-presentation-source-inventory.md#h10-weapon-presentation. X1.4 The gated secondary shell spins and clamps its screen copy, including at rest.",
+              "evidence": "jkx-presentation-source-inventory.md#x1-projectile-presentation"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "The alternate bolt requests the optional spun shell against a clamped current-render crop. The authored half-sphere and distance thresholds are separate from base projectile layers. Verify frame copies and orientation under Vulkan.",
-              "evidence": "jkx-presentation-source-inventory.md#h10-weapon-presentation"
+              "result": "matched",
+              "notes": "The alternate bolt requests the optional spun shell against a clamped current-render crop. The authored half-sphere and distance thresholds are separate from base projectile layers. Verify frame copies and orientation under Vulkan. Earlier review jkx-presentation-source-inventory.md#h10-weapon-presentation. X1.4 The gated secondary shell spins and clamps its screen copy, including at rest.",
+              "evidence": "jkx-presentation-source-inventory.md#x1-projectile-presentation"
             }
           },
           "source": [
             "cgame/fx_heavyrepeater.c:CG_DistortionOrb"
           ],
-          "notes": "CG_DistortionOrb - Submit an alternate projectile distortion orb only under render-to-texture FX. The converted repeater_alt_projectile uses repeater_alt_bolt layers and a concussion impact. No camera-distance refraction orb is selected on that projectile presentation path. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-repeater-distortion. H10. The alternate bolt requests the optional spun shell against a clamped current-render crop. The authored half-sphere and distance thresholds are separate from base projectile layers. Verify frame copies and orientation under Vulkan.",
+          "notes": "CG_DistortionOrb - Submit an alternate projectile distortion orb only under render-to-texture FX. The converted repeater_alt_projectile uses repeater_alt_bolt layers and a concussion impact. No camera-distance refraction orb is selected on that projectile presentation path. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-repeater-distortion. H10. The alternate bolt requests the optional spun shell against a clamped current-render crop. The authored half-sphere and distance thresholds are separate from base projectile layers. Verify frame copies and orientation under Vulkan. Earlier review jkx-presentation-source-inventory.md#h10-weapon-presentation. X1.4 The gated secondary shell spins and clamps its screen copy, including at rest.",
           "classification": "exclusive",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/jkx/jk3mp/RepeaterOrb.inl:jkxBoltProjectile::presentation_t::DistortionOrbJK3MP",
           "reviewed": [
