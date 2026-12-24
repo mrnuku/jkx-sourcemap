@@ -299,7 +299,7 @@
                 "notes": "Both campaigns use typed ICARUS display events instead of an engine text packet. Dynamic config and level-shot consumers remain at H1 and H25.",
                 "evidence": "jkx-presentation-source-inventory.md#h0-client-state"
               },
-              "descriptor": {"file":"src/game/jkx/sp/camera/Interface.inl","function":"idEntity::Event_SetDisplayText","usr":"c:@S@idEntity@F@Event_SetDisplayText#*1C#S0_#","kind":"CXXMethod","context":[],"line":115,"column":1,"endLine":151,"endColumn":2,"provisional":false,"fingerprint":"af7038fc90784c248e63dc9a955037b32596e583899300e3c00820e519929d14","structure":"8217d2b632d59930cc00d94544fb573570cda3449896bdcf31112042a3f9c92f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"TITLE_UNSET","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_JK2","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"DeclRef","name":"SetMissionStatusJK2","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"SetVec4","usr":"c:@S@idDict@F@SetVec4#*1C#&1$@S@idVec4#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"ScriptTextColor","usr":"c:Interface.inl@F@ScriptTextColor#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"SetVec4","usr":"c:@S@idDict@F@SetVec4#*1C#&1$@S@idVec4#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"ScriptTextColor","usr":"c:Interface.inl@F@ScriptTextColor#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"SetVec4","usr":"c:@S@idDict@F@SetVec4#*1C#&1$@S@idVec4#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"ScriptTextColor","usr":"c:Interface.inl@F@ScriptTextColor#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"DeclRef","name":"ScriptTextLookup","usr":"c:Interface.inl@F@ScriptTextLookup#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"StartScrollTextSP","usr":"c:Interface.inl@F@StartScrollTextSP#&$@S@idDict#*1C#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"Member","name":"Warning","usr":"c:@S@idGameLocal@F@Warning#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Cmpn","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Cmpn","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"ScriptTextLookup","usr":"c:Interface.inl@F@ScriptTextLookup#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"}]}
+              "descriptor": {"file":"src/game/jkx/sp/camera/Interface.inl","function":"idEntity::Event_SetDisplayText","usr":"c:@S@idEntity@F@Event_SetDisplayText#*1C#S0_#","kind":"CXXMethod","context":[],"line":129,"column":1,"endLine":163,"endColumn":2,"provisional":false,"fingerprint":"f08006beb27508d72e40aab8ebd20c2a096c00f4f2fba91cd82dba80d6d92746","structure":"9d7b4854cfeeac9af2a88c49db8a471c259bce56e61cb13d622062d125327fd3","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"TITLE_UNSET","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_JK2","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"DeclRef","name":"SetMissionStatusJK2","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"SetVec4","usr":"c:@S@idDict@F@SetVec4#*1C#&1$@S@idVec4#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"ScriptTextColor","usr":"c:Interface.inl@F@ScriptTextColor#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"SetVec4","usr":"c:@S@idDict@F@SetVec4#*1C#&1$@S@idVec4#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"ScriptTextColor","usr":"c:Interface.inl@F@ScriptTextColor#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"SetVec4","usr":"c:@S@idDict@F@SetVec4#*1C#&1$@S@idVec4#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"ScriptTextColor","usr":"c:Interface.inl@F@ScriptTextColor#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"DeclRef","name":"ScriptTextLookup","usr":"c:Interface.inl@F@ScriptTextLookup#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"StartScrollTextSP","usr":"c:Interface.inl@F@StartScrollTextSP#&$@S@idDict#*1C#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"Member","name":"Warning","usr":"c:@S@idGameLocal@F@Warning#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Cmpn","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"CenterPrintSP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"value","usr":""}]}
             }
           ],
           "jk2": [
@@ -311,6 +311,9 @@
             {
               "symbol": "cgame/cg_servercmds.cpp:CG_ServerCommand"
             }
+          ],
+          "history": [
+            {"notes":"Campaign fields route center, scroll and caption to their own clocks. The LCARS console path stays separate.","evidence":"jkx-presentation-source-inventory.md#h14-text-and-layers","impacts":[{"id":"presentation.server-command-dispatch","variant":"jk2sp","chain":["presentation.server-command-dispatch.sp.h0"],"axes":["behavior","callTree","structure"],"runtime":true},{"id":"presentation.server-command-dispatch","variant":"jk3sp","chain":["presentation.server-command-dispatch.sp.h0"],"axes":["behavior","callTree","structure"],"runtime":true}],"previous":[{"file":"src/game/jkx/sp/camera/Interface.inl","function":"idEntity::Event_SetDisplayText","usr":"c:@S@idEntity@F@Event_SetDisplayText#*1C#S0_#","kind":"CXXMethod","context":[],"line":115,"column":1,"endLine":151,"endColumn":2,"provisional":false,"fingerprint":"af7038fc90784c248e63dc9a955037b32596e583899300e3c00820e519929d14","structure":"8217d2b632d59930cc00d94544fb573570cda3449896bdcf31112042a3f9c92f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"TITLE_UNSET","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_JK2","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"DeclRef","name":"SetMissionStatusJK2","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"SetVec4","usr":"c:@S@idDict@F@SetVec4#*1C#&1$@S@idVec4#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"ScriptTextColor","usr":"c:Interface.inl@F@ScriptTextColor#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"SetVec4","usr":"c:@S@idDict@F@SetVec4#*1C#&1$@S@idVec4#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"ScriptTextColor","usr":"c:Interface.inl@F@ScriptTextColor#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"SetVec4","usr":"c:@S@idDict@F@SetVec4#*1C#&1$@S@idVec4#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"ScriptTextColor","usr":"c:Interface.inl@F@ScriptTextColor#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"DeclRef","name":"ScriptTextLookup","usr":"c:Interface.inl@F@ScriptTextLookup#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"StartScrollTextSP","usr":"c:Interface.inl@F@StartScrollTextSP#&$@S@idDict#*1C#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"Member","name":"Warning","usr":"c:@S@idGameLocal@F@Warning#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"field","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Cmpn","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"Cmpn","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"ScriptTextLookup","usr":"c:Interface.inl@F@ScriptTextLookup#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"}]}],"previousSharing":[{"block":"presentation.server-command-dispatch.sp.h0","target":1,"symbol":"src/game/jkx/sp/camera/Interface.inl:idEntity::Event_SetDisplayText","review":{"variants":["jk2sp","jk3sp"],"notes":"Both campaigns use typed ICARUS display events instead of an engine text packet. Dynamic config and level-shot consumers remain at H1 and H25.","evidence":"jkx-presentation-source-inventory.md#h0-client-state"}}]}
           ]
         }
       ]
@@ -658,84 +661,172 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-server-print",
+          "reference": "jkx-presentation-source-inventory.md#h14-text-and-layers",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "direct",
+              "bindings": {
+                "cgame/cg_servercmds.cpp:CG_Print_f": [
+                  "src/tools/q3converter/Q3Icarus.cpp:FormatPrint"
+                ]
+              },
+              "notes": "Campaign print translation. Both campaigns translate script print through the native console. Full command and localization coverage remains to be checked.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Both campaigns translate script print through the native console. Full command and localization coverage remains to be checked.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "WriteIcarusBody sends supported text through sys.println. idThread::Event_PrintLn forwards it to gameLocal.Printf. This reaches the console for translated script prints, not unrestricted retail server chat and print commands.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-server-print"
+              "notes": "Both campaigns translate script print through the native console. Full command and localization coverage remains to be checked.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
             }
           },
           "source": [
             "cgame/cg_servercmds.cpp:CG_Print_f"
           ],
-          "notes": "CG_Print_f - Forward server-provided printable feedback to the player console. WriteIcarusBody sends supported text through sys.println. idThread::Event_PrintLn forwards it to gameLocal.Printf. This reaches the console for translated script prints, not unrestricted retail server chat and print commands.",
+          "notes": "CG_Print_f - Forward server-provided printable feedback to the player console. WriteIcarusBody sends supported text through sys.println. idThread::Event_PrintLn forwards it to gameLocal.Printf. This reaches the console for translated script prints, not unrestricted retail server chat and print commands. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-server-print. H14. Both campaigns translate script print through the native console. Full command and localization coverage remains to be checked.",
           "classification": "common",
           "status": {
             "rule": "partial"
           },
           "owner": "src/tools/q3converter/Q3Icarus.cpp:FormatPrint",
-          "decisionOwner": "JKX"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_servercmds.cpp:CG_Print_f"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Both campaigns translate script print through the native console. Full command and localization coverage remains to be checked."
+          }
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-server-print",
+          "reference": "jkx-presentation-source-inventory.md#h14-text-and-layers",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
-            "behavior": "pending"
+            "structure": {
+              "result": "direct",
+              "bindings": {
+                "cgame/cg_servercmds.c:CG_ServerCommand": [
+                  "src/game/MultiplayerGame.cpp:idMultiplayerGame::PrintMessage"
+                ]
+              },
+              "notes": "Arena print delivery. Native reliable messages preserve the original payload. Both arena receivers expand server references locally before chat output.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native reliable messages preserve the original payload. Both arena receivers expand server references locally before chat output.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "Native reliable messages preserve the original payload. Both arena receivers expand server references locally before chat output.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+            }
           },
           "source": [
             "cgame/cg_servercmds.c:CG_ServerCommand"
           ],
-          "notes": "The print command resolves the message then calls CG_Printf inline. ClientProcessReliableMessage receives GAME_RELIABLE_MESSAGE_PRINT and forwards bounded text through AddChatLine to PrintChatLine and gameLocal.Printf.",
-          "classification": "native",
+          "notes": "The print command resolves the message then calls CG_Printf inline. ClientProcessReliableMessage receives GAME_RELIABLE_MESSAGE_PRINT and forwards bounded text through AddChatLine to PrintChatLine and gameLocal.Printf. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-server-print. H14. Native reliable messages preserve the original payload. Both arena receivers expand server references locally before chat output.",
+          "classification": "common",
           "status": {
             "rule": "implemented"
           },
           "owner": "src/game/MultiplayerGame.cpp:idMultiplayerGame::PrintMessage",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_servercmds.c:CG_ServerCommand"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native reliable messages preserve the original payload. Both arena receivers expand server references locally before chat output."
+          }
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-server-print",
+          "reference": "jkx-presentation-source-inventory.md#h14-text-and-layers",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "direct",
+              "bindings": {
+                "cgame/cg_servercmds.cpp:CG_Print_f": [
+                  "src/tools/q3converter/Q3Icarus.cpp:FormatPrint"
+                ]
+              },
+              "notes": "Campaign print translation. Both campaigns translate script print through the native console. Full command and localization coverage remains to be checked.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Both campaigns translate script print through the native console. Full command and localization coverage remains to be checked.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "WriteIcarusBody sends supported text through sys.println. idThread::Event_PrintLn forwards it to gameLocal.Printf. This reaches the console for translated script prints, not unrestricted retail server chat and print commands.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-server-print"
+              "notes": "Both campaigns translate script print through the native console. Full command and localization coverage remains to be checked.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
             }
           },
           "source": [
             "cgame/cg_servercmds.cpp:CG_Print_f"
           ],
-          "notes": "CG_Print_f - Forward server-provided printable feedback to the player console. WriteIcarusBody sends supported text through sys.println. idThread::Event_PrintLn forwards it to gameLocal.Printf. This reaches the console for translated script prints, not unrestricted retail server chat and print commands.",
+          "notes": "CG_Print_f - Forward server-provided printable feedback to the player console. WriteIcarusBody sends supported text through sys.println. idThread::Event_PrintLn forwards it to gameLocal.Printf. This reaches the console for translated script prints, not unrestricted retail server chat and print commands. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-server-print. H14. Both campaigns translate script print through the native console. Full command and localization coverage remains to be checked.",
           "classification": "common",
           "status": {
             "rule": "partial"
           },
           "owner": "src/tools/q3converter/Q3Icarus.cpp:FormatPrint",
-          "decisionOwner": "JKX"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_servercmds.cpp:CG_Print_f"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Both campaigns translate script print through the native console. Full command and localization coverage remains to be checked."
+          }
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-server-print",
+          "reference": "jkx-presentation-source-inventory.md#h14-text-and-layers",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
-            "behavior": "pending"
+            "structure": {
+              "result": "direct",
+              "bindings": {
+                "cgame/cg_servercmds.c:CG_Print_f": [
+                  "src/game/MultiplayerGame.cpp:idMultiplayerGame::PrintMessage"
+                ]
+              },
+              "notes": "Arena print delivery. Native reliable messages preserve the original payload. Both arena receivers expand server references locally before chat output.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Native reliable messages preserve the original payload. Both arena receivers expand server references locally before chat output.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "Native reliable messages preserve the original payload. Both arena receivers expand server references locally before chat output.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+            }
           },
           "source": [
             "cgame/cg_servercmds.c:CG_Print_f"
           ],
-          "notes": "CG_Print_f - Forward server-provided printable feedback to the player console. ClientProcessReliableMessage receives GAME_RELIABLE_MESSAGE_PRINT and forwards bounded text through AddChatLine to PrintChatLine and gameLocal.Printf.",
-          "classification": "native",
+          "notes": "CG_Print_f - Forward server-provided printable feedback to the player console. ClientProcessReliableMessage receives GAME_RELIABLE_MESSAGE_PRINT and forwards bounded text through AddChatLine to PrintChatLine and gameLocal.Printf. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-server-print. H14. Native reliable messages preserve the original payload. Both arena receivers expand server references locally before chat output.",
+          "classification": "common",
           "status": {
             "rule": "implemented"
           },
           "owner": "src/game/MultiplayerGame.cpp:idMultiplayerGame::PrintMessage",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_servercmds.c:CG_Print_f"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Native reliable messages preserve the original payload. Both arena receivers expand server references locally before chat output."
+          }
         }
       },
       "blockMap": [
@@ -825,6 +916,70 @@
           "jk2": [
             {
               "symbol": "cgame/cg_servercmds.c:CG_ServerCommand"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "server-print",
+          "id": "presentation.server-print.sp.h14",
+          "mode": "sp",
+          "label": "Campaign print translation",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/tools/q3converter/Q3Icarus.cpp:FormatPrint",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Campaign print translation. Both campaigns translate script print through the native console. Full command and localization coverage remains to be checked.",
+                "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+              },
+              "descriptor": {"file":"src/tools/q3converter/Q3Icarus.cpp","function":"q3converter::(anonymous namespace)::FormatPrint","usr":"c:Q3Icarus.cpp@N@q3converter@aN@F@FormatPrint#*1C#&{n384C#b#","kind":"Function","context":[],"line":364,"column":1,"endLine":394,"endColumn":2,"provisional":false,"fingerprint":"2c8bc5a852dd91518ef51f5427474fe2de720770e3ef4e4f08a5e0cd4e2515d4","structure":"2f300b5dd9bd59e32510c021cec9c1fe441b9110058b4cc625e207bac2c19b72","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"at","usr":""},{"kind":"DeclRef","name":"at","usr":""},{"kind":"DeclRef","name":"at","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"memcpy","usr":"c:@F@memcpy"},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"c","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"at","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"snPrintf","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"line","usr":""},{"kind":"DeclRef","name":"line","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"message","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_servercmds.cpp:CG_Print_f"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_servercmds.cpp:CG_Print_f"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "server-print",
+          "id": "presentation.server-print.mp.h14",
+          "mode": "mp",
+          "label": "Arena print delivery",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/MultiplayerGame.cpp:idMultiplayerGame::PrintMessage",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Arena print delivery. Native reliable messages preserve the original payload. Both arena receivers expand server references locally before chat output.",
+                "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+              },
+              "descriptor": {"file":"src/game/MultiplayerGame.cpp","function":"idMultiplayerGame::PrintMessage","usr":"c:@S@idMultiplayerGame@F@PrintMessage#I#*1C#","kind":"CXXMethod","context":[],"line":27565,"column":1,"endLine":27588,"endColumn":2,"provisional":false,"fingerprint":"937d89d3fbb2a98e0410e7003403858a78a250b538232fd811af0135f4b59dd4","structure":"6745590790741f0becf7efaa8d8a20396c79af61d2eeae6eaf0ca8a9d5a3d377","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"Length","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"Warning","usr":"c:@S@idCommon@F@Warning#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"Length","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"MultiplayerActive","usr":"c:@S@jkxClassicHud"},{"kind":"DeclRef","name":"strstr","usr":"c:@F@strstr"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"ServerText","usr":"c:@S@jkxClassicMatchHud"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"AddChatLine","usr":"c:@S@idMultiplayerGame@F@AddChatLine#*1C.#"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"localized","usr":""},{"kind":"Member","name":"AddChatLine","usr":"c:@S@idMultiplayerGame@F@AddChatLine#*1C.#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"CXXConstruct","name":"idBitMsg","usr":""},{"kind":"Member","name":"Init","usr":"c:@S@idBitMsg@F@Init#*c#I#"},{"kind":"DeclRef","name":"outMsg","usr":""},{"kind":"DeclRef","name":"msgBuf","usr":""},{"kind":"DeclRef","name":"msgBuf","usr":""},{"kind":"Member","name":"WriteByte","usr":"c:@S@idBitMsg@F@WriteByte#I#"},{"kind":"DeclRef","name":"outMsg","usr":""},{"kind":"DeclRef","name":"GAME_RELIABLE_MESSAGE_PRINT","usr":"c:@Ea@GAME_RELIABLE_MESSAGE_SPAWN_PLAYER@GAME_RELIABLE_MESSAGE_PRINT"},{"kind":"Member","name":"WriteString","usr":"c:@S@idBitMsg@F@WriteString#*1C#I#"},{"kind":"DeclRef","name":"outMsg","usr":""},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"ServerSendReliableMessage","usr":"c:@S@idNetworkSystem@F@ServerSendReliableMessage#I#&1$@S@idBitMsg#"},{"kind":"DeclRef","name":"networkSystem","usr":"c:@networkSystem"},{"kind":"DeclRef","name":"to","usr":""},{"kind":"DeclRef","name":"outMsg","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_servercmds.c:CG_ServerCommand"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_servercmds.c:CG_Print_f"
             }
           ]
         }

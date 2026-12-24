@@ -437,27 +437,36 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-scroll-text",
+          "reference": "jkx-presentation-source-inventory.md#h14-text-and-layers",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_ScrollText_f, CG_DrawScrollText, CG_ScrollText. CG_DrawScrollText - Resolve localized scrolling text, wrap lines and advance their vertical offset with elapsed time. WriteIcarusBody handles printed text and voice waits. DrawSubtitles queries playback timing and the campaign HUD handles objectives, but no st message starts an independently timed scrolling text block.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-scroll-text",
+              "result": "mixed",
               "bindings": {
-                "cgame/cg_servercmds.cpp:CG_ScrollText_f": [],
-                "cgame/cg_text.cpp:CG_DrawScrollText": [],
-                "cgame/cg_text.cpp:CG_ScrollText": []
-              }
+                "cgame/cg_servercmds.cpp:CG_ScrollText_f": [
+                  "src/game/jkx/sp/camera/Interface.inl:StartScrollTextSP",
+                  "src/game/jkx/sp/camera/Display.inl:DrawScrollTextSP"
+                ],
+                "cgame/cg_text.cpp:CG_DrawScrollText": [
+                  "src/game/jkx/sp/camera/Interface.inl:StartScrollTextSP",
+                  "src/game/jkx/sp/camera/Display.inl:DrawScrollTextSP"
+                ],
+                "cgame/cg_text.cpp:CG_ScrollText": [
+                  "src/game/jkx/sp/camera/Interface.inl:StartScrollTextSP",
+                  "src/game/jkx/sp/camera/Display.inl:DrawScrollTextSP"
+                ]
+              },
+              "notes": "Campaign scrolling lines. Campaign display commands wrap by glyph width on receipt and draw at 50 ms per pixel. Captions displace scrolling text. Validate long localized strings and clipping at widescreen.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "A scripted st scroll command needs its own text block, layout and clock. DrawSubtitles takes live sound cues and the campaign HUD takes objective strings without that dispatch.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-scroll-text"
+              "result": "adapted",
+              "notes": "Campaign display commands wrap by glyph width on receipt and draw at 50 ms per pixel. Captions displace scrolling text. Validate long localized strings and clipping at widescreen.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "WriteIcarusBody handles printed text and voice waits. DrawSubtitles queries playback timing and the campaign HUD handles objectives, but no st message starts an independently timed scrolling text block.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-scroll-text"
+              "result": "partial",
+              "notes": "Campaign display commands wrap by glyph width on receipt and draw at 50 ms per pixel. Captions displace scrolling text. Validate long localized strings and clipping at widescreen.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
             }
           },
           "source": [
@@ -465,10 +474,21 @@
             "cgame/cg_text.cpp:CG_DrawScrollText",
             "cgame/cg_text.cpp:CG_ScrollText"
           ],
-          "notes": "CG_DrawScrollText - Resolve localized scrolling text, wrap lines and advance their vertical offset with elapsed time. WriteIcarusBody handles printed text and voice waits. DrawSubtitles queries playback timing and the campaign HUD handles objectives, but no st message starts an independently timed scrolling text block.",
-          "classification": "unresolved",
+          "notes": "CG_DrawScrollText - Resolve localized scrolling text, wrap lines and advance their vertical offset with elapsed time. WriteIcarusBody handles printed text and voice waits. DrawSubtitles queries playback timing and the campaign HUD handles objectives, but no st message starts an independently timed scrolling text block. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-scroll-text. H14. Campaign display commands wrap by glyph width on receipt and draw at 50 ms per pixel. Captions displace scrolling text. Validate long localized strings and clipping at widescreen.",
+          "classification": "common",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/sp/camera/Interface.inl:StartScrollTextSP",
+          "reviewed": [
+            "cgame/cg_servercmds.cpp:CG_ScrollText_f",
+            "cgame/cg_text.cpp:CG_DrawScrollText",
+            "cgame/cg_text.cpp:CG_ScrollText"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Campaign display commands wrap by glyph width on receipt and draw at 50 ms per pixel. Captions displace scrolling text. Validate long localized strings and clipping at widescreen."
           }
         },
         "jk2mp": {
@@ -481,27 +501,36 @@
           "excluded": "MP server commands support printing and chat. They do not schedule the campaign scroll text command. UI scroll controls are separate."
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-scroll-text",
+          "reference": "jkx-presentation-source-inventory.md#h14-text-and-layers",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_ScrollText_f, CG_DrawScrollText, CG_ScrollText. CG_DrawScrollText - Resolve localized scrolling text, wrap lines and advance their vertical offset with elapsed time. WriteIcarusBody handles printed text and voice waits. DrawSubtitles queries playback timing and the campaign HUD handles objectives, but no st message starts an independently timed scrolling text block.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-scroll-text",
+              "result": "mixed",
               "bindings": {
-                "cgame/cg_servercmds.cpp:CG_ScrollText_f": [],
-                "cgame/cg_text.cpp:CG_DrawScrollText": [],
-                "cgame/cg_text.cpp:CG_ScrollText": []
-              }
+                "cgame/cg_servercmds.cpp:CG_ScrollText_f": [
+                  "src/game/jkx/sp/camera/Interface.inl:StartScrollTextSP",
+                  "src/game/jkx/sp/camera/Display.inl:DrawScrollTextSP"
+                ],
+                "cgame/cg_text.cpp:CG_DrawScrollText": [
+                  "src/game/jkx/sp/camera/Interface.inl:StartScrollTextSP",
+                  "src/game/jkx/sp/camera/Display.inl:DrawScrollTextSP"
+                ],
+                "cgame/cg_text.cpp:CG_ScrollText": [
+                  "src/game/jkx/sp/camera/Interface.inl:StartScrollTextSP",
+                  "src/game/jkx/sp/camera/Display.inl:DrawScrollTextSP"
+                ]
+              },
+              "notes": "Campaign scrolling lines. Campaign display commands wrap by glyph width on receipt and draw at 50 ms per pixel. Captions displace scrolling text. Validate long localized strings and clipping at widescreen.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "A scripted st scroll command needs its own text block, layout and clock. DrawSubtitles takes live sound cues and the campaign HUD takes objective strings without that dispatch.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-scroll-text"
+              "result": "adapted",
+              "notes": "Campaign display commands wrap by glyph width on receipt and draw at 50 ms per pixel. Captions displace scrolling text. Validate long localized strings and clipping at widescreen.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "WriteIcarusBody handles printed text and voice waits. DrawSubtitles queries playback timing and the campaign HUD handles objectives, but no st message starts an independently timed scrolling text block.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-scroll-text"
+              "result": "partial",
+              "notes": "Campaign display commands wrap by glyph width on receipt and draw at 50 ms per pixel. Captions displace scrolling text. Validate long localized strings and clipping at widescreen.",
+              "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
             }
           },
           "source": [
@@ -509,10 +538,21 @@
             "cgame/cg_text.cpp:CG_DrawScrollText",
             "cgame/cg_text.cpp:CG_ScrollText"
           ],
-          "notes": "CG_DrawScrollText - Resolve localized scrolling text, wrap lines and advance their vertical offset with elapsed time. WriteIcarusBody handles printed text and voice waits. DrawSubtitles queries playback timing and the campaign HUD handles objectives, but no st message starts an independently timed scrolling text block.",
-          "classification": "unresolved",
+          "notes": "CG_DrawScrollText - Resolve localized scrolling text, wrap lines and advance their vertical offset with elapsed time. WriteIcarusBody handles printed text and voice waits. DrawSubtitles queries playback timing and the campaign HUD handles objectives, but no st message starts an independently timed scrolling text block. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-scroll-text. H14. Campaign display commands wrap by glyph width on receipt and draw at 50 ms per pixel. Captions displace scrolling text. Validate long localized strings and clipping at widescreen.",
+          "classification": "common",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/sp/camera/Interface.inl:StartScrollTextSP",
+          "reviewed": [
+            "cgame/cg_servercmds.cpp:CG_ScrollText_f",
+            "cgame/cg_text.cpp:CG_DrawScrollText",
+            "cgame/cg_text.cpp:CG_ScrollText"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Campaign display commands wrap by glyph width on receipt and draw at 50 ms per pixel. Captions displace scrolling text. Validate long localized strings and clipping at widescreen."
           }
         },
         "jk3mp": {
@@ -524,7 +564,65 @@
           },
           "excluded": "MP server commands support printing and chat. They do not schedule the campaign scroll text command. UI scroll controls are separate."
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "scroll-text",
+          "id": "presentation.scroll-text.sp.h14",
+          "mode": "sp",
+          "label": "Campaign scrolling lines",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/sp/camera/Interface.inl:StartScrollTextSP",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Campaign scrolling lines. Campaign display commands wrap by glyph width on receipt and draw at 50 ms per pixel. Captions displace scrolling text. Validate long localized strings and clipping at widescreen.",
+                "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+              },
+              "descriptor": {"file":"src/game/jkx/sp/camera/Interface.inl","function":"StartScrollTextSP","usr":"c:Interface.inl@F@StartScrollTextSP#&$@S@idDict#*1C#","kind":"Function","context":[],"line":87,"column":1,"endLine":127,"endColumn":2,"provisional":false,"fingerprint":"5eb339bb0d461533d8440e21b4981257ac97e7d862a9f48cdcd65515c77123dd","structure":"663df851b5dd61c5b36d79a995f7c8cad3135613fa8eeeaaaccb33c5eb2bef3a","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"ClearScrollTextSP","usr":"c:Interface.inl@F@ClearScrollTextSP#&$@S@idDict#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"Length","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"LangDict_DecodeUtf8","usr":"c:@F@LangDict_DecodeUtf8#*1C#I#&i#"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"letter","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"advance","usr":""},{"kind":"Member","name":"Append","usr":"c:@S@idStr@F@Append#*1C#I#"},{"kind":"DeclRef","name":"line","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"advance","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"line","usr":""},{"kind":"DeclRef","name":"ScrollBreakSP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"letter","usr":""},{"kind":"DeclRef","name":"space","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"begin","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"line","usr":""},{"kind":"DeclRef","name":"TextWidth","usr":"c:@S@jkxClassicMatchHud"},{"kind":"Member","name":"operator const char *","usr":"c:@S@jkxClassicMatchHud"},{"kind":"DeclRef","name":"line","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"space","usr":""},{"kind":"DeclRef","name":"space","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"Member","name":"CapLength","usr":"c:@S@idStr@F@CapLength#I#"},{"kind":"DeclRef","name":"line","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"begin","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"count","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"line","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"}]}
+            },
+            {
+              "symbol": "src/game/jkx/sp/camera/Display.inl:DrawScrollTextSP",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Campaign scrolling lines. Campaign display commands wrap by glyph width on receipt and draw at 50 ms per pixel. Captions displace scrolling text. Validate long localized strings and clipping at widescreen.",
+                "evidence": "jkx-presentation-source-inventory.md#h14-text-and-layers"
+              },
+              "descriptor": {"file":"src/game/jkx/sp/camera/Display.inl","function":"DrawScrollTextSP","usr":"c:Display.inl@F@DrawScrollTextSP#&1$@S@idDict#","kind":"Function","context":[],"line":30,"column":1,"endLine":49,"endColumn":2,"provisional":false,"fingerprint":"a5abab7da32808f6ed8552539ae53ad7fdb60b78875e796dec63f625b610c4e5","structure":"30432e38b5396bd03fe93dd751b9ee27228c7319907c4826fe03a41f9da3fb82","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"ScrollTextY","usr":"c:@N@jkx"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"lines","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"top","usr":""},{"kind":"DeclRef","name":"lines","usr":""},{"kind":"Member","name":"GetVec4","usr":"c:@S@idDict@F@GetVec4#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"lines","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"top","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"Text","usr":"c:@S@jkxClassicMatchHud"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"color","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_servercmds.cpp:CG_ScrollText_f"
+            },
+            {
+              "symbol": "cgame/cg_text.cpp:CG_DrawScrollText"
+            },
+            {
+              "symbol": "cgame/cg_text.cpp:CG_ScrollText"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_servercmds.cpp:CG_ScrollText_f"
+            },
+            {
+              "symbol": "cgame/cg_text.cpp:CG_DrawScrollText"
+            },
+            {
+              "symbol": "cgame/cg_text.cpp:CG_ScrollText"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.selector-restore",

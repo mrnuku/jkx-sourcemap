@@ -24577,7 +24577,7 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK2.cpp:ClassicTicks",
           "commit": "f7d937d11bad",
-          "digest": "eae88f2a3ebbf52157fefa6e13b9f0319a2b8a463a72a5bee97f12e3ad499cfa"
+          "digest": "0ec34fe6ab17ba3b1311c557f1446eb9a2318e056c47198786ce8025631cf749"
         }
       ],
       "kind": "support",
@@ -58157,6 +58157,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.remote-weapon-binding",
         "presentation.reticle",
         "presentation.scene-dispatch",
         "presentation.screen-tint",
