@@ -22294,7 +22294,7 @@
       "caller": "idPlayer::DrawHUD",
       "decision": "Use the mount title for the combined rider and AT-ST health fraction or Academy vehicle gauges. The Academy turbo strip tests elapsed recharge. Compare CG_DrawVehicleHud separately from driver physics.",
       "proposal": true,
-      "digest": "9f92e4f1d16a0d59e5c49d16ada20020f767ad71cb8d1e2f96d66f08ffe6d738"
+      "digest": "752f73b74feed852bae57cd83afab7e752ad27d5727a07899c3c578b7fa64b57"
     },
     {
       "target": "src/game/jkx/sp/hud/Vehicle.inl:jkxClassicHud::DrawClassicEmplaced",
@@ -22307,7 +22307,7 @@
       "caller": "idPlayer::DrawHUD",
       "decision": "Choose gun health for a damageable emplacement and rider health otherwise. Compare Outcast EF_LOCKED_TO_WEAPON and Academy CG_DrawEmplacedGunHealth independently of gun camera positioning.",
       "proposal": true,
-      "digest": "de1fdc415664d3a688932c124b4c86feeb68d1e30905f3c21fb1637bd464c48e"
+      "digest": "7ec4dc438bf2fa00f017abf0ac886c3d08975d5d15709d009f0af4a3494a3cb5"
     },
     {
       "target": "src/game/jkx/sp/hud/Datapad.cpp:jkxDatapad::UpdateMissionPage",
@@ -24601,7 +24601,7 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK2.cpp:DrawClassicSelector",
           "commit": "1fc71ce471ee",
-          "digest": "2d70f903a78961cfcec5ffaf2ca10ea757de2d48c98d4319e9c4d83a688d87e7"
+          "digest": "f7dd777af7e96c32569710f6cb09f04546902c1a7b0c3cf6b9b0c23d348201e3"
         }
       ],
       "kind": "decision",
@@ -24623,12 +24623,12 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK3.cpp:DrawElement",
           "commit": "006df8bd24a2",
-          "digest": "0ac38d975eb3ed48ffa768feddb5ada6b5857960eabab220bbc3fb81f9862403"
+          "digest": "80d2b7fcdd5fa2c86d44bb585cccc0e77f32d71e4c2da3db861a816aa450d5c9"
         },
         {
           "target": "src/game/jkx/hud/ClassicHudJK3.cpp:DrawTics",
           "commit": "006df8bd24a2",
-          "digest": "657ea77aa43fb456d8031bd6d31e751f508380e85659960bdfdc9f83ec5872af"
+          "digest": "9174c547ebe6355104bbcb737a9e1f22470b0332953729850f0e501dcc454537"
         }
       ],
       "kind": "support",
@@ -24661,7 +24661,7 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK3.cpp:jkxClassicHud::VehicleTics",
           "commit": "6d87023fa240",
-          "digest": "21108921229c9758bcf387875676ef9d7877004311090b1b27a120b348908d44"
+          "digest": "d07bbef91ec8b2fe11dfd571937c90a410eef0ad0600fbea06d2ddd55d3ce704"
         }
       ],
       "kind": "support",
@@ -58051,6 +58051,7 @@
         "presentation.fighter-camera",
         "presentation.flight-sound",
         "presentation.goggles",
+        "presentation.jetpack-model",
         "presentation.lightning-arcs",
         "presentation.loading",
         "presentation.localized-token",
