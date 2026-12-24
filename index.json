@@ -22229,7 +22229,7 @@
       "caller": "idPlayer::DrawHUD",
       "decision": "Route Classic drawing by campaign or match variant. Reject datapad requests in MP and pass no boss there. This is JKX policy around the separate retail CG_DrawHUD paths.",
       "proposal": true,
-      "digest": "d53bb2dca78c20504bee015f4ca6249c160a5f81a08988dfb68aaa1cd102ac63"
+      "digest": "3033a74d0bcf42a4e2c90f83d2baa652fd6f5fee19916c9dd66d0f0fbe042427"
     },
     {
       "target": "src/game/jkx/hud/ClassicHud.cpp:jkxClassicHud::DrawClassicHealthMeter",
@@ -24601,7 +24601,7 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK2.cpp:DrawClassicSelector",
           "commit": "1fc71ce471ee",
-          "digest": "f7dd777af7e96c32569710f6cb09f04546902c1a7b0c3cf6b9b0c23d348201e3"
+          "digest": "ac304400f2bdb3ecfd1a4bf8b089cda91bf829d58aa3c00136f45026626f0e54"
         }
       ],
       "kind": "decision",
@@ -28344,7 +28344,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::Spawn",
           "commit": "c3de26e9d958",
-          "digest": "8f7211fc6eb852f882a6fe43f7c9493d81d0bd81912abe948cd1aa9a943f099a"
+          "digest": "55ca355cf24992a89521af94d6aea161008fad0858ff759f700a9223d8220384"
         }
       ],
       "responsibility": "bots.roster",
@@ -58051,6 +58051,7 @@
         "presentation.fighter-camera",
         "presentation.flight-sound",
         "presentation.goggles",
+        "presentation.inventory-strip",
         "presentation.jetpack-model",
         "presentation.lightning-arcs",
         "presentation.loading",
