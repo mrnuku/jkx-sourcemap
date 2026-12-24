@@ -24856,12 +24856,12 @@
         {
           "target": "src/game/jkx/jk3sp/Character.cpp:PlayerModel",
           "commit": "3e43b0a7b282",
-          "digest": "9fd0b147a42f367490222917d066fb0222c9d7619f563125797190abcc5554f0"
+          "digest": "7709f979b97a82c0d61e40a063cc658ebfd8a9547ac38f68308f64a29c25c95d"
         },
         {
           "target": "src/game/jkx/jk3sp/Character.cpp:PlayerTint",
           "commit": "3e43b0a7b282",
-          "digest": "283a783f2ac61afdfefbd75e13d25b8f33473b4c4f9ffe12c860119b63dbce38"
+          "digest": "0d1a234417c20669e1b2d89b2079aba45c02f27eb3d42ca8908d1332563d7932"
         }
       ],
       "kind": "decision",
