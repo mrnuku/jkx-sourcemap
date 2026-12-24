@@ -1095,31 +1095,37 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings",
+          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
           "reconciliation": {
             "structure": {
               "result": "mixed",
-              "notes": "Native execution through UI_SettingsDispatch. Unbound in this comparison: UI_ResetDefaults.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings",
               "bindings": {
                 "ui/ui_main.cpp:UI_GetVideoSetup": [
-                  "src/ui/SettingsService.cpp:UI_SettingsDispatch"
+                  "src/ui/SettingsService.cpp:UI_SettingsDispatch",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Cancel",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Apply"
                 ],
                 "ui/ui_main.cpp:UI_UpdateVideoSetup": [
-                  "src/ui/SettingsService.cpp:UI_SettingsDispatch"
+                  "src/ui/SettingsService.cpp:UI_SettingsDispatch",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Cancel",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Apply"
                 ],
                 "ui/ui_main.cpp:UI_ResetDefaults": []
-              }
+              },
+              "notes": "Retained settings transaction. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings"
+              "notes": "Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "behavior": {
               "result": "partial",
-              "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings"
+              "notes": "Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             }
           },
           "source": [
@@ -1127,43 +1133,54 @@
             "ui/ui_main.cpp:UI_UpdateVideoSetup",
             "ui/ui_main.cpp:UI_ResetDefaults"
           ],
-          "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset.",
+          "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-ui-settings. H25. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced. Prior discovery at jkx-presentation-source-inventory.md#scope-presentation-ui-settings. OpenJK builds code/ui under JK2_MODE. The shared SP script dispatch stages and applies video settings and exposes reset-default commands. JK2_MODE selects its own HUD file. Prior discovery at jkx-presentation-source-inventory.md#scope-presentation-ui-settings. OpenJK builds code/ui under JK2_MODE. The shared SP script dispatch stages and applies video settings and exposes reset-default commands. JK2_MODE selects its own HUD file. Prior discovery at jkx-presentation-source-inventory.md#scope-presentation-ui-settings. OpenJK builds code/ui under JK2_MODE. The shared SP script dispatch stages and applies video settings and exposes reset-default commands. JK2_MODE selects its own HUD file.",
           "classification": "native",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/ui/SettingsService.cpp:UI_SettingsDispatch",
-          "decisionOwner": "Q4"
+          "owner": "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+          "decisionOwner": "Q4",
+          "reviewed": [
+            "ui/ui_main.cpp:UI_GetVideoSetup",
+            "ui/ui_main.cpp:UI_UpdateVideoSetup",
+            "ui/ui_main.cpp:UI_ResetDefaults"
+          ]
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings",
+          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
           "reconciliation": {
             "structure": {
               "result": "mixed",
-              "notes": "Native execution through UI_SettingsDispatch. Unbound in this comparison: UI_DrawGLInfo, UI_RegisterCvars, UI_Update, UI_UpdateCvars.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings",
               "bindings": {
                 "ui/ui_main.c:UI_DrawGLInfo": [],
                 "ui/ui_main.c:UI_GetVideoSetup": [
-                  "src/ui/SettingsService.cpp:UI_SettingsDispatch"
+                  "src/ui/SettingsService.cpp:UI_SettingsDispatch",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Cancel",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Apply"
                 ],
                 "ui/ui_main.c:UI_RegisterCvars": [],
                 "ui/ui_main.c:UI_Update": [],
                 "ui/ui_main.c:UI_UpdateCvars": [],
                 "ui/ui_main.c:UI_UpdateVideoSetup": [
-                  "src/ui/SettingsService.cpp:UI_SettingsDispatch"
+                  "src/ui/SettingsService.cpp:UI_SettingsDispatch",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Cancel",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Apply"
                 ]
-              }
+              },
+              "notes": "Retained settings transaction. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings"
+              "notes": "Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "behavior": {
               "result": "partial",
-              "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings"
+              "notes": "Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             }
           },
           "source": [
@@ -1174,45 +1191,59 @@
             "ui/ui_main.c:UI_UpdateCvars",
             "ui/ui_main.c:UI_UpdateVideoSetup"
           ],
-          "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset.",
+          "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-ui-settings. H25. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
           "classification": "native",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/ui/SettingsService.cpp:UI_SettingsDispatch",
-          "decisionOwner": "Q4"
+          "owner": "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+          "decisionOwner": "Q4",
+          "reviewed": [
+            "ui/ui_main.c:UI_DrawGLInfo",
+            "ui/ui_main.c:UI_GetVideoSetup",
+            "ui/ui_main.c:UI_RegisterCvars",
+            "ui/ui_main.c:UI_Update",
+            "ui/ui_main.c:UI_UpdateCvars",
+            "ui/ui_main.c:UI_UpdateVideoSetup"
+          ]
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings",
+          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
           "reconciliation": {
             "structure": {
               "result": "mixed",
-              "notes": "Native execution through UI_SettingsDispatch. Unbound in this comparison: UI_CheckVid1Data, UI_DrawGLInfo, UI_RegisterCvars, UI_ResetDefaults, UI_Update, UI_UpdateCvars.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings",
               "bindings": {
                 "ui/ui_main.cpp:UI_CheckVid1Data": [],
                 "ui/ui_main.cpp:UI_DrawGLInfo": [],
                 "ui/ui_main.cpp:UI_GetVideoSetup": [
-                  "src/ui/SettingsService.cpp:UI_SettingsDispatch"
+                  "src/ui/SettingsService.cpp:UI_SettingsDispatch",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Cancel",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Apply"
                 ],
                 "ui/ui_main.cpp:UI_RegisterCvars": [],
                 "ui/ui_main.cpp:UI_ResetDefaults": [],
                 "ui/ui_main.cpp:UI_Update": [],
                 "ui/ui_main.cpp:UI_UpdateCvars": [],
                 "ui/ui_main.cpp:UI_UpdateVideoSetup": [
-                  "src/ui/SettingsService.cpp:UI_SettingsDispatch"
+                  "src/ui/SettingsService.cpp:UI_SettingsDispatch",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Cancel",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Apply"
                 ]
-              }
+              },
+              "notes": "Retained settings transaction. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings"
+              "notes": "Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "behavior": {
               "result": "partial",
-              "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings"
+              "notes": "Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             }
           },
           "source": [
@@ -1225,43 +1256,64 @@
             "ui/ui_main.cpp:UI_UpdateCvars",
             "ui/ui_main.cpp:UI_UpdateVideoSetup"
           ],
-          "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset.",
+          "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-ui-settings. H25. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
           "classification": "native",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/ui/SettingsService.cpp:UI_SettingsDispatch",
-          "decisionOwner": "Q4"
+          "owner": "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+          "decisionOwner": "Q4",
+          "reviewed": [
+            "ui/ui_main.cpp:UI_CheckVid1Data",
+            "ui/ui_main.cpp:UI_DrawGLInfo",
+            "ui/ui_main.cpp:UI_GetVideoSetup",
+            "ui/ui_main.cpp:UI_RegisterCvars",
+            "ui/ui_main.cpp:UI_ResetDefaults",
+            "ui/ui_main.cpp:UI_Update",
+            "ui/ui_main.cpp:UI_UpdateCvars",
+            "ui/ui_main.cpp:UI_UpdateVideoSetup"
+          ],
+          "ownershipPlan": {
+            "owner": "Q4",
+            "confidence": "Confirmed",
+            "basis": "Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced."
+          }
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings",
+          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
           "reconciliation": {
             "structure": {
               "result": "mixed",
-              "notes": "Native execution through UI_SettingsDispatch. Unbound in this comparison: UI_RegisterCvars, UI_UpdateCvars, UI_DrawGLInfo, UI_Update.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings",
               "bindings": {
                 "ui/ui_cvar.c:UI_RegisterCvars": [],
                 "ui/ui_cvar.c:UI_UpdateCvars": [],
                 "ui/ui_main.c:UI_DrawGLInfo": [],
                 "ui/ui_main.c:UI_GetVideoSetup": [
-                  "src/ui/SettingsService.cpp:UI_SettingsDispatch"
+                  "src/ui/SettingsService.cpp:UI_SettingsDispatch",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Cancel",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Apply"
                 ],
                 "ui/ui_main.c:UI_Update": [],
                 "ui/ui_main.c:UI_UpdateVideoSetup": [
-                  "src/ui/SettingsService.cpp:UI_SettingsDispatch"
+                  "src/ui/SettingsService.cpp:UI_SettingsDispatch",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Cancel",
+                  "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Apply"
                 ]
-              }
+              },
+              "notes": "Retained settings transaction. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings"
+              "notes": "Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "behavior": {
               "result": "partial",
-              "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-ui-settings"
+              "notes": "Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             }
           },
           "source": [
@@ -1272,13 +1324,26 @@
             "ui/ui_main.c:UI_Update",
             "ui/ui_main.c:UI_UpdateVideoSetup"
           ],
-          "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset.",
+          "notes": "DispatchApplicationActions calls UI_SettingsDispatch. Apply uses the owner transaction and restartRenderer refuses a dirty transaction or a missing pending restart. This is native staged settings handling, with no claim for every retail display option or reset. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-ui-settings. H25. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
           "classification": "native",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/ui/SettingsService.cpp:UI_SettingsDispatch",
-          "decisionOwner": "Q4"
+          "owner": "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+          "decisionOwner": "Q4",
+          "reviewed": [
+            "ui/ui_cvar.c:UI_RegisterCvars",
+            "ui/ui_cvar.c:UI_UpdateCvars",
+            "ui/ui_main.c:UI_DrawGLInfo",
+            "ui/ui_main.c:UI_GetVideoSetup",
+            "ui/ui_main.c:UI_Update",
+            "ui/ui_main.c:UI_UpdateVideoSetup"
+          ],
+          "ownershipPlan": {
+            "owner": "Q4",
+            "confidence": "Confirmed",
+            "basis": "Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced."
+          }
         }
       },
       "blockMap": [
@@ -1401,6 +1466,142 @@
             },
             {
               "symbol": "ui/ui_main.c:UI_Update"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_UpdateVideoSetup"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "ui-settings",
+          "id": "presentation.ui-settings.sp.h25",
+          "mode": "sp",
+          "label": "Retained settings transaction",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Retained settings transaction. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/ui/application/SettingsTransaction.cpp","function":"openq4::ui::SettingsTransaction::Begin","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Begin#k#","kind":"CXXMethod","context":[],"line":124,"column":1,"endLine":137,"endColumn":2,"provisional":false,"fingerprint":"06d34719949939908531570a91c733a96fc27ae73f370f0764823ddd83715820","structure":"5f09c6864e74446f3328b3a491392c976237bc862cce8f3bc01154297a34c102","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"busy","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@busy"},{"kind":"Member","name":"RejectReentry","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@RejectReentry#"},{"kind":"CXXConstruct","name":"Operation","usr":""},{"kind":"Member","name":"busy","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@busy"},{"kind":"DeclRef","name":"requestedOwner","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Invalid","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"Member","name":"phase","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@phase"},{"kind":"DeclRef","name":"Closed","usr":"c:@N@openq4@N@ui@E@SettingsPhase"},{"kind":"Member","name":"owner","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@owner"},{"kind":"DeclRef","name":"requestedOwner","usr":""},{"kind":"Member","name":"phase","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@phase"},{"kind":"DeclRef","name":"Editing","usr":"c:@N@openq4@N@ui@E@SettingsPhase"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Busy","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"CXXConstruct","name":"map","usr":""},{"kind":"CXXConstruct","name":"basic_string","usr":""},{"kind":"Member","name":"Read","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Read#&$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#&S2_#b#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Invalid","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@std"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&1>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"baseline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@baseline"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&&>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"clear","usr":"c:@N@std@ST>1#T@_Tree@F@clear#"},{"kind":"Member","name":"lastApplied","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastApplied"},{"kind":"Member","name":"clear","usr":"c:@N@std@ST>1#T@_Tree@F@clear#"},{"kind":"Member","name":"written","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@written"},{"kind":"Member","name":"owner","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@owner"},{"kind":"DeclRef","name":"requestedOwner","usr":""},{"kind":"Member","name":"phase","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@phase"},{"kind":"DeclRef","name":"Editing","usr":"c:@N@openq4@N@ui@E@SettingsPhase"},{"kind":"Member","name":"deadline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@deadline"},{"kind":"Member","name":"lastTime","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastTime"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"}]}
+            },
+            {
+              "symbol": "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Cancel",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Retained settings transaction. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/ui/application/SettingsTransaction.cpp","function":"openq4::ui::SettingsTransaction::Cancel","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Cancel#k#","kind":"CXXMethod","context":[],"line":242,"column":1,"endLine":249,"endColumn":2,"provisional":false,"fingerprint":"7f518ba0b91002ce45ede37891cde5ab6364de783a022ee2d4849366e5a4e6db","structure":"8c76f28ea27bad68614d53358fa044e777a7c64b66831fa9c7ed5a95d9d70d8c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"busy","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@busy"},{"kind":"Member","name":"RejectReentry","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@RejectReentry#"},{"kind":"CXXConstruct","name":"Operation","usr":""},{"kind":"Member","name":"busy","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@busy"},{"kind":"Member","name":"Access","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Access#k#"},{"kind":"DeclRef","name":"requestedOwner","usr":""},{"kind":"Member","name":"code","usr":"c:@N@openq4@N@ui@S@SettingsResult@FI@code"},{"kind":"DeclRef","name":"access","usr":""},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"SettingsResult","usr":""},{"kind":"DeclRef","name":"access","usr":""},{"kind":"Member","name":"AsyncPending","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@AsyncPending#1"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Busy","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"Member","name":"phase","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@phase"},{"kind":"DeclRef","name":"Editing","usr":"c:@N@openq4@N@ui@E@SettingsPhase"},{"kind":"Member","name":"Rollback","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Rollback#b#$@N@openq4@N@ui@E@SettingsCode#&1$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"Member","name":"Close","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Close#"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"}]}
+            },
+            {
+              "symbol": "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Apply",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Retained settings transaction. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/ui/application/SettingsTransaction.cpp","function":"openq4::ui::SettingsTransaction::Apply","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Apply#k#d#d#","kind":"CXXMethod","context":[],"line":251,"column":1,"endLine":286,"endColumn":2,"provisional":false,"fingerprint":"65e6650b9b1703bb9d6d682c1cda8f84fa2d1abad923325d69cd6508e12dcba5","structure":"46a5fc265932a7e0568178e88c1c703e825d094790f8ca61e0acc6713ff938d1","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"busy","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@busy"},{"kind":"Member","name":"RejectReentry","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@RejectReentry#"},{"kind":"CXXConstruct","name":"Operation","usr":""},{"kind":"Member","name":"busy","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@busy"},{"kind":"Member","name":"Access","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Access#k#"},{"kind":"DeclRef","name":"requestedOwner","usr":""},{"kind":"Member","name":"code","usr":"c:@N@openq4@N@ui@S@SettingsResult@FI@code"},{"kind":"DeclRef","name":"access","usr":""},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"SettingsResult","usr":""},{"kind":"DeclRef","name":"access","usr":""},{"kind":"Member","name":"phase","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@phase"},{"kind":"DeclRef","name":"Editing","usr":"c:@N@openq4@N@ui@E@SettingsPhase"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Busy","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"ValidTime","usr":"c:SettingsTransaction.cpp@N@openq4@N@ui@aN@F@ValidTime#d#d#"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"lastTime","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastTime"},{"kind":"DeclRef","name":"isfinite","usr":"c:@N@std"},{"kind":"DeclRef","name":"timeout","usr":""},{"kind":"DeclRef","name":"timeout","usr":""},{"kind":"DeclRef","name":"isfinite","usr":"c:@N@std"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"timeout","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"timeout","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Invalid","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"Member","name":"lastTime","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastTime"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"CXXConstruct","name":"map","usr":""},{"kind":"CXXConstruct","name":"basic_string","usr":""},{"kind":"Member","name":"Read","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Read#&$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#&S2_#b#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"ApplyFailed","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@std"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"DeclRef","name":"SettingsValuesEqual","usr":"c:@N@openq4@N@ui@F@SettingsValuesEqual#&1$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#S0_#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"baseline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@baseline"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Conflict","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"Member","name":"Validate","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Validate#&1$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#&S2_#"},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Invalid","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@std"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"DeclRef","name":"Changes","usr":"c:SettingsTransaction.cpp@N@openq4@N@ui@aN@F@Changes#&1$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#S0_#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"Member","name":"empty","usr":"c:@N@std@ST>1#T@_Tree@F@empty#1"},{"kind":"DeclRef","name":"patch","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&1>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"baseline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@baseline"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&1>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&&>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"lastApplied","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastApplied"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"DeclRef","name":"Invoke","usr":"c:SettingsTransaction.cpp@N@openq4@N@ui@aN@FT@>1#TInvoke#&&t0.0#&$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#b#"},{"kind":"DeclRef","name":"confirmation","usr":""},{"kind":"Member","name":"NeedsConfirmation","usr":"c:@N@openq4@N@ui@S@SettingsHost@F@NeedsConfirmation#&1$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#S0_#1"},{"kind":"Member","name":"host","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@host"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"ApplyFailed","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@std"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&&>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"written","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@written"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"patch","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&1>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"lastApplied","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastApplied"},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"DeclRef","name":"Invoke","usr":"c:SettingsTransaction.cpp@N@openq4@N@ui@aN@FT@>1#TInvoke#&&t0.0#&$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#b#"},{"kind":"Member","name":"Write","usr":"c:@N@openq4@N@ui@S@SettingsHost@F@Write#&1$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#&S2_#"},{"kind":"Member","name":"host","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@host"},{"kind":"Member","name":"written","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@written"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Rollback","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Rollback#b#$@N@openq4@N@ui@E@SettingsCode#&1$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"ApplyFailed","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Read","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Read#&$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#&S2_#b#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Rollback","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Rollback#b#$@N@openq4@N@ui@E@SettingsCode#&1$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"ApplyFailed","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"DeclRef","name":"SettingsValuesEqual","usr":"c:@N@openq4@N@ui@F@SettingsValuesEqual#&1$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#S0_#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"lastApplied","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastApplied"},{"kind":"Member","name":"Rollback","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Rollback#b#$@N@openq4@N@ui@E@SettingsCode#&1$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"ApplyFailed","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Rollback#b#$@N@openq4@N@ui@E@SettingsCode#&1$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"confirmation","usr":""},{"kind":"Member","name":"phase","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@phase"},{"kind":"DeclRef","name":"Confirming","usr":"c:@N@openq4@N@ui@E@SettingsPhase"},{"kind":"Member","name":"deadline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@deadline"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"timeout","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&1>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"baseline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@baseline"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&&>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"clear","usr":"c:@N@std@ST>1#T@_Tree@F@clear#"},{"kind":"Member","name":"written","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@written"},{"kind":"Member","name":"deadline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@deadline"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_main.cpp:UI_GetVideoSetup"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_UpdateVideoSetup"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.cpp:UI_GetVideoSetup"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_UpdateVideoSetup"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "ui-settings",
+          "id": "presentation.ui-settings.mp.h25",
+          "mode": "mp",
+          "label": "Retained settings transaction",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Begin",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Retained settings transaction. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/ui/application/SettingsTransaction.cpp","function":"openq4::ui::SettingsTransaction::Begin","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Begin#k#","kind":"CXXMethod","context":[],"line":124,"column":1,"endLine":137,"endColumn":2,"provisional":false,"fingerprint":"06d34719949939908531570a91c733a96fc27ae73f370f0764823ddd83715820","structure":"5f09c6864e74446f3328b3a491392c976237bc862cce8f3bc01154297a34c102","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"busy","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@busy"},{"kind":"Member","name":"RejectReentry","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@RejectReentry#"},{"kind":"CXXConstruct","name":"Operation","usr":""},{"kind":"Member","name":"busy","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@busy"},{"kind":"DeclRef","name":"requestedOwner","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Invalid","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"Member","name":"phase","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@phase"},{"kind":"DeclRef","name":"Closed","usr":"c:@N@openq4@N@ui@E@SettingsPhase"},{"kind":"Member","name":"owner","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@owner"},{"kind":"DeclRef","name":"requestedOwner","usr":""},{"kind":"Member","name":"phase","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@phase"},{"kind":"DeclRef","name":"Editing","usr":"c:@N@openq4@N@ui@E@SettingsPhase"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Busy","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"CXXConstruct","name":"map","usr":""},{"kind":"CXXConstruct","name":"basic_string","usr":""},{"kind":"Member","name":"Read","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Read#&$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#&S2_#b#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Invalid","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@std"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&1>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"baseline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@baseline"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&&>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"clear","usr":"c:@N@std@ST>1#T@_Tree@F@clear#"},{"kind":"Member","name":"lastApplied","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastApplied"},{"kind":"Member","name":"clear","usr":"c:@N@std@ST>1#T@_Tree@F@clear#"},{"kind":"Member","name":"written","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@written"},{"kind":"Member","name":"owner","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@owner"},{"kind":"DeclRef","name":"requestedOwner","usr":""},{"kind":"Member","name":"phase","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@phase"},{"kind":"DeclRef","name":"Editing","usr":"c:@N@openq4@N@ui@E@SettingsPhase"},{"kind":"Member","name":"deadline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@deadline"},{"kind":"Member","name":"lastTime","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastTime"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"}]}
+            },
+            {
+              "symbol": "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Cancel",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Retained settings transaction. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/ui/application/SettingsTransaction.cpp","function":"openq4::ui::SettingsTransaction::Cancel","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Cancel#k#","kind":"CXXMethod","context":[],"line":242,"column":1,"endLine":249,"endColumn":2,"provisional":false,"fingerprint":"7f518ba0b91002ce45ede37891cde5ab6364de783a022ee2d4849366e5a4e6db","structure":"8c76f28ea27bad68614d53358fa044e777a7c64b66831fa9c7ed5a95d9d70d8c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"busy","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@busy"},{"kind":"Member","name":"RejectReentry","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@RejectReentry#"},{"kind":"CXXConstruct","name":"Operation","usr":""},{"kind":"Member","name":"busy","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@busy"},{"kind":"Member","name":"Access","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Access#k#"},{"kind":"DeclRef","name":"requestedOwner","usr":""},{"kind":"Member","name":"code","usr":"c:@N@openq4@N@ui@S@SettingsResult@FI@code"},{"kind":"DeclRef","name":"access","usr":""},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"SettingsResult","usr":""},{"kind":"DeclRef","name":"access","usr":""},{"kind":"Member","name":"AsyncPending","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@AsyncPending#1"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Busy","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"Member","name":"phase","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@phase"},{"kind":"DeclRef","name":"Editing","usr":"c:@N@openq4@N@ui@E@SettingsPhase"},{"kind":"Member","name":"Rollback","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Rollback#b#$@N@openq4@N@ui@E@SettingsCode#&1$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"Member","name":"Close","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Close#"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"}]}
+            },
+            {
+              "symbol": "src/ui/application/SettingsTransaction.cpp:SettingsTransaction::Apply",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Retained settings transaction. Native begin snapshots the active settings. Cancel releases the draft or rolls back. Apply validates and delegates display recovery to the native coordinator. Raven GL info and every individual legacy video switch are not reproduced.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/ui/application/SettingsTransaction.cpp","function":"openq4::ui::SettingsTransaction::Apply","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Apply#k#d#d#","kind":"CXXMethod","context":[],"line":251,"column":1,"endLine":286,"endColumn":2,"provisional":false,"fingerprint":"65e6650b9b1703bb9d6d682c1cda8f84fa2d1abad923325d69cd6508e12dcba5","structure":"46a5fc265932a7e0568178e88c1c703e825d094790f8ca61e0acc6713ff938d1","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"busy","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@busy"},{"kind":"Member","name":"RejectReentry","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@RejectReentry#"},{"kind":"CXXConstruct","name":"Operation","usr":""},{"kind":"Member","name":"busy","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@busy"},{"kind":"Member","name":"Access","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Access#k#"},{"kind":"DeclRef","name":"requestedOwner","usr":""},{"kind":"Member","name":"code","usr":"c:@N@openq4@N@ui@S@SettingsResult@FI@code"},{"kind":"DeclRef","name":"access","usr":""},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"SettingsResult","usr":""},{"kind":"DeclRef","name":"access","usr":""},{"kind":"Member","name":"phase","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@phase"},{"kind":"DeclRef","name":"Editing","usr":"c:@N@openq4@N@ui@E@SettingsPhase"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Busy","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"ValidTime","usr":"c:SettingsTransaction.cpp@N@openq4@N@ui@aN@F@ValidTime#d#d#"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"lastTime","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastTime"},{"kind":"DeclRef","name":"isfinite","usr":"c:@N@std"},{"kind":"DeclRef","name":"timeout","usr":""},{"kind":"DeclRef","name":"timeout","usr":""},{"kind":"DeclRef","name":"isfinite","usr":"c:@N@std"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"timeout","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"timeout","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Invalid","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"Member","name":"lastTime","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastTime"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"CXXConstruct","name":"map","usr":""},{"kind":"CXXConstruct","name":"basic_string","usr":""},{"kind":"Member","name":"Read","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Read#&$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#&S2_#b#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"ApplyFailed","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@std"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"DeclRef","name":"SettingsValuesEqual","usr":"c:@N@openq4@N@ui@F@SettingsValuesEqual#&1$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#S0_#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"baseline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@baseline"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Conflict","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"Member","name":"Validate","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Validate#&1$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#&S2_#"},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Invalid","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@std"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"DeclRef","name":"Changes","usr":"c:SettingsTransaction.cpp@N@openq4@N@ui@aN@F@Changes#&1$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#S0_#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"Member","name":"empty","usr":"c:@N@std@ST>1#T@_Tree@F@empty#1"},{"kind":"DeclRef","name":"patch","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&1>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"baseline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@baseline"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&1>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&&>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"lastApplied","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastApplied"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"DeclRef","name":"Invoke","usr":"c:SettingsTransaction.cpp@N@openq4@N@ui@aN@FT@>1#TInvoke#&&t0.0#&$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#b#"},{"kind":"DeclRef","name":"confirmation","usr":""},{"kind":"Member","name":"NeedsConfirmation","usr":"c:@N@openq4@N@ui@S@SettingsHost@F@NeedsConfirmation#&1$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#S0_#1"},{"kind":"Member","name":"host","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@host"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"ApplyFailed","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@std"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&&>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"written","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@written"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"patch","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&1>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"lastApplied","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastApplied"},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"DeclRef","name":"Invoke","usr":"c:SettingsTransaction.cpp@N@openq4@N@ui@aN@FT@>1#TInvoke#&&t0.0#&$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#b#"},{"kind":"Member","name":"Write","usr":"c:@N@openq4@N@ui@S@SettingsHost@F@Write#&1$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#&S2_#"},{"kind":"Member","name":"host","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@host"},{"kind":"Member","name":"written","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@written"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Rollback","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Rollback#b#$@N@openq4@N@ui@E@SettingsCode#&1$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"ApplyFailed","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Read","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Read#&$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#&S2_#b#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"error","usr":""},{"kind":"Member","name":"Rollback","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Rollback#b#$@N@openq4@N@ui@E@SettingsCode#&1$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"ApplyFailed","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"DeclRef","name":"error","usr":""},{"kind":"DeclRef","name":"SettingsValuesEqual","usr":"c:@N@openq4@N@ui@F@SettingsValuesEqual#&1$@N@std@S@map>#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#$@N@std@S@variant>#p3dbS2_#$@N@std@S@less>#S2_#$@N@std@S@allocator>#$@N@std@S@pair>#1S2_#S5_#S0_#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"lastApplied","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@lastApplied"},{"kind":"Member","name":"Rollback","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Rollback#b#$@N@openq4@N@ui@E@SettingsCode#&1$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"ApplyFailed","usr":"c:@N@openq4@N@ui@E@SettingsCode"},{"kind":"CXXConstruct","name":"basic_string","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Rollback#b#$@N@openq4@N@ui@E@SettingsCode#&1$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"confirmation","usr":""},{"kind":"Member","name":"phase","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@phase"},{"kind":"DeclRef","name":"Confirming","usr":"c:@N@openq4@N@ui@E@SettingsPhase"},{"kind":"Member","name":"deadline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@deadline"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"timeout","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&1>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"baseline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@baseline"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@std@ST>4#T#T#T#T@map@F@operator=#&&>@N@std@ST>4#T#T#T#T@map4t0.0t0.1t0.2t0.3#"},{"kind":"Member","name":"draft","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@draft"},{"kind":"DeclRef","name":"move","usr":"c:@N@std"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"clear","usr":"c:@N@std@ST>1#T@_Tree@F@clear#"},{"kind":"Member","name":"written","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@written"},{"kind":"Member","name":"deadline","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@FI@deadline"},{"kind":"Member","name":"Result","usr":"c:@N@openq4@N@ui@S@SettingsTransaction@F@Result#$@N@openq4@N@ui@E@SettingsCode#$@N@std@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#"},{"kind":"DeclRef","name":"Ok","usr":"c:@N@openq4@N@ui@E@SettingsCode"}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_main.c:UI_GetVideoSetup"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_UpdateVideoSetup"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.c:UI_GetVideoSetup"
             },
             {
               "symbol": "ui/ui_main.c:UI_UpdateVideoSetup"

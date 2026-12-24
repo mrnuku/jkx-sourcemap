@@ -945,12 +945,10 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-save-list",
+          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
           "reconciliation": {
             "structure": {
-              "result": "native",
-              "notes": "Native execution through BuildRetainedSaveList, PublishRetainedSaveSelection, RetainedSaveGame.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-save-list",
+              "result": "split",
               "bindings": {
                 "ui/ui_main.cpp:ReadSaveDirectory": [
                   "src/framework/Session_menu.cpp:idSessionLocal::BuildRetainedSaveList"
@@ -959,19 +957,24 @@
                   "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedSaveSelection"
                 ],
                 "ui/ui_main.cpp:CreateNextSaveName": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedSaveGame"
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedSaveGame",
+                  "src/framework/Session_menu.cpp:Session_CampaignSaveSuggestion",
+                  "src/framework/Session_menu.cpp:Session_SaveOrdinal",
+                  "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedSavePage"
                 ]
-              }
+              },
+              "notes": "Suggest first available campaign slot. JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Session_menu.cpp BuildRetainedSaveList and PublishRetainedSaveSelection populate the chooser, while HandleSaveGameMenuCommand handles the action. This concrete native adapter lies beyond the game save serialization owner. Raven save naming policy needs a separate comparison.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-save-list"
+              "notes": "JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Session_menu.cpp BuildRetainedSaveList and PublishRetainedSaveSelection populate the chooser, while HandleSaveGameMenuCommand handles the action. This concrete native adapter lies beyond the game save serialization owner. Raven save naming policy needs a separate comparison.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-save-list"
+              "notes": "JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             }
           },
           "source": [
@@ -979,13 +982,22 @@
             "ui/ui_main.cpp:UI_HandleLoadSelection",
             "ui/ui_main.cpp:CreateNextSaveName"
           ],
-          "notes": "Session_menu.cpp BuildRetainedSaveList and PublishRetainedSaveSelection populate the chooser, while HandleSaveGameMenuCommand handles the action. This concrete native adapter lies beyond the game save serialization owner. Raven save naming policy needs a separate comparison.",
-          "classification": "native",
+          "notes": "Session_menu.cpp BuildRetainedSaveList and PublishRetainedSaveSelection populate the chooser, while HandleSaveGameMenuCommand handles the action. This concrete native adapter lies beyond the game save serialization owner. Raven save naming policy needs a separate comparison. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-save-list. H25. JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots. Prior discovery at jkx-presentation-source-inventory.md#scope-presentation-save-list. OpenJK builds code/ui under JK2_MODE. Shared SP menu actions enumerate saves, update load selection and choose the next available save name for the active title. Prior discovery at jkx-presentation-source-inventory.md#scope-presentation-save-list. OpenJK builds code/ui under JK2_MODE. Shared SP menu actions enumerate saves, update load selection and choose the next available save name for the active title. Prior discovery at jkx-presentation-source-inventory.md#scope-presentation-save-list. OpenJK builds code/ui under JK2_MODE. Shared SP menu actions enumerate saves, update load selection and choose the next available save name for the active title.",
+          "classification": "specialized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/framework/Session_menu.cpp:idSessionLocal::BuildRetainedSaveList",
-          "decisionOwner": "Q4"
+          "owner": "src/framework/Session_menu.cpp:Session_CampaignSaveSuggestion",
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "ui/ui_main.cpp:ReadSaveDirectory",
+            "ui/ui_main.cpp:UI_HandleLoadSelection",
+            "ui/ui_main.cpp:CreateNextSaveName"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots."
+          }
         },
         "jk2mp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-save-list",
@@ -997,15 +1009,16 @@
           "excluded": "multiplayer menu dates refer to server refresh, not campaign save slots."
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-save-list",
+          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
           "reconciliation": {
             "structure": {
               "result": "mixed",
-              "notes": "Native execution through BuildRetainedSaveList, PublishRetainedSaveSelection, RetainedSaveGame. Unbound in this comparison: UI_AdjustSaveGameListBox, UI_SortSaveGames.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-save-list",
               "bindings": {
                 "ui/ui_main.cpp:CreateNextSaveName": [
-                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedSaveGame"
+                  "src/framework/Session_menu.cpp:idSessionLocal::RetainedSaveGame",
+                  "src/framework/Session_menu.cpp:Session_CampaignSaveSuggestion",
+                  "src/framework/Session_menu.cpp:Session_SaveOrdinal",
+                  "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedSavePage"
                 ],
                 "ui/ui_main.cpp:ReadSaveDirectory": [
                   "src/framework/Session_menu.cpp:idSessionLocal::BuildRetainedSaveList"
@@ -1015,17 +1028,19 @@
                   "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedSaveSelection"
                 ],
                 "ui/ui_main.cpp:UI_SortSaveGames": []
-              }
+              },
+              "notes": "Suggest first available campaign slot. JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Session_menu.cpp BuildRetainedSaveList and PublishRetainedSaveSelection populate the chooser, while HandleSaveGameMenuCommand handles the action. This concrete native adapter lies beyond the game save serialization owner. Raven save naming policy needs a separate comparison.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-save-list"
+              "notes": "JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Session_menu.cpp BuildRetainedSaveList and PublishRetainedSaveSelection populate the chooser, while HandleSaveGameMenuCommand handles the action. This concrete native adapter lies beyond the game save serialization owner. Raven save naming policy needs a separate comparison.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-save-list"
+              "notes": "JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             }
           },
           "source": [
@@ -1035,13 +1050,29 @@
             "ui/ui_main.cpp:UI_HandleLoadSelection",
             "ui/ui_main.cpp:UI_SortSaveGames"
           ],
-          "notes": "Session_menu.cpp BuildRetainedSaveList and PublishRetainedSaveSelection populate the chooser, while HandleSaveGameMenuCommand handles the action. This concrete native adapter lies beyond the game save serialization owner. Raven save naming policy needs a separate comparison.",
-          "classification": "native",
+          "notes": "Session_menu.cpp BuildRetainedSaveList and PublishRetainedSaveSelection populate the chooser, while HandleSaveGameMenuCommand handles the action. This concrete native adapter lies beyond the game save serialization owner. Raven save naming policy needs a separate comparison. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-save-list. H25. JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots.",
+          "classification": "specialized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/framework/Session_menu.cpp:idSessionLocal::BuildRetainedSaveList",
-          "decisionOwner": "Q4"
+          "owner": "src/framework/Session_menu.cpp:Session_CampaignSaveSuggestion",
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "ui/ui_main.cpp:CreateNextSaveName",
+            "ui/ui_main.cpp:ReadSaveDirectory",
+            "ui/ui_main.cpp:UI_AdjustSaveGameListBox",
+            "ui/ui_main.cpp:UI_HandleLoadSelection",
+            "ui/ui_main.cpp:UI_SortSaveGames"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots."
+          },
+          "ownershipPlan": {
+            "owner": "Q4+JKX",
+            "confidence": "Confirmed",
+            "basis": "JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots."
+          }
         },
         "jk3mp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-save-list",
@@ -1125,6 +1156,62 @@
             },
             {
               "symbol": "ui/ui_main.cpp:UI_SortSaveGames"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "save-list",
+          "id": "presentation.save-list.sp.h25",
+          "mode": "sp",
+          "label": "Suggest first available campaign slot",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/framework/Session_menu.cpp:Session_CampaignSaveSuggestion",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Suggest first available campaign slot. JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"Session_CampaignSaveSuggestion","usr":"c:Session_menu.cpp@F@Session_CampaignSaveSuggestion#*1C#","kind":"Function","context":[],"line":4099,"column":1,"endLine":4147,"endColumn":2,"provisional":false,"fingerprint":"0887b79503cd064784db050dfe18071c377d3cf5af18475a00e90bdc7c1ff220","structure":"5f81d351decb6374a33e1c18cafa8fe8c730af82468c6a151c20e8339a8024a5","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"map","usr":""},{"kind":"Member","name":"BackSlashesToSlashes","usr":"c:@S@idStr@F@BackSlashesToSlashes#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"StripFileExtension","usr":"c:@S@idStr@F@StripFileExtension#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Icmpn","usr":"c:@S@idStr@F@Icmpn#*1C#I#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Mid","usr":"c:@S@idStr@F@Mid#I#I#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"FindType","usr":"c:@S@idDeclManager@F@FindType#$@EA@declType_t#*1C#b#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"DECL_MAPDEF","usr":"c:@EA@declType_t@DECL_MAPDEF"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDeclManager@F@FindType#$@EA@declType_t#*1C#b#b#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"DeclRef","name":"def","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"DeclRef","name":"gameEdit","usr":"c:@gameEdit"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetCVarString","usr":"c:@S@idCVarSystem@F@GetCVarString#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"EntityGetSpawnArgs","usr":"c:@S@idGameEdit@F@EntityGetSpawnArgs#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameEdit","usr":"c:@gameEdit"},{"kind":"Member","name":"FindEntity","usr":"c:@S@idGameEdit@F@FindEntity#*1C#1"},{"kind":"DeclRef","name":"gameEdit","usr":"c:@gameEdit"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"DeclRef","name":"title","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"DeclRef","name":"title","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"title","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"title","usr":""},{"kind":"DeclRef","name":"prefix","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"Length","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"prefix","usr":""},{"kind":"Member","name":"GetCVarString","usr":"c:@S@idCVarSystem@F@GetCVarString#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"ListFiles","usr":"c:@S@idFileSystem@F@ListFiles#*1C#S0_#b#b#S0_#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"gameDir","usr":""},{"kind":"DeclRef","name":"gameDir","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetNumFiles","usr":"c:@S@idFileList@F@GetNumFiles#1"},{"kind":"DeclRef","name":"files","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetFile","usr":"c:@S@idFileList@F@GetFile#I#1"},{"kind":"DeclRef","name":"files","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"Icmpn","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"prefix","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"Session_SaveOrdinal","usr":"c:Session_menu.cpp@F@Session_SaveOrdinal#*1C#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"used","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"FreeFileList","usr":"c:@S@idFileSystem@F@FreeFileList#*$@S@idFileList#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"files","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"used","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"prefix","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""}]}
+            },
+            {
+              "symbol": "src/framework/Session_menu.cpp:Session_SaveOrdinal",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Suggest first available campaign slot. JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"Session_SaveOrdinal","usr":"c:Session_menu.cpp@F@Session_SaveOrdinal#*1C#","kind":"Function","context":[],"line":4088,"column":1,"endLine":4092,"endColumn":2,"provisional":false,"fingerprint":"3bb7d52e9f35d61d37cc3ef2e4e1e94413da48516339b1e58e9f11b4c5616f7f","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"suffix","usr":""},{"kind":"DeclRef","name":"suffix","usr":""},{"kind":"DeclRef","name":"suffix","usr":""},{"kind":"DeclRef","name":"suffix","usr":""},{"kind":"DeclRef","name":"suffix","usr":""},{"kind":"DeclRef","name":"suffix","usr":""},{"kind":"DeclRef","name":"suffix","usr":""}]}
+            },
+            {
+              "symbol": "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedSavePage",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Suggest first available campaign slot. JKX uses the live world title or campaign declaration for jkii and jedi_ prefixes. Q4 still owns editable names, file enumeration, confirmation and overwrite. Occupied sidecars reserve their slots.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"idSessionLocal::PublishRetainedSavePage","usr":"c:@S@idSessionLocal@F@PublishRetainedSavePage#*$@S@idUserInterface#I#","kind":"CXXMethod","context":[],"line":9671,"column":1,"endLine":9684,"endColumn":2,"provisional":false,"fingerprint":"70a005066ba62dd18a38529c95e3a41586e65a7b48d01686d8dce7e2e78f2b76","structure":"075ccc2c72038669ae775bbefa10d69a034b25952b1f10002694b2889f86b001","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"SetStateBool","usr":"c:@S@idUserInterface@F@SetStateBool#*1C#b#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"UserStorage_CanOpenFileManager","usr":"c:@F@UserStorage_CanOpenFileManager#"},{"kind":"Member","name":"BuildRetainedSaveList","usr":"c:@S@idSessionLocal@F@BuildRetainedSaveList#*$@S@idUserInterface#I#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"select","usr":""},{"kind":"DeclRef","name":"select","usr":""},{"kind":"Member","name":"mapSpawned","usr":"c:@S@idSessionLocal@FI@mapSpawned"},{"kind":"Member","name":"IsMultiplayer","usr":"c:@S@idSessionLocal@F@IsMultiplayer#"},{"kind":"DeclRef","name":"Session_CampaignSaveSuggestion","usr":"c:Session_menu.cpp@F@Session_CampaignSaveSuggestion#*1C#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"serverInfo","usr":"c:@SA@mapSpawnData_t@FI@serverInfo"},{"kind":"Member","name":"mapSpawnData","usr":"c:@S@idSessionLocal@FI@mapSpawnData"},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"DeclRef","name":"suggested","usr":""},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"suggested","usr":""},{"kind":"Member","name":"PublishRetainedLoadRows","usr":"c:@S@idSessionLocal@F@PublishRetainedLoadRows#*$@S@idUserInterface#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"PublishRetainedSaveSelection","usr":"c:@S@idSessionLocal@F@PublishRetainedSaveSelection#*$@S@idUserInterface#b#"},{"kind":"DeclRef","name":"gui","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_main.cpp:CreateNextSaveName"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.cpp:CreateNextSaveName"
             }
           ]
         }

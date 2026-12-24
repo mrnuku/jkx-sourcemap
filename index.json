@@ -56601,47 +56601,6 @@
         "jk2sp/ui/ui_shared.cpp:Menu_OrbitItemByName",
         "jk2sp/ui/ui_shared.cpp:Menu_TransitionItemByName"
       ]
-    },
-    {
-      "disposition": "mapped",
-      "parent": "presentation.mod-selection",
-      "reason": "OpenJK builds code/ui under JK2_MODE. UI_RunMenuScript invokes the shared mod-directory listing action under JK2_MODE. This is separate from MP server filtering.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-mod-selection",
-      "definitions": [
-        "jk2sp/ui/ui_main.cpp:UI_LoadMods"
-      ]
-    },
-    {
-      "disposition": "mapped",
-      "parent": "presentation.save-list",
-      "reason": "OpenJK builds code/ui under JK2_MODE. Shared SP menu actions enumerate saves, update load selection and choose the next available save name for the active title.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-save-list",
-      "definitions": [
-        "jk2sp/ui/ui_main.cpp:CreateNextSaveName",
-        "jk2sp/ui/ui_main.cpp:ReadSaveDirectory",
-        "jk2sp/ui/ui_main.cpp:UI_HandleLoadSelection"
-      ]
-    },
-    {
-      "disposition": "mapped",
-      "parent": "presentation.screenshot-format",
-      "reason": "OpenJK builds code/ui under JK2_MODE. UI_RegisterCvars includes the ui_screenshotType update callback in the shared SP client. It translates the format token to a selection index.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-screenshot-format",
-      "definitions": [
-        "jk2sp/ui/ui_main.cpp:UI_GetScreenshotFormatForString",
-        "jk2sp/ui/ui_main.cpp:UI_UpdateScreenshot"
-      ]
-    },
-    {
-      "disposition": "mapped",
-      "parent": "presentation.ui-settings",
-      "reason": "OpenJK builds code/ui under JK2_MODE. The shared SP script dispatch stages and applies video settings and exposes reset-default commands. JK2_MODE selects its own HUD file.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-ui-settings",
-      "definitions": [
-        "jk2sp/ui/ui_main.cpp:UI_GetVideoSetup",
-        "jk2sp/ui/ui_main.cpp:UI_ResetDefaults",
-        "jk2sp/ui/ui_main.cpp:UI_UpdateVideoSetup"
-      ]
     }
   ],
   "order": [

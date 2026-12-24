@@ -9,43 +9,59 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format",
+          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
           "reconciliation": {
             "structure": {
-              "result": "native",
-              "notes": "Native execution through R_ScreenshotExtension, DispatchApplicationActions.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format",
+              "result": "mixed",
               "bindings": {
                 "ui/ui_main.cpp:UI_UpdateScreenshot": [
-                  "src/ui/UserInterfaceRetained.cpp:idUserInterfaceRetained::DispatchApplicationActions"
+                  "src/ui/UserInterfaceRetained.cpp:idUserInterfaceRetained::DispatchApplicationActions",
+                  "src/framework/Session_menu.cpp:MenuFunctionKey",
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenShot_f",
+                  "src/renderer/RenderSystem_init.cpp:R_MenuScreenshotExtension",
+                  "src/renderer/ScreenshotFormat.h:MenuScreenshotFormat"
                 ],
                 "ui/ui_main.cpp:UI_GetScreenshotFormatForString": [
-                  "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension"
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension",
+                  "src/framework/Session_menu.cpp:MenuFunctionKey",
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenShot_f",
+                  "src/renderer/RenderSystem_init.cpp:R_MenuScreenshotExtension",
+                  "src/renderer/ScreenshotFormat.h:MenuScreenshotFormat"
                 ]
-              }
+              },
+              "notes": "OpenJK menu screenshot encoding. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "The game.rui set.r_screenshotFormat action reaches typed cvar validation. R_ScreenShot_f uses R_ScreenshotExtension for automatic names, selecting TGA, PNG or JPG (18d17e9ba). This differs from retail format strings and explicit filenames can override it.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format"
+              "notes": "JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "behavior": {
               "result": "partial",
-              "notes": "The game.rui set.r_screenshotFormat action reaches typed cvar validation. R_ScreenShot_f uses R_ScreenshotExtension for automatic names, selecting TGA, PNG or JPG (18d17e9ba). This differs from retail format strings and explicit filenames can override it.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format"
+              "notes": "JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             }
           },
           "source": [
             "ui/ui_main.cpp:UI_UpdateScreenshot",
             "ui/ui_main.cpp:UI_GetScreenshotFormatForString"
           ],
-          "notes": "The game.rui set.r_screenshotFormat action reaches typed cvar validation. R_ScreenShot_f uses R_ScreenshotExtension for automatic names, selecting TGA, PNG or JPG (18d17e9ba). This differs from retail format strings and explicit filenames can override it.",
-          "classification": "native",
+          "notes": "The game.rui set.r_screenshotFormat action reaches typed cvar validation. R_ScreenShot_f uses R_ScreenshotExtension for automatic names, selecting TGA, PNG or JPG (18d17e9ba). This differs from retail format strings and explicit filenames can override it. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format. H25. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration. Prior discovery at jkx-presentation-source-inventory.md#scope-presentation-screenshot-format. OpenJK builds code/ui under JK2_MODE. UI_RegisterCvars includes the ui_screenshotType update callback in the shared SP client. It translates the format token to a selection index. Prior discovery at jkx-presentation-source-inventory.md#scope-presentation-screenshot-format. OpenJK builds code/ui under JK2_MODE. UI_RegisterCvars includes the ui_screenshotType update callback in the shared SP client. It translates the format token to a selection index.",
+          "classification": "specialized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension",
-          "decisionOwner": "Q4"
+          "owner": "src/framework/Session_menu.cpp:MenuFunctionKey",
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "ui/ui_main.cpp:UI_UpdateScreenshot",
+            "ui/ui_main.cpp:UI_GetScreenshotFormatForString"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration."
+          }
         },
         "jk2mp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-screenshot-format",
@@ -57,33 +73,45 @@
           "excluded": "Menu_HandleKey can request a screenshot but does not select an encoder or translate the screenshot format cvar."
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format",
+          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
           "reconciliation": {
             "structure": {
-              "result": "native",
-              "notes": "Native execution through R_ScreenshotExtension, DispatchApplicationActions.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format",
+              "result": "mixed",
               "bindings": {
                 "ui/ui_main.cpp:UI_GetScreenshotFormatForString": [
-                  "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension"
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension",
+                  "src/framework/Session_menu.cpp:MenuFunctionKey",
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenShot_f",
+                  "src/renderer/RenderSystem_init.cpp:R_MenuScreenshotExtension",
+                  "src/renderer/ScreenshotFormat.h:MenuScreenshotFormat"
                 ],
                 "ui/ui_main.cpp:UI_GetScreenshotFormatString": [
-                  "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension"
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension",
+                  "src/framework/Session_menu.cpp:MenuFunctionKey",
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenShot_f",
+                  "src/renderer/RenderSystem_init.cpp:R_MenuScreenshotExtension",
+                  "src/renderer/ScreenshotFormat.h:MenuScreenshotFormat"
                 ],
                 "ui/ui_main.cpp:UI_UpdateScreenshot": [
-                  "src/ui/UserInterfaceRetained.cpp:idUserInterfaceRetained::DispatchApplicationActions"
+                  "src/ui/UserInterfaceRetained.cpp:idUserInterfaceRetained::DispatchApplicationActions",
+                  "src/framework/Session_menu.cpp:MenuFunctionKey",
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenShot_f",
+                  "src/renderer/RenderSystem_init.cpp:R_MenuScreenshotExtension",
+                  "src/renderer/ScreenshotFormat.h:MenuScreenshotFormat"
                 ]
-              }
+              },
+              "notes": "OpenJK menu screenshot encoding. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "The game.rui set.r_screenshotFormat action reaches typed cvar validation. R_ScreenShot_f uses R_ScreenshotExtension for automatic names, selecting TGA, PNG or JPG (18d17e9ba). This differs from retail format strings and explicit filenames can override it.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format"
+              "notes": "JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "behavior": {
               "result": "partial",
-              "notes": "The game.rui set.r_screenshotFormat action reaches typed cvar validation. R_ScreenShot_f uses R_ScreenshotExtension for automatic names, selecting TGA, PNG or JPG (18d17e9ba). This differs from retail format strings and explicit filenames can override it.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format"
+              "notes": "JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             }
           },
           "source": [
@@ -91,42 +119,68 @@
             "ui/ui_main.cpp:UI_GetScreenshotFormatString",
             "ui/ui_main.cpp:UI_UpdateScreenshot"
           ],
-          "notes": "The game.rui set.r_screenshotFormat action reaches typed cvar validation. R_ScreenShot_f uses R_ScreenshotExtension for automatic names, selecting TGA, PNG or JPG (18d17e9ba). This differs from retail format strings and explicit filenames can override it.",
-          "classification": "native",
+          "notes": "The game.rui set.r_screenshotFormat action reaches typed cvar validation. R_ScreenShot_f uses R_ScreenshotExtension for automatic names, selecting TGA, PNG or JPG (18d17e9ba). This differs from retail format strings and explicit filenames can override it. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format. H25. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+          "classification": "specialized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension",
-          "decisionOwner": "Q4"
+          "owner": "src/framework/Session_menu.cpp:MenuFunctionKey",
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "ui/ui_main.cpp:UI_GetScreenshotFormatForString",
+            "ui/ui_main.cpp:UI_GetScreenshotFormatString",
+            "ui/ui_main.cpp:UI_UpdateScreenshot"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration."
+          },
+          "ownershipPlan": {
+            "owner": "Q4+JKX",
+            "confidence": "Confirmed",
+            "basis": "JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration."
+          }
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format",
+          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
           "reconciliation": {
             "structure": {
-              "result": "native",
-              "notes": "Native execution through R_ScreenshotExtension, DispatchApplicationActions.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format",
+              "result": "mixed",
               "bindings": {
                 "ui/ui_cvar.c:UI_GetScreenshotFormatForString": [
-                  "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension"
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension",
+                  "src/framework/Session_menu.cpp:MenuFunctionKey",
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenShot_f",
+                  "src/renderer/RenderSystem_init.cpp:R_MenuScreenshotExtension",
+                  "src/renderer/ScreenshotFormat.h:MenuScreenshotFormat"
                 ],
                 "ui/ui_cvar.c:UI_GetScreenshotFormatString": [
-                  "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension"
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension",
+                  "src/framework/Session_menu.cpp:MenuFunctionKey",
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenShot_f",
+                  "src/renderer/RenderSystem_init.cpp:R_MenuScreenshotExtension",
+                  "src/renderer/ScreenshotFormat.h:MenuScreenshotFormat"
                 ],
                 "ui/ui_cvar.c:UI_UpdateScreenshot": [
-                  "src/ui/UserInterfaceRetained.cpp:idUserInterfaceRetained::DispatchApplicationActions"
+                  "src/ui/UserInterfaceRetained.cpp:idUserInterfaceRetained::DispatchApplicationActions",
+                  "src/framework/Session_menu.cpp:MenuFunctionKey",
+                  "src/renderer/RenderSystem_init.cpp:R_ScreenShot_f",
+                  "src/renderer/RenderSystem_init.cpp:R_MenuScreenshotExtension",
+                  "src/renderer/ScreenshotFormat.h:MenuScreenshotFormat"
                 ]
-              }
+              },
+              "notes": "OpenJK menu screenshot encoding. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "The game.rui set.r_screenshotFormat action reaches typed cvar validation. R_ScreenShot_f uses R_ScreenshotExtension for automatic names, selecting TGA, PNG or JPG (18d17e9ba). This differs from retail format strings and explicit filenames can override it.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format"
+              "notes": "JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             },
             "behavior": {
               "result": "partial",
-              "notes": "The game.rui set.r_screenshotFormat action reaches typed cvar validation. R_ScreenShot_f uses R_ScreenshotExtension for automatic names, selecting TGA, PNG or JPG (18d17e9ba). This differs from retail format strings and explicit filenames can override it.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format"
+              "notes": "JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
             }
           },
           "source": [
@@ -134,13 +188,27 @@
             "ui/ui_cvar.c:UI_GetScreenshotFormatString",
             "ui/ui_cvar.c:UI_UpdateScreenshot"
           ],
-          "notes": "The game.rui set.r_screenshotFormat action reaches typed cvar validation. R_ScreenShot_f uses R_ScreenshotExtension for automatic names, selecting TGA, PNG or JPG (18d17e9ba). This differs from retail format strings and explicit filenames can override it.",
-          "classification": "native",
+          "notes": "The game.rui set.r_screenshotFormat action reaches typed cvar validation. R_ScreenShot_f uses R_ScreenshotExtension for automatic names, selecting TGA, PNG or JPG (18d17e9ba). This differs from retail format strings and explicit filenames can override it. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-screenshot-format. H25. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+          "classification": "specialized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/renderer/RenderSystem_init.cpp:R_ScreenshotExtension",
-          "decisionOwner": "Q4"
+          "owner": "src/framework/Session_menu.cpp:MenuFunctionKey",
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "ui/ui_cvar.c:UI_GetScreenshotFormatForString",
+            "ui/ui_cvar.c:UI_GetScreenshotFormatString",
+            "ui/ui_cvar.c:UI_UpdateScreenshot"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration."
+          },
+          "ownershipPlan": {
+            "owner": "Q4+JKX",
+            "confidence": "Confirmed",
+            "basis": "JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration."
+          }
         }
       },
       "blockMap": [
@@ -232,6 +300,160 @@
                 "notes": "Retained application commands enter DispatchApplicationActions, validate typed settings, write and check state. The same menu plumbing covers screenshot settings and auto-switch configuration without establishing MP grant behavior. (e075e4a2e)",
                 "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
               }
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_cvar.c:UI_GetScreenshotFormatForString"
+            },
+            {
+              "symbol": "ui/ui_cvar.c:UI_GetScreenshotFormatString"
+            },
+            {
+              "symbol": "ui/ui_cvar.c:UI_UpdateScreenshot"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "screenshot-format",
+          "id": "presentation.screenshot-format.sp.h25",
+          "mode": "sp",
+          "label": "OpenJK menu screenshot encoding",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/framework/Session_menu.cpp:MenuFunctionKey",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "OpenJK menu screenshot encoding. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"MenuFunctionKey","usr":"c:Session_menu.cpp@F@MenuFunctionKey#I#","kind":"Function","context":[],"line":6521,"column":1,"endLine":6530,"endColumn":2,"provisional":false,"fingerprint":"7421f0b8c15b04bf41146a8cebf3c8a2a58e06f8b02b4efa01687bba8b7ea492","structure":"9b6a8c3a8035b82239fb9852cdaa72f47070b51ea080d3b27b487bc3d438ff5f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_F12","usr":"c:@EA@keyNum_t@K_F12"},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"com_developer","usr":"c:@com_developer"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetCVarString","usr":"c:@S@idCVarSystem@F@GetCVarString#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"DeclRef","name":"KeyIsBoundTo","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"BufferCommandText","usr":"c:@S@idCmdSystem@F@BufferCommandText#$@EA@cmdExecution_t#*1C#"},{"kind":"DeclRef","name":"cmdSystem","usr":"c:@cmdSystem"},{"kind":"DeclRef","name":"CMD_EXEC_APPEND","usr":"c:@EA@cmdExecution_t@CMD_EXEC_APPEND"},{"kind":"DeclRef","name":"ExecKeyBinding","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"key","usr":""}]}
+            },
+            {
+              "symbol": "src/renderer/RenderSystem_init.cpp:R_ScreenShot_f",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "OpenJK menu screenshot encoding. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/renderer/RenderSystem_init.cpp","function":"R_ScreenShot_f","usr":"c:@F@R_ScreenShot_f#&1$@S@idCmdArgs#","kind":"Function","context":[],"line":5066,"column":1,"endLine":5211,"endColumn":2,"provisional":false,"fingerprint":"ea2d05b4770790e746f865caf4e6c5e53c53cba1b6603db2c6172f79380bc52f","structure":"a9097a7abe559133350932c0c6375f6ab215c78d791b93ab429062e96aee9571","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"menuCapture","usr":""},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetCVarBool","usr":"c:@S@idCVarSystem@F@GetCVarBool#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Icmpn","usr":"c:@S@idStr@F@Icmpn#*1C#I#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Find","usr":"c:@S@idStr@F@Find#*1C#b#I#I#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Find","usr":"c:@S@idStr@F@Find#C#I#I#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Find","usr":"c:@S@idStr@F@Find#C#I#I#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"CheckExtension","usr":"c:@S@idStr@F@CheckExtension#*1C#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"CheckExtension","usr":"c:@S@idStr@F@CheckExtension#*1C#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"CheckExtension","usr":"c:@S@idStr@F@CheckExtension#*1C#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"CheckExtension","usr":"c:@S@idStr@F@CheckExtension#*1C#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"GetImage","usr":"c:@S@idImageManager@F@GetImage#*1C#1"},{"kind":"DeclRef","name":"globalImages","usr":"c:@globalImages"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"image","usr":""},{"kind":"Member","name":"IsDefaulted","usr":"c:@S@idImage@F@IsDefaulted#1"},{"kind":"DeclRef","name":"image","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"CXXConstruct","name":"idList","usr":""},{"kind":"Member","name":"ReadPixelsRGBA8","usr":"c:@S@idImage@F@ReadPixelsRGBA8#&$@S@idList>#c#"},{"kind":"DeclRef","name":"image","usr":""},{"kind":"DeclRef","name":"pixels","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"GetUploadWidth","usr":"c:@S@idImage@F@GetUploadWidth#1"},{"kind":"DeclRef","name":"image","usr":""},{"kind":"Member","name":"GetUploadHeight","usr":"c:@S@idImage@F@GetUploadHeight#1"},{"kind":"DeclRef","name":"image","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"pixels","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"R_WriteImageFile","usr":"c:@F@R_WriteImageFile#*1C#*1c#I#I#b#S0_#"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Ptr","usr":"c:@ST>1#T@idList@F@Ptr#"},{"kind":"DeclRef","name":"pixels","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"GetName","usr":"c:@S@idImage@F@GetName#1"},{"kind":"DeclRef","name":"image","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"R_ModernGLExecutor_LinearScreenshot","usr":"c:@F@R_ModernGLExecutor_LinearScreenshot#*1C#"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"vidWidth","usr":"c:@S@glconfig_s@FI@vidWidth"},{"kind":"DeclRef","name":"glConfig","usr":"c:@glConfig"},{"kind":"Member","name":"vidHeight","usr":"c:@S@glconfig_s@FI@vidHeight"},{"kind":"DeclRef","name":"glConfig","usr":"c:@glConfig"},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"Member","name":"vidWidth","usr":"c:@S@glconfig_s@FI@vidWidth"},{"kind":"DeclRef","name":"glConfig","usr":"c:@glConfig"},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"vidHeight","usr":"c:@S@glconfig_s@FI@vidHeight"},{"kind":"DeclRef","name":"glConfig","usr":"c:@glConfig"},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"interactiveTarget","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"Member","name":"vidWidth","usr":"c:@S@glconfig_s@FI@vidWidth"},{"kind":"DeclRef","name":"glConfig","usr":"c:@glConfig"},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"vidHeight","usr":"c:@S@glconfig_s@FI@vidHeight"},{"kind":"DeclRef","name":"glConfig","usr":"c:@glConfig"},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"checkname","usr":""},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"interactiveTarget","usr":""},{"kind":"DeclRef","name":"IsNumeric","usr":"c:@S@idStr"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"checkname","usr":""},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"interactiveTarget","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"r_screenshotExplicitOSPath","usr":"c:RenderSystem_init.cpp@r_screenshotExplicitOSPath"},{"kind":"DeclRef","name":"r_screenshotNotifyOnSuccess","usr":"c:RenderSystem_init.cpp@r_screenshotNotifyOnSuccess"},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"DeclRef","name":"r_screenshotNotifyOSPath","usr":"c:RenderSystem_init.cpp@r_screenshotNotifyOSPath"},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"DeclRef","name":"r_screenshotNotifyDisplayName","usr":"c:RenderSystem_init.cpp@r_screenshotNotifyDisplayName"},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"DeclRef","name":"r_screenshotActualWrittenPath","usr":"c:RenderSystem_init.cpp@r_screenshotActualWrittenPath"},{"kind":"CXXConstruct","name":"ScopedInteractiveContext","usr":""},{"kind":"DeclRef","name":"interactiveTarget","usr":""},{"kind":"DeclRef","name":"menuCapture","usr":""},{"kind":"DeclRef","name":"R_MenuScreenshotExtension","usr":"c:RenderSystem_init.cpp@F@R_MenuScreenshotExtension#"},{"kind":"DeclRef","name":"R_ScreenshotExtension","usr":"c:RenderSystem_init.cpp@F@R_ScreenshotExtension#"},{"kind":"DeclRef","name":"R_RendererModule_ResolveInteractiveScreenshotTarget","usr":"c:@F@R_RendererModule_ResolveInteractiveScreenshotTarget#*1C#*C#I#S1_#I#S1_#I#*b#"},{"kind":"DeclRef","name":"extension","usr":""},{"kind":"DeclRef","name":"targetPath","usr":""},{"kind":"DeclRef","name":"targetPath","usr":""},{"kind":"DeclRef","name":"osPath","usr":""},{"kind":"DeclRef","name":"osPath","usr":""},{"kind":"DeclRef","name":"displayName","usr":""},{"kind":"DeclRef","name":"displayName","usr":""},{"kind":"DeclRef","name":"isOSPath","usr":""},{"kind":"DeclRef","name":"targetPath","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"checkname","usr":""},{"kind":"DeclRef","name":"targetPath","usr":""},{"kind":"DeclRef","name":"r_screenshotExplicitOSPath","usr":"c:RenderSystem_init.cpp@r_screenshotExplicitOSPath"},{"kind":"DeclRef","name":"isOSPath","usr":""},{"kind":"DeclRef","name":"r_screenshotNotifyOnSuccess","usr":"c:RenderSystem_init.cpp@r_screenshotNotifyOnSuccess"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"r_screenshotNotifyOSPath","usr":"c:RenderSystem_init.cpp@r_screenshotNotifyOSPath"},{"kind":"DeclRef","name":"osPath","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"r_screenshotNotifyDisplayName","usr":"c:RenderSystem_init.cpp@r_screenshotNotifyDisplayName"},{"kind":"DeclRef","name":"displayName","usr":""},{"kind":"DeclRef","name":"R_ScreenshotFilename","usr":"c:@F@R_ScreenshotFilename#&I#*1C#&$@S@idStr#S1_#"},{"kind":"DeclRef","name":"lastNumber","usr":""},{"kind":"DeclRef","name":"checkname","usr":""},{"kind":"DeclRef","name":"extension","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"r_screenshotActualWrittenPath","usr":"c:RenderSystem_init.cpp@r_screenshotActualWrittenPath"},{"kind":"DeclRef","name":"checkname","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"r_screenshotConsole","usr":"c:@r_screenshotConsole"},{"kind":"Member","name":"Close","usr":"c:@S@idConsole@F@Close#"},{"kind":"DeclRef","name":"console","usr":"c:@console"},{"kind":"Member","name":"TakeScreenshot","usr":"c:@S@idRenderSystemLocal@F@TakeScreenshot#I#I#*1C#I#*$@S@renderView_s#"},{"kind":"DeclRef","name":"tr","usr":"c:@tr"},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"checkname","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"r_screenshotCaptureFailed","usr":"c:RenderSystem_init.cpp@r_screenshotCaptureFailed"},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"r_screenshotActualWrittenPath","usr":"c:RenderSystem_init.cpp@r_screenshotActualWrittenPath"}]}
+            },
+            {
+              "symbol": "src/renderer/RenderSystem_init.cpp:R_MenuScreenshotExtension",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "OpenJK menu screenshot encoding. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/renderer/RenderSystem_init.cpp","function":"R_MenuScreenshotExtension","usr":"c:RenderSystem_init.cpp@F@R_MenuScreenshotExtension#","kind":"Function","context":[],"line":3712,"column":1,"endLine":3722,"endColumn":2,"provisional":false,"fingerprint":"1f84d5270840f452d823ad4989d4108e6c72e8a56dc19a248e167c15bd67075c","structure":"2327a7830843f4f7185c492bffae6ba7dee8f94c87233cd00ba41ebc97469860","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"MenuScreenshotFormat","usr":"c:@N@jkx"},{"kind":"Member","name":"GetString","usr":"c:@S@idCVar@F@GetString#1"},{"kind":"DeclRef","name":"ui_screenshotType","usr":"c:RenderSystem_init.cpp@ui_screenshotType"},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"ui_screenshotType","usr":"c:RenderSystem_init.cpp@ui_screenshotType"},{"kind":"Member","name":"valid","usr":"c:@N@jkx@S@uiScreenshot_t@FI@valid"},{"kind":"DeclRef","name":"format","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"GetString","usr":"c:@S@idCVar@F@GetString#1"},{"kind":"DeclRef","name":"ui_screenshotType","usr":"c:RenderSystem_init.cpp@ui_screenshotType"},{"kind":"Member","name":"normalize","usr":"c:@N@jkx@S@uiScreenshot_t@FI@normalize"},{"kind":"DeclRef","name":"format","usr":""},{"kind":"Member","name":"SetString","usr":"c:@S@idCVar@F@SetString#*1C#"},{"kind":"DeclRef","name":"ui_screenshotType","usr":"c:RenderSystem_init.cpp@ui_screenshotType"},{"kind":"Member","name":"extension","usr":"c:@N@jkx@S@uiScreenshot_t@FI@extension"},{"kind":"DeclRef","name":"format","usr":""},{"kind":"Member","name":"extension","usr":"c:@N@jkx@S@uiScreenshot_t@FI@extension"},{"kind":"DeclRef","name":"format","usr":""}]}
+            },
+            {
+              "symbol": "src/renderer/ScreenshotFormat.h:MenuScreenshotFormat",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "OpenJK menu screenshot encoding. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/renderer/ScreenshotFormat.h","function":"jkx::MenuScreenshotFormat","usr":"c:@N@jkx@F@MenuScreenshotFormat#*1C#I#","kind":"Function","context":[],"line":25,"column":1,"endLine":37,"endColumn":2,"provisional":false,"fingerprint":"bd2a3a70140bb4ed88657c7471818ff974d25966b805fa874b4d88e624075b0f","structure":"6585c3d0a24287339439c0b84be9035a71086195662b03489c1ddd0cccfe9d8c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"ScreenshotToken","usr":"c:@N@jkx@F@ScreenshotToken#*1C#S0_#"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"ScreenshotToken","usr":"c:@N@jkx@F@ScreenshotToken#*1C#S0_#"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"ScreenshotToken","usr":"c:@N@jkx@F@ScreenshotToken#*1C#S0_#"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"ScreenshotToken","usr":"c:@N@jkx@F@ScreenshotToken#*1C#S0_#"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"jpeg","usr":""},{"kind":"DeclRef","name":"jpeg","usr":""},{"kind":"DeclRef","name":"number","usr":""},{"kind":"DeclRef","name":"number","usr":""},{"kind":"DeclRef","name":"number","usr":""},{"kind":"DeclRef","name":"number","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_main.cpp:UI_UpdateScreenshot"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_GetScreenshotFormatForString"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.cpp:UI_GetScreenshotFormatForString"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_GetScreenshotFormatString"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_UpdateScreenshot"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "screenshot-format",
+          "id": "presentation.screenshot-format.mp.h25",
+          "mode": "mp",
+          "label": "OpenJK menu screenshot encoding",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/framework/Session_menu.cpp:MenuFunctionKey",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "OpenJK menu screenshot encoding. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"MenuFunctionKey","usr":"c:Session_menu.cpp@F@MenuFunctionKey#I#","kind":"Function","context":[],"line":6521,"column":1,"endLine":6530,"endColumn":2,"provisional":false,"fingerprint":"7421f0b8c15b04bf41146a8cebf3c8a2a58e06f8b02b4efa01687bba8b7ea492","structure":"9b6a8c3a8035b82239fb9852cdaa72f47070b51ea080d3b27b487bc3d438ff5f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_F12","usr":"c:@EA@keyNum_t@K_F12"},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"com_developer","usr":"c:@com_developer"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetCVarString","usr":"c:@S@idCVarSystem@F@GetCVarString#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"DeclRef","name":"KeyIsBoundTo","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"BufferCommandText","usr":"c:@S@idCmdSystem@F@BufferCommandText#$@EA@cmdExecution_t#*1C#"},{"kind":"DeclRef","name":"cmdSystem","usr":"c:@cmdSystem"},{"kind":"DeclRef","name":"CMD_EXEC_APPEND","usr":"c:@EA@cmdExecution_t@CMD_EXEC_APPEND"},{"kind":"DeclRef","name":"ExecKeyBinding","usr":"c:@S@idKeyInput"},{"kind":"DeclRef","name":"key","usr":""}]}
+            },
+            {
+              "symbol": "src/renderer/RenderSystem_init.cpp:R_ScreenShot_f",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "OpenJK menu screenshot encoding. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/renderer/RenderSystem_init.cpp","function":"R_ScreenShot_f","usr":"c:@F@R_ScreenShot_f#&1$@S@idCmdArgs#","kind":"Function","context":[],"line":5066,"column":1,"endLine":5211,"endColumn":2,"provisional":false,"fingerprint":"ea2d05b4770790e746f865caf4e6c5e53c53cba1b6603db2c6172f79380bc52f","structure":"a9097a7abe559133350932c0c6375f6ab215c78d791b93ab429062e96aee9571","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"menuCapture","usr":""},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"GetCVarBool","usr":"c:@S@idCVarSystem@F@GetCVarBool#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Icmpn","usr":"c:@S@idStr@F@Icmpn#*1C#I#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Find","usr":"c:@S@idStr@F@Find#*1C#b#I#I#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Find","usr":"c:@S@idStr@F@Find#C#I#I#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Find","usr":"c:@S@idStr@F@Find#C#I#I#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"CheckExtension","usr":"c:@S@idStr@F@CheckExtension#*1C#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"CheckExtension","usr":"c:@S@idStr@F@CheckExtension#*1C#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"CheckExtension","usr":"c:@S@idStr@F@CheckExtension#*1C#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"CheckExtension","usr":"c:@S@idStr@F@CheckExtension#*1C#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"GetImage","usr":"c:@S@idImageManager@F@GetImage#*1C#1"},{"kind":"DeclRef","name":"globalImages","usr":"c:@globalImages"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"image","usr":""},{"kind":"Member","name":"IsDefaulted","usr":"c:@S@idImage@F@IsDefaulted#1"},{"kind":"DeclRef","name":"image","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"CXXConstruct","name":"idList","usr":""},{"kind":"Member","name":"ReadPixelsRGBA8","usr":"c:@S@idImage@F@ReadPixelsRGBA8#&$@S@idList>#c#"},{"kind":"DeclRef","name":"image","usr":""},{"kind":"DeclRef","name":"pixels","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"GetUploadWidth","usr":"c:@S@idImage@F@GetUploadWidth#1"},{"kind":"DeclRef","name":"image","usr":""},{"kind":"Member","name":"GetUploadHeight","usr":"c:@S@idImage@F@GetUploadHeight#1"},{"kind":"DeclRef","name":"image","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"pixels","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"R_WriteImageFile","usr":"c:@F@R_WriteImageFile#*1C#*1c#I#I#b#S0_#"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"Ptr","usr":"c:@ST>1#T@idList@F@Ptr#"},{"kind":"DeclRef","name":"pixels","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"GetName","usr":"c:@S@idImage@F@GetName#1"},{"kind":"DeclRef","name":"image","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"R_ModernGLExecutor_LinearScreenshot","usr":"c:@F@R_ModernGLExecutor_LinearScreenshot#*1C#"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"vidWidth","usr":"c:@S@glconfig_s@FI@vidWidth"},{"kind":"DeclRef","name":"glConfig","usr":"c:@glConfig"},{"kind":"Member","name":"vidHeight","usr":"c:@S@glconfig_s@FI@vidHeight"},{"kind":"DeclRef","name":"glConfig","usr":"c:@glConfig"},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"Member","name":"vidWidth","usr":"c:@S@glconfig_s@FI@vidWidth"},{"kind":"DeclRef","name":"glConfig","usr":"c:@glConfig"},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"vidHeight","usr":"c:@S@glconfig_s@FI@vidHeight"},{"kind":"DeclRef","name":"glConfig","usr":"c:@glConfig"},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"interactiveTarget","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"Member","name":"vidWidth","usr":"c:@S@glconfig_s@FI@vidWidth"},{"kind":"DeclRef","name":"glConfig","usr":"c:@glConfig"},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"vidHeight","usr":"c:@S@glconfig_s@FI@vidHeight"},{"kind":"DeclRef","name":"glConfig","usr":"c:@glConfig"},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"checkname","usr":""},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"interactiveTarget","usr":""},{"kind":"DeclRef","name":"IsNumeric","usr":"c:@S@idStr"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"checkname","usr":""},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"interactiveTarget","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"r_screenshotExplicitOSPath","usr":"c:RenderSystem_init.cpp@r_screenshotExplicitOSPath"},{"kind":"DeclRef","name":"r_screenshotNotifyOnSuccess","usr":"c:RenderSystem_init.cpp@r_screenshotNotifyOnSuccess"},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"DeclRef","name":"r_screenshotNotifyOSPath","usr":"c:RenderSystem_init.cpp@r_screenshotNotifyOSPath"},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"DeclRef","name":"r_screenshotNotifyDisplayName","usr":"c:RenderSystem_init.cpp@r_screenshotNotifyDisplayName"},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"DeclRef","name":"r_screenshotActualWrittenPath","usr":"c:RenderSystem_init.cpp@r_screenshotActualWrittenPath"},{"kind":"CXXConstruct","name":"ScopedInteractiveContext","usr":""},{"kind":"DeclRef","name":"interactiveTarget","usr":""},{"kind":"DeclRef","name":"menuCapture","usr":""},{"kind":"DeclRef","name":"R_MenuScreenshotExtension","usr":"c:RenderSystem_init.cpp@F@R_MenuScreenshotExtension#"},{"kind":"DeclRef","name":"R_ScreenshotExtension","usr":"c:RenderSystem_init.cpp@F@R_ScreenshotExtension#"},{"kind":"DeclRef","name":"R_RendererModule_ResolveInteractiveScreenshotTarget","usr":"c:@F@R_RendererModule_ResolveInteractiveScreenshotTarget#*1C#*C#I#S1_#I#S1_#I#*b#"},{"kind":"DeclRef","name":"extension","usr":""},{"kind":"DeclRef","name":"targetPath","usr":""},{"kind":"DeclRef","name":"targetPath","usr":""},{"kind":"DeclRef","name":"osPath","usr":""},{"kind":"DeclRef","name":"osPath","usr":""},{"kind":"DeclRef","name":"displayName","usr":""},{"kind":"DeclRef","name":"displayName","usr":""},{"kind":"DeclRef","name":"isOSPath","usr":""},{"kind":"DeclRef","name":"targetPath","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"checkname","usr":""},{"kind":"DeclRef","name":"targetPath","usr":""},{"kind":"DeclRef","name":"r_screenshotExplicitOSPath","usr":"c:RenderSystem_init.cpp@r_screenshotExplicitOSPath"},{"kind":"DeclRef","name":"isOSPath","usr":""},{"kind":"DeclRef","name":"r_screenshotNotifyOnSuccess","usr":"c:RenderSystem_init.cpp@r_screenshotNotifyOnSuccess"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"r_screenshotNotifyOSPath","usr":"c:RenderSystem_init.cpp@r_screenshotNotifyOSPath"},{"kind":"DeclRef","name":"osPath","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"r_screenshotNotifyDisplayName","usr":"c:RenderSystem_init.cpp@r_screenshotNotifyDisplayName"},{"kind":"DeclRef","name":"displayName","usr":""},{"kind":"DeclRef","name":"R_ScreenshotFilename","usr":"c:@F@R_ScreenshotFilename#&I#*1C#&$@S@idStr#S1_#"},{"kind":"DeclRef","name":"lastNumber","usr":""},{"kind":"DeclRef","name":"checkname","usr":""},{"kind":"DeclRef","name":"extension","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"r_screenshotActualWrittenPath","usr":"c:RenderSystem_init.cpp@r_screenshotActualWrittenPath"},{"kind":"DeclRef","name":"checkname","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"r_screenshotConsole","usr":"c:@r_screenshotConsole"},{"kind":"Member","name":"Close","usr":"c:@S@idConsole@F@Close#"},{"kind":"DeclRef","name":"console","usr":"c:@console"},{"kind":"Member","name":"TakeScreenshot","usr":"c:@S@idRenderSystemLocal@F@TakeScreenshot#I#I#*1C#I#*$@S@renderView_s#"},{"kind":"DeclRef","name":"tr","usr":"c:@tr"},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"checkname","usr":""},{"kind":"DeclRef","name":"blends","usr":""},{"kind":"DeclRef","name":"r_screenshotCaptureFailed","usr":"c:RenderSystem_init.cpp@r_screenshotCaptureFailed"},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"r_screenshotActualWrittenPath","usr":"c:RenderSystem_init.cpp@r_screenshotActualWrittenPath"}]}
+            },
+            {
+              "symbol": "src/renderer/RenderSystem_init.cpp:R_MenuScreenshotExtension",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "OpenJK menu screenshot encoding. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/renderer/RenderSystem_init.cpp","function":"R_MenuScreenshotExtension","usr":"c:RenderSystem_init.cpp@F@R_MenuScreenshotExtension#","kind":"Function","context":[],"line":3712,"column":1,"endLine":3722,"endColumn":2,"provisional":false,"fingerprint":"1f84d5270840f452d823ad4989d4108e6c72e8a56dc19a248e167c15bd67075c","structure":"2327a7830843f4f7185c492bffae6ba7dee8f94c87233cd00ba41ebc97469860","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"MenuScreenshotFormat","usr":"c:@N@jkx"},{"kind":"Member","name":"GetString","usr":"c:@S@idCVar@F@GetString#1"},{"kind":"DeclRef","name":"ui_screenshotType","usr":"c:RenderSystem_init.cpp@ui_screenshotType"},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"ui_screenshotType","usr":"c:RenderSystem_init.cpp@ui_screenshotType"},{"kind":"Member","name":"valid","usr":"c:@N@jkx@S@uiScreenshot_t@FI@valid"},{"kind":"DeclRef","name":"format","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idCommon@F@Printf#*1C.#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"GetString","usr":"c:@S@idCVar@F@GetString#1"},{"kind":"DeclRef","name":"ui_screenshotType","usr":"c:RenderSystem_init.cpp@ui_screenshotType"},{"kind":"Member","name":"normalize","usr":"c:@N@jkx@S@uiScreenshot_t@FI@normalize"},{"kind":"DeclRef","name":"format","usr":""},{"kind":"Member","name":"SetString","usr":"c:@S@idCVar@F@SetString#*1C#"},{"kind":"DeclRef","name":"ui_screenshotType","usr":"c:RenderSystem_init.cpp@ui_screenshotType"},{"kind":"Member","name":"extension","usr":"c:@N@jkx@S@uiScreenshot_t@FI@extension"},{"kind":"DeclRef","name":"format","usr":""},{"kind":"Member","name":"extension","usr":"c:@N@jkx@S@uiScreenshot_t@FI@extension"},{"kind":"DeclRef","name":"format","usr":""}]}
+            },
+            {
+              "symbol": "src/renderer/ScreenshotFormat.h:MenuScreenshotFormat",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "OpenJK menu screenshot encoding. JKX adapts OpenJK developer F12 to unhandled default menu bindings. The native renderer still owns readback, file naming and encoding. Numeric and invalid values normalize on capture rather than during cvar registration.",
+                "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              },
+              "descriptor": {"file":"src/renderer/ScreenshotFormat.h","function":"jkx::MenuScreenshotFormat","usr":"c:@N@jkx@F@MenuScreenshotFormat#*1C#I#","kind":"Function","context":[],"line":25,"column":1,"endLine":37,"endColumn":2,"provisional":false,"fingerprint":"bd2a3a70140bb4ed88657c7471818ff974d25966b805fa874b4d88e624075b0f","structure":"6585c3d0a24287339439c0b84be9035a71086195662b03489c1ddd0cccfe9d8c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"ScreenshotToken","usr":"c:@N@jkx@F@ScreenshotToken#*1C#S0_#"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"ScreenshotToken","usr":"c:@N@jkx@F@ScreenshotToken#*1C#S0_#"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"ScreenshotToken","usr":"c:@N@jkx@F@ScreenshotToken#*1C#S0_#"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"ScreenshotToken","usr":"c:@N@jkx@F@ScreenshotToken#*1C#S0_#"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"jpeg","usr":""},{"kind":"DeclRef","name":"jpeg","usr":""},{"kind":"DeclRef","name":"number","usr":""},{"kind":"DeclRef","name":"number","usr":""},{"kind":"DeclRef","name":"number","usr":""},{"kind":"DeclRef","name":"number","usr":""}]}
             }
           ],
           "jk3": [
