@@ -24574,12 +24574,12 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK2.cpp:ClassicNumber",
           "commit": "f7d937d11bad",
-          "digest": "f25f435ac4992c305ee8f08bd8812dfdcbb704b3124a13029566fb9b90bb4373"
+          "digest": "89f2173e2e565eb54a7c0ad57c29bca32819a8ebb5b07333f25a7b329c65d56b"
         },
         {
           "target": "src/game/jkx/hud/ClassicHudJK2.cpp:ClassicTicks",
           "commit": "f7d937d11bad",
-          "digest": "d0a871e68bd12a45dfaef5685e0c8ee024381947fa3a99aeac30f2d9027d972c"
+          "digest": "9f5b4b54e550c3d3183e6dbfe94f501223561e4cd4072fe64a8d1f9d71440816"
         }
       ],
       "kind": "support",
@@ -24596,7 +24596,7 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK2.cpp:ClassicSelection",
           "commit": "f7d937d11bad",
-          "digest": "7d0fde74008eba3561fa294ff07558afe54aa0d4feb03246f6e210497144f589"
+          "digest": "b33a642c0a175aaf3ea80d3c15049afd74aa8a29ae447f2055ce537a9559a32f"
         },
         {
           "target": "src/game/jkx/hud/ClassicHudJK2.cpp:DrawClassicSelector",
@@ -24618,7 +24618,7 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK3.cpp:DrawAmount",
           "commit": "006df8bd24a2",
-          "digest": "58aa810ffbd852505cd294a113bad318ebb680579238406c6d6ac3bfe4fd4224"
+          "digest": "90cb8302b7ca45c2b39678bf99ea57f21d89bc2a5f09b2fe22b6c93e5aa4f68a"
         },
         {
           "target": "src/game/jkx/hud/ClassicHudJK3.cpp:DrawElement",
@@ -24628,7 +24628,7 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK3.cpp:DrawTics",
           "commit": "006df8bd24a2",
-          "digest": "2659d2c04eb6d4fc5fdf6b18f4da1a7157567553f33213dac9619b7cb1ae952a"
+          "digest": "657ea77aa43fb456d8031bd6d31e751f508380e85659960bdfdc9f83ec5872af"
         }
       ],
       "kind": "support",
@@ -58001,6 +58001,7 @@
         "network.snapshot"
       ],
       "modes": [
+        "modes.match-vote",
         "modes.objective-award",
         "modes.objective-notice",
         "modes.power-duel",
@@ -58062,6 +58063,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.pickup-notice",
         "presentation.picture",
         "presentation.player-events",
         "presentation.pose-aim",
@@ -58080,6 +58082,7 @@
         "presentation.weapon-discharge"
       ],
       "vehicle": [
+        "vehicle.fighter-control",
         "vehicle.fighter-failure",
         "vehicle.fighter-landing",
         "vehicle.fighter-turn",
