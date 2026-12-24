@@ -23327,7 +23327,7 @@
       "caller": "jkxHowler::Attack",
       "decision": "Howler_Howl excludes Howlers and limits difficulty-dependent damage to the inner half of a 128 or 256 unit radius. JKX measures to actor bounds centers and refreshes sonic pain near clip end. Player input and NPC attackDelay consume the hold independently of attack selection.",
       "proposal": true,
-      "digest": "7e1c92232aec2f8a0ee1c19f5462a06bd28ddcfb4a46030184d59910e840a0d5"
+      "digest": "6e3f8a81c3908d2cbd768149a08c7fc6106f7eb86e9f93f21debbccfefa058dd"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/Howler.cpp:jkxHowler::Pain",
@@ -23363,7 +23363,7 @@
       "caller": "jkxHowler::Think",
       "decision": "Raven NPC_Howler_Pain stops sonic effects on interruption. JKX also clears the loop and timer on script takeover or attack expiry. Death clears the voice flag first to preserve the replacement death sound.",
       "proposal": true,
-      "digest": "124ae933ad86196ddb1c9448f7979a9ee200478ee1169477998a8c7400fadce9"
+      "digest": "01c2eddc855b1aa27e5a2a6325fcb0fddf426b5ecb47839b1ae31ff4de2271a0"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/Howler.cpp:jkxHowler::TryDamage",
@@ -25099,7 +25099,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Howler.cpp:jkxHowler::Think",
           "commit": "19d36bdfae20",
-          "digest": "a2e18d8ac883c5972cd2e66bdd84bb7a598f3dc73366d8d7c650a335649f6bc2"
+          "digest": "14f9e8a12b17628378f4aff4e57f8553ec331b96e0a7a557058cf900f7a05cc4"
         }
       ],
       "kind": "decision",
@@ -25526,17 +25526,17 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::EndSpecialJK3",
           "commit": "aafb2c142927",
-          "digest": "673c85166d78e313ef46b1bd5c2dd2663affd18a1603254b6519f3b4baaba075"
+          "digest": "0e2c06a00e703f264424fa30c2921514d75a80803c62625bd79444ff06758131"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::InSpecialMoveJK3",
           "commit": "aafb2c142927",
-          "digest": "ea68bf55eadd1f23aee1d466114cfb889d23ef02c26b483f305ce3eb82669086"
+          "digest": "838c0972910d0aa1f4fe1d49390a60bf03aa312121d2e79149704b45c27c07d3"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::StartSpecialJK3",
           "commit": "aafb2c142927",
-          "digest": "7fb3acef125a641bfb4b217878be15f0ed6f195aab88d6de27859ab12a4be340"
+          "digest": "aec01c4d281146a5991db3e91a90d6f6ce7cb1dd0d8676c5296b0d919b147b05"
         }
       ],
       "kind": "decision",
@@ -36795,7 +36795,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::Restore",
           "commit": "991deebed6c5",
-          "digest": "f78e74bd5025ab9142659b81259f99c6d1de9617f3d810fdd4f7fa4e22cd90d6"
+          "digest": "1d083d3b45fb588ff430bf12de0d00734d4d1c8977ba9288976ed33c373a3ad7"
         },
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::Save",
@@ -58033,6 +58033,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.effect-trail",
         "presentation.entity-interpolation",
         "presentation.fall-audio",
         "presentation.fighter-camera",
@@ -58296,6 +58297,7 @@
         "world.binary-mover",
         "world.breakable-model",
         "world.ceiling-turret",
+        "world.effects",
         "world.emplacement",
         "world.eweb-use",
         "world.fighter-flyby",

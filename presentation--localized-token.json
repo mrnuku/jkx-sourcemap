@@ -387,7 +387,7 @@
           "excluded": "Outcast MP has no campaign effect save stream."
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#h8-effect-lifetime",
+          "reference": "jkx-presentation-source-inventory.md#x1-effect-scheduling",
           "reconciliation": {
             "structure": {
               "result": "mixed",
@@ -395,7 +395,8 @@
                 "cgame/FxScheduler.cpp:FX_Read": [
                   "src/game/Effect.cpp:rvEffect::Restore",
                   "src/game/jkx/jk3sp/ai/RocketTrooper.inl:RestoreJetLoopsJK3SP",
-                  "src/game/client/ClientEffect.cpp:rvClientEffect::Restore"
+                  "src/game/client/ClientEffect.cpp:rvClientEffect::Restore",
+                  "src/game/jkx/jk3sp/ai/EffectLoop.inl:RestoreBoltLoopJK3SP"
                 ],
                 "cgame/FxScheduler.cpp:FX_Write": [
                   "src/game/Effect.cpp:rvEffect::Restore",
@@ -413,15 +414,15 @@
             },
             "behavior": {
               "result": "partial",
-              "notes": "Native effects restore declaration, start and binding. Academy campaign reconstructs the remaining jet window relative to the saved next pulse on the first actor tick without adding a save field. Arbitrary scheduled effects remain partial.",
-              "evidence": "jkx-presentation-source-inventory.md#h8-effect-lifetime"
+              "notes": "Native effects restore declaration, start and binding. Academy campaign reconstructs the remaining jet window relative to the saved next pulse on the first actor tick without adding a save field. Arbitrary scheduled effects remain partial. Earlier review jkx-presentation-source-inventory.md#h8-effect-lifetime. X1.1 Restore residual Howler and Tavion deadlines independently of damage. Check mid-pulse saves and remaining attachment names.",
+              "evidence": "jkx-presentation-source-inventory.md#x1-effect-scheduling"
             }
           },
           "source": [
             "cgame/FxScheduler.cpp:FX_Read",
             "cgame/FxScheduler.cpp:FX_Write"
           ],
-          "notes": "FX_Write saves looping names for FX_Read restoration. rvEffect::Save records loop, effect name, endpoint and client effect reference. Restore resolves the declaration by name and restores the client reference. Verify attachment and repeat phase after reload. Prior review at jkx-presentation-source-inventory.md#review-presentation-looped-fx-restore. H8. Native effects restore declaration, start and binding. Academy campaign reconstructs the remaining jet window relative to the saved next pulse on the first actor tick without adding a save field. Arbitrary scheduled effects remain partial.",
+          "notes": "FX_Write saves looping names for FX_Read restoration. rvEffect::Save records loop, effect name, endpoint and client effect reference. Restore resolves the declaration by name and restores the client reference. Verify attachment and repeat phase after reload. Prior review at jkx-presentation-source-inventory.md#review-presentation-looped-fx-restore. H8. Native effects restore declaration, start and binding. Academy campaign reconstructs the remaining jet window relative to the saved next pulse on the first actor tick without adding a save field. Arbitrary scheduled effects remain partial. Earlier review jkx-presentation-source-inventory.md#h8-effect-lifetime. X1.1 Restore residual Howler and Tavion deadlines independently of damage. Check mid-pulse saves and remaining attachment names.",
           "classification": "exclusive",
           "status": {
             "rule": "partial"
@@ -506,6 +507,17 @@
                 "evidence": "jkx-presentation-source-inventory.md#h8-effect-lifetime"
               },
               "descriptor": {"file":"src/game/client/ClientEffect.cpp","function":"rvClientEffect::Restore","usr":"c:@S@rvClientEffect@F@Restore#*$@S@idRestoreGame#","kind":"CXXMethod","context":[],"line":402,"column":1,"endLine":406,"endColumn":2,"provisional":false,"fingerprint":"eb7d9bfe49d4160ed58891845f52c2c5045e11eb9d931f46bd8c119001a590a2","structure":"5c0693aa52ae384ee223e6729f5ab07f88340e82c283aa54e9a9f8c87574b348","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"ReadRenderEffect","usr":"c:@S@idRestoreGame@F@ReadRenderEffect#&$@S@renderEffect_s#"},{"kind":"DeclRef","name":"savefile","usr":""},{"kind":"Member","name":"renderEffect","usr":"c:@S@rvClientEffect@FI@renderEffect"},{"kind":"Member","name":"effectDefHandle","usr":"c:@S@rvClientEffect@FI@effectDefHandle"},{"kind":"Member","name":"ReadJoint","usr":"c:@S@idRestoreGame@F@ReadJoint#&$@E@jointHandle_t#"},{"kind":"DeclRef","name":"savefile","usr":""},{"kind":"Member","name":"endOriginJoint","usr":"c:@S@rvClientEffect@FI@endOriginJoint"}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3sp/ai/EffectLoop.inl:RestoreBoltLoopJK3SP",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "The resumed attachment starts with the residual time and does not replay a missed pulse.",
+                "evidence": "jkx-presentation-source-inventory.md#x1-effect-scheduling"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3sp/ai/EffectLoop.inl","function":"jkx::RestoreBoltLoopJK3SP","usr":"c:@N@jkx@F@RestoreBoltLoopJK3SP#&$@S@idDict#*1C#S2_#","kind":"Function","context":[],"line":14,"column":1,"endLine":21,"endColumn":2,"provisional":false,"fingerprint":"4d617b8319002097caa526eb4dc89aa03ba4e9ea5376912b495267a33065cc59","structure":"2d51e604de17725d99c32066da82dcba0a7ff31590b379f3be841f737625e722","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"endKey","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"nextKey","usr":""},{"kind":"DeclRef","name":"stop","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"endKey","usr":""},{"kind":"DeclRef","name":"RestoredLoopStopJK3SP","usr":"c:@N@jkx@F@RestoredLoopStopJK3SP#I#I#I#"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"stop","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"nextKey","usr":""}]}
             }
           ],
           "jk3": [
