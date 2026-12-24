@@ -989,31 +989,49 @@
           "excluded": "Outcast lacks the Academy dual or staff hilt selector."
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-hilt-choice",
+          "reference": "jkx-presentation-source-inventory.md#h24-configuration",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "UI_GetSaberCvars, UI_ResetSaberCvars, UI_UpdateFightingStyle, UI_UpdateFightingStyleChoices, UI_UpdateSaberCvars, UI_UpdateSaberHilt, UI_UpdateSaberType. UI_GetSaberCvars - Refresh allowed hilts and fighting styles when the configured saber type or equipment changes. jkxCampaign records saber_menu on exit but Draw and HandleInput select missions, Force and weapons without hilt or fighting-style rows. Console equipment changes bypass this menu.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-hilt-choice",
+              "result": "mixed",
               "bindings": {
-                "ui/ui_main.cpp:UI_GetSaberCvars": [],
+                "ui/ui_main.cpp:UI_GetSaberCvars": [
+                  "src/game/jkx/jk3sp/weapon/SaberSelection.inl:campaignSaberMenu_t::Apply",
+                  "src/game/jkx/jk3sp/script/Campaign.cpp:jkxCampaign::ContinueSaber"
+                ],
                 "ui/ui_main.cpp:UI_ResetSaberCvars": [],
-                "ui/ui_main.cpp:UI_UpdateFightingStyle": [],
-                "ui/ui_main.cpp:UI_UpdateFightingStyleChoices": [],
-                "ui/ui_main.cpp:UI_UpdateSaberCvars": [],
-                "ui/ui_main.cpp:UI_UpdateSaberHilt": [],
-                "ui/ui_main.cpp:UI_UpdateSaberType": []
-              }
+                "ui/ui_main.cpp:UI_UpdateFightingStyle": [
+                  "src/game/jkx/jk3sp/weapon/SaberSelection.inl:campaignSaberMenu_t::Apply",
+                  "src/game/jkx/jk3sp/script/Campaign.cpp:jkxCampaign::ContinueSaber"
+                ],
+                "ui/ui_main.cpp:UI_UpdateFightingStyleChoices": [
+                  "src/game/jkx/jk3sp/weapon/SaberSelection.inl:campaignSaberMenu_t::Apply",
+                  "src/game/jkx/jk3sp/script/Campaign.cpp:jkxCampaign::ContinueSaber"
+                ],
+                "ui/ui_main.cpp:UI_UpdateSaberCvars": [
+                  "src/game/jkx/jk3sp/weapon/SaberSelection.inl:campaignSaberMenu_t::Apply",
+                  "src/game/jkx/jk3sp/script/Campaign.cpp:jkxCampaign::ContinueSaber"
+                ],
+                "ui/ui_main.cpp:UI_UpdateSaberHilt": [
+                  "src/game/jkx/jk3sp/weapon/SaberSelection.inl:campaignSaberMenu_t::Apply",
+                  "src/game/jkx/jk3sp/script/Campaign.cpp:jkxCampaign::ContinueSaber"
+                ],
+                "ui/ui_main.cpp:UI_UpdateSaberType": [
+                  "src/game/jkx/jk3sp/weapon/SaberSelection.inl:campaignSaberMenu_t::Apply",
+                  "src/game/jkx/jk3sp/script/Campaign.cpp:jkxCampaign::ContinueSaber"
+                ]
+              },
+              "notes": "Campaign saber reward and style confirmation. Only confirmed Academy story rewards resolve the pending choices into player state and resume briefing. Creation screens and all graphical preview states still need verification.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "jkxCampaign::Draw and HandleInput cover mission, Force and equipment pages (65087a933). They provide no dependent hilt lists or fighting-style selector. Console equipment changes do not supply a UI.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-hilt-choice"
+              "result": "adapted",
+              "notes": "Only confirmed Academy story rewards resolve the pending choices into player state and resume briefing. Creation screens and all graphical preview states still need verification.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "jkxCampaign records saber_menu on exit but Draw and HandleInput select missions, Force and weapons without hilt or fighting-style rows. Console equipment changes bypass this menu.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-hilt-choice"
+              "result": "partial",
+              "notes": "Only confirmed Academy story rewards resolve the pending choices into player state and resume briefing. Creation screens and all graphical preview states still need verification.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             }
           },
           "source": [
@@ -1025,37 +1043,65 @@
             "ui/ui_main.cpp:UI_UpdateSaberHilt",
             "ui/ui_main.cpp:UI_UpdateSaberType"
           ],
-          "notes": "UI_GetSaberCvars - Refresh allowed hilts and fighting styles when the configured saber type or equipment changes. jkxCampaign records saber_menu on exit but Draw and HandleInput select missions, Force and weapons without hilt or fighting-style rows. Console equipment changes bypass this menu.",
-          "classification": "unresolved",
+          "notes": "UI_GetSaberCvars - Refresh allowed hilts and fighting styles when the configured saber type or equipment changes. jkxCampaign records saber_menu on exit but Draw and HandleInput select missions, Force and weapons without hilt or fighting-style rows. Console equipment changes bypass this menu. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-hilt-choice. H24. Only confirmed Academy story rewards resolve the pending choices into player state and resume briefing. Creation screens and all graphical preview states still need verification.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/jk3sp/weapon/SaberSelection.inl:campaignSaberMenu_t::Apply",
+          "reviewed": [
+            "ui/ui_main.cpp:UI_GetSaberCvars",
+            "ui/ui_main.cpp:UI_ResetSaberCvars",
+            "ui/ui_main.cpp:UI_UpdateFightingStyle",
+            "ui/ui_main.cpp:UI_UpdateFightingStyleChoices",
+            "ui/ui_main.cpp:UI_UpdateSaberCvars",
+            "ui/ui_main.cpp:UI_UpdateSaberHilt",
+            "ui/ui_main.cpp:UI_UpdateSaberType"
+          ],
+          "decisionOwner": "JKX",
+          "ownershipPlan": {
+            "owner": "JKX",
+            "confidence": "Confirmed",
+            "basis": "Only confirmed Academy story rewards resolve the pending choices into player state and resume briefing. Creation screens and all graphical preview states still need verification."
           }
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-hilt-choice",
+          "reference": "jkx-presentation-source-inventory.md#h24-configuration",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "UI_GetSaberCvars, UI_HasSetSaberOnly, UI_SetSaberBoxesandHilts, UI_UpdateSaberCvars, UI_UpdateSaberHilt, UI_UpdateSaberType. UI_GetSaberCvars - Refresh allowed hilts and fighting styles when the configured saber type or equipment changes. SaberLoadout reads hilt userinfo. DrawHUDJK3 shows a resolved style and supplies no hilt editor with dependent choices.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-hilt-choice",
+              "result": "mixed",
               "bindings": {
                 "ui/ui_main.c:UI_GetSaberCvars": [],
                 "ui/ui_main.c:UI_HasSetSaberOnly": [],
-                "ui/ui_main.c:UI_SetSaberBoxesandHilts": [],
-                "ui/ui_main.c:UI_UpdateSaberCvars": [],
-                "ui/ui_main.c:UI_UpdateSaberHilt": [],
-                "ui/ui_main.c:UI_UpdateSaberType": []
-              }
+                "ui/ui_main.c:UI_SetSaberBoxesandHilts": [
+                  "src/game/jkx/jk3mp/SaberMenu.cpp:saberMenu_t::Apply",
+                  "src/game/jkx/jk3mp/SaberMenu.cpp:saberMenu_t::Select"
+                ],
+                "ui/ui_main.c:UI_UpdateSaberCvars": [
+                  "src/game/jkx/jk3mp/SaberMenu.cpp:saberMenu_t::Apply",
+                  "src/game/jkx/jk3mp/SaberMenu.cpp:saberMenu_t::Select"
+                ],
+                "ui/ui_main.c:UI_UpdateSaberHilt": [
+                  "src/game/jkx/jk3mp/SaberMenu.cpp:saberMenu_t::Apply",
+                  "src/game/jkx/jk3mp/SaberMenu.cpp:saberMenu_t::Select"
+                ],
+                "ui/ui_main.c:UI_UpdateSaberType": [
+                  "src/game/jkx/jk3mp/SaberMenu.cpp:saberMenu_t::Apply",
+                  "src/game/jkx/jk3mp/SaberMenu.cpp:saberMenu_t::Select"
+                ]
+              },
+              "notes": "Arena hilt request submission. The arena draft constrains the available hilt slots and publishes pending choices separately from accepted spawn equipment. Saber-only hosting controls remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "SaberLoadout consumes hilt userinfo, while DrawHUDJK3 displays a resolved style (827730f22). Neither edits hilts or recomputes permissible styles from a pending menu selection.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-hilt-choice"
+              "result": "adapted",
+              "notes": "The arena draft constrains the available hilt slots and publishes pending choices separately from accepted spawn equipment. Saber-only hosting controls remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "SaberLoadout reads hilt userinfo. DrawHUDJK3 shows a resolved style and supplies no hilt editor with dependent choices.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-hilt-choice"
+              "result": "partial",
+              "notes": "The arena draft constrains the available hilt slots and publishes pending choices separately from accepted spawn equipment. Saber-only hosting controls remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             }
           },
           "source": [
@@ -1066,13 +1112,137 @@
             "ui/ui_main.c:UI_UpdateSaberHilt",
             "ui/ui_main.c:UI_UpdateSaberType"
           ],
-          "notes": "UI_GetSaberCvars - Refresh allowed hilts and fighting styles when the configured saber type or equipment changes. SaberLoadout reads hilt userinfo. DrawHUDJK3 shows a resolved style and supplies no hilt editor with dependent choices.",
-          "classification": "unresolved",
+          "notes": "UI_GetSaberCvars - Refresh allowed hilts and fighting styles when the configured saber type or equipment changes. SaberLoadout reads hilt userinfo. DrawHUDJK3 shows a resolved style and supplies no hilt editor with dependent choices. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-hilt-choice. H24. The arena draft constrains the available hilt slots and publishes pending choices separately from accepted spawn equipment. Saber-only hosting controls remain separate.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/jk3mp/SaberMenu.cpp:saberMenu_t::Apply",
+          "reviewed": [
+            "ui/ui_main.c:UI_GetSaberCvars",
+            "ui/ui_main.c:UI_HasSetSaberOnly",
+            "ui/ui_main.c:UI_SetSaberBoxesandHilts",
+            "ui/ui_main.c:UI_UpdateSaberCvars",
+            "ui/ui_main.c:UI_UpdateSaberHilt",
+            "ui/ui_main.c:UI_UpdateSaberType"
+          ],
+          "decisionOwner": "JKX",
+          "ownershipPlan": {
+            "owner": "JKX",
+            "confidence": "Confirmed",
+            "basis": "The arena draft constrains the available hilt slots and publishes pending choices separately from accepted spawn equipment. Saber-only hosting controls remain separate."
           }
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "hilt-choice",
+          "id": "presentation.hilt-choice.sp.h24",
+          "mode": "sp",
+          "label": "Campaign saber reward and style confirmation",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3sp/weapon/SaberSelection.inl:campaignSaberMenu_t::Apply",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Campaign saber reward and style confirmation. Only confirmed Academy story rewards resolve the pending choices into player state and resume briefing. Creation screens and all graphical preview states still need verification.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3sp/weapon/SaberSelection.inl","function":"jkx::campaignSaberMenu_t::Apply","usr":"c:@N@jkx@S@campaignSaberMenu_t@F@Apply#&$@S@idPlayer#1","kind":"CXXMethod","context":[],"line":124,"column":1,"endLine":159,"endColumn":2,"provisional":false,"fingerprint":"85e52963f6984e68a96407229cd0f4a858c0958b0a03e2fc93b293b712255059","structure":"f2a45f822d791fa8515f4fbb1cb15e460fdc3adf4d63d8d9a20dd8c4d17356a5","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"AcademySaber","usr":"c:Saber.inl@N@jkx@F@AcademySaber#*1$@S@idPlayer#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"story","usr":"c:@N@jkx@S@campaignSaberMenu_t@FI@story"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"LearnHiltStyleSP","usr":"c:@N@jkx@F@LearnHiltStyleSP#I#I#"},{"kind":"DeclRef","name":"SaberStylesKnown","usr":"c:Saber.inl@N@jkx@F@SaberStylesKnown#&1$@S@idDict#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"style","usr":"c:@N@jkx@S@campaignSaberMenu_t@FI@style"},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:@N@jkx@S@campaignSaberMenu_t@F@Hilt#I#1"},{"kind":"Member","name":"Hilt","usr":"c:@N@jkx@S@campaignSaberMenu_t@F@Hilt#I#1"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@N@jkx@S@campaignSaberMenu_t@F@Hilt#I#1"},{"kind":"Member","name":"Hilt","usr":"c:@N@jkx@S@campaignSaberMenu_t@F@Hilt#I#1"},{"kind":"DeclRef","name":"SaberDefinition","usr":"c:@N@jkx@F@SaberDefinition#*1C#"},{"kind":"Member","name":"operator const char *","usr":"c:@N@jkx@F@SaberDefinition#*1C#"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"SaberDefinition","usr":"c:@N@jkx@F@SaberDefinition#*1C#"},{"kind":"Member","name":"operator const char *","usr":"c:@N@jkx@F@SaberDefinition#*1C#"},{"kind":"DeclRef","name":"second","usr":""},{"kind":"DeclRef","name":"ValidHilt","usr":"c:@N@jkx@F@ValidHilt#*1$@S@idDict#"},{"kind":"DeclRef","name":"primary","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"DeclRef","name":"primary","usr":""},{"kind":"Member","name":"type","usr":"c:@N@jkx@S@campaignSaberMenu_t@FI@type"},{"kind":"Member","name":"type","usr":"c:@N@jkx@S@campaignSaberMenu_t@FI@type"},{"kind":"DeclRef","name":"ValidHilt","usr":"c:@N@jkx@F@ValidHilt#*1$@S@idDict#"},{"kind":"DeclRef","name":"secondary","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"DeclRef","name":"secondary","usr":""},{"kind":"Member","name":"SavePreferences","usr":"c:@N@jkx@S@campaignSaberMenu_t@F@SavePreferences#1"},{"kind":"DeclRef","name":"SetSaber","usr":"c:Saber.inl@N@jkx@F@SetSaber#&$@S@idPlayer#*1C#S2_#b#b#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:Saber.inl@N@jkx@F@SetSaber#&$@S@idPlayer#*1C#S2_#b#b#"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:Saber.inl@N@jkx@F@SetSaber#&$@S@idPlayer#*1C#S2_#b#b#"},{"kind":"DeclRef","name":"second","usr":""},{"kind":"Member","name":"upgrade","usr":"c:@N@jkx@S@campaignSaberMenu_t@FI@upgrade"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"type","usr":"c:@N@jkx@S@campaignSaberMenu_t@FI@type"},{"kind":"Member","name":"type","usr":"c:@N@jkx@S@campaignSaberMenu_t@FI@type"},{"kind":"Member","name":"style","usr":"c:@N@jkx@S@campaignSaberMenu_t@FI@style"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"LearnHiltStyleSP","usr":"c:@N@jkx@F@LearnHiltStyleSP#I#I#"},{"kind":"DeclRef","name":"SaberStylesKnown","usr":"c:Saber.inl@N@jkx@F@SaberStylesKnown#&1$@S@idDict#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"selected","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"selected","usr":""},{"kind":"Member","name":"type","usr":"c:@N@jkx@S@campaignSaberMenu_t@FI@type"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"style","usr":"c:@N@jkx@S@campaignSaberMenu_t@FI@style"},{"kind":"Member","name":"SetInteger","usr":"c:@S@idCVar@F@SetInteger#I#"},{"kind":"DeclRef","name":"g_fighting_style","usr":"c:Saber.inl@N@jkx@g_fighting_style"},{"kind":"Member","name":"style","usr":"c:@N@jkx@S@campaignSaberMenu_t@FI@style"},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"args","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3sp/script/Campaign.cpp:jkxCampaign::ContinueSaber",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Campaign saber reward and style confirmation. Only confirmed Academy story rewards resolve the pending choices into player state and resume briefing. Creation screens and all graphical preview states still need verification.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3sp/script/Campaign.cpp","function":"jkxCampaign::ContinueSaber","usr":"c:@S@jkxCampaign@F@ContinueSaber#&$@S@idPlayer#S","kind":"CXXMethod","context":[],"line":567,"column":1,"endLine":585,"endColumn":2,"provisional":false,"fingerprint":"9b2d8d32362e9b9781a5d00925738f06292ca8d3e2de35b54ef4afd07922707e","structure":"d2efd7ca21c41b548ed1a870a51cef2dd2a9f08ab760a0fa04366a92c33af078","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"story","usr":""},{"kind":"DeclRef","name":"story","usr":""},{"kind":"DeclRef","name":"ClearSelection","usr":"c:Campaign.cpp@aN@F@ClearSelection#&$@S@idDict#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"story","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"story","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"story","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"story","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"SetBool","usr":"c:@S@idDict@F@SetBool#*1C#b#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"SetBool","usr":"c:@S@idCVar@F@SetBool#b#"},{"kind":"DeclRef","name":"ui_campaignMenu","usr":"c:Campaign.cpp@aN@ui_campaignMenu"},{"kind":"DeclRef","name":"SummaryPage","usr":"c:Campaign.cpp@aN@F@SummaryPage#&$@S@idPlayer#I#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"STORY","usr":"c:@aN@E@page_t@STORY"}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.cpp:UI_GetSaberCvars"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_ResetSaberCvars"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_UpdateFightingStyle"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_UpdateFightingStyleChoices"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_UpdateSaberCvars"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_UpdateSaberHilt"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_UpdateSaberType"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "hilt-choice",
+          "id": "presentation.hilt-choice.mp.h24",
+          "mode": "mp",
+          "label": "Arena hilt request submission",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3mp/SaberMenu.cpp:saberMenu_t::Apply",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Arena hilt request submission. The arena draft constrains the available hilt slots and publishes pending choices separately from accepted spawn equipment. Saber-only hosting controls remain separate.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/SaberMenu.cpp","function":"jkx::saberMenu_t::Apply","usr":"c:@N@jkx@S@saberMenu_t@F@Apply#","kind":"CXXMethod","context":[],"line":229,"column":1,"endLine":243,"endColumn":2,"provisional":false,"fingerprint":"7507651a6b7660721c0035060e78fb08f918cd50aa526a102717e4b5d32f22e1","structure":"77611b28cb91ec474d659515b174ffc7db60d179c096a88453786fb64a223219","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"MenuHiltAllowed","usr":"c:SaberMenu.cpp@N@jkx@aN@F@MenuHiltAllowed#I#"},{"kind":"Member","name":"primary","usr":"c:@N@jkx@S@saberMenu_t@FI@primary"},{"kind":"Member","name":"secondary","usr":"c:@N@jkx@S@saberMenu_t@FI@secondary"},{"kind":"DeclRef","name":"MenuHiltAllowed","usr":"c:SaberMenu.cpp@N@jkx@aN@F@MenuHiltAllowed#I#"},{"kind":"Member","name":"secondary","usr":"c:@N@jkx@S@saberMenu_t@FI@secondary"},{"kind":"Member","name":"Category","usr":"c:@N@jkx@S@saberMenu_t@F@Category#1"},{"kind":"DeclRef","name":"SaberPairStyleJK3MP","usr":"c:@N@jkx@F@SaberPairStyleJK3MP#I#I#"},{"kind":"Member","name":"secondary","usr":"c:@N@jkx@S@saberMenu_t@FI@secondary"},{"kind":"Member","name":"colors","usr":"c:@N@jkx@S@saberMenu_t@FI@colors"},{"kind":"Member","name":"colors","usr":"c:@N@jkx@S@saberMenu_t@FI@colors"},{"kind":"Member","name":"colors","usr":"c:@N@jkx@S@saberMenu_t@FI@colors"},{"kind":"Member","name":"colors","usr":"c:@N@jkx@S@saberMenu_t@FI@colors"},{"kind":"Member","name":"SetCVarString","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"Value","usr":"c:@N@jkx@S@saberMenu_t@F@Value#I#1"},{"kind":"Member","name":"SetCVarString","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"Value","usr":"c:@N@jkx@S@saberMenu_t@F@Value#I#1"},{"kind":"Member","name":"SetCVarInteger","usr":"c:@S@idCVarSystem@F@SetCVarInteger#*1C#I#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"colors","usr":"c:@N@jkx@S@saberMenu_t@FI@colors"},{"kind":"Member","name":"SetCVarInteger","usr":"c:@S@idCVarSystem@F@SetCVarInteger#*1C#I#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"colors","usr":"c:@N@jkx@S@saberMenu_t@FI@colors"}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/SaberMenu.cpp:saberMenu_t::Select",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Arena hilt request submission. The arena draft constrains the available hilt slots and publishes pending choices separately from accepted spawn equipment. Saber-only hosting controls remain separate.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/SaberMenu.cpp","function":"jkx::saberMenu_t::Select","usr":"c:@N@jkx@S@saberMenu_t@F@Select#I#I#","kind":"CXXMethod","context":[],"line":152,"column":1,"endLine":181,"endColumn":2,"provisional":false,"fingerprint":"aa516a239bb9550baf07a73897435d15e9deb4d20b62cb0a681be2e79a509594","structure":"02f5ace2a8f8d7b4a08823d3850f795e2d95b06470e7123180697ecb3540e9d8","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"secondary","usr":"c:@N@jkx@S@saberMenu_t@FI@secondary"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"primary","usr":"c:@N@jkx@S@saberMenu_t@FI@primary"},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"secondary","usr":"c:@N@jkx@S@saberMenu_t@FI@secondary"},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"first","usr":"c:@N@jkx@S@saberMenu_t@FI@first"},{"kind":"Member","name":"first","usr":"c:@N@jkx@S@saberMenu_t@FI@first"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"List","usr":"c:@N@jkx@S@saberMenu_t@F@List#I#1"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"selected","usr":"c:@N@jkx@S@saberListMP_t@FI@selected"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"count","usr":"c:@N@jkx@S@saberListMP_t@FI@count"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"Member","name":"HiltIndex","usr":"c:@N@jkx@S@saberMenu_t@F@HiltIndex#I#I#b#1"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"selected","usr":"c:@N@jkx@S@saberListMP_t@FI@selected"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"DeclRef","name":"hilt","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"primary","usr":"c:@N@jkx@S@saberMenu_t@FI@primary"},{"kind":"Member","name":"secondary","usr":"c:@N@jkx@S@saberMenu_t@FI@secondary"},{"kind":"DeclRef","name":"hilt","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"colors","usr":"c:@N@jkx@S@saberMenu_t@FI@colors"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"SaberSwatchMP","usr":"c:@N@jkx@F@SaberSwatchMP#I#"},{"kind":"DeclRef","name":"index","usr":""}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.c:UI_GetSaberCvars"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_HasSetSaberOnly"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SetSaberBoxesandHilts"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_UpdateSaberCvars"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_UpdateSaberHilt"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_UpdateSaberType"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.hit-feedback",

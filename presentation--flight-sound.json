@@ -847,28 +847,32 @@
           "excluded": "campaign Force configuration does not negotiate server mastery limits."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-force-presets",
+          "reference": "jkx-presentation-source-inventory.md#h24-configuration",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "UI_DrawForceMastery, UI_DrawForceSide, UI_LoadForceConfig_List, UpdateForceStatus. UI_DrawForceMastery - Load selectable Force configurations and align mastery, side and restrictions with server settings. PublishRetainedSettings chooses models and crosshairs, and the vote presets select match rules. Neither enumerates JK2 Force builds by alignment and mastery.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-force-presets",
+              "result": "mixed",
               "bindings": {
                 "ui/ui_main.c:UI_DrawForceMastery": [],
                 "ui/ui_main.c:UI_DrawForceSide": [],
-                "ui/ui_main.c:UI_LoadForceConfig_List": [],
+                "ui/ui_main.c:UI_LoadForceConfig_List": [
+                  "src/game/jkx/mp/ForceTemplate.inl:ListPresetsMP",
+                  "src/game/jkx/mp/ForceTemplate.inl:ApplyPresetMP",
+                  "src/game/jkx/mp/ForceTemplate.inl:Cmd_ForcePreset_f"
+                ],
                 "ui/ui_main.c:UpdateForceStatus": []
-              }
+              },
+              "notes": "Edit a side-specific Force allocation. Both titles share the Force draft logic with separate slot limits. The Classic editor reads shipped and writable presets into a draft. Apply sends the constrained request to the server. Naming a saved preset still uses console input.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "The retained model and crosshair settings and the native match voting presets do not supply a Force-build list grouped by side, rank and server restrictions.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-force-presets"
+              "result": "adapted",
+              "notes": "Both titles share the Force draft logic with separate slot limits. The Classic editor reads shipped and writable presets into a draft. Apply sends the constrained request to the server. Naming a saved preset still uses console input.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "PublishRetainedSettings chooses models and crosshairs, and the vote presets select match rules. Neither enumerates JK2 Force builds by alignment and mastery.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-force-presets"
+              "result": "partial",
+              "notes": "Both titles share the Force draft logic with separate slot limits. The Classic editor reads shipped and writable presets into a draft. Apply sends the constrained request to the server. Naming a saved preset still uses console input.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             }
           },
           "source": [
@@ -877,11 +881,19 @@
             "ui/ui_main.c:UI_LoadForceConfig_List",
             "ui/ui_main.c:UpdateForceStatus"
           ],
-          "notes": "UI_DrawForceMastery - Load selectable Force configurations and align mastery, side and restrictions with server settings. PublishRetainedSettings chooses models and crosshairs, and the vote presets select match rules. Neither enumerates JK2 Force builds by alignment and mastery.",
-          "classification": "unresolved",
+          "notes": "UI_DrawForceMastery - Load selectable Force configurations and align mastery, side and restrictions with server settings. PublishRetainedSettings chooses models and crosshairs, and the vote presets select match rules. Neither enumerates JK2 Force builds by alignment and mastery. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-force-presets. H24. Both titles share the Force draft logic with separate slot limits. The Classic editor reads shipped and writable presets into a draft. Apply sends the constrained request to the server. Naming a saved preset still uses console input.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
-          }
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/mp/ForceTemplate.inl:ListPresetsMP",
+          "reviewed": [
+            "ui/ui_main.c:UI_DrawForceMastery",
+            "ui/ui_main.c:UI_DrawForceSide",
+            "ui/ui_main.c:UI_LoadForceConfig_List",
+            "ui/ui_main.c:UpdateForceStatus"
+          ],
+          "decisionOwner": "JKX"
         },
         "jk3sp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-force-presets",
@@ -893,32 +905,36 @@
           "excluded": "campaign Force configuration does not negotiate server mastery limits."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-force-presets",
+          "reference": "jkx-presentation-source-inventory.md#h24-configuration",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "UI_AllForceDisabled, UI_DrawForceMastery, UI_DrawForceSide, UI_DrawJediNonJedi, UI_LoadForceConfig_List, UI_SetForceDisabled, UI_TrueJediEnabled, UpdateForceStatus. UI_AllForceDisabled - Load selectable Force configurations and align mastery, side and restrictions with server settings. ForceLoadout reads forcepowers and rank settings, but the JKX Classic inventory and match screens do not offer Raven preset browsing or mastery controls.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-force-presets",
+              "result": "mixed",
               "bindings": {
                 "ui/ui_main.c:UI_AllForceDisabled": [],
                 "ui/ui_main.c:UI_DrawForceMastery": [],
                 "ui/ui_main.c:UI_DrawForceSide": [],
                 "ui/ui_main.c:UI_DrawJediNonJedi": [],
-                "ui/ui_main.c:UI_LoadForceConfig_List": [],
+                "ui/ui_main.c:UI_LoadForceConfig_List": [
+                  "src/game/jkx/mp/ForceTemplate.inl:ListPresetsMP",
+                  "src/game/jkx/mp/ForceTemplate.inl:ApplyPresetMP",
+                  "src/game/jkx/mp/ForceTemplate.inl:Cmd_ForcePreset_f"
+                ],
                 "ui/ui_main.c:UI_SetForceDisabled": [],
                 "ui/ui_main.c:UI_TrueJediEnabled": [],
                 "ui/ui_main.c:UpdateForceStatus": []
-              }
+              },
+              "notes": "Edit a side-specific Force allocation. Both titles share the Force draft logic with separate slot limits. The Classic editor reads shipped and writable presets into a draft. Apply sends the constrained request to the server. Naming a saved preset still uses console input.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "The retained model and crosshair settings and the native match voting presets do not supply a Force-build list grouped by side, rank and server restrictions.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-force-presets"
+              "result": "adapted",
+              "notes": "Both titles share the Force draft logic with separate slot limits. The Classic editor reads shipped and writable presets into a draft. Apply sends the constrained request to the server. Naming a saved preset still uses console input.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "ForceLoadout reads forcepowers and rank settings, but the JKX Classic inventory and match screens do not offer Raven preset browsing or mastery controls.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-force-presets"
+              "result": "partial",
+              "notes": "Both titles share the Force draft logic with separate slot limits. The Classic editor reads shipped and writable presets into a draft. Apply sends the constrained request to the server. Naming a saved preset still uses console input.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             }
           },
           "source": [
@@ -931,13 +947,118 @@
             "ui/ui_main.c:UI_TrueJediEnabled",
             "ui/ui_main.c:UpdateForceStatus"
           ],
-          "notes": "UI_AllForceDisabled - Load selectable Force configurations and align mastery, side and restrictions with server settings. ForceLoadout reads forcepowers and rank settings, but the JKX Classic inventory and match screens do not offer Raven preset browsing or mastery controls.",
-          "classification": "unresolved",
+          "notes": "UI_AllForceDisabled - Load selectable Force configurations and align mastery, side and restrictions with server settings. ForceLoadout reads forcepowers and rank settings, but the JKX Classic inventory and match screens do not offer Raven preset browsing or mastery controls. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-force-presets. H24. Both titles share the Force draft logic with separate slot limits. The Classic editor reads shipped and writable presets into a draft. Apply sends the constrained request to the server. Naming a saved preset still uses console input.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/mp/ForceTemplate.inl:ListPresetsMP",
+          "reviewed": [
+            "ui/ui_main.c:UI_AllForceDisabled",
+            "ui/ui_main.c:UI_DrawForceMastery",
+            "ui/ui_main.c:UI_DrawForceSide",
+            "ui/ui_main.c:UI_DrawJediNonJedi",
+            "ui/ui_main.c:UI_LoadForceConfig_List",
+            "ui/ui_main.c:UI_SetForceDisabled",
+            "ui/ui_main.c:UI_TrueJediEnabled",
+            "ui/ui_main.c:UpdateForceStatus"
+          ],
+          "decisionOwner": "JKX",
+          "ownershipPlan": {
+            "owner": "JKX",
+            "confidence": "Confirmed",
+            "basis": "Both titles share the Force draft logic with separate slot limits. The Classic editor reads shipped and writable presets into a draft. Apply sends the constrained request to the server. Naming a saved preset still uses console input."
           }
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "force-presets",
+          "id": "presentation.force-presets.mp.h24",
+          "mode": "mp",
+          "label": "Edit a side-specific Force allocation",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/ForceTemplate.inl:ListPresetsMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Edit a side-specific Force allocation. Both titles share the Force draft logic with separate slot limits. The Classic editor reads shipped and writable presets into a draft. Apply sends the constrained request to the server. Naming a saved preset still uses console input.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/ForceTemplate.inl","function":"ListPresetsMP","usr":"c:ForceTemplate.inl@F@ListPresetsMP#&$@N@jkx@S@forceMenu_t#","kind":"Function","context":[],"line":24,"column":1,"endLine":56,"endColumn":2,"provisional":false,"fingerprint":"2b1988347a2c834795ce260b084af28960688250445d7e2940f82ac48b1449d9","structure":"20f2683a137538145554eb28c279a6a9bb84fc41cd6ac2bf1748e2ccb52f09a3","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idStr","usr":"c:ForceTemplate.inl@F@PresetTitleMP#b#"},{"kind":"DeclRef","name":"PresetTitleMP","usr":"c:ForceTemplate.inl@F@PresetTitleMP#b#"},{"kind":"Member","name":"academy","usr":"c:@N@jkx@S@forceMenu_t@FI@academy"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"prefix","usr":""},{"kind":"Member","name":"academy","usr":"c:@N@jkx@S@forceMenu_t@FI@academy"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"presetNames","usr":"c:ForceTemplate.inl@presetNames"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"Clear","usr":"c:@ST>1#T@idList@F@Clear#"},{"kind":"DeclRef","name":"names","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:ForceTemplate.inl@F@PresetSideMP#I#"},{"kind":"DeclRef","name":"PresetSideMP","usr":"c:ForceTemplate.inl@F@PresetSideMP#I#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"folder","usr":""},{"kind":"DeclRef","name":"templates","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetNumKeyVals","usr":"c:@S@idDict@F@GetNumKeyVals#1"},{"kind":"DeclRef","name":"templates","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetKey","usr":"c:@S@idKeyValue@F@GetKey#1"},{"kind":"Member","name":"GetKeyVal","usr":"c:@S@idDict@F@GetKeyVal#I#1"},{"kind":"DeclRef","name":"templates","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Append","usr":"c:@ST>1#T@idList@F@Append#&1t0.0#"},{"kind":"DeclRef","name":"names","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"match","usr":""},{"kind":"Member","name":"ListFiles","usr":"c:@S@idFileSystem@F@ListFiles#*1C#S0_#b#b#S0_#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#S0_#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#*1C#&1$@S@idStr#"},{"kind":"DeclRef","name":"prefix","usr":""},{"kind":"DeclRef","name":"folder","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetNumFiles","usr":"c:@S@idFileList@F@GetNumFiles#1"},{"kind":"DeclRef","name":"files","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"ExtractFileBase","usr":"c:@S@idStr@F@ExtractFileBase#&$@S@idStr#1"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@S@idStr"},{"kind":"Member","name":"GetFile","usr":"c:@S@idFileList@F@GetFile#I#1"},{"kind":"DeclRef","name":"files","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"Append","usr":"c:@ST>1#T@idList@F@Append#&1t0.0#"},{"kind":"DeclRef","name":"names","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"FreeFileList","usr":"c:@S@idFileSystem@F@FreeFileList#*$@S@idFileList#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"files","usr":""},{"kind":"DeclRef","name":"idStrListSortPaths","usr":"c:@F@idStrListSortPaths#&$@S@idList>#$@S@idStr#"},{"kind":"DeclRef","name":"names","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"names","usr":""},{"kind":"DeclRef","name":"remaining","usr":""},{"kind":"Member","name":"SetNum","usr":"c:@ST>1#T@idList@F@SetNum#I#b#"},{"kind":"DeclRef","name":"names","usr":""},{"kind":"DeclRef","name":"remaining","usr":""},{"kind":"DeclRef","name":"remaining","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"names","usr":""},{"kind":"Member","name":"presetCount","usr":"c:@N@jkx@S@forceMenu_t@FI@presetCount"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"presetNames","usr":"c:ForceTemplate.inl@presetNames"},{"kind":"Member","name":"side","usr":"c:@N@jkx@S@forceLoadout_t@FI@side"},{"kind":"Member","name":"powers","usr":"c:@N@jkx@S@forceMenu_t@FI@powers"},{"kind":"DeclRef","name":"menu","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/mp/ForceTemplate.inl:ApplyPresetMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Edit a side-specific Force allocation. Both titles share the Force draft logic with separate slot limits. The Classic editor reads shipped and writable presets into a draft. Apply sends the constrained request to the server. Naming a saved preset still uses console input.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/ForceTemplate.inl","function":"ApplyPresetMP","usr":"c:ForceTemplate.inl@F@ApplyPresetMP#&$@N@jkx@S@forceMenu_t#*1C#S2_#","kind":"Function","context":[],"line":95,"column":1,"endLine":107,"endColumn":2,"provisional":false,"fingerprint":"f6161c00ac1c37af176ad73580331abf03ed8cb0fd195c1de53318ce77afa523","structure":"a1be663247d012519f35b15df1ca942354a863588c8ab973e9e1314b4ad3fb00","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"teamForce","usr":"c:@N@jkx@S@forceMenu_t@FI@teamForce"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"teamForce","usr":"c:@N@jkx@S@forceMenu_t@FI@teamForce"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"presetCount","usr":"c:@N@jkx@S@forceMenu_t@FI@presetCount"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"presetNames","usr":"c:ForceTemplate.inl@presetNames"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"PresetIndexMP","usr":"c:ForceTemplate.inl@F@PresetIndexMP#I#*1C#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"SelectPreset","usr":"c:@N@jkx@S@forceMenu_t@F@SelectPreset#I#*1C#"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@jkx@S@forceLoadout_t@F@operator=#&&$@N@jkx@S@forceLoadout_t#"},{"kind":"Member","name":"powers","usr":"c:@N@jkx@S@forceMenu_t@FI@powers"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"DeclRef","name":"LegalizedForcePowers","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"rank","usr":"c:@N@jkx@S@forceMenu_t@FI@rank"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"freeSaber","usr":"c:@N@jkx@S@forceMenu_t@FI@freeSaber"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"teamForce","usr":"c:@N@jkx@S@forceMenu_t@FI@teamForce"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"teams","usr":"c:@N@jkx@S@forceMenu_t@FI@teams"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"disabled","usr":"c:@N@jkx@S@forceMenu_t@FI@disabled"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"academy","usr":"c:@N@jkx@S@forceMenu_t@FI@academy"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"preset","usr":"c:@N@jkx@S@forceMenu_t@FI@preset"},{"kind":"DeclRef","name":"menu","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/mp/ForceTemplate.inl:Cmd_ForcePreset_f",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Edit a side-specific Force allocation. Both titles share the Force draft logic with separate slot limits. The Classic editor reads shipped and writable presets into a draft. Apply sends the constrained request to the server. Naming a saved preset still uses console input.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/ForceTemplate.inl","function":"Cmd_ForcePreset_f","usr":"c:ForceTemplate.inl@F@Cmd_ForcePreset_f#&1$@S@idCmdArgs#","kind":"Function","context":[],"line":125,"column":1,"endLine":211,"endColumn":2,"provisional":false,"fingerprint":"92b0b1d02067afe694fc3b07a462ed544851d67035d726a8dc809cc8003d6965","structure":"90e095d07a4f0ec8336222e19332a2c1f26b63daeaae08bf6cb987e9cff4021b","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK2MP","usr":"c:@N@jkx"},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"custom","usr":""},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"selected","usr":""},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"EditingForceMP","usr":"c:ForceTemplate.inl@F@EditingForceMP#"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@cvarSystem"},{"kind":"Member","name":"GetCVarString","usr":"c:@S@idCVarSystem@F@GetCVarString#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"DeclRef","name":"draft","usr":""},{"kind":"Member","name":"Request","usr":"c:@N@jkx@S@forceMenu_t@F@Request#&{n23C#1"},{"kind":"DeclRef","name":"draft","usr":""},{"kind":"DeclRef","name":"pending","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"pending","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"prefix","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#S0_#"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"prefix","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"draft","usr":""},{"kind":"DeclRef","name":"operator!=","usr":"c:@F@operator!=#&1$@S@idStr#S0_#"},{"kind":"DeclRef","name":"last","usr":""},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"DeclRef","name":"previous","usr":""},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"DeclRef","name":"last","usr":""},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"templates","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetNumKeyVals","usr":"c:@S@idDict@F@GetNumKeyVals#1"},{"kind":"DeclRef","name":"templates","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetKey","usr":"c:@S@idKeyValue@F@GetKey#1"},{"kind":"Member","name":"GetKeyVal","usr":"c:@S@idDict@F@GetKeyVal#I#1"},{"kind":"DeclRef","name":"templates","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Find","usr":"c:@S@idStr@F@Find#*1C#b#I#I#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"ListFiles","usr":"c:@S@idFileSystem@F@ListFiles#*1C#S0_#b#b#S0_#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idFileSystem@F@ListFiles#*1C#S0_#b#b#S0_#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"root","usr":""},{"kind":"DeclRef","name":"folder","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetNumFiles","usr":"c:@S@idFileList@F@GetNumFiles#1"},{"kind":"DeclRef","name":"files","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"ExtractFileBase","usr":"c:@S@idStr@F@ExtractFileBase#&$@S@idStr#1"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@S@idStr"},{"kind":"Member","name":"GetFile","usr":"c:@S@idFileList@F@GetFile#I#1"},{"kind":"DeclRef","name":"files","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"folder","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"FreeFileList","usr":"c:@S@idFileSystem@F@FreeFileList#*$@S@idFileList#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"files","usr":""},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"draft","usr":""},{"kind":"Member","name":"SelectPreset","usr":"c:@N@jkx@S@forceMenu_t@F@SelectPreset#I#*1C#"},{"kind":"DeclRef","name":"draft","usr":""},{"kind":"Member","name":"presetCount","usr":"c:@N@jkx@S@forceMenu_t@FI@presetCount"},{"kind":"DeclRef","name":"draft","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"presetNames","usr":"c:ForceTemplate.inl@presetNames"},{"kind":"Member","name":"side","usr":"c:@N@jkx@S@forceLoadout_t@FI@side"},{"kind":"Member","name":"powers","usr":"c:@N@jkx@S@forceMenu_t@FI@powers"},{"kind":"DeclRef","name":"draft","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"DeclRef","name":"previous","usr":""},{"kind":"Member","name":"SetCVarString","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"previous","usr":""},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"DeclRef","name":"last","usr":""},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"DeclRef","name":"previous","usr":""},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"root","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"Warning","usr":"c:@S@idGameLocal@F@Warning#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"draft","usr":""},{"kind":"DeclRef","name":"ListPresetsMP","usr":"c:ForceTemplate.inl@F@ListPresetsMP#&$@N@jkx@S@forceMenu_t#"},{"kind":"DeclRef","name":"draft","usr":""},{"kind":"DeclRef","name":"ApplyPresetMP","usr":"c:ForceTemplate.inl@F@ApplyPresetMP#&$@N@jkx@S@forceMenu_t#*1C#S2_#"},{"kind":"DeclRef","name":"draft","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"LoadPresetMP","usr":"c:ForceTemplate.inl@F@LoadPresetMP#b#I#*1C#&$@S@idStr#"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"draft","usr":""},{"kind":"DeclRef","name":"ApplyPresetMP","usr":"c:ForceTemplate.inl@F@ApplyPresetMP#&$@N@jkx@S@forceMenu_t#*1C#S2_#"},{"kind":"DeclRef","name":"draft","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:ForceTemplate.inl@F@ApplyPresetMP#&$@N@jkx@S@forceMenu_t#*1C#S2_#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"DeclRef","name":"last","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"previous","usr":""},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"last","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"SetCVarString","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"value","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_main.c:UI_DrawForceMastery"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawForceSide"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_LoadForceConfig_List"
+            },
+            {
+              "symbol": "ui/ui_main.c:UpdateForceStatus"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.c:UI_AllForceDisabled"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawForceMastery"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawForceSide"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawJediNonJedi"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_LoadForceConfig_List"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SetForceDisabled"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_TrueJediEnabled"
+            },
+            {
+              "symbol": "ui/ui_main.c:UpdateForceStatus"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.force-rank-event",

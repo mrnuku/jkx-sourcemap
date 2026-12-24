@@ -5036,14 +5036,52 @@
           "excluded": "campaign level selection does not filter multiplayer arenas."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-arena-list",
+          "reference": "jkx-presentation-source-inventory.md#h24-configuration",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "ui/ui_gameinfo.c:UI_LoadArenas": [
+                  "src/framework/Session_menu.cpp:MapSupportsStartServerGameType",
+                  "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedCreateMaps"
+                ],
+                "ui/ui_gameinfo.c:UI_LoadArenasFromFile": [
+                  "src/framework/Session_menu.cpp:MapSupportsStartServerGameType",
+                  "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedCreateMaps"
+                ],
+                "ui/ui_gameinfo.c:UI_ParseInfos": [],
+                "ui/ui_main.c:MapList_Parse": [
+                  "src/framework/Session_menu.cpp:MapSupportsStartServerGameType",
+                  "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedCreateMaps"
+                ],
+                "ui/ui_main.c:UI_DrawAllMapsSelection": [
+                  "src/framework/Session_menu.cpp:MapSupportsStartServerGameType",
+                  "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedCreateMaps"
+                ],
+                "ui/ui_main.c:UI_DrawMapPreview": [],
+                "ui/ui_main.c:UI_DrawMapTimeToBeat": [],
+                "ui/ui_main.c:UI_DrawNetMapPreview": [],
+                "ui/ui_main.c:UI_DrawTier": [],
+                "ui/ui_main.c:UI_DrawTierMap": [],
+                "ui/ui_main.c:UI_DrawTierMapName": [],
+                "ui/ui_main.c:UI_EnglishMapName": [],
+                "ui/ui_main.c:UI_MapCountByGameType": [],
+                "ui/ui_main.c:UI_ParseGameInfo": [],
+                "ui/ui_main.c:UI_SelectedMap": [],
+                "ui/ui_main.c:UI_SetNextMap": []
+              },
+              "notes": "Native map declaration filter. The retained host filters installed map declarations, falls back to all multiplayer maps on an empty result and applies localized search. Retail tier times and preview artwork remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "The retained host filters installed map declarations, falls back to all multiplayer maps on an empty result and applies localized search. Retail tier times and preview artwork remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "The vote draft filters available map declarations with mapDatabase.Supports. Local arena preview eligibility remains separate.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-arena-list"
+              "notes": "The retained host filters installed map declarations, falls back to all multiplayer maps on an empty result and applies localized search. Retail tier times and preview artwork remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             }
           },
           "source": [
@@ -5064,13 +5102,31 @@
             "ui/ui_main.c:UI_SelectedMap",
             "ui/ui_main.c:UI_SetNextMap"
           ],
-          "notes": "UI_LoadArenas - Load arena metadata and filter, select or preview maps by supported game type. The vote draft filters available map declarations with mapDatabase.Supports. Local arena preview eligibility remains separate.",
+          "notes": "UI_LoadArenas - Load arena metadata and filter, select or preview maps by supported game type. The vote draft filters available map declarations with mapDatabase.Supports. Local arena preview eligibility remains separate. Previous review at jkx-presentation-source-inventory.md#implementation-presentation-arena-list. H24. The retained host filters installed map declarations, falls back to all multiplayer maps on an empty result and applies localized search. Retail tier times and preview artwork remain separate.",
           "classification": "native",
           "status": {
             "rule": "partial"
           },
           "owner": "src/game/MultiplayerGame.cpp:idMultiplayerGame::RetainedVoteChoices",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4",
+          "reviewed": [
+            "ui/ui_gameinfo.c:UI_LoadArenas",
+            "ui/ui_gameinfo.c:UI_LoadArenasFromFile",
+            "ui/ui_gameinfo.c:UI_ParseInfos",
+            "ui/ui_main.c:MapList_Parse",
+            "ui/ui_main.c:UI_DrawAllMapsSelection",
+            "ui/ui_main.c:UI_DrawMapPreview",
+            "ui/ui_main.c:UI_DrawMapTimeToBeat",
+            "ui/ui_main.c:UI_DrawNetMapPreview",
+            "ui/ui_main.c:UI_DrawTier",
+            "ui/ui_main.c:UI_DrawTierMap",
+            "ui/ui_main.c:UI_DrawTierMapName",
+            "ui/ui_main.c:UI_EnglishMapName",
+            "ui/ui_main.c:UI_MapCountByGameType",
+            "ui/ui_main.c:UI_ParseGameInfo",
+            "ui/ui_main.c:UI_SelectedMap",
+            "ui/ui_main.c:UI_SetNextMap"
+          ]
         },
         "jk3sp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-arena-list",
@@ -5082,14 +5138,51 @@
           "excluded": "campaign level selection does not filter multiplayer arenas."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-arena-list",
+          "reference": "jkx-presentation-source-inventory.md#h24-configuration",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "ui/ui_gameinfo.c:UI_LoadArenas": [
+                  "src/framework/Session_menu.cpp:MapSupportsStartServerGameType",
+                  "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedCreateMaps"
+                ],
+                "ui/ui_gameinfo.c:UI_LoadArenasFromFile": [
+                  "src/framework/Session_menu.cpp:MapSupportsStartServerGameType",
+                  "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedCreateMaps"
+                ],
+                "ui/ui_gameinfo.c:UI_ParseInfos": [],
+                "ui/ui_main.c:MapList_Parse": [
+                  "src/framework/Session_menu.cpp:MapSupportsStartServerGameType",
+                  "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedCreateMaps"
+                ],
+                "ui/ui_main.c:UI_DrawAllMapsSelection": [
+                  "src/framework/Session_menu.cpp:MapSupportsStartServerGameType",
+                  "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedCreateMaps"
+                ],
+                "ui/ui_main.c:UI_DrawMapPreview": [],
+                "ui/ui_main.c:UI_DrawNetMapPreview": [],
+                "ui/ui_main.c:UI_DrawTier": [],
+                "ui/ui_main.c:UI_DrawTierMap": [],
+                "ui/ui_main.c:UI_DrawTierMapName": [],
+                "ui/ui_main.c:UI_EnglishMapName": [],
+                "ui/ui_main.c:UI_MapCountByGameType": [],
+                "ui/ui_main.c:UI_ParseGameInfo": [],
+                "ui/ui_main.c:UI_SelectedMap": [],
+                "ui/ui_main.c:UI_SetNextMap": []
+              },
+              "notes": "Native map declaration filter. The retained host filters installed map declarations, falls back to all multiplayer maps on an empty result and applies localized search. Retail tier times and preview artwork remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "The retained host filters installed map declarations, falls back to all multiplayer maps on an empty result and applies localized search. Retail tier times and preview artwork remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "The vote draft filters available map declarations with mapDatabase.Supports. Local arena preview eligibility remains separate.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-arena-list"
+              "notes": "The retained host filters installed map declarations, falls back to all multiplayer maps on an empty result and applies localized search. Retail tier times and preview artwork remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             }
           },
           "source": [
@@ -5109,13 +5202,35 @@
             "ui/ui_main.c:UI_SelectedMap",
             "ui/ui_main.c:UI_SetNextMap"
           ],
-          "notes": "UI_LoadArenas - Load arena metadata and filter, select or preview maps by supported game type. The vote draft filters available map declarations with mapDatabase.Supports. Local arena preview eligibility remains separate.",
+          "notes": "UI_LoadArenas - Load arena metadata and filter, select or preview maps by supported game type. The vote draft filters available map declarations with mapDatabase.Supports. Local arena preview eligibility remains separate. Previous review at jkx-presentation-source-inventory.md#implementation-presentation-arena-list. H24. The retained host filters installed map declarations, falls back to all multiplayer maps on an empty result and applies localized search. Retail tier times and preview artwork remain separate.",
           "classification": "native",
           "status": {
             "rule": "partial"
           },
           "owner": "src/game/MultiplayerGame.cpp:idMultiplayerGame::RetainedVoteChoices",
-          "decisionOwner": "Q4"
+          "decisionOwner": "Q4",
+          "reviewed": [
+            "ui/ui_gameinfo.c:UI_LoadArenas",
+            "ui/ui_gameinfo.c:UI_LoadArenasFromFile",
+            "ui/ui_gameinfo.c:UI_ParseInfos",
+            "ui/ui_main.c:MapList_Parse",
+            "ui/ui_main.c:UI_DrawAllMapsSelection",
+            "ui/ui_main.c:UI_DrawMapPreview",
+            "ui/ui_main.c:UI_DrawNetMapPreview",
+            "ui/ui_main.c:UI_DrawTier",
+            "ui/ui_main.c:UI_DrawTierMap",
+            "ui/ui_main.c:UI_DrawTierMapName",
+            "ui/ui_main.c:UI_EnglishMapName",
+            "ui/ui_main.c:UI_MapCountByGameType",
+            "ui/ui_main.c:UI_ParseGameInfo",
+            "ui/ui_main.c:UI_SelectedMap",
+            "ui/ui_main.c:UI_SetNextMap"
+          ],
+          "ownershipPlan": {
+            "owner": "Q4",
+            "confidence": "Confirmed",
+            "basis": "The retained host filters installed map declarations, falls back to all multiplayer maps on an empty result and applies localized search. Retail tier times and preview artwork remain separate."
+          }
         }
       },
       "blockMap": [
@@ -5138,6 +5253,137 @@
                 "notes": "PublishRetainedVote and draft edits request missing vote maps once and filter map choices by the drafted game type through the native map database. (22159d559)",
                 "evidence": "jkx-implementation-sharing.md#multiplayer-presentation"
               }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_LoadArenas"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_LoadArenasFromFile"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_ParseInfos"
+            },
+            {
+              "symbol": "ui/ui_main.c:MapList_Parse"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawAllMapsSelection"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawMapPreview"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawMapTimeToBeat"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawNetMapPreview"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawTier"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawTierMap"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawTierMapName"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_EnglishMapName"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_MapCountByGameType"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_ParseGameInfo"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SelectedMap"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SetNextMap"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_LoadArenas"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_LoadArenasFromFile"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_ParseInfos"
+            },
+            {
+              "symbol": "ui/ui_main.c:MapList_Parse"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawAllMapsSelection"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawMapPreview"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawNetMapPreview"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawTier"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawTierMap"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawTierMapName"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_EnglishMapName"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_MapCountByGameType"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_ParseGameInfo"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SelectedMap"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SetNextMap"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "arena-list",
+          "id": "presentation.arena-list.mp.h24.native",
+          "mode": "mp",
+          "label": "Native map declaration filter",
+          "relationship": "native",
+          "jkx": [
+            {
+              "symbol": "src/framework/Session_menu.cpp:MapSupportsStartServerGameType",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "The retained host filters installed map declarations, falls back to all multiplayer maps on an empty result and applies localized search. Retail tier times and preview artwork remain separate.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"MapSupportsStartServerGameType","usr":"c:Session_menu.cpp@F@MapSupportsStartServerGameType#*1$@S@idDict#*1C#","kind":"Function","context":[],"line":1538,"column":1,"endLine":1568,"endColumn":2,"provisional":false,"fingerprint":"21c2e226ba6fe4c44dcfa96332bbb51b0abae93386c3f6d58469588547aab715","structure":"68eb4baeb5c472162a38b385282271e450c5b1c4e1c23c04aaa29cfa9ea703ba","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"gameType","usr":""},{"kind":"DeclRef","name":"gameType","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"gameType","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"gameType","usr":""},{"kind":"DeclRef","name":"MapDeclSupports","usr":"c:Session_menu.cpp@F@MapDeclSupports#*1$@S@idDict#*1C#"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"MapDeclSupports","usr":"c:Session_menu.cpp@F@MapDeclSupports#*1$@S@idDict#*1C#"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"MapDeclSupports","usr":"c:Session_menu.cpp@F@MapDeclSupports#*1$@S@idDict#*1C#"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"MapDeclSupports","usr":"c:Session_menu.cpp@F@MapDeclSupports#*1$@S@idDict#*1C#"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"MapDeclSupports","usr":"c:Session_menu.cpp@F@MapDeclSupports#*1$@S@idDict#*1C#"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"gameType","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"gameType","usr":""},{"kind":"DeclRef","name":"MapDeclSupports","usr":"c:Session_menu.cpp@F@MapDeclSupports#*1$@S@idDict#*1C#"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"gameType","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"gameType","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"gameType","usr":""},{"kind":"DeclRef","name":"MapDeclSupports","usr":"c:Session_menu.cpp@F@MapDeclSupports#*1$@S@idDict#*1C#"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"gameType","usr":""},{"kind":"DeclRef","name":"MapDeclSupports","usr":"c:Session_menu.cpp@F@MapDeclSupports#*1$@S@idDict#*1C#"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"gameType","usr":""},{"kind":"DeclRef","name":"MapDeclSupports","usr":"c:Session_menu.cpp@F@MapDeclSupports#*1$@S@idDict#*1C#"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"MapDeclSupports","usr":"c:Session_menu.cpp@F@MapDeclSupports#*1$@S@idDict#*1C#"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"gameType","usr":""}]}
+            },
+            {
+              "symbol": "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedCreateMaps",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "The retained host filters installed map declarations, falls back to all multiplayer maps on an empty result and applies localized search. Retail tier times and preview artwork remain separate.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/framework/Session_menu.cpp","function":"idSessionLocal::PublishRetainedCreateMaps","usr":"c:@S@idSessionLocal@F@PublishRetainedCreateMaps#*$@S@idUserInterface#b#","kind":"CXXMethod","context":[],"line":11259,"column":1,"endLine":11372,"endColumn":2,"provisional":false,"fingerprint":"664d27c87c9501ed414ca73a4d3dcb27313da63e3279732bbf165173daba4a1e","structure":"125647f75716eadc541d2224de91fb346be96defdb987c24f46f25d5cb465926","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"rescan","usr":""},{"kind":"DeclRef","name":"RETAINED_CREATE_GAMETYPES","usr":"c:Session_menu.cpp@RETAINED_CREATE_GAMETYPES"},{"kind":"DeclRef","name":"Session_RetainedCreateGameType","usr":"c:Session_menu.cpp@F@Session_RetainedCreateGameType#"},{"kind":"Member","name":"GetNumMaps","usr":"c:@S@idFileSystem@F@GetNumMaps#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"CXXConstruct","name":"idList","usr":""},{"kind":"Member","name":"retainedCreateMapAllModes","usr":"c:@S@idSessionLocal@FI@retainedCreateMapAllModes"},{"kind":"DeclRef","name":"pass","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"allMaps","usr":""},{"kind":"DeclRef","name":"pass","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetMapDecl","usr":"c:@S@idFileSystem@F@GetMapDecl#I#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"pass","usr":""},{"kind":"DeclRef","name":"MapSupportsStartServerGameType","usr":"c:Session_menu.cpp@F@MapSupportsStartServerGameType#*1$@S@idDict#*1C#"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"gametype","usr":""},{"kind":"DeclRef","name":"MapSupportsAnyMPGameType","usr":"c:Session_menu.cpp@F@MapSupportsAnyMPGameType#*1$@S@idDict#"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"Member","name":"Append","usr":"c:@ST>1#T@idList@F@Append#&1t0.0#"},{"kind":"DeclRef","name":"allMaps","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"retainedCreateMapTotal","usr":"c:@S@idSessionLocal@FI@retainedCreateMapTotal"},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"allMaps","usr":""},{"kind":"Member","name":"Clear","usr":"c:@ST>1#T@idList@F@Clear#"},{"kind":"Member","name":"retainedCreateMaps","usr":"c:@S@idSessionLocal@FI@retainedCreateMaps"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@S@idSessionLocal@FI@retainedCreateMapSearch"},{"kind":"Member","name":"retainedCreateMapSearch","usr":"c:@S@idSessionLocal@FI@retainedCreateMapSearch"},{"kind":"Member","name":"ToLower","usr":"c:@S@idStr@F@ToLower#"},{"kind":"DeclRef","name":"needle","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"allMaps","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"DeclRef","name":"needle","usr":""},{"kind":"Member","name":"GetMapDecl","usr":"c:@S@idFileSystem@F@GetMapDecl#I#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"allMaps","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:@common"},{"kind":"Member","name":"GetString","usr":"c:@S@idLangDict@F@GetString#*1C#1"},{"kind":"Member","name":"GetLanguageDict","usr":"c:@S@idCommon@F@GetLanguageDict#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"Member","name":"RemoveColors","usr":"c:@S@idStr@F@RemoveColors#"},{"kind":"DeclRef","name":"mapName","usr":""},{"kind":"Member","name":"ToLower","usr":"c:@S@idStr@F@ToLower#"},{"kind":"DeclRef","name":"mapName","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"Member","name":"ToLower","usr":"c:@S@idStr@F@ToLower#"},{"kind":"DeclRef","name":"mapPath","usr":""},{"kind":"DeclRef","name":"strstr","usr":"c:@F@strstr"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"mapName","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"needle","usr":""},{"kind":"DeclRef","name":"strstr","usr":"c:@F@strstr"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"mapPath","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"needle","usr":""},{"kind":"Member","name":"Append","usr":"c:@ST>1#T@idList@F@Append#&1t0.0#"},{"kind":"Member","name":"retainedCreateMaps","usr":"c:@S@idSessionLocal@FI@retainedCreateMaps"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"allMaps","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"retainedCreateMapSelected","usr":"c:@S@idSessionLocal@FI@retainedCreateMapSelected"},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"Member","name":"retainedCreateMaps","usr":"c:@S@idSessionLocal@FI@retainedCreateMaps"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@cvarSystem"},{"kind":"Member","name":"GetCVarString","usr":"c:@S@idCVarSystem@F@GetCVarString#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"Member","name":"retainedCreateMaps","usr":"c:@S@idSessionLocal@FI@retainedCreateMaps"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"GetMapDecl","usr":"c:@S@idFileSystem@F@GetMapDecl#I#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"Member","name":"retainedCreateMaps","usr":"c:@S@idSessionLocal@FI@retainedCreateMaps"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"retainedCreateMapSelected","usr":"c:@S@idSessionLocal@FI@retainedCreateMapSelected"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"retainedCreateMapFirst","usr":"c:@S@idSessionLocal@FI@retainedCreateMapFirst"},{"kind":"Member","name":"retainedCreateMapSelected","usr":"c:@S@idSessionLocal@FI@retainedCreateMapSelected"},{"kind":"Member","name":"retainedCreateMapSelected","usr":"c:@S@idSessionLocal@FI@retainedCreateMapSelected"},{"kind":"DeclRef","name":"RETAINED_CREATE_MAP_ROWS","usr":"c:Session_menu.cpp@RETAINED_CREATE_MAP_ROWS"},{"kind":"DeclRef","name":"RETAINED_CREATE_MAP_ROWS","usr":"c:Session_menu.cpp@RETAINED_CREATE_MAP_ROWS"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"RETAINED_CREATE_MAP_ROWS","usr":"c:Session_menu.cpp@RETAINED_CREATE_MAP_ROWS"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"retainedCreateMapFirst","usr":"c:@S@idSessionLocal@FI@retainedCreateMapFirst"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"Member","name":"retainedCreateMaps","usr":"c:@S@idSessionLocal@FI@retainedCreateMaps"},{"kind":"Member","name":"GetMapDecl","usr":"c:@S@idFileSystem@F@GetMapDecl#I#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"Member","name":"retainedCreateMaps","usr":"c:@S@idSessionLocal@FI@retainedCreateMaps"},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idLangDict@F@GetString#*1C#1"},{"kind":"Member","name":"GetLanguageDict","usr":"c:@S@idCommon@F@GetLanguageDict#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"RemoveColors","usr":"c:@S@idStr@F@RemoveColors#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"shortPath","usr":""},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"StripLeadingOnce","usr":"c:@S@idStr@F@StripLeadingOnce#*1C#"},{"kind":"DeclRef","name":"shortPath","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"rowShot","usr":""},{"kind":"Member","name":"RetainedPauseShot","usr":"c:@S@idSessionLocal@F@RetainedPauseShot#*1C#S0_#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"CountOccurrences","usr":"c:@S@mpMapCycle@F@CountOccurrences#*1C#*I#1"},{"kind":"Member","name":"retainedCreateCycle","usr":"c:@S@idSessionLocal@FI@retainedCreateCycle"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"DeclRef","name":"firstStep","usr":""},{"kind":"DeclRef","name":"occ","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"cycleBadge","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"firstStep","usr":""},{"kind":"DeclRef","name":"occ","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"cycleBadge","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"occ","usr":""},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"shortPath","usr":""},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"rowShot","usr":""},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"cycleBadge","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:Session_menu.cpp@RETAINED_LOAD_GENERIC_SHOT"},{"kind":"DeclRef","name":"RETAINED_LOAD_GENERIC_SHOT","usr":"c:Session_menu.cpp@RETAINED_LOAD_GENERIC_SHOT"},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"retainedCreateMapSelected","usr":"c:@S@idSessionLocal@FI@retainedCreateMapSelected"},{"kind":"Member","name":"GetMapDecl","usr":"c:@S@idFileSystem@F@GetMapDecl#I#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"Member","name":"retainedCreateMaps","usr":"c:@S@idSessionLocal@FI@retainedCreateMaps"},{"kind":"Member","name":"retainedCreateMapSelected","usr":"c:@S@idSessionLocal@FI@retainedCreateMapSelected"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"selectedName","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idLangDict@F@GetString#*1C#1"},{"kind":"Member","name":"GetLanguageDict","usr":"c:@S@idCommon@F@GetLanguageDict#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"RemoveColors","usr":"c:@S@idStr@F@RemoveColors#"},{"kind":"DeclRef","name":"selectedName","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"selectedPath","usr":""},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"StripLeadingOnce","usr":"c:@S@idStr@F@StripLeadingOnce#*1C#"},{"kind":"DeclRef","name":"selectedPath","usr":""},{"kind":"Member","name":"SetCVarString","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"DeclRef","name":"CVAR_ARCHIVE","usr":"c:@EA@cvarFlags_t@CVAR_ARCHIVE"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"shot","usr":""},{"kind":"Member","name":"RetainedPauseShot","usr":"c:@S@idSessionLocal@F@RetainedPauseShot#*1C#S0_#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"Member","name":"retainedCreateMapSearch","usr":"c:@S@idSessionLocal@FI@retainedCreateMapSearch"},{"kind":"Member","name":"SetCVarString","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@cvarSystem"},{"kind":"Member","name":"GetCVarString","usr":"c:@S@idCVarSystem@F@GetCVarString#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"shot","usr":""},{"kind":"Member","name":"RetainedPauseShot","usr":"c:@S@idSessionLocal@F@RetainedPauseShot#*1C#S0_#1"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"selectedPath","usr":""},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"StripLeadingOnce","usr":"c:@S@idStr@F@StripLeadingOnce#*1C#"},{"kind":"DeclRef","name":"selectedPath","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"selectedName","usr":""},{"kind":"DeclRef","name":"selectedPath","usr":""},{"kind":"Member","name":"GetNumMaps","usr":"c:@S@idFileSystem@F@GetNumMaps#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetMapDecl","usr":"c:@S@idFileSystem@F@GetMapDecl#I#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"dict","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"selectedName","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idLangDict@F@GetString#*1C#1"},{"kind":"Member","name":"GetLanguageDict","usr":"c:@S@idCommon@F@GetLanguageDict#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"RemoveColors","usr":"c:@S@idStr@F@RemoveColors#"},{"kind":"DeclRef","name":"selectedName","usr":""},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"Member","name":"retainedCreateMaps","usr":"c:@S@idSessionLocal@FI@retainedCreateMaps"},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"retainedCreateMapTotal","usr":"c:@S@idSessionLocal@FI@retainedCreateMapTotal"},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"retainedCreateMapFirst","usr":"c:@S@idSessionLocal@FI@retainedCreateMapFirst"},{"kind":"Member","name":"SetStateInt","usr":"c:@S@idUserInterface@F@SetStateInt#*1C#I#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"retainedCreateMapSelected","usr":"c:@S@idSessionLocal@FI@retainedCreateMapSelected"},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"Member","name":"retainedCreateMapSearch","usr":"c:@S@idSessionLocal@FI@retainedCreateMapSearch"},{"kind":"Member","name":"SetStateBool","usr":"c:@S@idUserInterface@F@SetStateBool#*1C#b#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"retainedCreateMapAllModes","usr":"c:@S@idSessionLocal@FI@retainedCreateMapAllModes"},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"selectedName","usr":""},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"selectedPath","usr":""},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"shot","usr":""},{"kind":"Member","name":"StateChanged","usr":"c:@S@idUserInterface@F@StateChanged#I#b#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"GetPresentationTime","usr":"c:@S@idCommon@F@GetPresentationTime#1"},{"kind":"DeclRef","name":"common","usr":"c:@common"}]}
             }
           ],
           "jk2": [
@@ -6925,35 +7171,59 @@
           "excluded": "campaign NPCs do not occupy bot roster slots."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-bot-list",
+          "reference": "jkx-presentation-source-inventory.md#h24-configuration",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "UI_GetBotInfoByName, UI_GetBotInfoByNumber, UI_GetBotNameByNumber, UI_GetNumBots, UI_LoadBots, UI_LoadBotsFromFile, UI_AIFromName, UI_BotName_HandleKey, UI_BotSkill_HandleKey, UI_DrawBotName, UI_DrawBotSkill. UI_GetBotInfoByName - Resolve bot names and roster entries for the selected slot and difficulty before adding participants. Session_menu.cpp publishes count and createBotSkill for hosting. PublishRetainedPlayers enumerates connected clients and rvBotManager picks names at spawn. Neither menu offers retail roster selection by name or number.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-bot-list",
+              "result": "mixed",
               "bindings": {
-                "ui/ui_gameinfo.c:UI_GetBotInfoByName": [],
-                "ui/ui_gameinfo.c:UI_GetBotInfoByNumber": [],
-                "ui/ui_gameinfo.c:UI_GetBotNameByNumber": [],
-                "ui/ui_gameinfo.c:UI_GetNumBots": [],
+                "ui/ui_gameinfo.c:UI_GetBotInfoByName": [
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP"
+                ],
+                "ui/ui_gameinfo.c:UI_GetBotInfoByNumber": [
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP"
+                ],
+                "ui/ui_gameinfo.c:UI_GetBotNameByNumber": [
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP"
+                ],
+                "ui/ui_gameinfo.c:UI_GetNumBots": [
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP"
+                ],
                 "ui/ui_gameinfo.c:UI_LoadBots": [],
                 "ui/ui_gameinfo.c:UI_LoadBotsFromFile": [],
                 "ui/ui_main.c:UI_AIFromName": [],
-                "ui/ui_main.c:UI_BotName_HandleKey": [],
+                "ui/ui_main.c:UI_BotName_HandleKey": [
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP"
+                ],
                 "ui/ui_main.c:UI_BotSkill_HandleKey": [],
-                "ui/ui_main.c:UI_DrawBotName": [],
+                "ui/ui_main.c:UI_DrawBotName": [
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP"
+                ],
                 "ui/ui_main.c:UI_DrawBotSkill": []
-              }
+              },
+              "notes": "Host bot roster selection. Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "PublishRetainedPlayers enumerates connected clients while rvBotManager chooses spawned identities. Neither supplies a selectable roster and skill menu with authored retail entries.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-bot-list"
+              "result": "adapted",
+              "notes": "Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Session_menu.cpp publishes count and createBotSkill for hosting. PublishRetainedPlayers enumerates connected clients and rvBotManager picks names at spawn. Neither menu offers retail roster selection by name or number.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-bot-list"
+              "result": "partial",
+              "notes": "Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             }
           },
           "source": [
@@ -6969,10 +7239,29 @@
             "ui/ui_main.c:UI_DrawBotName",
             "ui/ui_main.c:UI_DrawBotSkill"
           ],
-          "notes": "UI_GetBotInfoByName - Resolve bot names and roster entries for the selected slot and difficulty before adding participants. Session_menu.cpp publishes count and createBotSkill for hosting. PublishRetainedPlayers enumerates connected clients and rvBotManager picks names at spawn. Neither menu offers retail roster selection by name or number.",
-          "classification": "unresolved",
+          "notes": "UI_GetBotInfoByName - Resolve bot names and roster entries for the selected slot and difficulty before adding participants. Session_menu.cpp publishes count and createBotSkill for hosting. PublishRetainedPlayers enumerates connected clients and rvBotManager picks names at spawn. Neither menu offers retail roster selection by name or number. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-bot-list. H24. Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+          "reviewed": [
+            "ui/ui_gameinfo.c:UI_GetBotInfoByName",
+            "ui/ui_gameinfo.c:UI_GetBotInfoByNumber",
+            "ui/ui_gameinfo.c:UI_GetBotNameByNumber",
+            "ui/ui_gameinfo.c:UI_GetNumBots",
+            "ui/ui_gameinfo.c:UI_LoadBots",
+            "ui/ui_gameinfo.c:UI_LoadBotsFromFile",
+            "ui/ui_main.c:UI_AIFromName",
+            "ui/ui_main.c:UI_BotName_HandleKey",
+            "ui/ui_main.c:UI_BotSkill_HandleKey",
+            "ui/ui_main.c:UI_DrawBotName",
+            "ui/ui_main.c:UI_DrawBotSkill"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor."
           }
         },
         "jk3sp": {
@@ -6985,37 +7274,61 @@
           "excluded": "campaign NPCs do not occupy bot roster slots."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-bot-list",
+          "reference": "jkx-presentation-source-inventory.md#h24-configuration",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "UI_GetBotInfoByName, UI_GetBotInfoByNumber, UI_GetBotNameByNumber, UI_GetNumBots, UI_LoadBots, UI_LoadBotsFromFile, UI_AIFromName, UI_BotName_HandleKey, UI_BotSkill_HandleKey, UI_DrawBotName, UI_DrawBotSkill, UI_SetBotButton, UpdateBotButtons. UI_GetBotInfoByName - Resolve bot names and roster entries for the selected slot and difficulty before adding participants. Session_menu.cpp publishes count and createBotSkill for hosting. PublishRetainedPlayers enumerates connected clients and rvBotManager picks names at spawn. Neither menu offers retail roster selection by name or number.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-bot-list",
+              "result": "mixed",
               "bindings": {
-                "ui/ui_gameinfo.c:UI_GetBotInfoByName": [],
-                "ui/ui_gameinfo.c:UI_GetBotInfoByNumber": [],
-                "ui/ui_gameinfo.c:UI_GetBotNameByNumber": [],
-                "ui/ui_gameinfo.c:UI_GetNumBots": [],
+                "ui/ui_gameinfo.c:UI_GetBotInfoByName": [
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP"
+                ],
+                "ui/ui_gameinfo.c:UI_GetBotInfoByNumber": [
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP"
+                ],
+                "ui/ui_gameinfo.c:UI_GetBotNameByNumber": [
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP"
+                ],
+                "ui/ui_gameinfo.c:UI_GetNumBots": [
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP"
+                ],
                 "ui/ui_gameinfo.c:UI_LoadBots": [],
                 "ui/ui_gameinfo.c:UI_LoadBotsFromFile": [],
                 "ui/ui_main.c:UI_AIFromName": [],
-                "ui/ui_main.c:UI_BotName_HandleKey": [],
+                "ui/ui_main.c:UI_BotName_HandleKey": [
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP"
+                ],
                 "ui/ui_main.c:UI_BotSkill_HandleKey": [],
-                "ui/ui_main.c:UI_DrawBotName": [],
+                "ui/ui_main.c:UI_DrawBotName": [
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+                  "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP"
+                ],
                 "ui/ui_main.c:UI_DrawBotSkill": [],
                 "ui/ui_main.c:UI_SetBotButton": [],
                 "ui/ui_main.c:UpdateBotButtons": []
-              }
+              },
+              "notes": "Host bot roster selection. Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "PublishRetainedPlayers enumerates connected clients while rvBotManager chooses spawned identities. Neither supplies a selectable roster and skill menu with authored retail entries.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-bot-list"
+              "result": "adapted",
+              "notes": "Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Session_menu.cpp publishes count and createBotSkill for hosting. PublishRetainedPlayers enumerates connected clients and rvBotManager picks names at spawn. Neither menu offers retail roster selection by name or number.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-bot-list"
+              "result": "partial",
+              "notes": "Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             }
           },
           "source": [
@@ -7033,13 +7346,163 @@
             "ui/ui_main.c:UI_SetBotButton",
             "ui/ui_main.c:UpdateBotButtons"
           ],
-          "notes": "UI_GetBotInfoByName - Resolve bot names and roster entries for the selected slot and difficulty before adding participants. Session_menu.cpp publishes count and createBotSkill for hosting. PublishRetainedPlayers enumerates connected clients and rvBotManager picks names at spawn. Neither menu offers retail roster selection by name or number.",
-          "classification": "unresolved",
+          "notes": "UI_GetBotInfoByName - Resolve bot names and roster entries for the selected slot and difficulty before adding participants. Session_menu.cpp publishes count and createBotSkill for hosting. PublishRetainedPlayers enumerates connected clients and rvBotManager picks names at spawn. Neither menu offers retail roster selection by name or number. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-bot-list. H24. Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+          "reviewed": [
+            "ui/ui_gameinfo.c:UI_GetBotInfoByName",
+            "ui/ui_gameinfo.c:UI_GetBotInfoByNumber",
+            "ui/ui_gameinfo.c:UI_GetBotNameByNumber",
+            "ui/ui_gameinfo.c:UI_GetNumBots",
+            "ui/ui_gameinfo.c:UI_LoadBots",
+            "ui/ui_gameinfo.c:UI_LoadBotsFromFile",
+            "ui/ui_main.c:UI_AIFromName",
+            "ui/ui_main.c:UI_BotName_HandleKey",
+            "ui/ui_main.c:UI_BotSkill_HandleKey",
+            "ui/ui_main.c:UI_DrawBotName",
+            "ui/ui_main.c:UI_DrawBotSkill",
+            "ui/ui_main.c:UI_SetBotButton",
+            "ui/ui_main.c:UpdateBotButtons"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor."
+          },
+          "ownershipPlan": {
+            "owner": "Q4+JKX",
+            "confidence": "Confirmed",
+            "basis": "Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor."
           }
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "bot-list",
+          "id": "presentation.bot-list.mp.h24",
+          "mode": "mp",
+          "label": "Host bot roster selection",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/hud/BotMenu.inl:BotRosterMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Host bot roster selection. Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/hud/BotMenu.inl","function":"BotRosterMP","usr":"c:BotMenu.inl@F@BotRosterMP#","kind":"Function","context":[],"line":6,"column":1,"endLine":15,"endColumn":2,"provisional":false,"fingerprint":"1d435dd607eaecf5e96127ced488778fa68c1e1651da771505bea7ec205b2b22","structure":"75641fc8f7dab548275deab04e4b67474fc7daac35de53ef863b09b34ec6707d","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"roster","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"roster","usr":""},{"kind":"DeclRef","name":"roster","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/mp/hud/BotMenu.inl:BotInputMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Host bot roster selection. Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/hud/BotMenu.inl","function":"BotInputMP","usr":"c:BotMenu.inl@F@BotInputMP#&1$@S@idCmdArgs#b#","kind":"Function","context":[],"line":38,"column":1,"endLine":91,"endColumn":2,"provisional":false,"fingerprint":"48cdc448e7857aa4a5e6b42e32d7e0b23552a07539f5fc64051b01f58ad27bc9","structure":"4b41dfbe2f830f3b8bcfc73f0fc0f0b005a9f22536096b309c335cbb0ff25785","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"BotRosterMP","usr":"c:BotMenu.inl@F@BotRosterMP#"},{"kind":"DeclRef","name":"move","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"roster","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_ESCAPE","usr":"c:@EA@keyNum_t@K_ESCAPE"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY4","usr":"c:@EA@keyNum_t@K_JOY4"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_BACKSPACE","usr":"c:@EA@keyNum_t@K_BACKSPACE"},{"kind":"Member","name":"IsTeamGame","usr":"c:@S@idGameLocal@F@IsTeamGame#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_MOUSE1","usr":"c:@EA@keyNum_t@K_MOUSE1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_MOUSE2","usr":"c:@EA@keyNum_t@K_MOUSE2"},{"kind":"DeclRef","name":"WritePrinter","usr":"c:@F@WritePrinter"},{"kind":"DeclRef","name":"Hit","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"teams","usr":""},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"DeclRef","name":"hit","usr":""},{"kind":"DeclRef","name":"click","usr":""},{"kind":"DeclRef","name":"move","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_UPARROW","usr":"c:@EA@keyNum_t@K_UPARROW"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY9","usr":"c:@EA@keyNum_t@K_JOY9"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_MWHEELUP","usr":"c:@EA@keyNum_t@K_MWHEELUP"},{"kind":"DeclRef","name":"up","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_DOWNARROW","usr":"c:@EA@keyNum_t@K_DOWNARROW"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY10","usr":"c:@EA@keyNum_t@K_JOY10"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_MWHEELDOWN","usr":"c:@EA@keyNum_t@K_MWHEELDOWN"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_TAB","usr":"c:@EA@keyNum_t@K_TAB"},{"kind":"DeclRef","name":"click","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_ENTER","usr":"c:@EA@keyNum_t@K_ENTER"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_KP_ENTER","usr":"c:@EA@keyNum_t@K_KP_ENTER"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY3","usr":"c:@EA@keyNum_t@K_JOY3"},{"kind":"DeclRef","name":"activate","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"roster","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"Member","name":"name","usr":"c:@N@jkx@S@botMenu_t@FI@name"},{"kind":"DeclRef","name":"botChoice","usr":"c:BotMenu.inl@botChoice"},{"kind":"DeclRef","name":"teams","usr":""},{"kind":"DeclRef","name":"TEAM_NONE","usr":"c:@EA@team_t@TEAM_NONE"},{"kind":"Member","name":"blue","usr":"c:@N@jkx@S@botMenu_t@FI@blue"},{"kind":"DeclRef","name":"botChoice","usr":"c:BotMenu.inl@botChoice"},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"AddBot","usr":"c:@S@rvBotManager@F@AddBot#*1C#f#b#I#I#S0_#"},{"kind":"DeclRef","name":"botManager","usr":"c:@botManager"},{"kind":"Member","name":"operator const char *","usr":"c:@botManager"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"skill","usr":"c:@N@jkx@S@botMenu_t@FI@skill"},{"kind":"DeclRef","name":"botChoice","usr":"c:BotMenu.inl@botChoice"},{"kind":"DeclRef","name":"team","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_MOUSE2","usr":"c:@EA@keyNum_t@K_MOUSE2"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_LEFTARROW","usr":"c:@EA@keyNum_t@K_LEFTARROW"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY11","usr":"c:@EA@keyNum_t@K_JOY11"},{"kind":"DeclRef","name":"activate","usr":""},{"kind":"DeclRef","name":"previous","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_RIGHTARROW","usr":"c:@EA@keyNum_t@K_RIGHTARROW"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY12","usr":"c:@EA@keyNum_t@K_JOY12"},{"kind":"Member","name":"Cycle","usr":"c:@N@jkx@S@botMenu_t@F@Cycle#I#I#I#b#"},{"kind":"DeclRef","name":"botChoice","usr":"c:BotMenu.inl@botChoice"},{"kind":"DeclRef","name":"previous","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"roster","usr":""},{"kind":"DeclRef","name":"teams","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/mp/hud/BotMenu.inl:DrawBotMenuMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Host bot roster selection. Converted roster entries cycle by title and submit name, skill and team to the native host manager. No Siege population or skirmish personality editor.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/hud/BotMenu.inl","function":"DrawBotMenuMP","usr":"c:BotMenu.inl@F@DrawBotMenuMP#","kind":"Function","context":[],"line":93,"column":1,"endLine":141,"endColumn":2,"provisional":false,"fingerprint":"0f0be819f24c49a509cda58cc343ee1cbe5c1ac595d9a93a87553fab0e0ba6ff","structure":"976add1385cb39b2756236e341b42bbeef6f073ed9ff02204269ebea97750116","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"BotRosterMP","usr":"c:BotMenu.inl@F@BotRosterMP#"},{"kind":"DeclRef","name":"roster","usr":""},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"GetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@GetUseUIViewportFor2D#1"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"SetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@SetUseUIViewportFor2D#b#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"SetColor","usr":"c:@S@idRenderSystem@F@SetColor#&1$@S@idVec4#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"CXXConstruct","name":"idVec4","usr":""},{"kind":"CXXConstruct","name":"idVec4","usr":""},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"IsTeamGame","usr":"c:@S@idGameLocal@F@IsTeamGame#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"roster","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"Member","name":"name","usr":"c:@N@jkx@S@botMenu_t@FI@name"},{"kind":"DeclRef","name":"botChoice","usr":"c:BotMenu.inl@botChoice"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"blue","usr":"c:@N@jkx@S@botMenu_t@FI@blue"},{"kind":"DeclRef","name":"botChoice","usr":"c:BotMenu.inl@botChoice"},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"Member","name":"skill","usr":"c:@N@jkx@S@botMenu_t@FI@skill"},{"kind":"DeclRef","name":"botChoice","usr":"c:BotMenu.inl@botChoice"},{"kind":"Member","name":"SetColor","usr":"c:@S@idRenderSystem@F@SetColor#&1$@S@idVec4#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"Member","name":"SetColor","usr":"c:@S@idRenderSystem@F@SetColor#&1$@S@idVec4#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"SetColor","usr":"c:@S@idRenderSystem@F@SetColor#&1$@S@idVec4#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"Member","name":"SetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@SetUseUIViewportFor2D#b#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"viewport","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_GetBotInfoByName"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_GetBotInfoByNumber"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_GetBotNameByNumber"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_GetNumBots"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_LoadBots"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_LoadBotsFromFile"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_AIFromName"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_BotName_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_BotSkill_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawBotName"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawBotSkill"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_GetBotInfoByName"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_GetBotInfoByNumber"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_GetBotNameByNumber"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_GetNumBots"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_LoadBots"
+            },
+            {
+              "symbol": "ui/ui_gameinfo.c:UI_LoadBotsFromFile"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_AIFromName"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_BotName_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_BotSkill_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawBotName"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawBotSkill"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SetBotButton"
+            },
+            {
+              "symbol": "ui/ui_main.c:UpdateBotButtons"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.break-effects",
@@ -10117,14 +10580,39 @@
           }
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-character-choice",
+          "reference": "jkx-presentation-source-inventory.md#h24-configuration",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "ui/ui_main.c:UI_BuildQ3Model_List": [],
+                "ui/ui_main.c:UI_DrawEffects": [],
+                "ui/ui_main.c:UI_DrawSkinColor": [
+                  "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP"
+                ],
+                "ui/ui_main.c:UI_Effects_HandleKey": [],
+                "ui/ui_main.c:UI_HeadCountByColor": [],
+                "ui/ui_main.c:UI_HeadCountByTeam": [],
+                "ui/ui_main.c:UI_SelectedHead": [],
+                "ui/ui_main.c:UI_SelectedTeamHead": [
+                  "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP"
+                ],
+                "ui/ui_main.c:UI_hasSkinForBase": [
+                  "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP"
+                ]
+              },
+              "notes": "Resolve requested team and class appearance. Team and forced class model policy runs on top of native userinfo. The accepted Siege slot constrains Academy skins. The full retail portrait feeder remains open.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Team and forced class model policy runs on top of native userinfo. The accepted Siege slot constrains Academy skins. The full retail portrait feeder remains open.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "The retained appearance tab rebuilds allowable model rows for team and slot. The JKX roster, skin tint and voice bindings need separate review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-character-choice"
+              "notes": "Team and forced class model policy runs on top of native userinfo. The accepted Siege slot constrains Academy skins. The full retail portrait feeder remains open.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             }
           },
           "source": [
@@ -10138,43 +10626,69 @@
             "ui/ui_main.c:UI_SelectedTeamHead",
             "ui/ui_main.c:UI_hasSkinForBase"
           ],
-          "notes": "UI_BuildQ3Model_List - Build eligible model and skin choices and synchronize appearance, effect color and voice-related settings. The retained appearance tab rebuilds allowable model rows for team and slot. The JKX roster, skin tint and voice bindings need separate review.",
-          "classification": "native",
+          "notes": "UI_BuildQ3Model_List - Build eligible model and skin choices and synchronize appearance, effect color and voice-related settings. The retained appearance tab rebuilds allowable model rows for team and slot. The JKX roster, skin tint and voice bindings need separate review. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-character-choice. H24. Team and forced class model policy runs on top of native userinfo. The accepted Siege slot constrains Academy skins. The full retail portrait feeder remains open.",
+          "classification": "specialized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/game/MultiplayerGame.cpp:idMultiplayerGame::RetainedModelChoiceCached",
-          "decisionOwner": "Q4"
+          "owner": "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP",
+          "decisionOwner": "JKX",
+          "reviewed": [
+            "ui/ui_main.c:UI_BuildQ3Model_List",
+            "ui/ui_main.c:UI_DrawEffects",
+            "ui/ui_main.c:UI_DrawSkinColor",
+            "ui/ui_main.c:UI_Effects_HandleKey",
+            "ui/ui_main.c:UI_HeadCountByColor",
+            "ui/ui_main.c:UI_HeadCountByTeam",
+            "ui/ui_main.c:UI_SelectedHead",
+            "ui/ui_main.c:UI_SelectedTeamHead",
+            "ui/ui_main.c:UI_hasSkinForBase"
+          ]
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-character-choice",
+          "reference": "jkx-presentation-source-inventory.md#h24-configuration",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "IsImageFile, UI_BuildPlayerModel_List, UI_DrawEffects, UI_GetCharacterCvars, UI_ParseColorData, UI_ResetCharacterListBoxes, UI_SetSexandSoundForModel, UI_UpdateCharacter, UI_UpdateCharacterCvars, UI_UpdateCharacterSkin. IsImageFile - Build eligible model and skin choices and synchronize appearance, effect color and voice-related settings. Campaign character settings resolve through console commands and cvars. The Academy character creation list and color controls are deferred.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-character-choice",
+              "result": "mixed",
               "bindings": {
                 "ui/ui_main.cpp:IsImageFile": [],
                 "ui/ui_main.cpp:UI_BuildPlayerModel_List": [],
                 "ui/ui_main.cpp:UI_DrawEffects": [],
-                "ui/ui_main.cpp:UI_GetCharacterCvars": [],
+                "ui/ui_main.cpp:UI_GetCharacterCvars": [
+                  "src/game/jkx/jk3sp/Character.cpp:characterSelection_t::Resolve",
+                  "src/game/jkx/jk3sp/Character.cpp:InitPlayerFromCvars"
+                ],
                 "ui/ui_main.cpp:UI_ParseColorData": [],
                 "ui/ui_main.cpp:UI_ResetCharacterListBoxes": [],
-                "ui/ui_main.cpp:UI_SetSexandSoundForModel": [],
-                "ui/ui_main.cpp:UI_UpdateCharacter": [],
-                "ui/ui_main.cpp:UI_UpdateCharacterCvars": [],
-                "ui/ui_main.cpp:UI_UpdateCharacterSkin": []
-              }
+                "ui/ui_main.cpp:UI_SetSexandSoundForModel": [
+                  "src/game/jkx/jk3sp/Character.cpp:characterSelection_t::Resolve",
+                  "src/game/jkx/jk3sp/Character.cpp:InitPlayerFromCvars"
+                ],
+                "ui/ui_main.cpp:UI_UpdateCharacter": [
+                  "src/game/jkx/jk3sp/Character.cpp:characterSelection_t::Resolve",
+                  "src/game/jkx/jk3sp/Character.cpp:InitPlayerFromCvars"
+                ],
+                "ui/ui_main.cpp:UI_UpdateCharacterCvars": [
+                  "src/game/jkx/jk3sp/Character.cpp:characterSelection_t::Resolve",
+                  "src/game/jkx/jk3sp/Character.cpp:InitPlayerFromCvars"
+                ],
+                "ui/ui_main.cpp:UI_UpdateCharacterSkin": [
+                  "src/game/jkx/jk3sp/Character.cpp:characterSelection_t::Resolve",
+                  "src/game/jkx/jk3sp/Character.cpp:InitPlayerFromCvars"
+                ]
+              },
+              "notes": "Campaign appearance and voice selection. Resolve the chosen parts before applying body, voice and tint. The saved actor supplies its own settings. The initial portrait list and colour swatches still need the creation front end.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "The Jaden character commands resolve model and part settings at runtime. The mission loadout flow (65087a933) chooses Force and weapons without a species, skin and tint creation page.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-character-choice"
+              "result": "adapted",
+              "notes": "Resolve the chosen parts before applying body, voice and tint. The saved actor supplies its own settings. The initial portrait list and colour swatches still need the creation front end.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Campaign character settings resolve through console commands and cvars. The Academy character creation list and color controls are deferred.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-character-choice"
+              "result": "partial",
+              "notes": "Resolve the chosen parts before applying body, voice and tint. The saved actor supplies its own settings. The initial portrait list and colour swatches still need the creation front end.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             }
           },
           "source": [
@@ -10189,21 +10703,81 @@
             "ui/ui_main.cpp:UI_UpdateCharacterCvars",
             "ui/ui_main.cpp:UI_UpdateCharacterSkin"
           ],
-          "notes": "IsImageFile - Build eligible model and skin choices and synchronize appearance, effect color and voice-related settings. Campaign character settings resolve through console commands and cvars. The Academy character creation list and color controls are deferred.",
-          "classification": "unresolved",
+          "notes": "IsImageFile - Build eligible model and skin choices and synchronize appearance, effect color and voice-related settings. Campaign character settings resolve through console commands and cvars. The Academy character creation list and color controls are deferred. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-character-choice. H24. Resolve the chosen parts before applying body, voice and tint. The saved actor supplies its own settings. The initial portrait list and colour swatches still need the creation front end.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/jk3sp/Character.cpp:characterSelection_t::Resolve",
+          "reviewed": [
+            "ui/ui_main.cpp:IsImageFile",
+            "ui/ui_main.cpp:UI_BuildPlayerModel_List",
+            "ui/ui_main.cpp:UI_DrawEffects",
+            "ui/ui_main.cpp:UI_GetCharacterCvars",
+            "ui/ui_main.cpp:UI_ParseColorData",
+            "ui/ui_main.cpp:UI_ResetCharacterListBoxes",
+            "ui/ui_main.cpp:UI_SetSexandSoundForModel",
+            "ui/ui_main.cpp:UI_UpdateCharacter",
+            "ui/ui_main.cpp:UI_UpdateCharacterCvars",
+            "ui/ui_main.cpp:UI_UpdateCharacterSkin"
+          ],
+          "decisionOwner": "JKX",
+          "ownershipPlan": {
+            "owner": "JKX",
+            "confidence": "Confirmed",
+            "basis": "Resolve the chosen parts before applying body, voice and tint. The saved actor supplies its own settings. The initial portrait list and colour swatches still need the creation front end."
           }
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-character-choice",
+          "reference": "jkx-presentation-source-inventory.md#h24-configuration",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "ui/ui_main.c:UI_BuildPlayerModel_List": [],
+                "ui/ui_main.c:UI_BuildQ3Model_List": [],
+                "ui/ui_main.c:UI_DrawSkinColor": [
+                  "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP",
+                  "src/game/jkx/jk3mp/SiegeLoadout.inl:InstallSiegeClassJK3MP"
+                ],
+                "ui/ui_main.c:UI_GetCharacterCvars": [],
+                "ui/ui_main.c:UI_HeadCountByColor": [],
+                "ui/ui_main.c:UI_ParseColorData": [],
+                "ui/ui_main.c:UI_ResetCharacterListBoxes": [],
+                "ui/ui_main.c:UI_SelectedTeamHead": [
+                  "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP",
+                  "src/game/jkx/jk3mp/SiegeLoadout.inl:InstallSiegeClassJK3MP"
+                ],
+                "ui/ui_main.c:UI_UpdateCharacter": [
+                  "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP",
+                  "src/game/jkx/jk3mp/SiegeLoadout.inl:InstallSiegeClassJK3MP"
+                ],
+                "ui/ui_main.c:UI_UpdateCharacterCvars": [
+                  "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP",
+                  "src/game/jkx/jk3mp/SiegeLoadout.inl:InstallSiegeClassJK3MP"
+                ],
+                "ui/ui_main.c:UI_UpdateCharacterSkin": [
+                  "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP",
+                  "src/game/jkx/jk3mp/SiegeLoadout.inl:InstallSiegeClassJK3MP"
+                ],
+                "ui/ui_main.c:UI_hasSkinForBase": [
+                  "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP",
+                  "src/game/jkx/jk3mp/SiegeLoadout.inl:InstallSiegeClassJK3MP"
+                ],
+                "ui/ui_main.c:bIsImageFile": []
+              },
+              "notes": "Resolve requested team and class appearance. Team and forced class model policy runs on top of native userinfo. The accepted Siege slot constrains Academy skins. The full retail portrait feeder remains open.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Team and forced class model policy runs on top of native userinfo. The accepted Siege slot constrains Academy skins. The full retail portrait feeder remains open.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "The retained appearance tab rebuilds allowable model rows for team and slot. The JKX roster, skin tint and voice bindings need separate review.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-character-choice"
+              "notes": "Team and forced class model policy runs on top of native userinfo. The accepted Siege slot constrains Academy skins. The full retail portrait feeder remains open.",
+              "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
             }
           },
           "source": [
@@ -10221,13 +10795,33 @@
             "ui/ui_main.c:UI_hasSkinForBase",
             "ui/ui_main.c:bIsImageFile"
           ],
-          "notes": "UI_BuildPlayerModel_List - Build eligible model and skin choices and synchronize appearance, effect color and voice-related settings. The retained appearance tab rebuilds allowable model rows for team and slot. The JKX roster, skin tint and voice bindings need separate review.",
-          "classification": "native",
+          "notes": "UI_BuildPlayerModel_List - Build eligible model and skin choices and synchronize appearance, effect color and voice-related settings. The retained appearance tab rebuilds allowable model rows for team and slot. The JKX roster, skin tint and voice bindings need separate review. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-character-choice. H24. Team and forced class model policy runs on top of native userinfo. The accepted Siege slot constrains Academy skins. The full retail portrait feeder remains open.",
+          "classification": "specialized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/game/MultiplayerGame.cpp:idMultiplayerGame::RetainedModelChoiceCached",
-          "decisionOwner": "Q4"
+          "owner": "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP",
+          "decisionOwner": "JKX",
+          "reviewed": [
+            "ui/ui_main.c:UI_BuildPlayerModel_List",
+            "ui/ui_main.c:UI_BuildQ3Model_List",
+            "ui/ui_main.c:UI_DrawSkinColor",
+            "ui/ui_main.c:UI_GetCharacterCvars",
+            "ui/ui_main.c:UI_HeadCountByColor",
+            "ui/ui_main.c:UI_ParseColorData",
+            "ui/ui_main.c:UI_ResetCharacterListBoxes",
+            "ui/ui_main.c:UI_SelectedTeamHead",
+            "ui/ui_main.c:UI_UpdateCharacter",
+            "ui/ui_main.c:UI_UpdateCharacterCvars",
+            "ui/ui_main.c:UI_UpdateCharacterSkin",
+            "ui/ui_main.c:UI_hasSkinForBase",
+            "ui/ui_main.c:bIsImageFile"
+          ],
+          "ownershipPlan": {
+            "owner": "JKX",
+            "confidence": "Confirmed",
+            "basis": "Team and forced class model policy runs on top of native userinfo. The accepted Siege slot constrains Academy skins. The full retail portrait feeder remains open."
+          }
         }
       },
       "blockMap": [
@@ -10250,6 +10844,173 @@
                 "notes": "PublishRetainedSettings and HandleRetainedMenuCommand consult the same team-filtered model cache. The teammate slot requires team play. This controls native model choices independently of Academy loadout validation. (e79fa3e73)",
                 "evidence": "jkx-implementation-sharing.md#multiplayer-presentation"
               }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "ui/ui_main.c:UI_BuildQ3Model_List"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawEffects"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawSkinColor"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_Effects_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_HeadCountByColor"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_HeadCountByTeam"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SelectedHead"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SelectedTeamHead"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_hasSkinForBase"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.c:UI_BuildPlayerModel_List"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_BuildQ3Model_List"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_DrawSkinColor"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_GetCharacterCvars"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_HeadCountByColor"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_ParseColorData"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_ResetCharacterListBoxes"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SelectedTeamHead"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_UpdateCharacter"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_UpdateCharacterCvars"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_UpdateCharacterSkin"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_hasSkinForBase"
+            },
+            {
+              "symbol": "ui/ui_main.c:bIsImageFile"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "character-choice",
+          "id": "presentation.character-choice.sp.h24",
+          "mode": "sp",
+          "label": "Campaign appearance and voice selection",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3sp/Character.cpp:characterSelection_t::Resolve",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Campaign appearance and voice selection. Resolve the chosen parts before applying body, voice and tint. The saved actor supplies its own settings. The initial portrait list and colour swatches still need the creation front end.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3sp/Character.cpp","function":"jkx::characterSelection_t::Resolve","usr":"c:@N@jkx@S@characterSelection_t@F@Resolve#*1C#","kind":"CXXMethod","context":[],"line":348,"column":1,"endLine":373,"endColumn":2,"provisional":false,"fingerprint":"da0be4a69c98a59c447ed79743f43e929eb3dd19fa7a3263cef7cbe629f1a4de","structure":"b084fbd9fdc6b0667d45c39d164d364345e2c6559bd7cd7107499e1779efec24","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"ValidPart","usr":"c:Character.cpp@aN@F@ValidPart#&1$@S@idStr#"},{"kind":"Member","name":"model","usr":"c:@N@jkx@S@characterSelection_t@FI@model"},{"kind":"DeclRef","name":"ValidPart","usr":"c:Character.cpp@aN@F@ValidPart#&1$@S@idStr#"},{"kind":"Member","name":"head","usr":"c:@N@jkx@S@characterSelection_t@FI@head"},{"kind":"DeclRef","name":"ValidPart","usr":"c:Character.cpp@aN@F@ValidPart#&1$@S@idStr#"},{"kind":"Member","name":"torso","usr":"c:@N@jkx@S@characterSelection_t@FI@torso"},{"kind":"DeclRef","name":"ValidPart","usr":"c:Character.cpp@aN@F@ValidPart#&1$@S@idStr#"},{"kind":"Member","name":"legs","usr":"c:@N@jkx@S@characterSelection_t@FI@legs"},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#*1C#&1$@S@idStr#"},{"kind":"Member","name":"model","usr":"c:@N@jkx@S@characterSelection_t@FI@model"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"Member","name":"FindSkin","usr":"c:@S@idDeclManager@F@FindSkin#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDeclManager@F@FindSkin#*1C#b#"},{"kind":"Member","name":"SkinName","usr":"c:@N@jkx@S@characterSelection_t@F@SkinName#1"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"Member","name":"voice","usr":"c:@N@jkx@S@characterSelection_t@FI@voice"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"Member","name":"sex","usr":"c:@N@jkx@S@characterSelection_t@FI@sex"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#*1C#&1$@S@idStr#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"cinematicPrefix","usr":""},{"kind":"Member","name":"model","usr":"c:@N@jkx@S@characterSelection_t@FI@model"},{"kind":"Member","name":"FindType","usr":"c:@S@idDeclManager@F@FindType#$@EA@declType_t#*1C#b#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"DECL_MODELDEF","usr":"c:@EA@declType_t@DECL_MODELDEF"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDeclManager@F@FindType#$@EA@declType_t#*1C#b#b#"},{"kind":"DeclRef","name":"role","usr":""},{"kind":"DeclRef","name":"def","usr":""},{"kind":"Member","name":"ModelHandle","usr":"c:@S@idDeclModelDef@F@ModelHandle#1"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"Member","name":"IsDefaultModel","usr":"c:@S@idRenderModel@F@IsDefaultModel#1"},{"kind":"Member","name":"ModelHandle","usr":"c:@S@idDeclModelDef@F@ModelHandle#1"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"Member","name":"GetAnim","usr":"c:@S@idDeclModelDef@F@GetAnim#*1C#1"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"DeclRef","name":"HasPlayerBindings","usr":"c:Character.cpp@N@jkx@F@HasPlayerBindings#&1$@S@idDeclModelDef#"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"DeclRef","name":"body","usr":""},{"kind":"Member","name":"ModelHandle","usr":"c:@S@idDeclModelDef@F@ModelHandle#1"},{"kind":"DeclRef","name":"body","usr":""},{"kind":"Member","name":"ModelHandle","usr":"c:@S@idDeclModelDef@F@ModelHandle#1"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"Member","name":"Warning","usr":"c:@S@idGameLocal@F@Warning#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"role","usr":""},{"kind":"DeclRef","name":"body","usr":""},{"kind":"DeclRef","name":"def","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"Member","name":"voice","usr":"c:@N@jkx@S@characterSelection_t@FI@voice"},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"Member","name":"sex","usr":"c:@N@jkx@S@characterSelection_t@FI@sex"}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3sp/Character.cpp:InitPlayerFromCvars",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Campaign appearance and voice selection. Resolve the chosen parts before applying body, voice and tint. The saved actor supplies its own settings. The initial portrait list and colour swatches still need the creation front end.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3sp/Character.cpp","function":"jkx::InitPlayerFromCvars","usr":"c:@N@jkx@F@InitPlayerFromCvars#&$@S@idEntity#","kind":"Function","context":[],"line":204,"column":1,"endLine":226,"endColumn":2,"provisional":false,"fingerprint":"0f94f62aa3b4fcaf61757706bcd73a6491f51280eda861d53e9e38d6fce9e926","structure":"bf8b7a84a678cfd3022c1107bb73ff6c6ae1dc2dbf874a92503279f59c344d0a","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"UsesAcademyCharacter","usr":"c:@N@jkx@F@UsesAcademyCharacter#&1$@S@idEntity#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"CXXConstruct","name":"characterSelection_t","usr":""},{"kind":"Member","name":"FromCvars","usr":"c:@N@jkx@S@characterSelection_t@F@FromCvars#"},{"kind":"DeclRef","name":"selection","usr":""},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx@E@gameTitle_t@GAME_JK3"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"UsesAcademyCharacter","usr":"c:@N@jkx@F@UsesAcademyCharacter#&1$@S@idEntity#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"persistentPlayerInfo","usr":"c:@S@idGameLocal@FI@persistentPlayerInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"FindKey","usr":"c:@S@idDict@F@FindKey#*1C#1"},{"kind":"DeclRef","name":"saved","usr":""},{"kind":"Member","name":"Read","usr":"c:@N@jkx@S@characterSelection_t@F@Read#&1$@S@idDict#"},{"kind":"DeclRef","name":"selection","usr":""},{"kind":"DeclRef","name":"saved","usr":""},{"kind":"Member","name":"Resolve","usr":"c:@N@jkx@S@characterSelection_t@F@Resolve#*1C#"},{"kind":"DeclRef","name":"selection","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"Warning","usr":"c:@S@idGameLocal@F@Warning#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"Member","name":"SkinName","usr":"c:@N@jkx@S@characterSelection_t@F@SkinName#1"},{"kind":"DeclRef","name":"selection","usr":""},{"kind":"Member","name":"Apply","usr":"c:@N@jkx@S@characterSelection_t@F@Apply#&$@S@idEntity#1"},{"kind":"DeclRef","name":"selection","usr":""},{"kind":"DeclRef","name":"actor","usr":""}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.cpp:IsImageFile"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_BuildPlayerModel_List"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_DrawEffects"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_GetCharacterCvars"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_ParseColorData"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_ResetCharacterListBoxes"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_SetSexandSoundForModel"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_UpdateCharacter"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_UpdateCharacterCvars"
+            },
+            {
+              "symbol": "ui/ui_main.cpp:UI_UpdateCharacterSkin"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "character-choice",
+          "id": "presentation.character-choice.mp.h24",
+          "mode": "mp",
+          "label": "Resolve requested team and class appearance",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Resolve requested team and class appearance. Team and forced class model policy runs on top of native userinfo. The accepted Siege slot constrains Academy skins. The full retail portrait feeder remains open.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/Character.inl","function":"jkxMultiplayerPlayer::SetupGameModelMP","usr":"c:@S@jkxMultiplayerPlayer@F@SetupGameModelMP#b#b#","kind":"CXXMethod","context":[],"line":216,"column":1,"endLine":431,"endColumn":2,"provisional":false,"fingerprint":"bd3a3fa30176e8a464968179ca5dc162c1f0720fe192f58185a8163e531f0c40","structure":"fa4bf6012e3dcdf66a080c8086b8286f59edab8577fe80cb5a9112722f12d07c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"queuedModel","usr":"c:@S@jkxMultiplayerPlayer@FI@queuedModel"},{"kind":"Member","name":"deferredModel","usr":"c:@S@jkxMultiplayerPlayer@FI@deferredModel"},{"kind":"Member","name":"queuedModel","usr":"c:@S@jkxMultiplayerPlayer@FI@queuedModel"},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"JK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"DeclRef","name":"JK2MP","usr":"c:@N@jkx"},{"kind":"Member","name":"GetEntityDefName","usr":"c:@S@idEntity@F@GetEntityDefName#1"},{"kind":"DeclRef","name":"Icmpn","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"identity","usr":""},{"kind":"DeclRef","name":"Icmpn","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"identity","usr":""},{"kind":"DeclRef","name":"academyBot","usr":""},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"rosterBot","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"identity","usr":""},{"kind":"DeclRef","name":"MultiplayerPlayerDefinition","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"variant","usr":""},{"kind":"Member","name":"GetUserInfo","usr":"c:@S@idPlayer@F@GetUserInfo#"},{"kind":"Member","name":"ModelDef","usr":"c:@S@idAnimator@F@ModelDef#1"},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idAnimatedEntity@F@GetAnimator#"},{"kind":"DeclRef","name":"info","usr":""},{"kind":"DeclRef","name":"rosterBot","usr":""},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"Member","name":"forcedModelRequest","usr":"c:@S@jkxMultiplayerPlayer@FI@forcedModelRequest"},{"kind":"DeclRef","name":"ForcedPlayerModelMP","usr":"c:Player.cpp@F@ForcedPlayerModelMP#"},{"kind":"DeclRef","name":"loadNow","usr":""},{"kind":"DeclRef","name":"loadNow","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"Member","name":"forcedModelRequest","usr":"c:@S@jkxMultiplayerPlayer@FI@forcedModelRequest"},{"kind":"DeclRef","name":"forcedRequest","usr":""},{"kind":"Member","name":"requestedModelTeam","usr":"c:@S@jkxMultiplayerPlayer@FI@requestedModelTeam"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"Member","name":"forcedModelRequest","usr":"c:@S@jkxMultiplayerPlayer@FI@forcedModelRequest"},{"kind":"DeclRef","name":"forcedRequest","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"Member","name":"forcedModelRequest","usr":"c:@S@jkxMultiplayerPlayer@FI@forcedModelRequest"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"SiegeJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"Member","name":"IsTeamGame","usr":"c:@S@idGameLocal@F@IsTeamGame#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"forced","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"Member","name":"forcedModelRequest","usr":"c:@S@jkxMultiplayerPlayer@FI@forcedModelRequest"},{"kind":"DeclRef","name":"info","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"info","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"forced","usr":""},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"Member","name":"IsTeamGame","usr":"c:@S@idGameLocal@F@IsTeamGame#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"info","usr":""},{"kind":"DeclRef","name":"strchr","usr":"c:@F@strchr"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"info","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"suffix","usr":""},{"kind":"Member","name":"Find","usr":"c:@S@idStr@F@Find#C#I#I#1"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"slash","usr":""},{"kind":"Member","name":"CapLength","usr":"c:@S@idStr@F@CapLength#I#"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"slash","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"suffix","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"siege","usr":""},{"kind":"Member","name":"spectating","usr":"c:@S@idPlayer@FI@spectating"},{"kind":"DeclRef","name":"classModel","usr":""},{"kind":"DeclRef","name":"classSkin","usr":""},{"kind":"DeclRef","name":"classBody","usr":""},{"kind":"Member","name":"Find","usr":"c:@S@idStr@F@Find#C#I#I#1"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"classModel","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"classModel","usr":""},{"kind":"DeclRef","name":"slash","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"request","usr":""},{"kind":"Member","name":"Left","usr":"c:@S@idStr@F@Left#I#1"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"slash","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"classSkin","usr":""},{"kind":"DeclRef","name":"classSkin","usr":""},{"kind":"DeclRef","name":"slash","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"slash","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#S0_#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"family","usr":""},{"kind":"DeclRef","name":"suffix","usr":""},{"kind":"Member","name":"ToLower","usr":"c:@S@idStr@F@ToLower#"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"rosterBot","usr":""},{"kind":"DeclRef","name":"forced","usr":""},{"kind":"DeclRef","name":"classBody","usr":""},{"kind":"DeclRef","name":"TeamAppearanceMP","usr":"c:@N@jkx"},{"kind":"Member","name":"gameType","usr":"c:@S@idGameLocal@FI@gameType"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_TDM","usr":"c:@EA@gameType_t@GAME_TDM"},{"kind":"Member","name":"gameType","usr":"c:@S@idGameLocal@FI@gameType"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAME_CTF","usr":"c:@EA@gameType_t@GAME_CTF"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"siege","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"serverInfo","usr":"c:@S@idGameLocal@FI@serverInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"DeclRef","name":"teamSkin","usr":""},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"DeclRef","name":"teamSkin","usr":""},{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsLocalClient","usr":"c:@S@idPlayer@F@IsLocalClient#1"},{"kind":"Member","name":"IsSpectatedClient","usr":"c:@S@idPlayer@F@IsSpectatedClient#1"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"Member","name":"GetDemoFollowClient","usr":"c:@S@idGameLocal@F@GetDemoFollowClient#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"loadNow","usr":""},{"kind":"DeclRef","name":"rosterBot","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"spectating","usr":"c:@S@idPlayer@FI@spectating"},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"cg_deferPlayers","usr":"c:Player.cpp@cg_deferPlayers"},{"kind":"Member","name":"GameState","usr":"c:@S@idGameLocal@F@GameState#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GAMESTATE_ACTIVE","usr":"c:@EA@gameState_t@GAMESTATE_ACTIVE"},{"kind":"Member","name":"GetCVarBool","usr":"c:@S@idCVarSystem@F@GetCVarBool#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"DeclRef","name":"MayDeferModelMP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"remote","usr":""},{"kind":"DeclRef","name":"forceReload","usr":""},{"kind":"DeclRef","name":"SiegeJK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"IsTeamGame","usr":"c:@S@idGameLocal@F@IsTeamGame#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"teamSkin","usr":""},{"kind":"Member","name":"modelTeam","usr":"c:@S@jkxMultiplayerPlayer@FI@modelTeam"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"useRoster","usr":""},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"PlayerAppearanceJK3MP","usr":"c:Player.cpp@F@PlayerAppearanceJK3MP#&1$@S@idDict#*1C#S2_#&$@S@idStr#S3_#S3_#&$@S@idVec3#"},{"kind":"DeclRef","name":"info","usr":""},{"kind":"DeclRef","name":"info","usr":""},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"teamSkin","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"voiceName","usr":""},{"kind":"DeclRef","name":"skinName","usr":""},{"kind":"DeclRef","name":"tint","usr":""},{"kind":"DeclRef","name":"useRoster","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"identity","usr":""},{"kind":"DeclRef","name":"PlayerBodyMP","usr":"c:Player.cpp@F@PlayerBodyMP#*1C#&S0_#"},{"kind":"Member","name":"operator const char *","usr":"c:Player.cpp@F@PlayerBodyMP#*1C#&S0_#"},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"skin","usr":""},{"kind":"Member","name":"FindDeclWithoutParsing","usr":"c:@S@idDeclManager@F@FindDeclWithoutParsing#$@EA@declType_t#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"DECL_ENTITYDEF","usr":"c:@EA@declType_t@DECL_ENTITYDEF"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDeclManager@F@FindDeclWithoutParsing#$@EA@declType_t#*1C#b#"},{"kind":"DeclRef","name":"body","usr":""},{"kind":"DeclRef","name":"canDefer","usr":""},{"kind":"DeclRef","name":"cached","usr":""},{"kind":"Member","name":"GetState","usr":"c:@S@idDecl@F@GetState#1"},{"kind":"DeclRef","name":"cached","usr":""},{"kind":"DeclRef","name":"DS_PARSED","usr":"c:@EA@declState_t@DS_PARSED"},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"body","usr":""},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"teamSkin","usr":""},{"kind":"DeclRef","name":"skin","usr":""},{"kind":"Member","name":"StripTrailing","usr":"c:@S@idStr@F@StripTrailing#*1C#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"StripTrailing","usr":"c:@S@idStr@F@StripTrailing#*1C#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"teamSkin","usr":""},{"kind":"DeclRef","name":"teamSkin","usr":""},{"kind":"DeclRef","name":"skin","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"voiceName","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#*1C#&1$@S@idStr#"},{"kind":"DeclRef","name":"body","usr":""},{"kind":"DeclRef","name":"classBody","usr":""},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"classes","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"classes","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"request","usr":""},{"kind":"DeclRef","name":"mesh","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"mesh","usr":""},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"DeclRef","name":"skinName","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idVec3@F@Set#f#f#f#"},{"kind":"DeclRef","name":"tint","usr":""},{"kind":"DeclRef","name":"canDefer","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"ResidentModelMP","usr":"c:Player.cpp@F@ResidentModelMP#*1C#&1$@S@idStr#"},{"kind":"Member","name":"operator const char *","usr":"c:Player.cpp@F@ResidentModelMP#*1C#&1$@S@idStr#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"skinName","usr":""},{"kind":"Member","name":"deferredModel","usr":"c:@S@jkxMultiplayerPlayer@FI@deferredModel"},{"kind":"Member","name":"queuedModel","usr":"c:@S@jkxMultiplayerPlayer@FI@queuedModel"},{"kind":"DeclRef","name":"alreadyQueued","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"d_predictionLog","usr":"c:Player.cpp@d_predictionLog"},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"Member","name":"GetName","usr":"c:@S@idDecl@F@GetName#1"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"DeclRef","name":"loadNow","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"d_predictionLog","usr":"c:Player.cpp@d_predictionLog"},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"DeclRef","name":"skinName","usr":""},{"kind":"DeclRef","name":"parts","usr":""},{"kind":"Member","name":"FindSkin","usr":"c:@S@idDeclManager@F@FindSkin#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"operator const char *","usr":"c:@declManager"},{"kind":"DeclRef","name":"skinName","usr":""},{"kind":"DeclRef","name":"parts","usr":""},{"kind":"Member","name":"StripFilename","usr":"c:@S@idStr@F@StripFilename#"},{"kind":"DeclRef","name":"skinName","usr":""},{"kind":"DeclRef","name":"parts","usr":""},{"kind":"Member","name":"FindSkin","usr":"c:@S@idDeclManager@F@FindSkin#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"skinName","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"DeclRef","name":"skinName","usr":""},{"kind":"DeclRef","name":"parts","usr":""},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"voiceName","usr":""},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"rosterBot","usr":""},{"kind":"DeclRef","name":"forced","usr":""},{"kind":"DeclRef","name":"wasForced","usr":""},{"kind":"DeclRef","name":"siege","usr":""},{"kind":"DeclRef","name":"manageSkin","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"parts","usr":""},{"kind":"Member","name":"GetName","usr":"c:@S@idDecl@F@GetName#1"},{"kind":"DeclRef","name":"parts","usr":""},{"kind":"Member","name":"Compare","usr":"c:@S@idVec3@F@Compare#&1$@S@idVec3#f#1"},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"tint","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetName","usr":"c:@S@idDecl@F@GetName#1"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"voice","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"voice","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"voice","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"sameSkin","usr":""},{"kind":"Member","name":"modelTeam","usr":"c:@S@jkxMultiplayerPlayer@FI@modelTeam"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"PlayerRigMP","usr":"c:Player.cpp@F@PlayerRigMP#&1$@S@idDeclModelDef#*1C#b#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:Player.cpp@F@PlayerRigMP#&1$@S@idDeclModelDef#*1C#b#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"voice","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"Member","name":"Warning","usr":"c:@S@idGameLocal@F@Warning#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"teamSkin","usr":""},{"kind":"DeclRef","name":"teamSkin","usr":""},{"kind":"DeclRef","name":"voice","usr":""},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"PlayerRigMP","usr":"c:Player.cpp@F@PlayerRigMP#&1$@S@idDeclModelDef#*1C#b#"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:Player.cpp@F@PlayerRigMP#&1$@S@idDeclModelDef#*1C#b#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"DeclRef","name":"voice","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"parts","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idVec3@F@Set#f#f#f#"},{"kind":"DeclRef","name":"tint","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetName","usr":"c:@S@idDecl@F@GetName#1"},{"kind":"DeclRef","name":"current","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"forceReload","usr":""},{"kind":"Member","name":"spectating","usr":"c:@S@idPlayer@FI@spectating"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"weapon","usr":"c:@S@idPlayer@FI@weapon"},{"kind":"CXXConstruct","name":"idAnimBlend","usr":""},{"kind":"DeclRef","name":"preserve","usr":""},{"kind":"Member","name":"CaptureModelPose","usr":"c:@S@idAnimator@F@CaptureModelPose#&{n5{n3$@S@idAnimBlend#1"},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idAnimatedEntity@F@GetAnimator#"},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"InvalidateHeldPose","usr":"c:@S@jkxSaberMoveController"},{"kind":"DeclRef","name":"Reattach","usr":"c:@S@jkxSeveredLimb"},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"SetModel","usr":"c:@S@idAnimatedEntity@F@SetModel#*1C#"},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"preserve","usr":""},{"kind":"Member","name":"RestoreModelPose","usr":"c:@S@idAnimator@F@RestoreModelPose#&1{n5{n3$@S@idAnimBlend#"},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idAnimatedEntity@F@GetAnimator#"},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"d_predictionLog","usr":"c:Player.cpp@d_predictionLog"},{"kind":"Member","name":"GetWeaponWorldModel","usr":"c:@S@idPlayer@F@GetWeaponWorldModel#1"},{"kind":"Member","name":"GetJointHandle","usr":"c:@S@idAnimator@F@GetJointHandle#*1C#1"},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idAnimatedEntity@F@GetAnimator#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"DeclRef","name":"hand","usr":""},{"kind":"DeclRef","name":"INVALID_JOINT","usr":"c:@E@jointHandle_t@INVALID_JOINT"},{"kind":"Member","name":"GetBindMaster","usr":"c:@S@idEntity@F@GetBindMaster#1"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"Member","name":"GetBindJoint","usr":"c:@S@idEntity@F@GetBindJoint#1"},{"kind":"DeclRef","name":"world","usr":""},{"kind":"DeclRef","name":"hand","usr":""},{"kind":"Member","name":"CurrentAnim","usr":"c:@S@idAnimator@F@CurrentAnim#I#"},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idAnimatedEntity@F@GetAnimator#"},{"kind":"DeclRef","name":"ANIMCHANNEL_LEGS","usr":"c:Anim.h@ANIMCHANNEL_LEGS"},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"restored","usr":""},{"kind":"DeclRef","name":"bound","usr":""},{"kind":"Member","name":"AnimFullName","usr":"c:@S@idAnimBlend@F@AnimFullName#1"},{"kind":"DeclRef","name":"legs","usr":""},{"kind":"Member","name":"GetStartTime","usr":"c:@S@idAnimBlend@F@GetStartTime#1"},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"ANIMCHANNEL_LEGS","usr":"c:Anim.h@ANIMCHANNEL_LEGS"},{"kind":"Member","name":"GetStartTime","usr":"c:@S@idAnimBlend@F@GetStartTime#1"},{"kind":"DeclRef","name":"legs","usr":""},{"kind":"Member","name":"modelTeam","usr":"c:@S@jkxMultiplayerPlayer@FI@modelTeam"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"manageSkin","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"parts","usr":""},{"kind":"Member","name":"GetName","usr":"c:@S@idDecl@F@GetName#1"},{"kind":"DeclRef","name":"parts","usr":""},{"kind":"Member","name":"SetVector","usr":"c:@S@idDict@F@SetVector#*1C#&1$@S@idVec3#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"tint","usr":""},{"kind":"Member","name":"ApplyCharacterSkin","usr":"c:@S@idPlayer@F@ApplyCharacterSkin#"},{"kind":"DeclRef","name":"academy","usr":""},{"kind":"Member","name":"FindKey","usr":"c:@S@idDict@F@FindKey#*1C#1"},{"kind":"DeclRef","name":"voice","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"cue","usr":""},{"kind":"Member","name":"MatchPrefix","usr":"c:@S@idDict@F@MatchPrefix#*1C#*1$@S@idKeyValue#1"},{"kind":"DeclRef","name":"voice","usr":""},{"kind":"DeclRef","name":"cue","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetKey","usr":"c:@S@idKeyValue@F@GetKey#1"},{"kind":"DeclRef","name":"cue","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idKeyValue@F@GetKey#1"},{"kind":"Member","name":"GetValue","usr":"c:@S@idKeyValue@F@GetValue#1"},{"kind":"DeclRef","name":"cue","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"d_predictionLog","usr":"c:Player.cpp@d_predictionLog"},{"kind":"DeclRef","name":"parts","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"Member","name":"GetColor","usr":"c:@S@idEntity@F@GetColor#&$@S@idVec3#1"},{"kind":"DeclRef","name":"currentTint","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"Member","name":"GetName","usr":"c:@S@idDecl@F@GetName#1"},{"kind":"Member","name":"GetSkin","usr":"c:@S@idEntity@F@GetSkin#1"},{"kind":"Member","name":"ToString","usr":"c:@S@idVec3@F@ToString#I#1"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"currentTint","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"Member","name":"GetName","usr":"c:@S@idDecl@F@GetName#1"},{"kind":"Member","name":"ModelDef","usr":"c:@S@idAnimator@F@ModelDef#1"},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idAnimatedEntity@F@GetAnimator#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"NumJoints","usr":"c:@S@idDeclModelDef@F@NumJoints#1"},{"kind":"DeclRef","name":"next","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/SiegeLoadout.inl:InstallSiegeClassJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Resolve requested team and class appearance. Team and forced class model policy runs on top of native userinfo. The accepted Siege slot constrains Academy skins. The full retail portrait feeder remains open.",
+                "evidence": "jkx-presentation-source-inventory.md#h24-configuration"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/SiegeLoadout.inl","function":"jkx::InstallSiegeClassJK3MP","usr":"c:SiegeLoadout.inl@N@jkx@F@InstallSiegeClassJK3MP#&I#&$@N@jkx@S@siegeLoadout_t#","kind":"Function","context":[],"line":18,"column":1,"endLine":43,"endColumn":2,"provisional":false,"fingerprint":"228199431f2d172f8c61e500f49281cdb91bacc21607cbea4b1213371e73ee3a","structure":"a65b7b9952d7dcf7d152bb6cd8272276e3bf076d64cf46f65233298c292d47be","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"Member","name":"side","usr":"c:@N@jkx@S@siegeLoadout_t@FI@side"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"slot","usr":"c:@N@jkx@S@siegeLoadout_t@FI@slot"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"side","usr":"c:@N@jkx@S@siegeLoadout_t@FI@side"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"slot","usr":"c:@N@jkx@S@siegeLoadout_t@FI@slot"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"maxHealth","usr":""},{"kind":"DeclRef","name":"maxHealth","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"map","usr":"c:@N@jkx@S@siegeLoadout_t@FI@map"},{"kind":"DeclRef","name":"loadout","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"Member","name":"key","usr":"c:@N@jkx@S@siegeLoadout_t@FI@key"},{"kind":"DeclRef","name":"loadout","usr":""}]}
             }
           ],
           "jk2": [

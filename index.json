@@ -58041,6 +58041,7 @@
         "network.snapshot"
       ],
       "modes": [
+        "modes.power-duel",
         "modes.rank-refresh",
         "modes.respawn",
         "modes.scoring",
@@ -58173,6 +58174,7 @@
         "player.flight-dispatch"
       ],
       "player-n-s": [
+        "player.saber-gait",
         "player.saber-speed",
         "player.slide",
         "player.speed-modifiers",
