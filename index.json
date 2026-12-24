@@ -22162,7 +22162,7 @@
       "commit": "8fb24a07ea63",
       "caller": "idPlayer::DrawReticle",
       "decision": "Combine the target’s active trick deadline and the local client bit before allowing a name and team tint, matching the role of CG_IsMindTricked. No claim about snapshot completeness.",
-      "digest": "4881b9e2bbd1caf03e61707c95b2e27666f1ed6100a4e24a57b2ea65319014f6"
+      "digest": "983f9283cfe0d11cb6c1c7691d1e2c4ece78440499ebb68f0705b274dd479a4c"
     },
     {
       "target": "src/game/jkx/sp/script/Score.cpp:StartMapScore",
@@ -22229,7 +22229,7 @@
       "caller": "idPlayer::DrawHUD",
       "decision": "Route Classic drawing by campaign or match variant. Reject datapad requests in MP and pass no boss there. This is JKX policy around the separate retail CG_DrawHUD paths.",
       "proposal": true,
-      "digest": "1dfb62082ec9ae273b5abdf355016e13dbbfae32ee21d60b404d0e76b309cc7a"
+      "digest": "d53bb2dca78c20504bee015f4ca6249c160a5f81a08988dfb68aaa1cd102ac63"
     },
     {
       "target": "src/game/jkx/hud/ClassicHud.cpp:jkxClassicHud::DrawClassicHealthMeter",
@@ -22281,7 +22281,7 @@
       "caller": "idGameLocal::InitConsoleCommands",
       "decision": "Restrict campaign invuse and cycling to a living Academy Classic player outside cinematics and the datapad. Skip unavailable items and dispatch the selected command. MP delegates to its own handlers.",
       "proposal": true,
-      "digest": "0b3e3fe6cad6a00b7a55acf929c62c3c248265bbfe4fcddd2c87a4b21052b6b4"
+      "digest": "0b0a0a6533dc0901bb87c25ce4872d0f0a707cd7af946e6477aafe694192d2b7"
     },
     {
       "target": "src/game/jkx/sp/hud/Vehicle.inl:jkxClassicHud::DrawVehicleHud",
@@ -24448,7 +24448,7 @@
         {
           "target": "src/game/jkx/gamesys/PlayerForce.inl:idPlayer::CycleJK2ForceSelection",
           "commit": "2d81aaaa99fb",
-          "digest": "b37de6f683162677ad07104465f90762b17fe4fcedfe9616751404f39f963792"
+          "digest": "012372132e01015d71f4e311c8f75ac5ce70e0a6d5cee7b79e016b81e9ff4a48"
         }
       ],
       "kind": "decision",
@@ -24596,12 +24596,12 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK2.cpp:ClassicSelection",
           "commit": "f7d937d11bad",
-          "digest": "0ba1f4adf21a3fd4e7e0602ecd609bbe1424a2db88b37a0871f1da94af3c6d93"
+          "digest": "7d0fde74008eba3561fa294ff07558afe54aa0d4feb03246f6e210497144f589"
         },
         {
           "target": "src/game/jkx/hud/ClassicHudJK2.cpp:DrawClassicSelector",
           "commit": "1fc71ce471ee",
-          "digest": "53f39d85a5217d858fd4d06f0cb124c49700d9e90c7008c3975e455112f275f9"
+          "digest": "2d70f903a78961cfcec5ffaf2ca10ea757de2d48c98d4319e9c4d83a688d87e7"
         }
       ],
       "kind": "decision",
