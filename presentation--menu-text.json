@@ -207,12 +207,10 @@
           "decisionOwner": "JKX"
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-text",
+          "reference": "jkx-presentation-source-inventory.md#h23-menu-controls",
           "reconciliation": {
             "structure": {
               "result": "mixed",
-              "notes": "Active path through ApplyMotion, Frame. Unbound: MenuFontToHandle, Text_Height, Text_PaintCenter, Text_PaintWithCursor, Text_Paint_Limit, Text_Width, UI_DrawGenericNum, UI_GetStringEdString, ItemParse_align, ItemParse_autowrapped, ItemParse_descText, ItemParse_font, ItemParse_text, ItemParse_text2, ItemParse_text2alignx, ItemParse_text2aligny, ItemParse_textalign, ItemParse_textalignx, ItemParse_textaligny, ItemParse_textscale, ItemParse_textstyle, ItemParse_wrapped, Item_SetTextExtents, Item_TextColor, Item_Text_AutoWrapped_Paint, Item_Text_Wrapped_Paint, MenuParse_descAlignment, MenuParse_descColor, MenuParse_descScale, MenuParse_descX, MenuParse_descY, MenuParse_font.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-text",
               "bindings": {
                 "ui/ui_main.c:MenuFontToHandle": [],
                 "ui/ui_main.c:Text_Height": [],
@@ -223,7 +221,10 @@
                 "ui/ui_main.c:Text_PaintCenter": [],
                 "ui/ui_main.c:Text_PaintWithCursor": [],
                 "ui/ui_main.c:Text_Paint_Limit": [],
-                "ui/ui_main.c:Text_Width": [],
+                "ui/ui_main.c:Text_Width": [
+                  "src/game/jkx/mp/hud/ArenaFont.inl:jkxClassicMatchHud::TextWidth",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeClassDescriptionJK3MP"
+                ],
                 "ui/ui_main.c:UI_DrawGenericNum": [],
                 "ui/ui_main.c:UI_GetStringEdString": [],
                 "ui/ui_shared.c:ItemParse_align": [],
@@ -247,24 +248,29 @@
                   "src/ui/retained/Runtime.cpp:ApplyMotion",
                   "src/ui/retained/Runtime.cpp:Runtime::Frame"
                 ],
-                "ui/ui_shared.c:Item_Text_Wrapped_Paint": [],
+                "ui/ui_shared.c:Item_Text_Wrapped_Paint": [
+                  "src/game/jkx/mp/hud/ArenaFont.inl:jkxClassicMatchHud::TextWidth",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeClassDescriptionJK3MP"
+                ],
                 "ui/ui_shared.c:MenuParse_descAlignment": [],
                 "ui/ui_shared.c:MenuParse_descColor": [],
                 "ui/ui_shared.c:MenuParse_descScale": [],
                 "ui/ui_shared.c:MenuParse_descX": [],
                 "ui/ui_shared.c:MenuParse_descY": [],
                 "ui/ui_shared.c:MenuParse_font": []
-              }
+              },
+              "notes": "Localized arena menu text and line width. Both arenas measure text with the converted font or native glyphs. Academy class text reserves scrollbar padding and wraps long localized words on whole character boundaries.",
+              "evidence": "jkx-presentation-source-inventory.md#h23-menu-controls"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "ApplyMotion translates bound text and computes dp and relative typography using the viewport text ratio. Runtime::Frame renders via Rml layout and clipped geometry. This is the native font path rather than Raven width, glyph and cursor rules.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-text"
+              "notes": "Both arenas measure text with the converted font or native glyphs. Academy class text reserves scrollbar padding and wraps long localized words on whole character boundaries.",
+              "evidence": "jkx-presentation-source-inventory.md#h23-menu-controls"
             },
             "behavior": {
               "result": "partial",
-              "notes": "ApplyMotion translates bound text and computes dp and relative typography using the viewport text ratio. Runtime::Frame renders via Rml layout and clipped geometry. This is the native font path rather than Raven width, glyph and cursor rules.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-text"
+              "notes": "Both arenas measure text with the converted font or native glyphs. Academy class text reserves scrollbar padding and wraps long localized words on whole character boundaries.",
+              "evidence": "jkx-presentation-source-inventory.md#h23-menu-controls"
             }
           },
           "source": [
@@ -303,13 +309,58 @@
             "ui/ui_shared.c:MenuParse_descY",
             "ui/ui_shared.c:MenuParse_font"
           ],
-          "notes": "ApplyMotion translates bound text and computes dp and relative typography using the viewport text ratio. Runtime::Frame renders via Rml layout and clipped geometry. This is the native font path rather than Raven width, glyph and cursor rules.",
-          "classification": "native",
+          "notes": "ApplyMotion translates bound text and computes dp and relative typography using the viewport text ratio. Runtime::Frame renders via Rml layout and clipped geometry. This is the native font path rather than Raven width, glyph and cursor rules. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-menu-text. H23. Both arenas measure text with the converted font or native glyphs. Academy class text reserves scrollbar padding and wraps long localized words on whole character boundaries.",
+          "classification": "specialized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/ui/retained/Runtime.cpp:ApplyMotion",
-          "decisionOwner": "Q4"
+          "owner": "src/game/jkx/mp/hud/ArenaFont.inl:jkxClassicMatchHud::TextWidth",
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "ui/ui_main.c:MenuFontToHandle",
+            "ui/ui_main.c:Text_Height",
+            "ui/ui_main.c:Text_Paint",
+            "ui/ui_main.c:Text_PaintCenter",
+            "ui/ui_main.c:Text_PaintWithCursor",
+            "ui/ui_main.c:Text_Paint_Limit",
+            "ui/ui_main.c:Text_Width",
+            "ui/ui_main.c:UI_DrawGenericNum",
+            "ui/ui_main.c:UI_GetStringEdString",
+            "ui/ui_shared.c:ItemParse_align",
+            "ui/ui_shared.c:ItemParse_autowrapped",
+            "ui/ui_shared.c:ItemParse_descText",
+            "ui/ui_shared.c:ItemParse_font",
+            "ui/ui_shared.c:ItemParse_text",
+            "ui/ui_shared.c:ItemParse_text2",
+            "ui/ui_shared.c:ItemParse_text2alignx",
+            "ui/ui_shared.c:ItemParse_text2aligny",
+            "ui/ui_shared.c:ItemParse_textalign",
+            "ui/ui_shared.c:ItemParse_textalignx",
+            "ui/ui_shared.c:ItemParse_textaligny",
+            "ui/ui_shared.c:ItemParse_textscale",
+            "ui/ui_shared.c:ItemParse_textstyle",
+            "ui/ui_shared.c:ItemParse_wrapped",
+            "ui/ui_shared.c:Item_SetTextExtents",
+            "ui/ui_shared.c:Item_TextColor",
+            "ui/ui_shared.c:Item_Text_AutoWrapped_Paint",
+            "ui/ui_shared.c:Item_Text_Paint",
+            "ui/ui_shared.c:Item_Text_Wrapped_Paint",
+            "ui/ui_shared.c:MenuParse_descAlignment",
+            "ui/ui_shared.c:MenuParse_descColor",
+            "ui/ui_shared.c:MenuParse_descScale",
+            "ui/ui_shared.c:MenuParse_descX",
+            "ui/ui_shared.c:MenuParse_descY",
+            "ui/ui_shared.c:MenuParse_font"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Both arenas measure text with the converted font or native glyphs. Academy class text reserves scrollbar padding and wraps long localized words on whole character boundaries."
+          },
+          "ownershipPlan": {
+            "owner": "Q4+JKX",
+            "confidence": "Confirmed",
+            "basis": "Both arenas measure text with the converted font or native glyphs. Academy class text reserves scrollbar padding and wraps long localized words on whole character boundaries."
+          }
         }
       },
       "blockMap": [
@@ -729,6 +780,47 @@
               "symbol": "ui/ui_shared.c:MenuParse_font"
             }
           ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "menu-text",
+          "id": "presentation.menu-text.mp.h23",
+          "mode": "mp",
+          "label": "Localized arena menu text and line width",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/hud/ArenaFont.inl:jkxClassicMatchHud::TextWidth",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Localized arena menu text and line width. Both arenas measure text with the converted font or native glyphs. Academy class text reserves scrollbar padding and wraps long localized words on whole character boundaries.",
+                "evidence": "jkx-presentation-source-inventory.md#h23-menu-controls"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/hud/ArenaFont.inl","function":"jkxClassicMatchHud::TextWidth","usr":"c:@S@jkxClassicMatchHud@F@TextWidth#*1C#f#S","kind":"CXXMethod","context":[],"line":90,"column":1,"endLine":111,"endColumn":2,"provisional":false,"fingerprint":"8a032cd076207c907f5602b39f09393d3293cccd1fbbf84d501c44f435bae437","structure":"eef6849ba15c947878786a24f5f6b86e59d8d770bd2f79df57a783370e319769","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"HudFontMP","usr":"c:ClassicHud.cpp@F@HudFontMP#b#&*1$@S@idMaterial#"},{"kind":"DeclRef","name":"material","usr":""},{"kind":"DeclRef","name":"font","usr":""},{"kind":"DeclRef","name":"ArenaAdvanceMP","usr":"c:ClassicHud.cpp@F@ArenaAdvanceMP#&1$@S@arenaFont_t#*1C#"},{"kind":"DeclRef","name":"font","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"advance","usr":""},{"kind":"DeclRef","name":"advance","usr":""},{"kind":"Member","name":"point","usr":"c:@S@arenaFont_t@FI@point"},{"kind":"DeclRef","name":"font","usr":""},{"kind":"DeclRef","name":"TextScaleMP","usr":"c:ClassicHud.cpp@F@TextScaleMP#f#"},{"kind":"DeclRef","name":"size","usr":""},{"kind":"DeclRef","name":"TextAspectMP","usr":"c:ClassicHud.cpp@F@TextAspectMP#"},{"kind":"CXXConstruct","name":"idList","usr":""},{"kind":"Member","name":"BuildHudText","usr":"c:@S@idUserInterfaceManager@F@BuildHudText#*1C#f#f#f#&$@S@idList>#$@S@uiHudPrimitive_t#"},{"kind":"DeclRef","name":"uiManager","usr":"c:@uiManager"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"glyphs","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"glyphs","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"Min","usr":"c:@FT@>1#TMin#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"left","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec2@FI@x"},{"kind":"Member","name":"points","usr":"c:@S@uiHudPrimitive_t@FI@points"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"glyphs","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"right","usr":""},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"right","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec2@FI@x"},{"kind":"Member","name":"points","usr":"c:@S@uiHudPrimitive_t@FI@points"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"glyphs","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"right","usr":""},{"kind":"DeclRef","name":"left","usr":""},{"kind":"DeclRef","name":"TextScaleMP","usr":"c:ClassicHud.cpp@F@TextScaleMP#f#"},{"kind":"DeclRef","name":"size","usr":""},{"kind":"DeclRef","name":"TextAspectMP","usr":"c:ClassicHud.cpp@F@TextAspectMP#"}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeClassDescriptionJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Localized arena menu text and line width. Both arenas measure text with the converted font or native glyphs. Academy class text reserves scrollbar padding and wraps long localized words on whole character boundaries.",
+                "evidence": "jkx-presentation-source-inventory.md#h23-menu-controls"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/hud/SiegeMenu.inl","function":"SiegeClassDescriptionJK3MP","usr":"c:SiegeMenu.inl@F@SiegeClassDescriptionJK3MP#*1C#","kind":"Function","context":[],"line":277,"column":1,"endLine":326,"endColumn":2,"provisional":false,"fingerprint":"0cf3dd078ec209205b7b7e618b00b55073f58ed963a9796ce61a8fdb4df37b60","structure":"0f1ba747ddbed88743c4dd27103c91f504bd1f037d1f209aea69768834e95ece","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"token","usr":""},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"token","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"letter","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"letter","usr":""},{"kind":"DeclRef","name":"letter","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"letter","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"siegeFirstLine","usr":"c:SiegeMenu.inl@siegeFirstLine"},{"kind":"DeclRef","name":"shown","usr":""},{"kind":"DeclRef","name":"siegeDescriptionRows","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"shown","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"siegeScrollLimit","usr":"c:SiegeMenu.inl@siegeScrollLimit"},{"kind":"DeclRef","name":"SiegeScrollLimitJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"siegeFirstLine","usr":"c:SiegeMenu.inl@siegeFirstLine"},{"kind":"DeclRef","name":"SiegeScrollPositionJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"siegeFirstLine","usr":"c:SiegeMenu.inl@siegeFirstLine"},{"kind":"DeclRef","name":"siegeScrollLimit","usr":"c:SiegeMenu.inl@siegeScrollLimit"},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"SiegeThumbJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"siegeFirstLine","usr":"c:SiegeMenu.inl@siegeFirstLine"},{"kind":"DeclRef","name":"siegeScrollLimit","usr":"c:SiegeMenu.inl@siegeScrollLimit"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_main.c:Text_Width"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Item_Text_Wrapped_Paint"
+            }
+          ]
         }
       ]
     },
@@ -895,39 +987,58 @@
           "decisionOwner": "Q4"
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-text-scroll",
+          "reference": "jkx-presentation-source-inventory.md#h23-menu-controls",
           "reconciliation": {
             "structure": {
               "result": "mixed",
-              "notes": "Active path through PointerWheel, MenuAction. Unbound: ItemParse_lineHeight, ItemParse_maxLineChars, Item_TextScroll_BuildLines, Item_TextScroll_MaxScroll, Item_TextScroll_MouseEnter, Item_TextScroll_OverLB, Item_TextScroll_Paint, Item_TextScroll_ThumbDrawPosition, Item_TextScroll_ThumbPosition, Scroll_TextScroll_AutoFunc, Scroll_TextScroll_ThumbFunc.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-text-scroll",
               "bindings": {
                 "ui/ui_shared.c:ItemParse_lineHeight": [],
                 "ui/ui_shared.c:ItemParse_maxLineChars": [],
-                "ui/ui_shared.c:Item_TextScroll_BuildLines": [],
+                "ui/ui_shared.c:Item_TextScroll_BuildLines": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeScrollKeyJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DragSiegeThumbJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeClassDescriptionJK3MP"
+                ],
                 "ui/ui_shared.c:Item_TextScroll_HandleKey": [
                   "src/ui/retained/Runtime.cpp:Runtime::PointerWheel",
-                  "src/ui/retained/Runtime.cpp:Runtime::MenuAction"
+                  "src/ui/retained/Runtime.cpp:Runtime::MenuAction",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeScrollKeyJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DragSiegeThumbJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeClassDescriptionJK3MP"
                 ],
-                "ui/ui_shared.c:Item_TextScroll_MaxScroll": [],
+                "ui/ui_shared.c:Item_TextScroll_MaxScroll": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeScrollKeyJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DragSiegeThumbJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeClassDescriptionJK3MP"
+                ],
                 "ui/ui_shared.c:Item_TextScroll_MouseEnter": [],
                 "ui/ui_shared.c:Item_TextScroll_OverLB": [],
-                "ui/ui_shared.c:Item_TextScroll_Paint": [],
+                "ui/ui_shared.c:Item_TextScroll_Paint": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeScrollKeyJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DragSiegeThumbJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeClassDescriptionJK3MP"
+                ],
                 "ui/ui_shared.c:Item_TextScroll_ThumbDrawPosition": [],
-                "ui/ui_shared.c:Item_TextScroll_ThumbPosition": [],
+                "ui/ui_shared.c:Item_TextScroll_ThumbPosition": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeScrollKeyJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DragSiegeThumbJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeClassDescriptionJK3MP"
+                ],
                 "ui/ui_shared.c:Scroll_TextScroll_AutoFunc": [],
                 "ui/ui_shared.c:Scroll_TextScroll_ThumbFunc": []
-              }
+              },
+              "notes": "Class description viewport and pointer capture. The Academy Siege description follows the authored line height and retains one last context line. Native input updates the offset only while focused or dragging. Changing classes resets it.",
+              "evidence": "jkx-presentation-source-inventory.md#h23-menu-controls"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Runtime::PointerWheel handles scrollbar line pulses or advances the closest permitted scroll container. MenuAction applies queued scroll commands. Retained save and MP lists use native viewports. No exact Raven line-breaking and line-index pagination is established.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-text-scroll"
+              "notes": "The Academy Siege description follows the authored line height and retains one last context line. Native input updates the offset only while focused or dragging. Changing classes resets it.",
+              "evidence": "jkx-presentation-source-inventory.md#h23-menu-controls"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Runtime::PointerWheel handles scrollbar line pulses or advances the closest permitted scroll container. MenuAction applies queued scroll commands. Retained save and MP lists use native viewports. No exact Raven line-breaking and line-index pagination is established.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-text-scroll"
+              "notes": "The Academy Siege description follows the authored line height and retains one last context line. Native input updates the offset only while focused or dragging. Changing classes resets it.",
+              "evidence": "jkx-presentation-source-inventory.md#h23-menu-controls"
             }
           },
           "source": [
@@ -944,13 +1055,36 @@
             "ui/ui_shared.c:Scroll_TextScroll_AutoFunc",
             "ui/ui_shared.c:Scroll_TextScroll_ThumbFunc"
           ],
-          "notes": "Runtime::PointerWheel handles scrollbar line pulses or advances the closest permitted scroll container. MenuAction applies queued scroll commands. Retained save and MP lists use native viewports. No exact Raven line-breaking and line-index pagination is established.",
-          "classification": "native",
+          "notes": "Runtime::PointerWheel handles scrollbar line pulses or advances the closest permitted scroll container. MenuAction applies queued scroll commands. Retained save and MP lists use native viewports. No exact Raven line-breaking and line-index pagination is established. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-menu-text-scroll. H23. The Academy Siege description follows the authored line height and retains one last context line. Native input updates the offset only while focused or dragging. Changing classes resets it.",
+          "classification": "specialized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/ui/retained/Runtime.cpp:Runtime::PointerWheel",
-          "decisionOwner": "Q4"
+          "owner": "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeScrollKeyJK3MP",
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "ui/ui_shared.c:ItemParse_lineHeight",
+            "ui/ui_shared.c:ItemParse_maxLineChars",
+            "ui/ui_shared.c:Item_TextScroll_BuildLines",
+            "ui/ui_shared.c:Item_TextScroll_HandleKey",
+            "ui/ui_shared.c:Item_TextScroll_MaxScroll",
+            "ui/ui_shared.c:Item_TextScroll_MouseEnter",
+            "ui/ui_shared.c:Item_TextScroll_OverLB",
+            "ui/ui_shared.c:Item_TextScroll_Paint",
+            "ui/ui_shared.c:Item_TextScroll_ThumbDrawPosition",
+            "ui/ui_shared.c:Item_TextScroll_ThumbPosition",
+            "ui/ui_shared.c:Scroll_TextScroll_AutoFunc",
+            "ui/ui_shared.c:Scroll_TextScroll_ThumbFunc"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "The Academy Siege description follows the authored line height and retains one last context line. Native input updates the offset only while focused or dragging. Changing classes resets it."
+          },
+          "ownershipPlan": {
+            "owner": "Q4+JKX",
+            "confidence": "Confirmed",
+            "basis": "The Academy Siege description follows the authored line height and retains one last context line. Native input updates the offset only while focused or dragging. Changing classes resets it."
+          }
         }
       },
       "blockMap": [
@@ -1149,6 +1283,66 @@
             },
             {
               "symbol": "ui/ui_shared.c:Scroll_TextScroll_ThumbFunc"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "menu-text-scroll",
+          "id": "presentation.menu-text-scroll.mp.h23",
+          "mode": "mp",
+          "label": "Class description viewport and pointer capture",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeScrollKeyJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Class description viewport and pointer capture. The Academy Siege description follows the authored line height and retains one last context line. Native input updates the offset only while focused or dragging. Changing classes resets it.",
+                "evidence": "jkx-presentation-source-inventory.md#h23-menu-controls"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/hud/SiegeMenu.inl","function":"SiegeScrollKeyJK3MP","usr":"c:SiegeMenu.inl@F@SiegeScrollKeyJK3MP#I#b#","kind":"Function","context":[],"line":26,"column":1,"endLine":83,"endColumn":2,"provisional":false,"fingerprint":"505597dfa88dc3c6dc44950e4f8b206336f2dd36c684f7d986d88371fea7e7c6","structure":"6f4ea53cee32ce71eed35877c3c45b8ee48f397ccfb0d6424d97edddfa058f66","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"WritePrinter","usr":"c:@F@WritePrinter"},{"kind":"DeclRef","name":"SiegeScrollHitJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"siegeFirstLine","usr":"c:SiegeMenu.inl@siegeFirstLine"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_UPARROW","usr":"c:@EA@keyNum_t@K_UPARROW"},{"kind":"DeclRef","name":"K_KP_UPARROW","usr":"c:@EA@keyNum_t@K_KP_UPARROW"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"K_DOWNARROW","usr":"c:@EA@keyNum_t@K_DOWNARROW"},{"kind":"DeclRef","name":"K_KP_DOWNARROW","usr":"c:@EA@keyNum_t@K_KP_DOWNARROW"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"K_MWHEELUP","usr":"c:@EA@keyNum_t@K_MWHEELUP"},{"kind":"DeclRef","name":"K_MWHEELDOWN","usr":"c:@EA@keyNum_t@K_MWHEELDOWN"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_MWHEELUP","usr":"c:@EA@keyNum_t@K_MWHEELUP"},{"kind":"DeclRef","name":"control","usr":""},{"kind":"DeclRef","name":"K_HOME","usr":"c:@EA@keyNum_t@K_HOME"},{"kind":"DeclRef","name":"K_KP_HOME","usr":"c:@EA@keyNum_t@K_KP_HOME"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"K_END","usr":"c:@EA@keyNum_t@K_END"},{"kind":"DeclRef","name":"K_KP_END","usr":"c:@EA@keyNum_t@K_KP_END"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"siegeScrollLimit","usr":"c:SiegeMenu.inl@siegeScrollLimit"},{"kind":"DeclRef","name":"K_PGUP","usr":"c:@EA@keyNum_t@K_PGUP"},{"kind":"DeclRef","name":"K_KP_PGUP","usr":"c:@EA@keyNum_t@K_KP_PGUP"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"siegeDescriptionRows","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"K_PGDN","usr":"c:@EA@keyNum_t@K_PGDN"},{"kind":"DeclRef","name":"K_KP_PGDN","usr":"c:@EA@keyNum_t@K_KP_PGDN"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"siegeDescriptionRows","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"K_MOUSE1","usr":"c:@EA@keyNum_t@K_MOUSE1"},{"kind":"DeclRef","name":"SiegeThumbJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"siegeScrollLimit","usr":"c:SiegeMenu.inl@siegeScrollLimit"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"siegeDescriptionRows","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"siegeDescriptionRows","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"siegeDragging","usr":"c:SiegeMenu.inl@siegeDragging"},{"kind":"DeclRef","name":"siegeFirstLine","usr":"c:SiegeMenu.inl@siegeFirstLine"},{"kind":"DeclRef","name":"SiegeScrollPositionJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"siegeScrollLimit","usr":"c:SiegeMenu.inl@siegeScrollLimit"}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DragSiegeThumbJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Class description viewport and pointer capture. The Academy Siege description follows the authored line height and retains one last context line. Native input updates the offset only while focused or dragging. Changing classes resets it.",
+                "evidence": "jkx-presentation-source-inventory.md#h23-menu-controls"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/hud/SiegeMenu.inl","function":"DragSiegeThumbJK3MP","usr":"c:SiegeMenu.inl@F@DragSiegeThumbJK3MP#","kind":"Function","context":[],"line":20,"column":1,"endLine":24,"endColumn":2,"provisional":false,"fingerprint":"62c9c9775b0e0c10ca90270e994e8c863c3b44b7f265b220185ae4c851b62b3e","structure":"6a8cdff93524e226f6b1d480cb059a7222e01f1a001b2b1db85a4314a6e5e8e3","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"ClampInt","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"siegeFirstLine","usr":"c:SiegeMenu.inl@siegeFirstLine"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"siegeScrollLimit","usr":"c:SiegeMenu.inl@siegeScrollLimit"}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeClassDescriptionJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Class description viewport and pointer capture. The Academy Siege description follows the authored line height and retains one last context line. Native input updates the offset only while focused or dragging. Changing classes resets it.",
+                "evidence": "jkx-presentation-source-inventory.md#h23-menu-controls"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/hud/SiegeMenu.inl","function":"SiegeClassDescriptionJK3MP","usr":"c:SiegeMenu.inl@F@SiegeClassDescriptionJK3MP#*1C#","kind":"Function","context":[],"line":277,"column":1,"endLine":326,"endColumn":2,"provisional":false,"fingerprint":"0cf3dd078ec209205b7b7e618b00b55073f58ed963a9796ce61a8fdb4df37b60","structure":"0f1ba747ddbed88743c4dd27103c91f504bd1f037d1f209aea69768834e95ece","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"token","usr":""},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"token","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"letter","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"letter","usr":""},{"kind":"DeclRef","name":"letter","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"letter","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"next","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"siegeFirstLine","usr":"c:SiegeMenu.inl@siegeFirstLine"},{"kind":"DeclRef","name":"shown","usr":""},{"kind":"DeclRef","name":"siegeDescriptionRows","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"shown","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"start","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#1"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"siegeScrollLimit","usr":"c:SiegeMenu.inl@siegeScrollLimit"},{"kind":"DeclRef","name":"SiegeScrollLimitJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"siegeFirstLine","usr":"c:SiegeMenu.inl@siegeFirstLine"},{"kind":"DeclRef","name":"SiegeScrollPositionJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"siegeFirstLine","usr":"c:SiegeMenu.inl@siegeFirstLine"},{"kind":"DeclRef","name":"siegeScrollLimit","usr":"c:SiegeMenu.inl@siegeScrollLimit"},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"SiegeThumbJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"siegeFirstLine","usr":"c:SiegeMenu.inl@siegeFirstLine"},{"kind":"DeclRef","name":"siegeScrollLimit","usr":"c:SiegeMenu.inl@siegeScrollLimit"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_shared.c:Item_TextScroll_BuildLines"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Item_TextScroll_HandleKey"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Item_TextScroll_MaxScroll"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Item_TextScroll_Paint"
+            },
+            {
+              "symbol": "ui/ui_shared.c:Item_TextScroll_ThumbPosition"
             }
           ]
         }
