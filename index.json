@@ -29861,7 +29861,7 @@
         {
           "target": "src/game/jkx/weapon/ForcePresentation.h:DrawForceGlows",
           "commit": "6df3a4798841",
-          "digest": "d0b9eb7c990642f45f8147b8cd4f8503876510f90cc21faeb741319addb1fc94"
+          "digest": "bdda61117ca483def32faa78e64a62556ac6caf5124517ebefb864bcc32f39cf"
         },
         {
           "target": "src/game/jkx/weapon/ForcePresentation.h:FirstPersonForceView",
@@ -35080,7 +35080,7 @@
         {
           "target": "src/game/jkx/ai/ActorShock.h:PresentActorShock@1",
           "commit": "234f2010ad33",
-          "digest": "317f723f914f7522d5f42b80e924e67ad4b3bc09bc3657fa5599b68f68a6672c"
+          "digest": "93a3805aac8245c8c2177e9901eb6c7b60f0e81682859183c38085e0d6d48706"
         }
       ],
       "responsibility": "presentation.actor-shock",
@@ -35099,7 +35099,7 @@
         {
           "target": "src/game/jkx/ai/ActorShock.h:PresentActorShock@2",
           "commit": "9df065ccc8e8",
-          "digest": "3a59e3fe8cefe24ed80034cb14650b146533b8cd7aaf3bd4f9a1a542cd277c78"
+          "digest": "18603835076e900a2019322e2bd2990ed826b90708d752f581bd1eae3b341d5c"
         }
       ],
       "responsibility": "presentation.actor-shock",
@@ -58215,6 +58215,7 @@
         "weapon.concussion-sp",
         "weapon.demp",
         "weapon.disruptor",
+        "weapon.flechette",
         "weapon.flechette-proximity"
       ],
       "jedi": [

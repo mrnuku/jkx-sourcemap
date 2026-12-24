@@ -186,8 +186,8 @@
     "reconciliation": {
       "structure": {
         "result": "mixed",
-        "notes": "Trace the reference decisions to src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ForceThrow",
-        "evidence": "jkx-force-source-inventory.md#f9-persistence-and-defense",
+        "notes": "Trace the reference decisions to src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ForceThrow Earlier review jkx-force-source-inventory.md#f9-persistence-and-defense. X3.1 The Academy wall hold releases before defense and an accepted residual rank-three impulse requests a legal exit from a nearby animal or speeder, preserving mounted knockdown exclusions.",
+        "evidence": "jkx-force-source-inventory.md#x3-arena-casting-and-counters",
         "bindings": {
           "game/w_force.c:ForceThrow": [
             "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ForceThrow",
@@ -195,7 +195,10 @@
             "src/game/jkx/mp/Player.cpp:ThrowVisibleMP",
             "src/game/jkx/mp/Player.cpp:ReflectDirectionMP",
             "src/game/Projectile.cpp:idProjectile::RedirectForceMissile",
-            "src/game/jkx/mp/ForceDefense.inl:jkxMultiplayerPlayer::AbsorbConversionMP"
+            "src/game/jkx/mp/ForceDefense.inl:jkxMultiplayerPlayer::AbsorbConversionMP",
+            "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ApplyThrowFromMP",
+            "src/game/jkx/mp/Player.cpp:EjectForceRiderJK3MP",
+            "src/game/jkx/mp/Throw.h:EjectRiderJK3MP"
           ],
           "game/g_utils.c:G_Throw": [
             "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ApplyThrow"
@@ -204,13 +207,13 @@
       },
       "callTree": {
         "result": "adapted",
-        "notes": "Convert Absorb on the target before evaluating its counter and effective displacement. Mounted ejection needs the MP rider owner.",
-        "evidence": "jkx-force-source-inventory.md#f9-persistence-and-defense"
+        "notes": "Convert Absorb on the target before evaluating its counter and effective displacement. Mounted ejection needs the MP rider owner. Earlier review jkx-force-source-inventory.md#f9-persistence-and-defense. X3.1 The Academy wall hold releases before defense and an accepted residual rank-three impulse requests a legal exit from a nearby animal or speeder, preserving mounted knockdown exclusions.",
+        "evidence": "jkx-force-source-inventory.md#x3-arena-casting-and-counters"
       },
       "behavior": {
-        "result": "partial",
-        "notes": "Convert Absorb on the target before evaluating its counter and effective displacement. Mounted ejection needs the MP rider owner.",
-        "evidence": "jkx-force-source-inventory.md#f9-persistence-and-defense"
+        "result": "matched",
+        "notes": "Convert Absorb on the target before evaluating its counter and effective displacement. Mounted ejection needs the MP rider owner. Earlier review jkx-force-source-inventory.md#f9-persistence-and-defense. X3.1 The Academy wall hold releases before defense and an accepted residual rank-three impulse requests a legal exit from a nearby animal or speeder, preserving mounted knockdown exclusions.",
+        "evidence": "jkx-force-source-inventory.md#x3-arena-casting-and-counters"
       }
     },
     "source": [
@@ -218,13 +221,13 @@
       "game/g_utils.c:G_Throw"
     ],
     "classification": "parameterized",
-    "notes": "Convert Absorb on the target before evaluating its counter and effective displacement. Mounted ejection needs the MP rider owner.",
+    "notes": "Convert Absorb on the target before evaluating its counter and effective displacement. Mounted ejection needs the MP rider owner. Earlier review jkx-force-source-inventory.md#force-throw. X3.1 The Academy wall hold releases before defense and an accepted residual rank-three impulse requests a legal exit from a nearby animal or speeder, preserving mounted knockdown exclusions.",
     "status": {
       "impulse": "implemented",
       "loose": "implemented",
-      "counters": "partial"
+      "counters": "implemented"
     },
-    "reference": "jkx-force-source-inventory.md#force-throw",
+    "reference": "jkx-force-source-inventory.md#x3-arena-casting-and-counters",
     "owner": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ForceThrow",
     "decisionOwner": "JKX",
     "reviewed": [
