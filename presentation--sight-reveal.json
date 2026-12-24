@@ -713,40 +713,38 @@
           "excluded": "The local LE_PUFF producer CG_ForcePushBlur emits Force distortion instead of initializing the MP smoke puff lifetime and velocity."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-smoke-puff",
+          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
           "reconciliation": {
             "structure": {
-              "result": "native",
-              "notes": "Native execution through FinishSpawn, Render.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-smoke-puff",
+              "result": "inactive",
+              "notes": "The blood trail needs an unissued gib. Outcast haste has readers but no powerup grant and dust has no caller. Reopen if an arena enables a producer.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts",
               "bindings": {
-                "cgame/cg_effects.c:CG_SmokePuff": [
-                  "src/bse/BSE_Particle.cpp:rvParticle::FinishSpawn",
-                  "src/bse/BSE_Particle.cpp:rvSpriteParticle::Render"
-                ]
+                "cgame/cg_effects.c:CG_SmokePuff": []
               }
             },
             "callTree": {
-              "result": "adapted",
-              "notes": "MP thermals use medium.fx via PlayDetonateEffect (6610c63fc). The installed q4base pak001.pk4 smoke spawner requests two-second sprites, velocity 0–20 along the local axis and size 120–180. Native puffs exist. Retail CG_SmokePuff callers include other triggers such as blood trails.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-smoke-puff"
+              "result": "inactive",
+              "notes": "The blood trail needs an unissued gib. Outcast haste has readers but no powerup grant and dust has no caller. Reopen if an arena enables a producer.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "MP thermals use medium.fx via PlayDetonateEffect (6610c63fc). The installed q4base pak001.pk4 smoke spawner requests two-second sprites, velocity 0–20 along the local axis and size 120–180. Native puffs exist. Retail CG_SmokePuff callers include other triggers such as blood trails.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-smoke-puff"
+              "result": "inactive",
+              "notes": "The blood trail needs an unissued gib. Outcast haste has readers but no powerup grant and dust has no caller. Reopen if an arena enables a producer.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             }
           },
           "source": [
             "cgame/cg_effects.c:CG_SmokePuff"
           ],
-          "notes": "MP thermals use medium.fx via PlayDetonateEffect (6610c63fc). The installed q4base pak001.pk4 smoke spawner requests two-second sprites, velocity 0–20 along the local axis and size 120–180. Native puffs exist. Retail CG_SmokePuff callers include other triggers such as blood trails.",
-          "classification": "native",
+          "notes": "MP thermals use medium.fx via PlayDetonateEffect (6610c63fc). The installed q4base pak001.pk4 smoke spawner requests two-second sprites, velocity 0–20 along the local axis and size 120–180. Native puffs exist. Retail CG_SmokePuff callers include other triggers such as blood trails. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-smoke-puff. H11. The blood trail needs an unissued gib. Outcast haste has readers but no powerup grant and dust has no caller. Reopen if an arena enables a producer. Former analogue src/bse/BSE_Particle.cpp:rvParticle::FinishSpawn serves a different producer.",
+          "classification": "exclusive",
           "status": {
-            "rule": "partial"
+            "rule": "inactive"
           },
-          "owner": "src/bse/BSE_Particle.cpp:rvParticle::FinishSpawn",
-          "decisionOwner": "Q4"
+          "reviewed": [
+            "cgame/cg_effects.c:CG_SmokePuff"
+          ]
         },
         "jk3sp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-smoke-puff",
@@ -758,40 +756,38 @@
           "excluded": "The local LE_PUFF producer CG_ForcePushBlur emits Force distortion instead of initializing the MP smoke puff lifetime and velocity."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-smoke-puff",
+          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
           "reconciliation": {
             "structure": {
-              "result": "native",
-              "notes": "Native execution through FinishSpawn, Render.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-smoke-puff",
+              "result": "inactive",
+              "notes": "The blood trail needs an unissued gib. Outcast haste has readers but no powerup grant and dust has no caller. Reopen if an arena enables a producer.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts",
               "bindings": {
-                "cgame/cg_effects.c:CG_SmokePuff": [
-                  "src/bse/BSE_Particle.cpp:rvParticle::FinishSpawn",
-                  "src/bse/BSE_Particle.cpp:rvSpriteParticle::Render"
-                ]
+                "cgame/cg_effects.c:CG_SmokePuff": []
               }
             },
             "callTree": {
-              "result": "adapted",
-              "notes": "MP thermals use medium.fx via PlayDetonateEffect (6610c63fc). The installed q4base pak001.pk4 smoke spawner requests two-second sprites, velocity 0–20 along the local axis and size 120–180. Native puffs exist. Retail CG_SmokePuff callers include other triggers such as blood trails.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-smoke-puff"
+              "result": "inactive",
+              "notes": "The blood trail needs an unissued gib. Outcast haste has readers but no powerup grant and dust has no caller. Reopen if an arena enables a producer.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "MP thermals use medium.fx via PlayDetonateEffect (6610c63fc). The installed q4base pak001.pk4 smoke spawner requests two-second sprites, velocity 0–20 along the local axis and size 120–180. Native puffs exist. Retail CG_SmokePuff callers include other triggers such as blood trails.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-smoke-puff"
+              "result": "inactive",
+              "notes": "The blood trail needs an unissued gib. Outcast haste has readers but no powerup grant and dust has no caller. Reopen if an arena enables a producer.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             }
           },
           "source": [
             "cgame/cg_effects.c:CG_SmokePuff"
           ],
-          "notes": "MP thermals use medium.fx via PlayDetonateEffect (6610c63fc). The installed q4base pak001.pk4 smoke spawner requests two-second sprites, velocity 0–20 along the local axis and size 120–180. Native puffs exist. Retail CG_SmokePuff callers include other triggers such as blood trails.",
-          "classification": "native",
+          "notes": "MP thermals use medium.fx via PlayDetonateEffect (6610c63fc). The installed q4base pak001.pk4 smoke spawner requests two-second sprites, velocity 0–20 along the local axis and size 120–180. Native puffs exist. Retail CG_SmokePuff callers include other triggers such as blood trails. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-smoke-puff. H11. The blood trail needs an unissued gib. Outcast haste has readers but no powerup grant and dust has no caller. Reopen if an arena enables a producer. Former analogue src/bse/BSE_Particle.cpp:rvParticle::FinishSpawn serves a different producer.",
+          "classification": "exclusive",
           "status": {
-            "rule": "partial"
+            "rule": "inactive"
           },
-          "owner": "src/bse/BSE_Particle.cpp:rvParticle::FinishSpawn",
-          "decisionOwner": "Q4"
+          "reviewed": [
+            "cgame/cg_effects.c:CG_SmokePuff"
+          ]
         }
       },
       "blockMap": [

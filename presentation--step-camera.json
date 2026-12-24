@@ -344,7 +344,7 @@
           "excluded": "G_FlyVehicleDestroySurface hides parts and records removed surfaces. The client does not compare the MP surface masks to emit smoke and debris on changes."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-surface-debris",
+          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
           "reconciliation": {
             "structure": {
               "result": "missing",
@@ -370,7 +370,7 @@
             "cgame/cg_players.c:CG_CreateSurfaceDebris",
             "cgame/cg_players.c:CG_CreateSurfaceSmoke"
           ],
-          "notes": "jkxMount::Spawn rejects multiplayer. Detached vehicle component and debris state (62ddccb1a) never reaches a replicated surface-loss event.",
+          "notes": "jkxMount::Spawn rejects multiplayer. Detached vehicle component and debris state (62ddccb1a) never reaches a replicated surface-loss event. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-surface-debris. H11. Academy multiplayer needs replicated vehicle component loss and attachment tags. Check a broken wing, sustained fire and the smoke roll with the MP vehicle owner.",
           "classification": "unresolved",
           "status": {
             "rule": "missing"

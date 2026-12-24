@@ -23608,7 +23608,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "080a13374ed5e0cb13e1a9536da9d73fff3f6736146e1c66da7cf2085c045192"
+      "digest": "0c8f12d0bd2a127c85dfc753f55263b87e273f6b1b9ad41e57dd785ad6184e61"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -26656,7 +26656,7 @@
         {
           "target": "src/game/jkx/jk2mp/PortableShield.cpp:jkxPortableShield::BuildField",
           "commit": "174c3f3983ae",
-          "digest": "2d46dda2814f0e072a07f2f63aa6ff615fb0fa415d84412c5e2ec57ff3371c04"
+          "digest": "c2a2df4253010554a238be65ff91bbdd3eaace38d80448bfcef830e46d55aa05"
         },
         {
           "target": "src/game/jkx/jk2mp/PortableShield.cpp:jkxPortableShield::ClientPredictionThink",
@@ -28164,12 +28164,12 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::Present",
           "commit": "1d370b52f9eb",
-          "digest": "2ec0628691b4572a6888171f21685913f0a2f5359bd9adc0bac262d93569c7bb"
+          "digest": "a9e045237380849f05c81ac6d01efe8a743af83926066cb76bd25800479042dc"
         },
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::~jkxMultiplayerPlayer",
           "commit": "1d370b52f9eb",
-          "digest": "2600829f9e422b8181dfc3338c9b7cc36e21410d225b62aca82623c64c9f6f38"
+          "digest": "f2589a909e61d01b10df8c9f062fe074d27b536fc1d543066a1b52527cff8df7"
         }
       ],
       "responsibility": "force.lightning",
@@ -35411,7 +35411,7 @@
         {
           "target": "src/game/jkx/ai/Gonk.cpp:jkxGonk::OnDeath",
           "commit": "e1441733f9d5",
-          "digest": "bb382b1876de2ee621af06199eaa10e5a1e6f80b71da8ed61b31454fa3c4c663"
+          "digest": "d9ade784abd56ee46cc112664840153058fe84f9f3bd98d35c2c0bb1e969d666"
         }
       ],
       "responsibility": "npc.gonk",
@@ -58141,6 +58141,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.fall-audio",
         "presentation.fighter-camera",
         "presentation.flight-sound",
         "presentation.goggles",

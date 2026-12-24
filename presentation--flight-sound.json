@@ -1068,11 +1068,11 @@
             "cgame/cg_effects.cpp:CG_Chunks"
           ],
           "classification": "native",
-          "notes": "CX04. Partial, for actor remains only. Ragdoll state and detachable surfaces use live native pose data. Debris lifetime is separate from death.",
+          "notes": "CX04. Partial, for actor remains only. Ragdoll state and detachable surfaces use live native pose data. Debris lifetime is separate from death. Prior review at jkx-presentation-source-inventory.md#presentation-fragments. H11. Severed limbs and glass do not supply generic chunks. World conversion must bind the release debris models and material events. Check solid brush destruction and first bounce.",
           "status": {
             "rule": "partial"
           },
-          "reference": "jkx-presentation-source-inventory.md#presentation-fragments",
+          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
           "reviewed": [
             "cgame/cg_localents.cpp:CG_AddFragment",
             "cgame/cg_effects.cpp:CG_Chunks"
@@ -1106,11 +1106,11 @@
             "cgame/cg_localents.c:CG_AddFragment"
           ],
           "classification": "native",
-          "notes": "This is neighboring machinery only. Generic Raven fragment trajectories, surface bounces and terminal fade are unconfirmed for arena pickups and weapons.",
+          "notes": "This is neighboring machinery only. Generic Raven fragment trajectories, surface bounces and terminal fade are unconfirmed for arena pickups and weapons. Prior review at jkx-presentation-source-inventory.md#presentation-fragments. H11. Severed limbs and glass do not supply generic chunks. World conversion must bind the release debris models and material events. Check solid brush destruction and first bounce.",
           "status": {
             "rule": "partial"
           },
-          "reference": "jkx-presentation-source-inventory.md#presentation-fragments",
+          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
           "owner": "src/game/Player.cpp:idPlayer::ClientGib",
           "decisionOwner": "Q4",
           "reviewed": [
@@ -1148,11 +1148,11 @@
             "cgame/cg_effects.cpp:CG_Chunks"
           ],
           "classification": "native",
-          "notes": "This covers actor remains only. CG_AddFragment fades stationary fragments, resumes gravity on lost support and removes nodrop debris. A settling limb does not cover arbitrary CG_Chunks.",
+          "notes": "This covers actor remains only. CG_AddFragment fades stationary fragments, resumes gravity on lost support and removes nodrop debris. A settling limb does not cover arbitrary CG_Chunks. Prior review at jkx-presentation-source-inventory.md#presentation-fragments. H11. Severed limbs and glass do not supply generic chunks. World conversion must bind the release debris models and material events. Check solid brush destruction and first bounce.",
           "status": {
             "rule": "partial"
           },
-          "reference": "jkx-presentation-source-inventory.md#presentation-fragments",
+          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
           "owner": "src/game/jkx/entity/SeveredLimb.cpp:jkxSeveredLimb::Think",
           "decisionOwner": "JKX",
           "reviewed": [
@@ -1163,45 +1163,53 @@
         "jk3mp": {
           "reconciliation": {
             "structure": {
-              "result": "merged",
-              "notes": "Impact remains and cleanup. ClientGib",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-fragments",
+              "result": "mixed",
               "bindings": {
                 "cgame/cg_localents.c:CG_AddFragment": [
-                  "src/game/Player.cpp:idPlayer::ClientGib"
+                  "src/game/Player.cpp:idPlayer::ClientGib",
+                  "src/game/jkx/jk3mp/entity/BrushChunk.cpp:jkx::BrushChunks",
+                  "src/game/jkx/jk3mp/entity/BrushChunk.cpp:jkxBrushChunk::Think"
                 ],
                 "cgame/cg_effects.c:CG_Chunks": [
-                  "src/game/Player.cpp:idPlayer::ClientGib"
+                  "src/game/Player.cpp:idPlayer::ClientGib",
+                  "src/game/jkx/jk3mp/entity/BrushChunk.cpp:jkx::BrushChunks",
+                  "src/game/jkx/jk3mp/entity/BrushChunk.cpp:jkxBrushChunk::Think"
                 ]
-              }
+              },
+              "notes": "Relay Academy brush material and size to client debris. The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Native listen-server or snapshot death feedback can request ClientGib and client moveables when configured.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-fragments"
+              "notes": "The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             },
             "behavior": {
               "result": "partial",
-              "notes": "This is neighboring machinery only. Generic Raven fragment trajectories, surface bounces and terminal fade are unconfirmed for arena pickups and weapons.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-fragments"
+              "notes": "The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             }
           },
           "source": [
             "cgame/cg_localents.c:CG_AddFragment",
             "cgame/cg_effects.c:CG_Chunks"
           ],
-          "classification": "native",
-          "notes": "This is neighboring machinery only. Generic Raven fragment trajectories, surface bounces and terminal fade are unconfirmed for arena pickups and weapons.",
+          "classification": "specialized",
+          "notes": "This is neighboring machinery only. Generic Raven fragment trajectories, surface bounces and terminal fade are unconfirmed for arena pickups and weapons. Prior review at jkx-presentation-source-inventory.md#presentation-fragments. H11. The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding.",
           "status": {
             "rule": "partial"
           },
-          "reference": "jkx-presentation-source-inventory.md#presentation-fragments",
-          "owner": "src/game/Player.cpp:idPlayer::ClientGib",
-          "decisionOwner": "Q4",
+          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
+          "owner": "src/game/jkx/jk3mp/entity/BrushChunk.cpp:jkx::BrushChunks",
+          "decisionOwner": "Q4+JKX",
           "reviewed": [
             "cgame/cg_localents.c:CG_AddFragment",
             "cgame/cg_effects.c:CG_Chunks"
-          ]
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding."
+          }
         }
       },
       "blockMap": [
@@ -1323,6 +1331,46 @@
           ],
           "history": [
             {"notes":"Sample equipment before the death transition and copy the outgoing player before reset. Existing contact, player pose, weapon-loss and MP event owners retain their unrelated branches.","evidence":"jkx-combat-source-inventory.md#transfers-and-corpse-lifetime","impacts":[{"id":"presentation.fragments","variant":"jk2mp","chain":["presentation.fragments.mp.1"],"axes":["behavior","callTree","structure"],"runtime":true},{"id":"presentation.local-announcements","variant":"jk2mp","chain":["presentation.fragments.mp.1","presentation.local-announcements.mp.owner1"],"axes":["behavior","callTree"],"runtime":true},{"id":"presentation.player-events","variant":"jk2mp","chain":["presentation.fragments.mp.1","presentation.player-events.mp.owner2"],"axes":["behavior","callTree"],"runtime":true},{"id":"presentation.remote-weapon-binding","variant":"jk2mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1"],"axes":["behavior","callTree"],"runtime":true},{"id":"presentation.state-transition","variant":"jk2mp","chain":["presentation.fragments.mp.1","presentation.state-transition.mp.review2"],"axes":["behavior","callTree"],"runtime":true},{"id":"combat.reattach","variant":"jk2mp","chain":["presentation.fragments.mp.1","presentation.local-announcements.mp.owner1","combat.reattach.mp.1"],"axes":["behavior","callTree"],"runtime":true},{"id":"network.snapshot","variant":"jk2mp","chain":["presentation.fragments.mp.1","presentation.local-announcements.mp.owner1","network.snapshot.mp.1"],"axes":["behavior","callTree"],"runtime":true},{"id":"saber.blade","variant":"jk2mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1","saber.blade.mp.2"],"axes":["behavior","callTree"],"runtime":true},{"id":"saber.hum","variant":"jk2mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1","saber.hum.mp.1"],"axes":["behavior","callTree"],"runtime":true},{"id":"presentation.actor-lerp","variant":"jk2mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1","saber.hum.mp.1","presentation.actor-lerp.mp.owner2"],"axes":["behavior","callTree"],"runtime":true},{"id":"saber.mount","variant":"jk2mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1","saber.hum.mp.1","saber.mount.mp.1"],"axes":["behavior","callTree"],"runtime":true},{"id":"presentation.fragments","variant":"jk3mp","chain":["presentation.fragments.mp.1"],"axes":["behavior","callTree","structure"],"runtime":true},{"id":"presentation.local-announcements","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.local-announcements.mp.owner1"],"axes":["behavior","callTree"],"runtime":true},{"id":"presentation.player-events","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.player-events.mp.owner2"],"axes":["behavior","callTree"],"runtime":true},{"id":"presentation.remote-weapon-binding","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1"],"axes":["behavior","callTree"],"runtime":true},{"id":"presentation.state-transition","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.state-transition.mp.review2"],"axes":["behavior","callTree"],"runtime":true},{"id":"combat.reattach","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.local-announcements.mp.owner1","combat.reattach.mp.1"],"axes":["behavior","callTree"],"runtime":true},{"id":"network.snapshot","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.local-announcements.mp.owner1","network.snapshot.mp.1"],"axes":["behavior","callTree"],"runtime":true},{"id":"saber.blade","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1","saber.blade.mp.2"],"axes":["behavior","callTree"],"runtime":true},{"id":"saber.configuration-command","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1","saber.configuration-command.mp.owner3"],"axes":["behavior","callTree"],"runtime":true},{"id":"saber.hum","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1","saber.hum.mp.1"],"axes":["behavior","callTree"],"runtime":true},{"id":"saber.mp-loadout","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1","saber.mp-loadout.mp.review1"],"axes":["behavior","callTree"],"runtime":true},{"id":"saber.profile-style","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1","saber.profile-style.mp.owner2"],"axes":["behavior","callTree"],"runtime":true},{"id":"presentation.actor-lerp","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1","saber.hum.mp.1","presentation.actor-lerp.mp.owner2"],"axes":["behavior","callTree"],"runtime":true},{"id":"saber.mount","variant":"jk3mp","chain":["presentation.fragments.mp.1","presentation.remote-weapon-binding.mp.review1","saber.hum.mp.1","saber.mount.mp.1"],"axes":["behavior","callTree"],"runtime":true}],"previous":[{"file":"src/game/Player.cpp","function":"idPlayer::ClientGib","usr":"c:@S@idPlayer@F@ClientGib#&1$@S@idVec3#","kind":"CXXMethod","context":[],"line":22769,"column":1,"endLine":22835,"endColumn":2,"provisional":false,"fingerprint":"88f4124b03612f5a0c3f222d8cd9af19c5f15f000bb11c0485586897999b1b51","structure":"d95e83d7ef4ff9a60e5ec1f3768f05ee499c6d3c8bb9a0fca6654ae20ec161a4","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"MPGameTypeHasAny","usr":"c:@F@MPGameTypeHasAny#I#I#"},{"kind":"Member","name":"gameType","usr":"c:@S@idGameLocal@FI@gameType"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"GTF_FREEZE","usr":"c:GameTypes.h@GTF_FREEZE"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"CXXConstruct","name":"idList","usr":""},{"kind":"Member","name":"SetSkin","usr":"c:@S@idEntity@F@SetSkin#*1$@S@idDeclSkin#"},{"kind":"Member","name":"gibSkin","usr":"c:@S@idPlayer@FI@gibSkin"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"operator rvClientAFAttachment *","usr":""},{"kind":"Member","name":"clientHead","usr":"c:@S@idPlayer@FI@clientHead"},{"kind":"Member","name":"UnlinkCombat","usr":"c:@S@rvClientAFAttachment@F@UnlinkCombat#"},{"kind":"DeclRef","name":"operator->","usr":"c:@ST>1#T@rvClientEntityPtr@F@operator->#1"},{"kind":"Member","name":"clientHead","usr":"c:@S@idPlayer@FI@clientHead"},{"kind":"Member","name":"operator rvClientAFAttachment *","usr":""},{"kind":"Member","name":"clientHead","usr":"c:@S@idPlayer@FI@clientHead"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"Member","name":"head","usr":"c:@S@idActor@FI@head"},{"kind":"Member","name":"Hide","usr":"c:@S@idAFAttachment@F@Hide#"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"Member","name":"head","usr":"c:@S@idActor@FI@head"},{"kind":"DeclRef","name":"SpawnClientMoveables","usr":"c:@S@rvClientMoveable"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"entityCenter","usr":""},{"kind":"Member","name":"GetCenter","usr":"c:@S@idBounds@F@GetCenter#1"},{"kind":"Member","name":"GetAbsBounds","usr":"c:@S@idPhysics@F@GetAbsBounds#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"SetContents","usr":"c:@S@idPhysics@F@SetContents#I#I#"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@rvClientMoveable@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"CONTENTS_CORPSE","usr":"c:@EA@contentsFlags_t@CONTENTS_CORPSE"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"Member","name":"GetCenter","usr":"c:@S@idBounds@F@GetCenter#1"},{"kind":"Member","name":"GetAbsBounds","usr":"c:@S@idPhysics@F@GetAbsBounds#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@rvClientMoveable@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"entityCenter","usr":""},{"kind":"Member","name":"NormalizeFast","usr":"c:@S@idVec3@F@NormalizeFast#"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idVec3@F@operator+=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#1"},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"Member","name":"ApplyImpulse","usr":"c:@S@idPhysics@F@ApplyImpulse#I#&1$@S@idVec3#S0_#"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@rvClientMoveable@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@rvClientMoveable@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetAngularVelocity","usr":"c:@S@idPhysics@F@SetAngularVelocity#&1$@S@idVec3#I#"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@rvClientMoveable@F@GetPhysics#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"noShadow","usr":"c:@S@renderEntity_s@FI@noShadow"},{"kind":"Member","name":"GetRenderEntity","usr":"c:@S@rvClientMoveable@F@GetRenderEntity#"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"G_ShadowMapCorpseShadowsEnabled","usr":"c:@F@G_ShadowMapCorpseShadowsEnabled#"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"Member","name":"GetRenderEntity","usr":"c:@S@rvClientMoveable@F@GetRenderEntity#"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"SHADERPARM_TIME_OF_DEATH","usr":"c:RenderWorld.h@SHADERPARM_TIME_OF_DEATH"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#$@S@idEventArg#"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"list","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"CL_FadeOut","usr":"c:@CL_FadeOut"},{"kind":"CXXConstruct","name":"idEventArg","usr":""},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#&1$@S@idDict#*1C#&1$@S@idVec3#&1$@S@idMat3#b#S3_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"GetAxis","usr":"c:@S@idPhysics@F@GetAxis#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"}]}],"previousSharing":[{"block":"presentation.fragments.mp.1","target":1,"symbol":"src/game/Player.cpp:idPlayer::ClientGib","review":{"variants":["jk2mp","jk3mp"],"notes":"Killed on a listen server and ReadFromSnapshot on peers request ClientGib for overkill or quad death outside Freeze. Both MP definitions inherit player_marine gib 1 via player_bryar. Moveable output still requires clientgib definitions. (c54fdfc3e)","evidence":"jkx-implementation-sharing.md#multiplayer-presentation"}},{"block":"network.snapshot.mp.1","target":1,"symbol":"src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::ReadFromSnapshot","review":{"variants":["jk2mp","jk3mp"],"notes":"Snapshot read restores the shared prediction state before replay. Only Academy decodes its additional Force loadout and saber configuration. (c523ff8e2, f18c209da)","evidence":"jkx-implementation-sharing.md#multiplayer-simulation"}},{"block":"presentation.remote-weapon-binding.mp.review1","target":1,"symbol":"src/game/Player.cpp:idPlayer::ReadFromSnapshot","review":{"variants":["jk2mp","jk3mp"],"notes":"The multiplayer subclass calls idPlayer::ReadFromSnapshot before Academy extensions. The base rebinds weapon world and view spawn IDs together, compares old and new health and gates death sound and damage feedback on snapshot age. (c54fdfc3e)","evidence":"jkx-implementation-sharing.md#multiplayer-presentation"}},{"block":"presentation.remote-weapon-binding.mp.review1","target":2,"symbol":"src/game/jkx/jk3mp/SaberLoadout.inl:BindPlayerSabers","review":{"variants":["jk3mp"],"notes":"Academy MP keeps authoritative saber bindings independent from deferred body updates. A client requesting a staff while changing body must keep the admitted pair until respawn. Limb removal still needs replicated state.","evidence":"jkx-presentation-source-inventory.md#deferred-academy-bodies-and-frame-voices"}},{"block":"presentation.remote-weapon-binding.mp.review1","target":3,"symbol":"src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentAdditionalBlades","review":{"variants":["jk3mp"],"notes":"Academy MP alone retains the second hilt during a network primary throw. Both Academy modes use indexed hilt presentation. Suppress contact history on the held offhand during flight. Limb and corpse state remain separate.","evidence":"jkx-presentation-source-inventory.md#academy-offhand-during-flight"}},{"block":"presentation.state-transition.mp.review2","target":1,"symbol":"src/game/Player.cpp:idPlayer::ReadFromSnapshot","review":{"variants":["jk2mp","jk3mp"],"notes":"The multiplayer subclass calls idPlayer::ReadFromSnapshot before Academy extensions. The base rebinds weapon world and view spawn IDs together, compares old and new health and gates death sound and damage feedback on snapshot age. (c54fdfc3e)","evidence":"jkx-implementation-sharing.md#multiplayer-presentation"}},{"block":"saber.mp-loadout.mp.review1","target":1,"symbol":"src/game/jkx/jk3mp/SaberLoadout.inl:SpawnSabersJK3MP","review":{"variants":["jk3mp"],"notes":"Academy MP spawn validates the requested saber loadout before choosing an equipped style. (edc7b8d5cb9)","evidence":"jkx-implementation-sharing.md#combat-and-equipment-boundaries"}},{"block":"saber.configuration-command.mp.owner3","target":1,"symbol":"src/game/jkx/jk3mp/SaberLoadout.inl:SpawnSabersJK3MP","review":{"variants":["jk3mp"],"notes":"Academy MP spawn validates the requested saber loadout before choosing an equipped style. (edc7b8d5cb9)","evidence":"jkx-implementation-sharing.md#combat-and-equipment-boundaries"}},{"block":"saber.profile-style.mp.owner2","target":1,"symbol":"src/game/jkx/jk3mp/SaberLoadout.inl:SpawnSabersJK3MP","review":{"variants":["jk3mp"],"notes":"Academy MP spawn validates the requested saber loadout before choosing an equipped style. (edc7b8d5cb9)","evidence":"jkx-implementation-sharing.md#combat-and-equipment-boundaries"}},{"block":"presentation.local-announcements.mp.owner1","target":1,"symbol":"src/game/Player.cpp:idPlayer::ReadFromSnapshot","review":{"variants":["jk2mp","jk3mp"],"notes":"The multiplayer subclass calls idPlayer::ReadFromSnapshot before Academy extensions. The base rebinds weapon world and view spawn IDs together, compares old and new health and gates death sound and damage feedback on snapshot age. (c54fdfc3e)","evidence":"jkx-implementation-sharing.md#multiplayer-presentation"}},{"block":"presentation.player-events.mp.owner2","target":1,"symbol":"src/game/Player.cpp:idPlayer::ReadFromSnapshot","review":{"variants":["jk2mp","jk3mp"],"notes":"The multiplayer subclass calls idPlayer::ReadFromSnapshot before Academy extensions. The base rebinds weapon world and view spawn IDs together, compares old and new health and gates death sound and damage feedback on snapshot age. (c54fdfc3e)","evidence":"jkx-implementation-sharing.md#multiplayer-presentation"}}]}
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "fragments",
+          "id": "presentation.fragments.mp.h11",
+          "mode": "mp",
+          "label": "Relay Academy brush material and size to client debris",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3mp/entity/BrushChunk.cpp:jkx::BrushChunks",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Relay Academy brush material and size to client debris. The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding.",
+                "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/entity/BrushChunk.cpp","function":"jkx::BrushChunks","usr":"c:@N@jkx@F@BrushChunks#&$@S@idEntity#b#b#","kind":"Function","context":[],"line":122,"column":1,"endLine":184,"endColumn":2,"provisional":false,"fingerprint":"05b4fe16797c9395348454553ef3f2580f2eda9147c1addfe29945e2635b664a","structure":"af5a3c8d77a4b4a44fe5483888e9addb472a2f3703a4c1bb90c1482bf6bb15d0","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK3MP","usr":"c:@N@jkx@E@gameVariant_t"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"brush","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"FindEntityDef","usr":"c:@S@idGameLocal@F@FindEntityDef#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"media","usr":""},{"kind":"Member","name":"IsImplicit","usr":"c:@S@idDecl@F@IsImplicit#1"},{"kind":"DeclRef","name":"media","usr":""},{"kind":"CXXConstruct","name":"debris_t","usr":""},{"kind":"Member","name":"material","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@material"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"brush","usr":""},{"kind":"DeclRef","name":"pain","usr":""},{"kind":"DeclRef","name":"StoneChips","usr":"c:@N@jkx@F@StoneChips#$@N@jkx@E@chunkMaterial_t#"},{"kind":"Member","name":"material","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@material"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"material","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@material"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"Metal","usr":"c:@N@jkx@E@chunkMaterial_t"},{"kind":"Member","name":"material","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@material"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"SnowyRock","usr":"c:@N@jkx@E@chunkMaterial_t"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idBounds@F@operator=#&1$@S@idBounds#"},{"kind":"Member","name":"bounds","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@bounds"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"GetAbsBounds","usr":"c:@S@idPhysics@F@GetAbsBounds#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"brush","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idBounds@F@operator[]#I#"},{"kind":"Member","name":"bounds","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@bounds"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idBounds@F@operator[]#I#"},{"kind":"Member","name":"bounds","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@bounds"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"brush","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"brush","usr":""},{"kind":"DeclRef","name":"pain","usr":""},{"kind":"Member","name":"RandomInt","usr":"c:@S@idRandom@F@RandomInt#I#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"pain","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idVec3@F@Length#1"},{"kind":"DeclRef","name":"extent","usr":""},{"kind":"DeclRef","name":"Sqrt","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"Sqrt","usr":"c:@S@idMath"},{"kind":"Member","name":"GetVolume","usr":"c:@S@idBounds@F@GetVolume#1"},{"kind":"Member","name":"bounds","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@bounds"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"count","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@count"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"ChunkCount","usr":"c:@N@jkx@F@ChunkCount#I#f#b#"},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"DeclRef","name":"pain","usr":""},{"kind":"Member","name":"scale","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@scale"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"pain","usr":""},{"kind":"DeclRef","name":"size","usr":""},{"kind":"DeclRef","name":"size","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"mass","usr":""},{"kind":"DeclRef","name":"mass","usr":""},{"kind":"Member","name":"explosion","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@explosion"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"pain","usr":""},{"kind":"DeclRef","name":"suppressExplosion","usr":""},{"kind":"DeclRef","name":"noExplosion","usr":"c:BrushChunk.cpp@aN@noExplosion"},{"kind":"DeclRef","name":"ChunkSize","usr":"c:@N@jkx@F@ChunkSize#f#"},{"kind":"DeclRef","name":"size","usr":""},{"kind":"Member","name":"cargo","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@cargo"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"pain","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"brush","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"brush","usr":""},{"kind":"Member","name":"GetPVSArea","usr":"c:@S@idPVS@F@GetPVSArea#&1$@S@idVec3#1"},{"kind":"Member","name":"pvs","usr":"c:@S@idGameLocal@FI@pvs"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetCenter","usr":"c:@S@idBounds@F@GetCenter#1"},{"kind":"Member","name":"bounds","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@bounds"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"area","usr":""},{"kind":"CXXConstruct","name":"idBitMsg","usr":""},{"kind":"Member","name":"Init","usr":"c:@S@idBitMsg@F@Init#*c#I#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"buffer","usr":""},{"kind":"DeclRef","name":"buffer","usr":""},{"kind":"Member","name":"WriteByte","usr":"c:@S@idBitMsg@F@WriteByte#I#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"GAME_UNRELIABLE_MESSAGE_EVENT","usr":"c:@Ea@GAME_UNRELIABLE_MESSAGE_EVENT@GAME_UNRELIABLE_MESSAGE_EVENT"},{"kind":"Member","name":"WriteBits","usr":"c:@S@idBitMsg@F@WriteBits#I#I#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"GetSpawnId","usr":"c:@S@idGameLocal@F@GetSpawnId#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"WriteByte","usr":"c:@S@idBitMsg@F@WriteByte#I#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"EVENT_BRUSH_CHUNKS","usr":"c:@S@idWorldspawn"},{"kind":"Member","name":"WriteByte","usr":"c:@S@idBitMsg@F@WriteByte#I#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"brush","usr":""},{"kind":"DeclRef","name":"WriteDecl","usr":"c:@S@idGameLocal"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"media","usr":""},{"kind":"Member","name":"WriteByte","usr":"c:@S@idBitMsg@F@WriteByte#I#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"material","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@material"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"WriteByte","usr":"c:@S@idBitMsg@F@WriteByte#I#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"count","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@count"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"WriteByte","usr":"c:@S@idBitMsg@F@WriteByte#I#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"explosion","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@explosion"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"cargo","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@cargo"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"WriteFloat","usr":"c:@S@idBitMsg@F@WriteFloat#f#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"Member","name":"scale","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@scale"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"Member","name":"WriteFloat","usr":"c:@S@idBitMsg@F@WriteFloat#f#"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idVec3@F@operator[]#I#"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idBounds@F@operator[]#I#"},{"kind":"Member","name":"bounds","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@bounds"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"Member","name":"SendUnreliableMessagePVS","usr":"c:@S@idGameLocal@F@SendUnreliableMessagePVS#&1$@S@idBitMsg#*1$@S@idEntity#I#I#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"msg","usr":""},{"kind":"DeclRef","name":"brush","usr":""},{"kind":"DeclRef","name":"area","usr":""},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"brush","usr":""},{"kind":"Member","name":"GetClientPVS","usr":"c:@S@idGameLocal@F@GetClientPVS#*$@S@idPlayer#$@EA@pvsType_t#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"PVS_NORMAL","usr":"c:@EA@pvsType_t@PVS_NORMAL"},{"kind":"Member","name":"InCurrentPVS","usr":"c:@S@idPVS@F@InCurrentPVS#$@S@pvsHandle_s#I#1"},{"kind":"Member","name":"pvs","usr":"c:@S@idGameLocal@FI@pvs"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"CXXConstruct","name":"pvsHandle_s","usr":""},{"kind":"DeclRef","name":"pvs","usr":""},{"kind":"DeclRef","name":"area","usr":""},{"kind":"Member","name":"FreeCurrentPVS","usr":"c:@S@idPVS@F@FreeCurrentPVS#$@S@pvsHandle_s#1"},{"kind":"Member","name":"pvs","usr":"c:@S@idGameLocal@FI@pvs"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"CXXConstruct","name":"pvsHandle_s","usr":""},{"kind":"DeclRef","name":"pvs","usr":""},{"kind":"DeclRef","name":"visible","usr":""},{"kind":"DeclRef","name":"PresentDebris","usr":"c:BrushChunk.cpp@aN@F@PresentDebris#&1$@S@idDict#&1$@aN@S@debris_t#"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"media","usr":""},{"kind":"DeclRef","name":"debris","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/entity/BrushChunk.cpp:jkxBrushChunk::Think",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Relay Academy brush material and size to client debris. The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding.",
+                "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/entity/BrushChunk.cpp","function":"jkxBrushChunk::Think","usr":"c:@S@jkxBrushChunk@F@Think#","kind":"CXXMethod","context":[],"line":310,"column":1,"endLine":344,"endColumn":2,"provisional":false,"fingerprint":"50f3e83f58050767bd17690298785b0bc3ca7d042c96830a605e33a21fcbf1d3","structure":"6fcdc63e82e73c21d4abbc106a3393030bf5b686c5aea7072a3a7d7028b00525","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"arena","usr":"c:@S@jkxBrushChunk@FI@arena"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"startTime","usr":"c:@S@jkxBrushChunk@FI@startTime"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"endTime","usr":"c:@S@jkxBrushChunk@FI@endTime"},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#"},{"kind":"DeclRef","name":"EV_Remove","usr":"c:@EV_Remove"},{"kind":"Member","name":"settled","usr":"c:@S@jkxBrushChunk@FI@settled"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"Member","name":"renderEntity","usr":"c:@S@rvClientModel@FI@renderEntity"},{"kind":"DeclRef","name":"SHADERPARM_ALPHA","usr":"c:RenderWorld.h@SHADERPARM_ALPHA"},{"kind":"DeclRef","name":"ClampInt","usr":"c:@S@idMath"},{"kind":"Member","name":"endTime","usr":"c:@S@jkxBrushChunk@FI@endTime"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"timeBase","usr":"c:@S@jkxBrushChunk@FI@timeBase"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"Member","name":"origin","usr":"c:@S@jkxBrushChunk@FI@origin"},{"kind":"DeclRef","name":"operator*","usr":"c:@F@operator*#f#$@S@idVec3#"},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":"c:@S@rvClientEntity@FI@worldVelocity"},{"kind":"Member","name":"worldVelocity","usr":"c:@S@rvClientEntity@FI@worldVelocity"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"to","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"origin","usr":"c:@S@jkxBrushChunk@FI@origin"},{"kind":"DeclRef","name":"ObjectTravelMP","usr":"c:@N@jkx"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"worldVelocity","usr":"c:@S@rvClientEntity@FI@worldVelocity"},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"CXXConstruct","name":"trace_s","usr":""},{"kind":"Member","name":"TracePoint","usr":"c:@S@idGameLocal@F@TracePoint#*1$@S@idEntity#&$@S@trace_s#&1$@S@idVec3#S4_#I#S0_#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"DeclRef","name":"to","usr":""},{"kind":"DeclRef","name":"CONTENTS_SOLID","usr":"c:@EA@contentsFlags_t@CONTENTS_SOLID"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"Member","name":"endpos","usr":"c:@S@trace_s@FI@endpos"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"fraction","usr":"c:@S@trace_s@FI@fraction"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&&$@S@idMat3#"},{"kind":"Member","name":"worldAxis","usr":"c:@S@rvClientEntity@FI@worldAxis"},{"kind":"Member","name":"ToMat3","usr":"c:@S@idAngles@F@ToMat3#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idAngles@F@operator+#&1$@S@idAngles#1"},{"kind":"Member","name":"angles","usr":"c:@S@jkxBrushChunk@FI@angles"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idAngles@F@operator*#f#1"},{"kind":"Member","name":"spin","usr":"c:@S@jkxBrushChunk@FI@spin"},{"kind":"DeclRef","name":"NoDrop","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#"},{"kind":"DeclRef","name":"EV_Remove","usr":"c:@EV_Remove"},{"kind":"Member","name":"BounceSound","usr":"c:@S@jkxBrushChunk@F@BounceSound#&1$@S@idVec3#"},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"Member","name":"timeBase","usr":"c:@S@jkxBrushChunk@FI@timeBase"},{"kind":"Member","name":"previousTime","usr":"c:@S@idGameLocal@FI@previousTime"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"previous","usr":""},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"previous","usr":""},{"kind":"Member","name":"fraction","usr":"c:@S@trace_s@FI@fraction"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"worldVelocity","usr":"c:@S@rvClientEntity@FI@worldVelocity"},{"kind":"DeclRef","name":"objectGravityMP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"worldVelocity","usr":"c:@S@rvClientEntity@FI@worldVelocity"},{"kind":"DeclRef","name":"BounceItem","usr":"c:@N@jkx"},{"kind":"Member","name":"worldVelocity","usr":"c:@S@rvClientEntity@FI@worldVelocity"},{"kind":"Member","name":"normal","usr":"c:@S@contactInfo_t@FI@normal"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"bounceFactor","usr":"c:@S@jkxBrushChunk@FI@bounceFactor"},{"kind":"Member","name":"settled","usr":"c:@S@jkxBrushChunk@FI@settled"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"normal","usr":"c:@S@contactInfo_t@FI@normal"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"worldVelocity","usr":"c:@S@rvClientEntity@FI@worldVelocity"},{"kind":"DeclRef","name":"operator==","usr":"c:@S@idVec3@F@operator==#&1$@S@idVec3#1"},{"kind":"Member","name":"normal","usr":"c:@S@contactInfo_t@FI@normal"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"origin","usr":"c:@S@jkxBrushChunk@FI@origin"},{"kind":"Member","name":"worldOrigin","usr":"c:@S@rvClientEntity@FI@worldOrigin"},{"kind":"Member","name":"timeBase","usr":"c:@S@jkxBrushChunk@FI@timeBase"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"Present","usr":"c:@S@rvClientModel@F@Present#"}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_localents.c:CG_AddFragment"
+            },
+            {
+              "symbol": "cgame/cg_effects.c:CG_Chunks"
+            }
           ]
         }
       ]
@@ -1672,29 +1720,54 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards",
+          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_CalcBiLerp, CG_CalcHeightWidth, CG_DoGlass, CG_DoGlassQuad, CG_InitGlass. CG_CalcBiLerp - Subdivide a glass polygon into shards, compute their positions by interpolation and offset movement relative to damage location. PrepareCampaignRunners recognizes supported single-brush func_glass. Q3Map emits breakable_glass and fx_break. Misc.cpp plays a single effect at the break center without subdividing the source pane into delayed shards.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards",
+              "result": "mixed",
               "bindings": {
-                "cgame/cg_effects.cpp:CG_CalcBiLerp": [],
-                "cgame/cg_effects.cpp:CG_CalcHeightWidth": [],
-                "cgame/cg_effects.cpp:CG_DoGlass": [],
-                "cgame/cg_effects.cpp:CG_DoGlassQuad": [],
-                "cgame/cg_effects.cpp:CG_InitGlass": []
-              }
+                "cgame/cg_effects.cpp:CG_CalcBiLerp": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.cpp:CG_CalcHeightWidth": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.cpp:CG_DoGlass": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.cpp:CG_DoGlassQuad": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.cpp:CG_InitGlass": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ]
+              },
+              "notes": "Fracture the authored pane and advance visible shards. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "PrepareCampaignRunners imports a simple pane as breakable_glass. The break path plays fx_break at the center, without a corner grid, interpolated UVs or impact-distance delays.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards"
+              "result": "adapted",
+              "notes": "The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "PrepareCampaignRunners recognizes supported single-brush func_glass. Q3Map emits breakable_glass and fx_break. Misc.cpp plays a single effect at the break center without subdividing the source pane into delayed shards.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards"
+              "result": "partial",
+              "notes": "The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             }
           },
           "source": [
@@ -1704,38 +1777,86 @@
             "cgame/cg_effects.cpp:CG_DoGlassQuad",
             "cgame/cg_effects.cpp:CG_InitGlass"
           ],
-          "notes": "CG_CalcBiLerp - Subdivide a glass polygon into shards, compute their positions by interpolation and offset movement relative to damage location. PrepareCampaignRunners recognizes supported single-brush func_glass. Q3Map emits breakable_glass and fx_break. Misc.cpp plays a single effect at the break center without subdividing the source pane into delayed shards.",
-          "classification": "unresolved",
+          "notes": "CG_CalcBiLerp - Subdivide a glass polygon into shards, compute their positions by interpolation and offset movement relative to damage location. PrepareCampaignRunners recognizes supported single-brush func_glass. Q3Map emits breakable_glass and fx_break. Misc.cpp plays a single effect at the break center without subdividing the source pane into delayed shards. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-glass-shards. H11. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+          "classification": "parameterized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+          "reviewed": [
+            "cgame/cg_effects.cpp:CG_CalcBiLerp",
+            "cgame/cg_effects.cpp:CG_CalcHeightWidth",
+            "cgame/cg_effects.cpp:CG_DoGlass",
+            "cgame/cg_effects.cpp:CG_DoGlassQuad",
+            "cgame/cg_effects.cpp:CG_InitGlass"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison."
           }
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards",
+          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_CalcBiLerp, CG_CalcHeightWidth, CG_DoGlass, CG_DoGlassQuad, CG_GlassShatter, CG_InitGlass, Vector2Set. CG_GlassShatter - Subdivide a glass polygon into shards, compute their positions by interpolation and offset movement relative to damage location. The MP arena import bypasses PrepareCampaignRunners and its glass handling. Native item and spawn conversion does not construct an authored glass pane or shard event for the client.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards",
+              "result": "mixed",
               "bindings": {
-                "cgame/cg_effects.c:CG_CalcBiLerp": [],
-                "cgame/cg_effects.c:CG_CalcHeightWidth": [],
-                "cgame/cg_effects.c:CG_DoGlass": [],
-                "cgame/cg_effects.c:CG_DoGlassQuad": [],
-                "cgame/cg_effects.c:CG_GlassShatter": [],
-                "cgame/cg_effects.c:CG_InitGlass": [],
-                "cgame/cg_effects.c:Vector2Set": []
-              }
+                "cgame/cg_effects.c:CG_CalcBiLerp": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.c:CG_CalcHeightWidth": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.c:CG_DoGlass": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.c:CG_DoGlassQuad": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.c:CG_GlassShatter": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.c:CG_InitGlass": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.c:Vector2Set": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ]
+              },
+              "notes": "Fracture the authored pane and advance visible shards. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "The MP arena import bypasses campaign func_glass conversion. Its item and spawn exports provide no pane vertices or shard event for the client.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards"
+              "result": "adapted",
+              "notes": "The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "The MP arena import bypasses PrepareCampaignRunners and its glass handling. Native item and spawn conversion does not construct an authored glass pane or shard event for the client.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards"
+              "result": "matched",
+              "notes": "The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             }
           },
           "source": [
@@ -1747,36 +1868,76 @@
             "cgame/cg_effects.c:CG_InitGlass",
             "cgame/cg_effects.c:Vector2Set"
           ],
-          "notes": "CG_GlassShatter - Subdivide a glass polygon into shards, compute their positions by interpolation and offset movement relative to damage location. The MP arena import bypasses PrepareCampaignRunners and its glass handling. Native item and spawn conversion does not construct an authored glass pane or shard event for the client.",
-          "classification": "unresolved",
+          "notes": "CG_GlassShatter - Subdivide a glass polygon into shards, compute their positions by interpolation and offset movement relative to damage location. The MP arena import bypasses PrepareCampaignRunners and its glass handling. Native item and spawn conversion does not construct an authored glass pane or shard event for the client. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-glass-shards. H11. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+          "classification": "parameterized",
           "status": {
-            "rule": "missing"
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+          "reviewed": [
+            "cgame/cg_effects.c:CG_CalcBiLerp",
+            "cgame/cg_effects.c:CG_CalcHeightWidth",
+            "cgame/cg_effects.c:CG_DoGlass",
+            "cgame/cg_effects.c:CG_DoGlassQuad",
+            "cgame/cg_effects.c:CG_GlassShatter",
+            "cgame/cg_effects.c:CG_InitGlass",
+            "cgame/cg_effects.c:Vector2Set"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison."
           }
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards",
+          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_CalcBiLerp, CG_CalcHeightWidth, CG_DoGlass, CG_DoGlassQuad, CG_InitGlass. CG_CalcBiLerp - Subdivide a glass polygon into shards, compute their positions by interpolation and offset movement relative to damage location. ReadAcademyScenery dispatches func_breakable and movers but omits func_glass. Generic break effects have no pane corner geometry to drive retail shard subdivision.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards",
+              "result": "mixed",
               "bindings": {
-                "cgame/cg_effects.cpp:CG_CalcBiLerp": [],
-                "cgame/cg_effects.cpp:CG_CalcHeightWidth": [],
-                "cgame/cg_effects.cpp:CG_DoGlass": [],
-                "cgame/cg_effects.cpp:CG_DoGlassQuad": [],
-                "cgame/cg_effects.cpp:CG_InitGlass": []
-              }
+                "cgame/cg_effects.cpp:CG_CalcBiLerp": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.cpp:CG_CalcHeightWidth": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.cpp:CG_DoGlass": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.cpp:CG_DoGlassQuad": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.cpp:CG_InitGlass": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ]
+              },
+              "notes": "Fracture the authored pane and advance visible shards. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "ReadAcademyScenery handles func_breakable and movers but no pane-specific func_glass subdivision. A generic material break event lacks the pane corners and impact offset for shard construction.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards"
+              "result": "adapted",
+              "notes": "The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "ReadAcademyScenery dispatches func_breakable and movers but omits func_glass. Generic break effects have no pane corner geometry to drive retail shard subdivision.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards"
+              "result": "partial",
+              "notes": "The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             }
           },
           "source": [
@@ -1786,37 +1947,80 @@
             "cgame/cg_effects.cpp:CG_DoGlassQuad",
             "cgame/cg_effects.cpp:CG_InitGlass"
           ],
-          "notes": "CG_CalcBiLerp - Subdivide a glass polygon into shards, compute their positions by interpolation and offset movement relative to damage location. ReadAcademyScenery dispatches func_breakable and movers but omits func_glass. Generic break effects have no pane corner geometry to drive retail shard subdivision.",
-          "classification": "unresolved",
+          "notes": "CG_CalcBiLerp - Subdivide a glass polygon into shards, compute their positions by interpolation and offset movement relative to damage location. ReadAcademyScenery dispatches func_breakable and movers but omits func_glass. Generic break effects have no pane corner geometry to drive retail shard subdivision. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-glass-shards. H11. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+          "classification": "parameterized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+          "reviewed": [
+            "cgame/cg_effects.cpp:CG_CalcBiLerp",
+            "cgame/cg_effects.cpp:CG_CalcHeightWidth",
+            "cgame/cg_effects.cpp:CG_DoGlass",
+            "cgame/cg_effects.cpp:CG_DoGlassQuad",
+            "cgame/cg_effects.cpp:CG_InitGlass"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison."
           }
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards",
+          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_CalcBiLerp, CG_CalcHeightWidth, CG_DoGlass, CG_DoGlassQuad, CG_GlassShatter, CG_InitGlass. CG_GlassShatter - Subdivide a glass polygon into shards, compute their positions by interpolation and offset movement relative to damage location. ReadAcademyScenery dispatches func_breakable and movers but omits func_glass. Generic break effects have no pane corner geometry to drive retail shard subdivision.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards",
+              "result": "mixed",
               "bindings": {
-                "cgame/cg_effects.c:CG_CalcBiLerp": [],
-                "cgame/cg_effects.c:CG_CalcHeightWidth": [],
-                "cgame/cg_effects.c:CG_DoGlass": [],
-                "cgame/cg_effects.c:CG_DoGlassQuad": [],
-                "cgame/cg_effects.c:CG_GlassShatter": [],
-                "cgame/cg_effects.c:CG_InitGlass": []
-              }
+                "cgame/cg_effects.c:CG_CalcBiLerp": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.c:CG_CalcHeightWidth": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.c:CG_DoGlass": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.c:CG_DoGlassQuad": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.c:CG_GlassShatter": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ],
+                "cgame/cg_effects.c:CG_InitGlass": [
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+                  "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance"
+                ]
+              },
+              "notes": "Fracture the authored pane and advance visible shards. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "ReadAcademyScenery handles func_breakable and movers but no pane-specific func_glass subdivision. A generic material break event lacks the pane corners and impact offset for shard construction.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards"
+              "result": "adapted",
+              "notes": "The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "ReadAcademyScenery dispatches func_breakable and movers but omits func_glass. Generic break effects have no pane corner geometry to drive retail shard subdivision.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-glass-shards"
+              "result": "matched",
+              "notes": "The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
             }
           },
           "source": [
@@ -1827,13 +2031,238 @@
             "cgame/cg_effects.c:CG_GlassShatter",
             "cgame/cg_effects.c:CG_InitGlass"
           ],
-          "notes": "CG_GlassShatter - Subdivide a glass polygon into shards, compute their positions by interpolation and offset movement relative to damage location. ReadAcademyScenery dispatches func_breakable and movers but omits func_glass. Generic break effects have no pane corner geometry to drive retail shard subdivision.",
-          "classification": "unresolved",
+          "notes": "CG_GlassShatter - Subdivide a glass polygon into shards, compute their positions by interpolation and offset movement relative to damage location. ReadAcademyScenery dispatches func_breakable and movers but omits func_glass. Generic break effects have no pane corner geometry to drive retail shard subdivision. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-glass-shards. H11. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+          "classification": "parameterized",
           "status": {
-            "rule": "missing"
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+          "reviewed": [
+            "cgame/cg_effects.c:CG_CalcBiLerp",
+            "cgame/cg_effects.c:CG_CalcHeightWidth",
+            "cgame/cg_effects.c:CG_DoGlass",
+            "cgame/cg_effects.c:CG_DoGlassQuad",
+            "cgame/cg_effects.c:CG_GlassShatter",
+            "cgame/cg_effects.c:CG_InitGlass"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison."
           }
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "glass-shards",
+          "id": "presentation.glass-shards.sp.h11",
+          "mode": "sp",
+          "label": "Fracture the authored pane and advance visible shards",
+          "relationship": "parameterized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Fracture the authored pane and advance visible shards. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+                "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/GlassPolygon.inl","function":"jkxGlass::StartShards","usr":"c:@S@jkxGlass@F@StartShards#&1$@S@idVec3#S0_#f#","kind":"CXXMethod","context":[],"line":266,"column":1,"endLine":297,"endColumn":2,"provisional":false,"fingerprint":"036c0ce7f2d4fb5803fefe19f2a1868ee3171ab44cb57a1c6c26b274e89fef07","structure":"9b5ef6fef284bfb38689729d993d5df618d22babbe557ecd9cab90de2359b476","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idPlayer@F@GetRenderView#"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"shardEvent","usr":"c:@S@jkxGlass@FI@shardEvent"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"Member","name":"shardEvent","usr":"c:@S@jkxGlass@FI@shardEvent"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"material","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#&$@S@idVec3#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#&$@S@idVec3#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"second","usr":""},{"kind":"DeclRef","name":"SecondGlassFace","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#1"},{"kind":"Member","name":"viewaxis","usr":"c:@S@renderView_s@FI@viewaxis"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"second","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#1"},{"kind":"Member","name":"viewaxis","usr":"c:@S@renderView_s@FI@viewaxis"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#&$@S@idVec3#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"other","usr":""},{"kind":"DeclRef","name":"vertices","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"CXXConstruct","name":"fracture_t","usr":"c:@S@jkxGlass@S@fracture_t"},{"kind":"Member","name":"material","usr":"c:@S@jkxGlass@S@fracture_t@FI@material"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"DeclRef","name":"material","usr":""},{"kind":"Member","name":"start","usr":"c:@S@jkxGlass@S@fracture_t@FI@start"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"last","usr":"c:@S@jkxGlass@S@fracture_t@FI@last"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"DeclRef","name":"vertices","usr":""},{"kind":"DeclRef","name":"point","usr":""},{"kind":"DeclRef","name":"direction","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"BecomeActive","usr":"c:@S@idEntity@F@BecomeActive#I#"},{"kind":"DeclRef","name":"TH_THINK","usr":"c:@Ea@TH_ALL@TH_THINK"}]}
+            },
+            {
+              "symbol": "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Fracture the authored pane and advance visible shards. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+                "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/GlassPolygon.inl","function":"jkxGlass::UpdateShards","usr":"c:@S@jkxGlass@F@UpdateShards#","kind":"CXXMethod","context":[],"line":316,"column":1,"endLine":332,"endColumn":2,"provisional":false,"fingerprint":"d818efdd62a8b404e9a430c054dae7344c53a10ad3e579501f2d6d1c591650dd","structure":"ef130107cab9ed26cdb591ad23aca94e686221d97dcb9bfc1de2072824ae18c5","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isNewFrame","usr":"c:@S@idGameLocal@FI@isNewFrame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"start","usr":"c:@S@jkxGlass@S@fracture_t@FI@start"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"DeclRef","name":"GlassLifetime","usr":"c:@N@jkx"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"BecomeInactive","usr":"c:@S@idEntity@F@BecomeInactive#I#"},{"kind":"DeclRef","name":"TH_THINK","usr":"c:@Ea@TH_ALL@TH_THINK"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idPlayer@F@GetRenderView#"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"start","usr":"c:@S@jkxGlass@S@fracture_t@FI@start"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"}]}
+            },
+            {
+              "symbol": "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Fracture the authored pane and advance visible shards. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+                "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/GlassPolygon.inl","function":"jkxGlass::fracture_t::Build","usr":"c:@S@jkxGlass@S@fracture_t@F@Build#*1$@S@idVec3#&1S1_#S2_#f#I#I#","kind":"CXXMethod","context":[],"line":36,"column":1,"endLine":106,"endColumn":2,"provisional":false,"fingerprint":"dce425c9fdb01f484a997583fad067e46e30ab459f11fbf1a083c668a07818f1","structure":"4765cd32094335b572cb1b51d80992a6663fd4c51e2ff329b62e5f0c2c650ce8","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"GlassGrid","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"CXXConstruct","name":"idRandom","usr":""},{"kind":"DeclRef","name":"seed","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"Member","name":"rows","usr":"c:@N@jkx@S@glassGrid_t@FI@rows"},{"kind":"DeclRef","name":"grid","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"rows","usr":"c:@N@jkx@S@glassGrid_t@FI@rows"},{"kind":"DeclRef","name":"grid","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idVec2@F@Set#f#f#"},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"step","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"Member","name":"columns","usr":"c:@N@jkx@S@glassGrid_t@FI@columns"},{"kind":"DeclRef","name":"grid","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec2@FI@x"},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"rows","usr":"c:@N@jkx@S@glassGrid_t@FI@rows"},{"kind":"DeclRef","name":"grid","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec2@FI@y"},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"Member","name":"Alloc","usr":"c:@ST>1#T@idList@F@Alloc#"},{"kind":"Member","name":"shards","usr":"c:@S@jkxGlass@S@fracture_t@FI@shards"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec2@F@operator=#&1$@S@idVec2#"},{"kind":"Member","name":"uv","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@uv"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec2@F@operator=#&1$@S@idVec2#"},{"kind":"Member","name":"uv","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@uv"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec2@F@operator=#&1$@S@idVec2#"},{"kind":"Member","name":"uv","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@uv"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec2@F@operator=#&1$@S@idVec2#"},{"kind":"Member","name":"uv","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@uv"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"Member","name":"Zero","usr":"c:@S@idVec3@F@Zero#"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec2@FI@x"},{"kind":"Member","name":"uv","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@uv"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec2@FI@y"},{"kind":"Member","name":"uv","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@uv"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"offset","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@offset"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"v","usr":""},{"kind":"DeclRef","name":"s","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"v","usr":""},{"kind":"DeclRef","name":"s","usr":""},{"kind":"DeclRef","name":"t","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"v","usr":""},{"kind":"DeclRef","name":"s","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"v","usr":""},{"kind":"DeclRef","name":"s","usr":""},{"kind":"DeclRef","name":"t","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idVec3@F@operator+=#&1$@S@idVec3#"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"Member","name":"offset","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@offset"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"LengthSqr","usr":"c:@S@idVec3@F@LengthSqr#1"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"Member","name":"offset","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@offset"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"point","usr":""},{"kind":"Member","name":"decay","usr":"c:@N@jkx@S@glassGrid_t@FI@decay"},{"kind":"DeclRef","name":"grid","usr":""},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"Member","name":"delay","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@delay"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"DeclRef","name":"Min","usr":"c:@FT@>1#TMin#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"offset","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@offset"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"operator-=","usr":"c:@S@idVec3@F@operator-=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec3@FI@x"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec3@FI@y"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"delay","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@delay"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idVec3@F@operator+=#&1$@S@idVec3#"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"direction","usr":""},{"kind":"Member","name":"gravity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@gravity"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"bounce","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@bounce"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec2@FI@x"},{"kind":"Member","name":"rotation","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@rotation"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec2@FI@y"},{"kind":"Member","name":"rotation","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@rotation"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"life","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@life"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"GlassLifetime","usr":"c:@N@jkx"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"impact","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@impact"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"GlassImpact","usr":"c:@N@jkx"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"DeclRef","name":"limit","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"Member","name":"shards","usr":"c:@S@jkxGlass@S@fracture_t@FI@shards"},{"kind":"DeclRef","name":"limit","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"Member","name":"widthStep","usr":"c:@N@jkx@S@glassGrid_t@FI@widthStep"},{"kind":"DeclRef","name":"grid","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Fracture the authored pane and advance visible shards. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+                "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/GlassPolygon.inl","function":"jkxGlass::fracture_t::shard_t::Advance","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@F@Advance#&$@S@jkxGlass#I#I#&1$@S@renderView_s#","kind":"CXXMethod","context":[],"line":108,"column":1,"endLine":159,"endColumn":2,"provisional":false,"fingerprint":"acd91037d88899c09bab34020032a772d272647867bc46f6113f3806dc629515","structure":"35172863bb45768da1e51df480f9400c0b5dcf649aaa6034cead8212e09fa3c5","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"age","usr":""},{"kind":"Member","name":"life","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@life"},{"kind":"Member","name":"visible","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@visible"},{"kind":"CXXConstruct","name":"idVec3","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"age","usr":""},{"kind":"Member","name":"delay","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@delay"},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"Member","name":"gravity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@gravity"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"Member","name":"gravity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@gravity"},{"kind":"DeclRef","name":"dt","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"DeclRef","name":"dt","usr":""},{"kind":"CXXConstruct","name":"trace_s","usr":""},{"kind":"Member","name":"TracePoint","usr":"c:@S@idGameLocal@F@TracePoint#*1$@S@idEntity#&$@S@trace_s#&1$@S@idVec3#S4_#I#S0_#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"pane","usr":""},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"CONTENTS_WATER","usr":"c:@EA@contentsFlags_t@CONTENTS_WATER"},{"kind":"DeclRef","name":"pane","usr":""},{"kind":"Member","name":"fraction","usr":"c:@S@trace_s@FI@fraction"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"fraction","usr":"c:@S@trace_s@FI@fraction"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"impact","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@impact"},{"kind":"Member","name":"life","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@life"},{"kind":"Member","name":"visible","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@visible"},{"kind":"Member","name":"material","usr":"c:@S@contactInfo_t@FI@material"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"GetSurfaceFlags","usr":"c:@S@idMaterial@F@GetSurfaceFlags#1"},{"kind":"Member","name":"material","usr":"c:@S@contactInfo_t@FI@material"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"SURF_NOIMPACT","usr":"c:@EA@surfaceFlags_t@SURF_NOIMPACT"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"pane","usr":""},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#&1$@S@idDict#*1C#&1$@S@idVec3#&1$@S@idMat3#b#S3_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"pane","usr":""},{"kind":"Member","name":"endpos","usr":"c:@S@trace_s@FI@endpos"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"ToMat3","usr":"c:@S@idVec3@F@ToMat3#1"},{"kind":"Member","name":"normal","usr":"c:@S@contactInfo_t@FI@normal"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"Member","name":"endpos","usr":"c:@S@trace_s@FI@endpos"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"Member","name":"gravity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@gravity"},{"kind":"DeclRef","name":"dt","usr":""},{"kind":"Member","name":"fraction","usr":"c:@S@trace_s@FI@fraction"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"operator-=","usr":"c:@S@idVec3@F@operator-=#&1$@S@idVec3#"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"Member","name":"normal","usr":"c:@S@contactInfo_t@FI@normal"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"Member","name":"normal","usr":"c:@S@contactInfo_t@FI@normal"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"operator*=","usr":"c:@S@idVec3@F@operator*=#f#"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"Member","name":"bounce","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@bounce"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"normal","usr":"c:@S@contactInfo_t@FI@normal"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"Member","name":"Zero","usr":"c:@S@idVec3@F@Zero#"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"Member","name":"gravity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@gravity"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"Member","name":"vieworg","usr":"c:@S@renderView_s@FI@vieworg"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"visible","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@visible"},{"kind":"DeclRef","name":"GlassVisible","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#1"},{"kind":"Member","name":"viewaxis","usr":"c:@S@renderView_s@FI@viewaxis"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"LengthSqr","usr":"c:@S@idVec3@F@LengthSqr#1"},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"Member","name":"visible","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@visible"},{"kind":"DeclRef","name":"operator==","usr":"c:@S@idVec3@F@operator==#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"old","usr":""},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"SinCos","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"sx","usr":""},{"kind":"DeclRef","name":"cx","usr":""},{"kind":"DeclRef","name":"SinCos","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"sz","usr":""},{"kind":"DeclRef","name":"cz","usr":""},{"kind":"Member","name":"offset","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@offset"},{"kind":"DeclRef","name":"cx","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec3@FI@y"},{"kind":"DeclRef","name":"p","usr":""},{"kind":"DeclRef","name":"sx","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"p","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idVec3@F@Set#f#f#f#"},{"kind":"DeclRef","name":"p","usr":""},{"kind":"DeclRef","name":"cz","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec3@FI@x"},{"kind":"DeclRef","name":"p","usr":""},{"kind":"DeclRef","name":"sz","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"sz","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec3@FI@x"},{"kind":"DeclRef","name":"p","usr":""},{"kind":"DeclRef","name":"cz","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"sx","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec3@FI@y"},{"kind":"DeclRef","name":"p","usr":""},{"kind":"DeclRef","name":"cx","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"p","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_effects.cpp:CG_CalcBiLerp"
+            },
+            {
+              "symbol": "cgame/cg_effects.cpp:CG_CalcHeightWidth"
+            },
+            {
+              "symbol": "cgame/cg_effects.cpp:CG_DoGlass"
+            },
+            {
+              "symbol": "cgame/cg_effects.cpp:CG_DoGlassQuad"
+            },
+            {
+              "symbol": "cgame/cg_effects.cpp:CG_InitGlass"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_effects.cpp:CG_CalcBiLerp"
+            },
+            {
+              "symbol": "cgame/cg_effects.cpp:CG_CalcHeightWidth"
+            },
+            {
+              "symbol": "cgame/cg_effects.cpp:CG_DoGlass"
+            },
+            {
+              "symbol": "cgame/cg_effects.cpp:CG_DoGlassQuad"
+            },
+            {
+              "symbol": "cgame/cg_effects.cpp:CG_InitGlass"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "glass-shards",
+          "id": "presentation.glass-shards.mp.h11",
+          "mode": "mp",
+          "label": "Fracture the authored pane and advance visible shards",
+          "relationship": "parameterized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::StartShards",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Fracture the authored pane and advance visible shards. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+                "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/GlassPolygon.inl","function":"jkxGlass::StartShards","usr":"c:@S@jkxGlass@F@StartShards#&1$@S@idVec3#S0_#f#","kind":"CXXMethod","context":[],"line":266,"column":1,"endLine":297,"endColumn":2,"provisional":false,"fingerprint":"036c0ce7f2d4fb5803fefe19f2a1868ee3171ab44cb57a1c6c26b274e89fef07","structure":"9b5ef6fef284bfb38689729d993d5df618d22babbe557ecd9cab90de2359b476","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idPlayer@F@GetRenderView#"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"shardEvent","usr":"c:@S@jkxGlass@FI@shardEvent"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"Member","name":"shardEvent","usr":"c:@S@jkxGlass@FI@shardEvent"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"material","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#&$@S@idVec3#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#&$@S@idVec3#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"second","usr":""},{"kind":"DeclRef","name":"SecondGlassFace","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#1"},{"kind":"Member","name":"viewaxis","usr":"c:@S@renderView_s@FI@viewaxis"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"second","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#1"},{"kind":"Member","name":"viewaxis","usr":"c:@S@renderView_s@FI@viewaxis"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetVector","usr":"c:@S@idDict@F@GetVector#*1C#S0_#&$@S@idVec3#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"other","usr":""},{"kind":"DeclRef","name":"vertices","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"CXXConstruct","name":"fracture_t","usr":"c:@S@jkxGlass@S@fracture_t"},{"kind":"Member","name":"material","usr":"c:@S@jkxGlass@S@fracture_t@FI@material"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"DeclRef","name":"material","usr":""},{"kind":"Member","name":"start","usr":"c:@S@jkxGlass@S@fracture_t@FI@start"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"last","usr":"c:@S@jkxGlass@S@fracture_t@FI@last"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"DeclRef","name":"vertices","usr":""},{"kind":"DeclRef","name":"point","usr":""},{"kind":"DeclRef","name":"direction","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"BecomeActive","usr":"c:@S@idEntity@F@BecomeActive#I#"},{"kind":"DeclRef","name":"TH_THINK","usr":"c:@Ea@TH_ALL@TH_THINK"}]}
+            },
+            {
+              "symbol": "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::UpdateShards",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Fracture the authored pane and advance visible shards. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+                "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/GlassPolygon.inl","function":"jkxGlass::UpdateShards","usr":"c:@S@jkxGlass@F@UpdateShards#","kind":"CXXMethod","context":[],"line":316,"column":1,"endLine":332,"endColumn":2,"provisional":false,"fingerprint":"d818efdd62a8b404e9a430c054dae7344c53a10ad3e579501f2d6d1c591650dd","structure":"ef130107cab9ed26cdb591ad23aca94e686221d97dcb9bfc1de2072824ae18c5","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isNewFrame","usr":"c:@S@idGameLocal@FI@isNewFrame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"start","usr":"c:@S@jkxGlass@S@fracture_t@FI@start"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"DeclRef","name":"GlassLifetime","usr":"c:@N@jkx"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"BecomeInactive","usr":"c:@S@idEntity@F@BecomeInactive#I#"},{"kind":"DeclRef","name":"TH_THINK","usr":"c:@Ea@TH_ALL@TH_THINK"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idPlayer@F@GetRenderView#"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"start","usr":"c:@S@jkxGlass@S@fracture_t@FI@start"},{"kind":"Member","name":"fracture","usr":"c:@S@jkxGlass@FI@fracture"}]}
+            },
+            {
+              "symbol": "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::Build",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Fracture the authored pane and advance visible shards. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+                "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/GlassPolygon.inl","function":"jkxGlass::fracture_t::Build","usr":"c:@S@jkxGlass@S@fracture_t@F@Build#*1$@S@idVec3#&1S1_#S2_#f#I#I#","kind":"CXXMethod","context":[],"line":36,"column":1,"endLine":106,"endColumn":2,"provisional":false,"fingerprint":"dce425c9fdb01f484a997583fad067e46e30ab459f11fbf1a083c668a07818f1","structure":"4765cd32094335b572cb1b51d80992a6663fd4c51e2ff329b62e5f0c2c650ce8","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"GlassGrid","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"width","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"CXXConstruct","name":"idRandom","usr":""},{"kind":"DeclRef","name":"seed","usr":""},{"kind":"CXXConstruct","name":"idVec2","usr":""},{"kind":"Member","name":"rows","usr":"c:@N@jkx@S@glassGrid_t@FI@rows"},{"kind":"DeclRef","name":"grid","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"rows","usr":"c:@N@jkx@S@glassGrid_t@FI@rows"},{"kind":"DeclRef","name":"grid","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idVec2@F@Set#f#f#"},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"step","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"Member","name":"columns","usr":"c:@N@jkx@S@glassGrid_t@FI@columns"},{"kind":"DeclRef","name":"grid","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec2@FI@x"},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"Member","name":"rows","usr":"c:@N@jkx@S@glassGrid_t@FI@rows"},{"kind":"DeclRef","name":"grid","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec2@FI@y"},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"Member","name":"Alloc","usr":"c:@ST>1#T@idList@F@Alloc#"},{"kind":"Member","name":"shards","usr":"c:@S@jkxGlass@S@fracture_t@FI@shards"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec2@F@operator=#&1$@S@idVec2#"},{"kind":"Member","name":"uv","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@uv"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec2@F@operator=#&1$@S@idVec2#"},{"kind":"Member","name":"uv","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@uv"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec2@F@operator=#&1$@S@idVec2#"},{"kind":"Member","name":"uv","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@uv"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"uv","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec2@F@operator=#&1$@S@idVec2#"},{"kind":"Member","name":"uv","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@uv"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"corners","usr":""},{"kind":"DeclRef","name":"row","usr":""},{"kind":"DeclRef","name":"col","usr":""},{"kind":"Member","name":"Zero","usr":"c:@S@idVec3@F@Zero#"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec2@FI@x"},{"kind":"Member","name":"uv","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@uv"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec2@FI@y"},{"kind":"Member","name":"uv","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@uv"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"offset","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@offset"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"v","usr":""},{"kind":"DeclRef","name":"s","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"v","usr":""},{"kind":"DeclRef","name":"s","usr":""},{"kind":"DeclRef","name":"t","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"v","usr":""},{"kind":"DeclRef","name":"s","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"v","usr":""},{"kind":"DeclRef","name":"s","usr":""},{"kind":"DeclRef","name":"t","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idVec3@F@operator+=#&1$@S@idVec3#"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"Member","name":"offset","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@offset"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"LengthSqr","usr":"c:@S@idVec3@F@LengthSqr#1"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"Member","name":"offset","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@offset"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"point","usr":""},{"kind":"Member","name":"decay","usr":"c:@N@jkx@S@glassGrid_t@FI@decay"},{"kind":"DeclRef","name":"grid","usr":""},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"DeclRef","name":"radius","usr":""},{"kind":"Member","name":"delay","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@delay"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"DeclRef","name":"Min","usr":"c:@FT@>1#TMin#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"offset","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@offset"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"operator-=","usr":"c:@S@idVec3@F@operator-=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec3@FI@x"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec3@FI@y"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"delay","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@delay"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idVec3@F@operator+=#&1$@S@idVec3#"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"direction","usr":""},{"kind":"Member","name":"gravity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@gravity"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"bounce","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@bounce"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec2@FI@x"},{"kind":"Member","name":"rotation","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@rotation"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec2@FI@y"},{"kind":"Member","name":"rotation","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@rotation"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"life","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@life"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"GlassLifetime","usr":"c:@N@jkx"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"Member","name":"impact","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@impact"},{"kind":"DeclRef","name":"part","usr":""},{"kind":"DeclRef","name":"GlassImpact","usr":"c:@N@jkx"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"RandomFloat","usr":"c:@S@idRandom@F@RandomFloat#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"DeclRef","name":"limit","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"Member","name":"shards","usr":"c:@S@jkxGlass@S@fracture_t@FI@shards"},{"kind":"DeclRef","name":"limit","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"Member","name":"widthStep","usr":"c:@N@jkx@S@glassGrid_t@FI@widthStep"},{"kind":"DeclRef","name":"grid","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/entity/GlassPolygon.inl:jkxGlass::fracture_t::shard_t::Advance",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Fracture the authored pane and advance visible shards. The native surface and campaign or client think consume bilinear shards. SP selects early collision and secondary sparks. Arena shards use the fixed six second life. Secondary material distribution and gravity need comparison.",
+                "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              },
+              "descriptor": {"file":"src/game/jkx/entity/GlassPolygon.inl","function":"jkxGlass::fracture_t::shard_t::Advance","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@F@Advance#&$@S@jkxGlass#I#I#&1$@S@renderView_s#","kind":"CXXMethod","context":[],"line":108,"column":1,"endLine":159,"endColumn":2,"provisional":false,"fingerprint":"acd91037d88899c09bab34020032a772d272647867bc46f6113f3806dc629515","structure":"35172863bb45768da1e51df480f9400c0b5dcf649aaa6034cead8212e09fa3c5","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"age","usr":""},{"kind":"Member","name":"life","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@life"},{"kind":"Member","name":"visible","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@visible"},{"kind":"CXXConstruct","name":"idVec3","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"age","usr":""},{"kind":"Member","name":"delay","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@delay"},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"Member","name":"gravity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@gravity"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"Member","name":"gravity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@gravity"},{"kind":"DeclRef","name":"dt","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"DeclRef","name":"dt","usr":""},{"kind":"CXXConstruct","name":"trace_s","usr":""},{"kind":"Member","name":"TracePoint","usr":"c:@S@idGameLocal@F@TracePoint#*1$@S@idEntity#&$@S@trace_s#&1$@S@idVec3#S4_#I#S0_#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"pane","usr":""},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"CONTENTS_WATER","usr":"c:@EA@contentsFlags_t@CONTENTS_WATER"},{"kind":"DeclRef","name":"pane","usr":""},{"kind":"Member","name":"fraction","usr":"c:@S@trace_s@FI@fraction"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"fraction","usr":"c:@S@trace_s@FI@fraction"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"impact","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@impact"},{"kind":"Member","name":"life","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@life"},{"kind":"Member","name":"visible","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@visible"},{"kind":"Member","name":"material","usr":"c:@S@contactInfo_t@FI@material"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"GetSurfaceFlags","usr":"c:@S@idMaterial@F@GetSurfaceFlags#1"},{"kind":"Member","name":"material","usr":"c:@S@contactInfo_t@FI@material"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"SURF_NOIMPACT","usr":"c:@EA@surfaceFlags_t@SURF_NOIMPACT"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"pane","usr":""},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#&1$@S@idDict#*1C#&1$@S@idVec3#&1$@S@idMat3#b#S3_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"pane","usr":""},{"kind":"Member","name":"endpos","usr":"c:@S@trace_s@FI@endpos"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"ToMat3","usr":"c:@S@idVec3@F@ToMat3#1"},{"kind":"Member","name":"normal","usr":"c:@S@contactInfo_t@FI@normal"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"Member","name":"endpos","usr":"c:@S@trace_s@FI@endpos"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"Member","name":"gravity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@gravity"},{"kind":"DeclRef","name":"dt","usr":""},{"kind":"Member","name":"fraction","usr":"c:@S@trace_s@FI@fraction"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"operator-=","usr":"c:@S@idVec3@F@operator-=#&1$@S@idVec3#"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"Member","name":"normal","usr":"c:@S@contactInfo_t@FI@normal"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"Member","name":"normal","usr":"c:@S@contactInfo_t@FI@normal"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"DeclRef","name":"operator*=","usr":"c:@S@idVec3@F@operator*=#f#"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"Member","name":"bounce","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@bounce"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"normal","usr":"c:@S@contactInfo_t@FI@normal"},{"kind":"Member","name":"c","usr":"c:@S@trace_s@FI@c"},{"kind":"DeclRef","name":"trace","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"Member","name":"Zero","usr":"c:@S@idVec3@F@Zero#"},{"kind":"Member","name":"velocity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@velocity"},{"kind":"Member","name":"gravity","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@gravity"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"end","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"Member","name":"vieworg","usr":"c:@S@renderView_s@FI@vieworg"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"visible","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@visible"},{"kind":"DeclRef","name":"GlassVisible","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#1"},{"kind":"Member","name":"viewaxis","usr":"c:@S@renderView_s@FI@viewaxis"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"Member","name":"LengthSqr","usr":"c:@S@idVec3@F@LengthSqr#1"},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"Member","name":"visible","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@visible"},{"kind":"DeclRef","name":"operator==","usr":"c:@S@idVec3@F@operator==#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"old","usr":""},{"kind":"Member","name":"origin","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@origin"},{"kind":"DeclRef","name":"SinCos","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"sx","usr":""},{"kind":"DeclRef","name":"cx","usr":""},{"kind":"DeclRef","name":"SinCos","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"sz","usr":""},{"kind":"DeclRef","name":"cz","usr":""},{"kind":"Member","name":"offset","usr":"c:@S@jkxGlass@S@fracture_t@S@shard_t@FI@offset"},{"kind":"DeclRef","name":"cx","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec3@FI@y"},{"kind":"DeclRef","name":"p","usr":""},{"kind":"DeclRef","name":"sx","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"p","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idVec3@F@Set#f#f#f#"},{"kind":"DeclRef","name":"p","usr":""},{"kind":"DeclRef","name":"cz","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec3@FI@x"},{"kind":"DeclRef","name":"p","usr":""},{"kind":"DeclRef","name":"sz","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"sz","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec3@FI@x"},{"kind":"DeclRef","name":"p","usr":""},{"kind":"DeclRef","name":"cz","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"sx","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec3@FI@y"},{"kind":"DeclRef","name":"p","usr":""},{"kind":"DeclRef","name":"cx","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"p","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_effects.c:CG_CalcBiLerp"
+            },
+            {
+              "symbol": "cgame/cg_effects.c:CG_CalcHeightWidth"
+            },
+            {
+              "symbol": "cgame/cg_effects.c:CG_DoGlass"
+            },
+            {
+              "symbol": "cgame/cg_effects.c:CG_DoGlassQuad"
+            },
+            {
+              "symbol": "cgame/cg_effects.c:CG_GlassShatter"
+            },
+            {
+              "symbol": "cgame/cg_effects.c:CG_InitGlass"
+            },
+            {
+              "symbol": "cgame/cg_effects.c:Vector2Set"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_effects.c:CG_CalcBiLerp"
+            },
+            {
+              "symbol": "cgame/cg_effects.c:CG_CalcHeightWidth"
+            },
+            {
+              "symbol": "cgame/cg_effects.c:CG_DoGlass"
+            },
+            {
+              "symbol": "cgame/cg_effects.c:CG_DoGlassQuad"
+            },
+            {
+              "symbol": "cgame/cg_effects.c:CG_GlassShatter"
+            },
+            {
+              "symbol": "cgame/cg_effects.c:CG_InitGlass"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
