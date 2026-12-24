@@ -553,12 +553,12 @@
           "excluded": "campaign progression does not save tournament wins."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-postgame-record",
+          "reference": "jkx-presentation-source-inventory.md#h19-match-overlays",
           "reconciliation": {
             "structure": {
               "result": "missing",
-              "notes": "UpdateTournamentInfo, UI_CalcPostGameStats, UI_ClearScores, UI_LoadBestScores, UI_SetBestScores, UI_ShowPostGame. ui_arenaDecidedResult communicates the current native Arena result.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-postgame-record",
+              "notes": "The unused skirmish writer has no packaged launcher. Its console and file paths require the Outcast skirmish UI owner. Verify that ordinary online review creates no local score file.",
+              "evidence": "jkx-presentation-source-inventory.md#h19-match-overlays",
               "bindings": {
                 "game/g_arenas.c:UpdateTournamentInfo": [],
                 "ui/ui_atoms.c:UI_CalcPostGameStats": [],
@@ -570,13 +570,13 @@
             },
             "callTree": {
               "result": "missing",
-              "notes": "PublishArenaCampaignDecidedResult returns unless IsArenaCampaignMatch is true. Ordinary JK2MP tournament results therefore do not reach ArenaCampaign persistent storage, and the JK2 per-map best score flow is absent.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-postgame-record"
+              "notes": "The unused skirmish writer has no packaged launcher. Its console and file paths require the Outcast skirmish UI owner. Verify that ordinary online review creates no local score file.",
+              "evidence": "jkx-presentation-source-inventory.md#h19-match-overlays"
             },
             "behavior": {
               "result": "missing",
-              "notes": "PublishArenaCampaignDecidedResult returns unless IsArenaCampaignMatch is true. Ordinary JK2MP tournament results therefore do not reach ArenaCampaign persistent storage, and the JK2 per-map best score flow is absent.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-postgame-record"
+              "notes": "The unused skirmish writer has no packaged launcher. Its console and file paths require the Outcast skirmish UI owner. Verify that ordinary online review creates no local score file.",
+              "evidence": "jkx-presentation-source-inventory.md#h19-match-overlays"
             }
           },
           "source": [
@@ -587,11 +587,19 @@
             "ui/ui_atoms.c:UI_SetBestScores",
             "ui/ui_main.c:UI_ShowPostGame"
           ],
-          "notes": "PublishArenaCampaignDecidedResult returns unless IsArenaCampaignMatch is true. Ordinary JK2MP tournament results therefore do not reach ArenaCampaign persistent storage, and the JK2 per-map best score flow is absent.",
-          "classification": "unresolved",
+          "notes": "PublishArenaCampaignDecidedResult returns unless IsArenaCampaignMatch is true. Ordinary JK2MP tournament results therefore do not reach ArenaCampaign persistent storage, and the JK2 per-map best score flow is absent. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-postgame-record. H19. The unused skirmish writer has no packaged launcher. Its console and file paths require the Outcast skirmish UI owner. Verify that ordinary online review creates no local score file.",
+          "classification": "exclusive",
           "status": {
             "rule": "missing"
-          }
+          },
+          "reviewed": [
+            "game/g_arenas.c:UpdateTournamentInfo",
+            "ui/ui_atoms.c:UI_CalcPostGameStats",
+            "ui/ui_atoms.c:UI_ClearScores",
+            "ui/ui_atoms.c:UI_LoadBestScores",
+            "ui/ui_atoms.c:UI_SetBestScores",
+            "ui/ui_main.c:UI_ShowPostGame"
+          ]
         },
         "jk3sp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-postgame-record",
