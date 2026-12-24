@@ -861,12 +861,6 @@
         "reason": "Expire active timed slots using the simulation clock. Individual power effects and the exact expiry boundary need their own checks.",
         "evidence": "jkx-player-source-inventory.md#native-active-client-discovery"
       },
-      "game/g_active.cpp:G_CheckClampUcmd": {
-        "disposition": "mapped",
-        "parent": "presentation.attack-camera",
-        "reason": "Back attacks change third-person distance during command clamping without the later general leg-animation circle helper. Also supports player.commands. Modify player commands and angle ownership for locked poses before movement. Academy has additional class and attack gates.",
-        "evidence": "jkx-presentation-source-inventory.md#scope-presentation-attack-camera"
-      },
       "game/g_active.cpp:G_ControlledByPlayer": {
         "disposition": "supporting",
         "parent": "mission.remote-view",
@@ -41042,7 +41036,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::GetEyePosition",
           "commit": "2fb82fca550d",
-          "digest": "6cc34525fc6eda311fa85ecd6b3b31691778fc9a41bd743c4060c0c442bda002"
+          "digest": "77cfbd9149860b9ebc4f12c4849264e244f654edbe5a0c6cfd6a9b441e98834b"
         },
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::GetNominalShotRay",
@@ -58173,6 +58167,7 @@
         "bots.roster"
       ],
       "presentation": [
+        "presentation.client-reset",
         "presentation.client-world",
         "presentation.concussion-beam",
         "presentation.connection-progress",
@@ -58180,6 +58175,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.localized-token",
         "presentation.menu-bind",
         "presentation.menu-conditions",
         "presentation.menu-text",
