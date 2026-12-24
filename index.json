@@ -22416,7 +22416,7 @@
       "caller": "selectionView_t::Summary",
       "decision": "Display mission counts and Force use, omitting secret totals when no secrets exist. This consumes Academy set_mission_stats_cvars-style data in the tier interface, separate from Outcast CG_MissionCompletion.",
       "proposal": true,
-      "digest": "171eb81e201838f63701b9794a9f3cf7f69f7df3a678b20e27d8dd2e3a813288"
+      "digest": "65163825282c122009a3622dd33fcfa9f8d4e9a6fb38b626ff6dc1483525f560"
     },
     {
       "target": "src/game/jkx/sp/force/Powers.inl:jkx::RecordPower",
@@ -28965,7 +28965,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Statistic",
           "commit": "2f656ea6c93c",
-          "digest": "824a076d895877802221a98f52c62b7766b3a17c61f8243434e497660b9ebee7"
+          "digest": "414ecabbeecf9d7cf2220aefed3b9884e321d5c46401a6384e5937d243412e57"
         }
       ],
       "kind": "support",
@@ -58028,6 +58028,7 @@
         "bots.roster"
       ],
       "presentation": [
+        "presentation.animated-prop",
         "presentation.animation-cues",
         "presentation.attack-camera",
         "presentation.bolt-flight",
@@ -58061,6 +58062,7 @@
         "presentation.localized-token",
         "presentation.menu-bind",
         "presentation.menu-conditions",
+        "presentation.menu-preview",
         "presentation.menu-script-state",
         "presentation.menu-sound",
         "presentation.menu-text",
@@ -58288,6 +58290,7 @@
         "systems.travel"
       ],
       "mission": [
+        "mission.actor-relocation",
         "mission.actor-senses",
         "mission.actor-stats",
         "mission.actor-vitals",
@@ -58404,6 +58407,7 @@
         "player.mp-wall-traversal"
       ],
       "world-g-m": [
+        "world.hull-clearance",
         "world.hurt-trigger",
         "world.item-launch",
         "world.jump-pad",

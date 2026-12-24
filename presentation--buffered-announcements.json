@@ -1573,22 +1573,26 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#h18-campaign-screens",
+          "reference": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
           "reconciliation": {
             "structure": {
               "result": "mixed",
+              "notes": "Terminal campaign failure. Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open. Earlier review jkx-presentation-source-inventory.md#h18-campaign-screens. X6 campaign completion and libraries. Explicit failure and the death deadline map to localized Classic feedback with native reload input. Full interactive Academy controls and intermission presentation remain open.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
               "bindings": {
                 "cgame/cg_draw.cpp:CG_DrawIntermission": [
                   "src/game/jkx/sp/script/Objectives.inl:idPlayer::SetObjective",
                   "src/game/jkx/sp/hud/Result.inl:DrawMissionFailureSP",
                   "src/game/Player.cpp:idPlayer::DrawHUD",
-                  "src/game/Player.cpp:idPlayer::FailObjective"
+                  "src/game/Player.cpp:idPlayer::FailObjective",
+                  "src/game/jkx/sp/hud/Result.h:ShowResultSP"
                 ],
                 "cgame/cg_scoreboard.cpp:CG_DrawScoreboard": [
                   "src/game/jkx/sp/script/Objectives.inl:idPlayer::SetObjective",
                   "src/game/jkx/sp/hud/Result.inl:DrawMissionFailureSP",
                   "src/game/Player.cpp:idPlayer::DrawHUD",
-                  "src/game/Player.cpp:idPlayer::FailObjective"
+                  "src/game/Player.cpp:idPlayer::FailObjective",
+                  "src/game/jkx/sp/hud/Result.h:ShowResultSP"
                 ],
                 "cgame/cg_scoreboard.cpp:CG_MissionFailed": [
                   "src/game/jkx/sp/script/Objectives.inl:idPlayer::SetObjective",
@@ -1596,19 +1600,17 @@
                   "src/game/Player.cpp:idPlayer::DrawHUD",
                   "src/game/Player.cpp:idPlayer::FailObjective"
                 ]
-              },
-              "notes": "Terminal campaign failure. Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open.",
-              "evidence": "jkx-presentation-source-inventory.md#h18-campaign-screens"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open.",
-              "evidence": "jkx-presentation-source-inventory.md#h18-campaign-screens"
+              "notes": "Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open. Earlier review jkx-presentation-source-inventory.md#h18-campaign-screens. X6 campaign completion and libraries. Explicit failure and the death deadline map to localized Classic feedback with native reload input. Full interactive Academy controls and intermission presentation remain open.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open.",
-              "evidence": "jkx-presentation-source-inventory.md#h18-campaign-screens"
+              "notes": "Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open. Earlier review jkx-presentation-source-inventory.md#h18-campaign-screens. X6 campaign completion and libraries. Explicit failure and the death deadline map to localized Classic feedback with native reload input. Full interactive Academy controls and intermission presentation remain open.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             }
           },
           "source": [
@@ -1616,7 +1618,7 @@
             "cgame/cg_scoreboard.cpp:CG_DrawScoreboard",
             "cgame/cg_scoreboard.cpp:CG_MissionFailed"
           ],
-          "notes": "CG_DrawIntermission - Show the campaign scoreboard on intermission instead of normal HUD drawing. Translated mission failure resolves a localized reason and calls FailObjective. It marks failure, publishes objective UI state and sets a session command. The retail intermission scoreboard priority is not reproduced by that branch. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-campaign-result. H18. Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open.",
+          "notes": "CG_DrawIntermission - Show the campaign scoreboard on intermission instead of normal HUD drawing. Translated mission failure resolves a localized reason and calls FailObjective. It marks failure, publishes objective UI state and sets a session command. The retail intermission scoreboard priority is not reproduced by that branch. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-campaign-result. H18. Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open. Earlier review jkx-presentation-source-inventory.md#h18-campaign-screens. X6 campaign completion and libraries. Explicit failure and the death deadline map to localized Classic feedback with native reload input. Full interactive Academy controls and intermission presentation remain open.",
           "classification": "specialized",
           "status": {
             "rule": "partial"
@@ -1643,22 +1645,26 @@
           "excluded": "network intermission belongs to match-board."
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#h18-campaign-screens",
+          "reference": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
           "reconciliation": {
             "structure": {
               "result": "mixed",
+              "notes": "Terminal campaign failure. Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open. Earlier review jkx-presentation-source-inventory.md#h18-campaign-screens. X6 campaign completion and libraries. Explicit failure and the death deadline map to localized Classic feedback with native reload input. Full interactive Academy controls and intermission presentation remain open.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
               "bindings": {
                 "cgame/cg_draw.cpp:CG_DrawIntermission": [
                   "src/game/jkx/sp/script/Objectives.inl:idPlayer::SetObjective",
                   "src/game/jkx/sp/hud/Result.inl:DrawMissionFailureSP",
                   "src/game/Player.cpp:idPlayer::DrawHUD",
-                  "src/game/Player.cpp:idPlayer::FailObjective"
+                  "src/game/Player.cpp:idPlayer::FailObjective",
+                  "src/game/jkx/sp/hud/Result.h:ShowResultSP"
                 ],
                 "cgame/cg_scoreboard.cpp:CG_DrawScoreboard": [
                   "src/game/jkx/sp/script/Objectives.inl:idPlayer::SetObjective",
                   "src/game/jkx/sp/hud/Result.inl:DrawMissionFailureSP",
                   "src/game/Player.cpp:idPlayer::DrawHUD",
-                  "src/game/Player.cpp:idPlayer::FailObjective"
+                  "src/game/Player.cpp:idPlayer::FailObjective",
+                  "src/game/jkx/sp/hud/Result.h:ShowResultSP"
                 ],
                 "cgame/cg_scoreboard.cpp:CG_MissionFailed": [
                   "src/game/jkx/sp/script/Objectives.inl:idPlayer::SetObjective",
@@ -1666,19 +1672,17 @@
                   "src/game/Player.cpp:idPlayer::DrawHUD",
                   "src/game/Player.cpp:idPlayer::FailObjective"
                 ]
-              },
-              "notes": "Terminal campaign failure. Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open.",
-              "evidence": "jkx-presentation-source-inventory.md#h18-campaign-screens"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open.",
-              "evidence": "jkx-presentation-source-inventory.md#h18-campaign-screens"
+              "notes": "Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open. Earlier review jkx-presentation-source-inventory.md#h18-campaign-screens. X6 campaign completion and libraries. Explicit failure and the death deadline map to localized Classic feedback with native reload input. Full interactive Academy controls and intermission presentation remain open.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open.",
-              "evidence": "jkx-presentation-source-inventory.md#h18-campaign-screens"
+              "notes": "Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open. Earlier review jkx-presentation-source-inventory.md#h18-campaign-screens. X6 campaign completion and libraries. Explicit failure and the death deadline map to localized Classic feedback with native reload input. Full interactive Academy controls and intermission presentation remain open.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             }
           },
           "source": [
@@ -1686,7 +1690,7 @@
             "cgame/cg_scoreboard.cpp:CG_DrawScoreboard",
             "cgame/cg_scoreboard.cpp:CG_MissionFailed"
           ],
-          "notes": "CG_DrawIntermission - Show the campaign scoreboard on intermission instead of normal HUD drawing. Translated mission failure resolves a localized reason and calls FailObjective. It marks failure, publishes objective UI state and sets a session command. The retail intermission scoreboard priority is not reproduced by that branch. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-campaign-result. H18. Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open.",
+          "notes": "CG_DrawIntermission - Show the campaign scoreboard on intermission instead of normal HUD drawing. Translated mission failure resolves a localized reason and calls FailObjective. It marks failure, publishes objective UI state and sets a session command. The retail intermission scoreboard priority is not reproduced by that branch. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-campaign-result. H18. Q4 owns objective failure, fades and reload input. JKX gates the reason and banner on explicit failure or the death deadline and blocks Academy camera takeover. Original interactive failure menu remains open. Earlier review jkx-presentation-source-inventory.md#h18-campaign-screens. X6 campaign completion and libraries. Explicit failure and the death deadline map to localized Classic feedback with native reload input. Full interactive Academy controls and intermission presentation remain open.",
           "classification": "specialized",
           "status": {
             "rule": "partial"
@@ -1811,6 +1815,18 @@
                 "evidence": "jkx-presentation-source-inventory.md#h18-campaign-screens"
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"TITLE_UNSET","usr":"c:@N@jkx"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"SetBool","usr":"c:@S@idDict@F@SetBool#*1C#b#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"title","usr":""},{"kind":"DeclRef","name":"title","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idDict@F@Set#*1C#S0_#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"title","usr":""},{"kind":"DeclRef","name":"title","usr":""},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"title","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"Member","name":"sessionCommand","usr":"c:@S@idGameLocal@FI@sessionCommand"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"Member","name":"sessionCommand","usr":"c:@S@idGameLocal@FI@sessionCommand"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"title","usr":""},{"kind":"Member","name":"objectiveSystem","usr":"c:@S@idPlayer@FI@objectiveSystem"},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"Member","name":"objectiveSystem","usr":"c:@S@idPlayer@FI@objectiveSystem"},{"kind":"DeclRef","name":"title","usr":""},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"Member","name":"objectiveSystem","usr":"c:@S@idPlayer@FI@objectiveSystem"},{"kind":"DeclRef","name":"title","usr":""},{"kind":"Member","name":"HideObjective","usr":"c:@S@idPlayer@F@HideObjective#*1C#"},{"kind":"Member","name":"objectiveSystem","usr":"c:@S@idPlayer@FI@objectiveSystem"},{"kind":"Member","name":"CampaignTitle","usr":"c:@S@idGameLocal@F@CampaignTitle#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"TITLE_UNSET","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"ClassicHudActive","usr":"c:@S@jkxClassicHud"},{"kind":"Member","name":"HandleNamedEvent","usr":"c:@S@idUserInterface@F@HandleNamedEvent#*1C#"},{"kind":"Member","name":"objectiveSystem","usr":"c:@S@idPlayer@FI@objectiveSystem"},{"kind":"Member","name":"IsInVehicle","usr":"c:@S@idActor@F@IsInVehicle#1"},{"kind":"Member","name":"EjectAllDrivers","usr":"c:@S@rvVehicle@F@EjectAllDrivers#b#"},{"kind":"Member","name":"GetVehicle","usr":"c:@S@rvVehicleController@F@GetVehicle#1"},{"kind":"Member","name":"vehicleController","usr":"c:@S@idActor@FI@vehicleController"},{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"objectiveFailed","usr":"c:@S@idPlayer@S@playerFlags_s@FI@objectiveFailed"},{"kind":"Member","name":"pfl","usr":"c:@S@idPlayer@FI@pfl"},{"kind":"Member","name":"Fade","usr":"c:@S@idPlayerView@F@Fade#$@S@idVec4#I#"},{"kind":"Member","name":"playerView","usr":"c:@S@idPlayer@FI@playerView"},{"kind":"CXXConstruct","name":"idVec4","usr":"c:@colorBlack"},{"kind":"DeclRef","name":"colorBlack","usr":"c:@colorBlack"},{"kind":"Member","name":"minRespawnTime","usr":"c:@S@idPlayer@FI@minRespawnTime"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"RAGDOLL_DEATH_TIME","usr":"c:Player.cpp@RAGDOLL_DEATH_TIME"},{"kind":"Member","name":"maxRespawnTime","usr":"c:@S@idPlayer@FI@maxRespawnTime"},{"kind":"Member","name":"minRespawnTime","usr":"c:@S@idPlayer@FI@minRespawnTime"},{"kind":"DeclRef","name":"MAX_RESPAWN_TIME","usr":"c:Player.cpp@MAX_RESPAWN_TIME"}],"endColumn":2,"endLine":8950,"file":"src/game/Player.cpp","fingerprint":"a06e9292ea17be5369e6867cb17f5f7fc39b44857f6c2257c7836397c103da9a","function":"idPlayer::FailObjective","guards":[],"kind":"CXXMethod","line":8911,"provisional":false,"structure":"1907451642e37548172fe90ac2cc7db9686ac00b7a5fa149ebf89d9b09f2387b","usr":"c:@S@idPlayer@F@FailObjective#*1C#"}
+            },
+            {
+              "symbol": "src/game/jkx/sp/hud/Result.h:ShowResultSP",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Both campaigns gate on pause, script failure or elapsed death delay. Academy additionally waits for camera release.",
+                "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
+              },
+              "descriptor": {"file":"src/game/jkx/sp/hud/Result.h","function":"jkx::ShowResultSP","usr":"c:@N@jkx@F@ShowResultSP#I#I#b#b#b#b#","kind":"Function","context":[],"line":6,"column":1,"endLine":8,"endColumn":2,"provisional":false,"fingerprint":"3eb669ad4118ffe25bf54f8ed3dda2be04bf493b99a6fe5598ac3dbb16f48af9","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"paused","usr":""},{"kind":"DeclRef","name":"blockedMenu","usr":""},{"kind":"DeclRef","name":"forced","usr":""},{"kind":"DeclRef","name":"dead","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"now","usr":""}]}
             }
           ],
           "jk2": [
@@ -2136,37 +2152,38 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#h18-campaign-screens",
+          "reference": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
           "reconciliation": {
             "structure": {
               "result": "split",
+              "notes": "Outgoing mission completion. Outcast collects live weapon, saber, secret and Force counters under the mission status gate before the native session loads the next map. Q4 controls loading lifetime and glyph rendering. Exact background and font matching remain open. Earlier review jkx-presentation-source-inventory.md#h18-campaign-screens. X6 campaign completion and libraries. The outgoing Outcast player transfers counters through the loading GUI before map teardown. The panel includes favorite weapon, accuracy and conditional Force and saber columns. Native glyph and panel appearance differ.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
               "bindings": {
                 "cgame/cg_scoreboard.cpp:CG_MissionCompletion": [
                   "src/game/jkx/sp/hud/Summary.inl:CaptureMissionSummaryJK2",
-                  "src/framework/MissionSummary.inl:DrawMissionSummaryJK2"
+                  "src/framework/MissionSummary.inl:DrawMissionSummaryJK2",
+                  "src/framework/MissionSummary.inl:TransferMissionSummaryJK2"
                 ]
-              },
-              "notes": "Outgoing mission completion. Outcast collects live weapon, saber, secret and Force counters under the mission status gate before the native session loads the next map. Q4 controls loading lifetime and glyph rendering. Exact background and font matching remain open.",
-              "evidence": "jkx-presentation-source-inventory.md#h18-campaign-screens"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Outcast collects live weapon, saber, secret and Force counters under the mission status gate before the native session loads the next map. Q4 controls loading lifetime and glyph rendering. Exact background and font matching remain open.",
-              "evidence": "jkx-presentation-source-inventory.md#h18-campaign-screens"
+              "notes": "Outcast collects live weapon, saber, secret and Force counters under the mission status gate before the native session loads the next map. Q4 controls loading lifetime and glyph rendering. Exact background and font matching remain open. Earlier review jkx-presentation-source-inventory.md#h18-campaign-screens. X6 campaign completion and libraries. The outgoing Outcast player transfers counters through the loading GUI before map teardown. The panel includes favorite weapon, accuracy and conditional Force and saber columns. Native glyph and panel appearance differ.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Outcast collects live weapon, saber, secret and Force counters under the mission status gate before the native session loads the next map. Q4 controls loading lifetime and glyph rendering. Exact background and font matching remain open.",
-              "evidence": "jkx-presentation-source-inventory.md#h18-campaign-screens"
+              "result": "matched",
+              "notes": "Outcast collects live weapon, saber, secret and Force counters under the mission status gate before the native session loads the next map. Q4 controls loading lifetime and glyph rendering. Exact background and font matching remain open. Earlier review jkx-presentation-source-inventory.md#h18-campaign-screens. X6 campaign completion and libraries. The outgoing Outcast player transfers counters through the loading GUI before map teardown. The panel includes favorite weapon, accuracy and conditional Force and saber columns. Native glyph and panel appearance differ.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             }
           },
           "source": [
             "cgame/cg_scoreboard.cpp:CG_MissionCompletion"
           ],
-          "notes": "cg_info checks cg_missionstatusscreen before CG_MissionCompletion. Outcast loading uses the native loading screen. The mission summary painter in jkxCampaign::Draw requires GAME_JK3 and cannot show Kyle’s completion statistics. Prior review at jkx-presentation-source-inventory.md#review-presentation-campaign-summary. H18. Outcast collects live weapon, saber, secret and Force counters under the mission status gate before the native session loads the next map. Q4 controls loading lifetime and glyph rendering. Exact background and font matching remain open.",
+          "notes": "cg_info checks cg_missionstatusscreen before CG_MissionCompletion. Outcast loading uses the native loading screen. The mission summary painter in jkxCampaign::Draw requires GAME_JK3 and cannot show Kyle’s completion statistics. Prior review at jkx-presentation-source-inventory.md#review-presentation-campaign-summary. H18. Outcast collects live weapon, saber, secret and Force counters under the mission status gate before the native session loads the next map. Q4 controls loading lifetime and glyph rendering. Exact background and font matching remain open. Earlier review jkx-presentation-source-inventory.md#h18-campaign-screens. X6 campaign completion and libraries. The outgoing Outcast player transfers counters through the loading GUI before map teardown. The panel includes favorite weapon, accuracy and conditional Force and saber columns. Native glyph and panel appearance differ.",
           "classification": "exclusive",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "reviewed": [
             "cgame/cg_scoreboard.cpp:CG_MissionCompletion"
@@ -2236,6 +2253,17 @@
                 "evidence": "jkx-presentation-source-inventory.md#h18-campaign-screens"
               },
               "descriptor": {"file":"src/framework/MissionSummary.inl","function":"DrawMissionSummaryJK2","usr":"c:MissionSummary.inl@F@DrawMissionSummaryJK2#&$@S@idUserInterface#*1$@S@idMaterial#","kind":"Function","context":[],"line":45,"column":1,"endLine":76,"endColumn":2,"provisional":false,"fingerprint":"0e03301deb27f96980da460efa2b627f62435bd1d420972585ef02c12b9deaa5","structure":"928617ca09ff2f18c32523094faaca76d1d8f525d242d02d2ccec37ee400e6f2","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetStateString","usr":"c:@S@idUserInterface@F@GetStateString#*1C#S0_#1"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"GetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@GetUseUIViewportFor2D#1"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"SetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@SetUseUIViewportFor2D#b#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"GetStateString","usr":"c:@S@idUserInterface@F@GetStateString#*1C#S0_#1"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"SetColor4","usr":"c:@S@idRenderSystem@F@SetColor4#f#f#f#f#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"saber","usr":""},{"kind":"DeclRef","name":"white","usr":""},{"kind":"CXXConstruct","name":"idVec4","usr":""},{"kind":"Member","name":"GetLanguageDict","usr":"c:@S@idCommon@F@GetLanguageDict#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"DrawSummaryTextJK2","usr":"c:MissionSummary.inl@F@DrawSummaryTextJK2#*1C#f#f#f#f#&1$@S@idVec4#b#"},{"kind":"Member","name":"GetString","usr":"c:@S@idLangDict@F@GetString#*1C#1"},{"kind":"DeclRef","name":"language","usr":""},{"kind":"DeclRef","name":"gold","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"saber","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idLangDict@F@GetString#*1C#1"},{"kind":"DeclRef","name":"language","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"DrawSummaryTextJK2","usr":"c:MissionSummary.inl@F@DrawSummaryTextJK2#*1C#f#f#f#f#&1$@S@idVec4#b#"},{"kind":"DeclRef","name":"label","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"DrawSummaryTextJK2","usr":"c:MissionSummary.inl@F@DrawSummaryTextJK2#*1C#f#f#f#f#&1$@S@idVec4#b#"},{"kind":"DeclRef","name":"label","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"gold","usr":""},{"kind":"DeclRef","name":"DrawSummaryTextJK2","usr":"c:MissionSummary.inl@F@DrawSummaryTextJK2#*1C#f#f#f#f#&1$@S@idVec4#b#"},{"kind":"Member","name":"GetStateString","usr":"c:@S@idUserInterface@F@GetStateString#*1C#S0_#1"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"offset","usr":""},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"Member","name":"SetColor","usr":"c:@S@idRenderSystem@F@SetColor#&1$@S@idVec4#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"Member","name":"SetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@SetUseUIViewportFor2D#b#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"viewport","usr":""}]}
+            },
+            {
+              "symbol": "src/framework/MissionSummary.inl:TransferMissionSummaryJK2",
+              "sharing": {
+                "variants": [
+                  "jk2sp"
+                ],
+                "notes": "Only Outcast transfers the completed report to the next load screen.",
+                "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
+              },
+              "descriptor": {"file":"src/framework/MissionSummary.inl","function":"TransferMissionSummaryJK2","usr":"c:MissionSummary.inl@F@TransferMissionSummaryJK2#&$@S@idDict#*$@S@idUserInterface#","kind":"Function","context":[],"line":3,"column":1,"endLine":11,"endColumn":2,"provisional":false,"fingerprint":"b4c7805bfbf2bf3271059d89038c1261f7f82255ffeca5f3c308035ebe33a72a","structure":"55837feee9915d6638897e17cbd922c102e9c1672d57d74bbdc055d58e8d88d3","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"DeclRef","name":"gui","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"info","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"info","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"key","usr":""}]}
             }
           ],
           "jk2": [

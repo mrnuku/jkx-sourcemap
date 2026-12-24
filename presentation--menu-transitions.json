@@ -753,38 +753,38 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
+          "reference": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
           "reconciliation": {
             "structure": {
               "result": "native",
+              "notes": "Invalidate stale mod selection. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native browser enumerates installed manifests and clears invalid selection. Changes to the arena server filter are separate from the installed list.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
               "bindings": {
                 "ui/ui_main.cpp:UI_LoadMods": [
                   "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedMods",
                   "src/framework/Session_menu.cpp:idSessionLocal::SelectRetainedMod",
                   "src/framework/Session_menu.cpp:idSessionLocal::HandleMainMenuCommands"
                 ]
-              },
-              "notes": "Invalidate stale mod selection. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native browser enumerates installed manifests and clears invalid selection. Changes to the arena server filter are separate from the installed list.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              "result": "matched",
+              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native browser enumerates installed manifests and clears invalid selection. Changes to the arena server filter are separate from the installed list.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             }
           },
           "source": [
             "ui/ui_main.cpp:UI_LoadMods"
           ],
-          "notes": "The retained home mods page enumerates ListMods, selects fs_game and publishes the selected mod metadata. Native directory filtering and metadata differ from Raven UI_LoadMods. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-mod-selection. H25. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Prior discovery at jkx-presentation-source-inventory.md#scope-presentation-mod-selection. OpenJK builds code/ui under JK2_MODE. UI_RunMenuScript invokes the shared mod-directory listing action under JK2_MODE. This is separate from MP server filtering.",
+          "notes": "The retained home mods page enumerates ListMods, selects fs_game and publishes the selected mod metadata. Native directory filtering and metadata differ from Raven UI_LoadMods. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-mod-selection. H25. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Prior discovery at jkx-presentation-source-inventory.md#scope-presentation-mod-selection. OpenJK builds code/ui under JK2_MODE. UI_RunMenuScript invokes the shared mod-directory listing action under JK2_MODE. This is separate from MP server filtering. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native browser enumerates installed manifests and clears invalid selection. Changes to the arena server filter are separate from the installed list.",
           "classification": "native",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/framework/Session_menu.cpp:idSessionLocal::SelectRetainedMod",
           "decisionOwner": "Q4",
@@ -793,38 +793,38 @@
           ]
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
+          "reference": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
           "reconciliation": {
             "structure": {
               "result": "native",
+              "notes": "Invalidate stale mod selection. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native browser enumerates installed manifests and clears invalid selection. Changes to the arena server filter are separate from the installed list.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
               "bindings": {
                 "ui/ui_main.c:UI_LoadMods": [
                   "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedMods",
                   "src/framework/Session_menu.cpp:idSessionLocal::SelectRetainedMod",
                   "src/framework/Session_menu.cpp:idSessionLocal::HandleMainMenuCommands"
                 ]
-              },
-              "notes": "Invalidate stale mod selection. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native browser enumerates installed manifests and clears invalid selection. Changes to the arena server filter are separate from the installed list.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              "result": "matched",
+              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native browser enumerates installed manifests and clears invalid selection. Changes to the arena server filter are separate from the installed list.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             }
           },
           "source": [
             "ui/ui_main.c:UI_LoadMods"
           ],
-          "notes": "The retained home mods page enumerates ListMods, selects fs_game and publishes the selected mod metadata. Native directory filtering and metadata differ from Raven UI_LoadMods. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-mod-selection. H25. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
+          "notes": "The retained home mods page enumerates ListMods, selects fs_game and publishes the selected mod metadata. Native directory filtering and metadata differ from Raven UI_LoadMods. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-mod-selection. H25. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native browser enumerates installed manifests and clears invalid selection. Changes to the arena server filter are separate from the installed list.",
           "classification": "native",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/framework/Session_menu.cpp:idSessionLocal::SelectRetainedMod",
           "decisionOwner": "Q4",
@@ -833,38 +833,38 @@
           ]
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
+          "reference": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
           "reconciliation": {
             "structure": {
               "result": "native",
+              "notes": "Invalidate stale mod selection. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native browser enumerates installed manifests and clears invalid selection. Changes to the arena server filter are separate from the installed list.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
               "bindings": {
                 "ui/ui_main.cpp:UI_LoadMods": [
                   "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedMods",
                   "src/framework/Session_menu.cpp:idSessionLocal::SelectRetainedMod",
                   "src/framework/Session_menu.cpp:idSessionLocal::HandleMainMenuCommands"
                 ]
-              },
-              "notes": "Invalidate stale mod selection. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native browser enumerates installed manifests and clears invalid selection. Changes to the arena server filter are separate from the installed list.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              "result": "matched",
+              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native browser enumerates installed manifests and clears invalid selection. Changes to the arena server filter are separate from the installed list.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             }
           },
           "source": [
             "ui/ui_main.cpp:UI_LoadMods"
           ],
-          "notes": "The retained home mods page enumerates ListMods, selects fs_game and publishes the selected mod metadata. Native directory filtering and metadata differ from Raven UI_LoadMods. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-mod-selection. H25. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
+          "notes": "The retained home mods page enumerates ListMods, selects fs_game and publishes the selected mod metadata. Native directory filtering and metadata differ from Raven UI_LoadMods. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-mod-selection. H25. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native browser enumerates installed manifests and clears invalid selection. Changes to the arena server filter are separate from the installed list.",
           "classification": "native",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/framework/Session_menu.cpp:idSessionLocal::SelectRetainedMod",
           "decisionOwner": "Q4",
@@ -878,51 +878,57 @@
           }
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools",
+          "reference": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
           "reconciliation": {
             "structure": {
-              "result": "mixed",
+              "result": "split",
+              "notes": "Invalidate stale mod selection. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native manifest browser enumerates installed mods. JKX includes installed names on explicit server filter cycling, with discovered servers retained.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries",
               "bindings": {
-                "ui/ui_main.c:UI_FilterDir": [],
+                "ui/ui_main.c:UI_FilterDir": [
+                  "src/framework/async/ServerScan.cpp:idServerScan::UpdateFilterByMod"
+                ],
                 "ui/ui_main.c:UI_LoadMods": [
                   "src/framework/Session_menu.cpp:idSessionLocal::PublishRetainedMods",
                   "src/framework/Session_menu.cpp:idSessionLocal::SelectRetainedMod",
                   "src/framework/Session_menu.cpp:idSessionLocal::HandleMainMenuCommands"
                 ]
-              },
-              "notes": "Invalidate stale mod selection. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native manifest browser enumerates installed mods. JKX includes installed names on explicit server filter cycling, with discovered servers retained.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-              "evidence": "jkx-presentation-source-inventory.md#h25-browser-and-local-tools"
+              "result": "matched",
+              "notes": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native manifest browser enumerates installed mods. JKX includes installed names on explicit server filter cycling, with discovered servers retained.",
+              "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
             }
           },
           "source": [
             "ui/ui_main.c:UI_FilterDir",
             "ui/ui_main.c:UI_LoadMods"
           ],
-          "notes": "The retained home mods page enumerates ListMods, selects fs_game and publishes the selected mod metadata. Native directory filtering and metadata differ from Raven UI_LoadMods. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-mod-selection. H25. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain.",
-          "classification": "native",
+          "notes": "The retained home mods page enumerates ListMods, selects fs_game and publishes the selected mod metadata. Native directory filtering and metadata differ from Raven UI_LoadMods. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-mod-selection. H25. Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain. Earlier review jkx-presentation-source-inventory.md#h25-browser-and-local-tools. X6 campaign completion and libraries. The native manifest browser enumerates installed mods. JKX includes installed names on explicit server filter cycling, with discovered servers retained.",
+          "classification": "specialized",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/framework/Session_menu.cpp:idSessionLocal::SelectRetainedMod",
-          "decisionOwner": "Q4",
+          "decisionOwner": "Q4+JKX",
           "reviewed": [
             "ui/ui_main.c:UI_FilterDir",
             "ui/ui_main.c:UI_LoadMods"
           ],
           "ownershipPlan": {
-            "owner": "Q4",
+            "owner": "Q4+JKX",
             "confidence": "Confirmed",
-            "basis": "Reject an invalid native selection instead of retaining a previous directory or choosing zero. Native list limits and game restart semantics remain."
+            "basis": "The native manifest browser enumerates installed mods. JKX includes installed names on explicit server filter cycling, with discovered servers retained."
+          },
+          "boundary": {
+            "intent": "intentional",
+            "reason": "The native manifest browser enumerates installed mods. JKX includes installed names on explicit server filter cycling, with discovered servers retained."
           }
         }
       },
@@ -1013,6 +1019,18 @@
                 "notes": "PublishRetainedMods and retained session requests select a valid mod row and publish author and selected state. This changes menu state before any game activation. (580cd5612)",
                 "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
               }
+            },
+            {
+              "symbol": "src/framework/async/ServerScan.cpp:idServerScan::UpdateFilterByMod",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Explicit server filter cycling includes installed native manifests in the shared JKX front end.",
+                "evidence": "jkx-presentation-source-inventory.md#x6-campaign-completion-and-libraries"
+              },
+              "descriptor": {"file":"src/framework/async/ServerScan.cpp","function":"idServerScan::UpdateFilterByMod","usr":"c:@S@idServerScan@F@UpdateFilterByMod#I#","kind":"CXXMethod","context":[],"line":956,"column":1,"endLine":996,"endColumn":2,"provisional":false,"fingerprint":"bf7476f29358d309397c7b01673616ecbb10d1a3136218f04429efc2be252fb0","structure":"aa77dd9fe397862c010dd776032e7ae8d3eb1a318bf208e4dab586fbddbe8b8f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idList","usr":""},{"kind":"Member","name":"Append","usr":"c:@ST>1#T@idList@F@Append#&1t0.0#"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"Append","usr":"c:@ST>1#T@idList@F@Append#&1t0.0#"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"IncludeInstalledModFilters","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetCVarString","usr":"c:@S@idCVarSystem@F@GetCVarString#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"DeclRef","name":"direction","usr":""},{"kind":"Member","name":"ListMods","usr":"c:@S@idFileSystem@F@ListMods#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetNumMods","usr":"c:@S@idModList@F@GetNumMods#1"},{"kind":"DeclRef","name":"installed","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetMod","usr":"c:@S@idModList@F@GetMod#I#1"},{"kind":"DeclRef","name":"installed","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"IsPortableSegment","usr":"c:@N@idGameDirPolicy"},{"kind":"DeclRef","name":"directory","usr":""},{"kind":"DeclRef","name":"ServerBrowserMod","usr":"c:ServerScan.cpp@F@ServerBrowserMod#*1C#"},{"kind":"DeclRef","name":"directory","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"mod","usr":""},{"kind":"Member","name":"AddUnique","usr":"c:@ST>1#T@idList@F@AddUnique#&1t0.0#"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"DeclRef","name":"mod","usr":""},{"kind":"Member","name":"FreeModList","usr":"c:@S@idFileSystem@F@FreeModList#*$@S@idModList#"},{"kind":"DeclRef","name":"fileSystem","usr":"c:@fileSystem"},{"kind":"DeclRef","name":"installed","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"ServerBrowserMod","usr":"c:ServerScan.cpp@F@ServerBrowserMod#*1C#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"serverInfo","usr":"c:@SA@networkServer_t@FI@serverInfo"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"mod","usr":""},{"kind":"Member","name":"AddUnique","usr":"c:@ST>1#T@idList@F@AddUnique#&1t0.0#"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"DeclRef","name":"mod","usr":""},{"kind":"Member","name":"Sort","usr":"c:@S@idList>#$@S@idStr@F@Sort#*FI(#*1S0_#S3_)#"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idCVar@F@GetString#1"},{"kind":"DeclRef","name":"gui_filter_mod","usr":"c:@gui_filter_mod"},{"kind":"DeclRef","name":"ServerBrowserMod","usr":"c:ServerScan.cpp@F@ServerBrowserMod#*1C#"},{"kind":"Member","name":"GetString","usr":"c:@S@idCVar@F@GetString#1"},{"kind":"DeclRef","name":"gui_filter_mod","usr":"c:@gui_filter_mod"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@S@idStr"},{"kind":"Member","name":"FindIndex","usr":"c:@ST>1#T@idList@F@FindIndex#&1t0.0#1"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"DeclRef","name":"archived","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"direction","usr":""},{"kind":"Member","name":"Append","usr":"c:@ST>1#T@idList@F@Append#&1t0.0#"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"DeclRef","name":"archived","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"direction","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"DeclRef","name":"direction","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>1#T@idList@F@Num#1"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"Member","name":"SetString","usr":"c:@S@idCVar@F@SetString#*1C#"},{"kind":"DeclRef","name":"gui_filter_mod","usr":"c:@gui_filter_mod"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"m_pGUI","usr":"c:@S@idServerScan@FI@m_pGUI"},{"kind":"Member","name":"SetStateString","usr":"c:@S@idUserInterface@F@SetStateString#*1C#S0_#"},{"kind":"Member","name":"m_pGUI","usr":"c:@S@idServerScan@FI@m_pGUI"},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"ServerBrowserText","usr":"c:ServerScan.cpp@F@ServerBrowserText#*1C#I#"},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"mods","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idLangDict@F@GetString#*1C#1"},{"kind":"Member","name":"GetLanguageDict","usr":"c:@S@idCommon@F@GetLanguageDict#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"ApplyFilter","usr":"c:@S@idServerScan@F@ApplyFilter#"}]}
             }
           ],
           "jk2": [

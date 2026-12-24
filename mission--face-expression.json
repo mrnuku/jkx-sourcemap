@@ -443,10 +443,12 @@
           "excluded": "Outcast MP uses player and bot commands without an ICARUS game interface."
         },
         "jk3sp": {
-          "reference": "jkx-mission-source-inventory.md#m12-objectives-and-consequences",
+          "reference": "jkx-mission-source-inventory.md#x6-campaign-completion-and-libraries",
           "reconciliation": {
             "structure": {
               "result": "mixed",
+              "notes": "Both campaigns translate the status ordinal through the failure table without ending play. An explicit failure overrides the pending reason. The Academy catalog lacks localized text for inherited Outcast-only slots. Earlier review jkx-mission-source-inventory.md#m12-objectives-and-consequences. X6 campaign completion and libraries. Status ordinals select a future reason. Explicit failure supersedes it and enforces a two-second floor. Inherited Jan, Lando and Warden entries lack Academy SP_INGAME labels. Verify translation and failure for those keys.",
+              "evidence": "jkx-mission-source-inventory.md#x6-campaign-completion-and-libraries",
               "bindings": {
                 "game/Q3_Interface.cpp:Q3_SetMissionFailed": [
                   "src/tools/q3converter/Q3Icarus.cpp:FormatObjective",
@@ -458,26 +460,24 @@
                   "src/game/jkx/sp/script/Objectives.inl:idPlayer::SetObjective",
                   "src/game/Player.cpp:idPlayer::Killed"
                 ]
-              },
-              "notes": "Both campaigns translate the status ordinal through the failure table without ending play. An explicit failure overrides the pending reason. The Academy catalog lacks localized text for inherited Outcast-only slots.",
-              "evidence": "jkx-mission-source-inventory.md#m12-objectives-and-consequences"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "The campaign owns script state and native events. Both campaigns translate the status ordinal through the failure table without ending play. An explicit failure overrides the pending reason. The Academy catalog lacks localized text for inherited Outcast-only slots.",
-              "evidence": "jkx-mission-source-inventory.md#m12-objectives-and-consequences"
+              "notes": "The campaign owns script state and native events. Both campaigns translate the status ordinal through the failure table without ending play. An explicit failure overrides the pending reason. The Academy catalog lacks localized text for inherited Outcast-only slots. Earlier review jkx-mission-source-inventory.md#m12-objectives-and-consequences. X6 campaign completion and libraries. Status ordinals select a future reason. Explicit failure supersedes it and enforces a two-second floor. Inherited Jan, Lando and Warden entries lack Academy SP_INGAME labels. Verify translation and failure for those keys.",
+              "evidence": "jkx-mission-source-inventory.md#x6-campaign-completion-and-libraries"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Both campaigns translate the status ordinal through the failure table without ending play. An explicit failure overrides the pending reason. The Academy catalog lacks localized text for inherited Outcast-only slots.",
-              "evidence": "jkx-mission-source-inventory.md#m12-objectives-and-consequences"
+              "notes": "Both campaigns translate the status ordinal through the failure table without ending play. An explicit failure overrides the pending reason. The Academy catalog lacks localized text for inherited Outcast-only slots. Earlier review jkx-mission-source-inventory.md#m12-objectives-and-consequences. X6 campaign completion and libraries. Status ordinals select a future reason. Explicit failure supersedes it and enforces a two-second floor. Inherited Jan, Lando and Warden entries lack Academy SP_INGAME labels. Verify translation and failure for those keys.",
+              "evidence": "jkx-mission-source-inventory.md#x6-campaign-completion-and-libraries"
             }
           },
           "source": [
             "game/Q3_Interface.cpp:Q3_SetMissionFailed",
             "game/Q3_Interface.cpp:Q3_SetStatusText"
           ],
-          "notes": "Q3_Interface.cpp Q3_SetMissionFailed. Register the failure state and associated mission status message. FormatObjective maps a mission failure to SetObjective and FailObjective through a localized failure key. Standalone status text assignment is not established. M12 review. The campaign owns script state and native events. Both campaigns translate the status ordinal through the failure table without ending play. An explicit failure overrides the pending reason. The Academy catalog lacks localized text for inherited Outcast-only slots.",
+          "notes": "Q3_Interface.cpp Q3_SetMissionFailed. Register the failure state and associated mission status message. FormatObjective maps a mission failure to SetObjective and FailObjective through a localized failure key. Standalone status text assignment is not established. M12 review. The campaign owns script state and native events. Both campaigns translate the status ordinal through the failure table without ending play. An explicit failure overrides the pending reason. The Academy catalog lacks localized text for inherited Outcast-only slots. Earlier review jkx-mission-source-inventory.md#m12-objectives-and-consequences. X6 campaign completion and libraries. Status ordinals select a future reason. Explicit failure supersedes it and enforces a two-second floor. Inherited Jan, Lando and Warden entries lack Academy SP_INGAME labels. Verify translation and failure for those keys.",
           "classification": "common",
           "status": {
             "rule": "partial"
