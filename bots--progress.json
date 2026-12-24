@@ -1196,12 +1196,12 @@
           "excluded": "campaign NPCs run actor AI outside multiplayer bot slots."
         },
         "jk3mp": {
-          "reference": "jkx-bots-source-inventory.md#b1-authored-trail-choices",
+          "reference": "jkx-bots-source-inventory.md#x7-server-and-match-setup",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "BeginAutoPathRoutine, CreateNewWP, CreateNewWP_InsertUnder, DoorBlockingSection, FlagObjects, G_BackwardAttachment, G_NearestNodeToPoint, G_NodeClearFlags, G_NodeClearForNext, G_NodeMatchingXY, G_NodeMatchingXY_BA, G_RMGPathing, G_RecursiveConnection, OpposingEnds, RemoveWP, RepairPaths. BotRoute consumes converted authored trails and mover flags (419d842d5).",
-              "evidence": "jkx-bots-source-inventory.md#implementation-bots-rmg-trail",
+              "result": "blocked",
+              "notes": "BeginAutoPathRoutine, CreateNewWP, CreateNewWP_InsertUnder, DoorBlockingSection, FlagObjects, G_BackwardAttachment, G_NearestNodeToPoint, G_NodeClearFlags, G_NodeClearForNext, G_NodeMatchingXY, G_NodeMatchingXY_BA, G_RMGPathing, G_RecursiveConnection, OpposingEnds, RemoveWP, RepairPaths. BotRoute consumes converted authored trails and mover flags (419d842d5). Earlier review jkx-bots-source-inventory.md#implementation-bots-rmg-trail. X7 server and match setup. Academy RMG path generation needs linked terrain bounds, collision and anchors from world.random-map-spawn. The world converter must supply those before the bot graph can check forced auto trails with high and blocked cells. Default authored WNT paths are separate.",
+              "evidence": "jkx-bots-source-inventory.md#x7-server-and-match-setup",
               "bindings": {
                 "game/ai_wpnav.c:BeginAutoPathRoutine": [],
                 "game/ai_wpnav.c:CreateNewWP": [],
@@ -1222,14 +1222,14 @@
               }
             },
             "callTree": {
-              "result": "missing",
-              "notes": "LoadPath_ThisLevel calls BeginAutoPathRoutine for RMG with bot_normgpath cleared. The default skips generation. JKX imports authored .wnt nodes and has no random terrain trail producer even when no path is supplied.",
-              "evidence": "jkx-bots-source-inventory.md#implementation-bots-rmg-trail"
+              "result": "blocked",
+              "notes": "LoadPath_ThisLevel calls BeginAutoPathRoutine for RMG with bot_normgpath cleared. The default skips generation. JKX imports authored .wnt nodes and has no random terrain trail producer even when no path is supplied. Earlier review jkx-bots-source-inventory.md#implementation-bots-rmg-trail. X7 server and match setup. Academy RMG path generation needs linked terrain bounds, collision and anchors from world.random-map-spawn. The world converter must supply those before the bot graph can check forced auto trails with high and blocked cells. Default authored WNT paths are separate.",
+              "evidence": "jkx-bots-source-inventory.md#x7-server-and-match-setup"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "LoadPath_ThisLevel calls BeginAutoPathRoutine for RMG with bot_normgpath cleared. The default skips generation. JKX imports authored .wnt nodes and has no random terrain trail producer even when no path is supplied.",
-              "evidence": "jkx-bots-source-inventory.md#implementation-bots-rmg-trail"
+              "result": "blocked",
+              "notes": "LoadPath_ThisLevel calls BeginAutoPathRoutine for RMG with bot_normgpath cleared. The default skips generation. JKX imports authored .wnt nodes and has no random terrain trail producer even when no path is supplied. Earlier review jkx-bots-source-inventory.md#implementation-bots-rmg-trail. X7 server and match setup. Academy RMG path generation needs linked terrain bounds, collision and anchors from world.random-map-spawn. The world converter must supply those before the bot graph can check forced auto trails with high and blocked cells. Default authored WNT paths are separate.",
+              "evidence": "jkx-bots-source-inventory.md#x7-server-and-match-setup"
             }
           },
           "source": [
@@ -1250,10 +1250,10 @@
             "game/ai_wpnav.c:RemoveWP",
             "game/ai_wpnav.c:RepairPaths"
           ],
-          "notes": "LoadPath_ThisLevel calls BeginAutoPathRoutine for RMG with bot_normgpath cleared. The default skips generation. JKX imports authored .wnt nodes and has no random terrain trail producer even when no path is supplied. B1 review. Academy terrain conversion and native terrain collision must supply the linked bounds and anchors first. Verify both values of bot_normgpath on generated terrain. Authored routes do not execute this producer.",
+          "notes": "LoadPath_ThisLevel calls BeginAutoPathRoutine for RMG with bot_normgpath cleared. The default skips generation. JKX imports authored .wnt nodes and has no random terrain trail producer even when no path is supplied. B1 review. Academy terrain conversion and native terrain collision must supply the linked bounds and anchors first. Verify both values of bot_normgpath on generated terrain. Authored routes do not execute this producer. Earlier review jkx-bots-source-inventory.md#b1-authored-trail-choices. X7 server and match setup. Academy RMG path generation needs linked terrain bounds, collision and anchors from world.random-map-spawn. The world converter must supply those before the bot graph can check forced auto trails with high and blocked cells. Default authored WNT paths are separate.",
           "classification": "unresolved",
           "status": {
-            "rule": "missing"
+            "rule": "blocked"
           }
         }
       }
