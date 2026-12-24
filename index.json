@@ -22616,7 +22616,7 @@
       "caller": "rvWeapon::PresentCharge",
       "decision": "Select the muzzle sprite for Bryar, Bowcaster or DEMP2 and clear unsupported or hidden charge states. Compare cg_weapons before launch, independently of moving bolt layers. No separate WP_BRYAR_OLD branch here.",
       "proposal": true,
-      "digest": "251a4e9658f62cb16a9e786ab314f8b8c0dfbd21a66a9055524dfb3a011b5b75"
+      "digest": "215b37844bc02c206a72b261c48eba50feffd9535ebff3a92918805ee29c5b82"
     },
     {
       "target": "src/game/jkx/weapon/WeaponPresentation.cpp:jkxWeaponPresentation::PresentChargeLight",
@@ -23822,7 +23822,7 @@
         {
           "target": "src/game/jkx/entity/FixedBeam.cpp:jkxFixedBeam::Spawn",
           "commit": "1544a58551ef",
-          "digest": "c1ffd21d727ba024723cffd39ce0d603ee89d5ed8f20e8f8ca1fb11e5388b670"
+          "digest": "bb1268cd21c971c71fc4e5acfa75cc0423abfa09e080bfff6a6fd09356b4dec3"
         }
       ],
       "kind": "decision",
@@ -25715,7 +25715,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Kothos.inl:jkxJedi::UpdateTwinsJK3",
           "commit": "522ec254680c",
-          "digest": "4be875ce674f0ba737dda221e306a1eac3323a1dc103f41d31280e3b029cde93"
+          "digest": "50e7add956a49a88ed2873f7a62f2328e231c77385927cd5250a6b4a7a1973d3"
         }
       ],
       "kind": "decision",
@@ -29571,7 +29571,7 @@
         {
           "target": "src/game/jkx/weapon/BoltProjectile.cpp:jkxBoltProjectile::presentation_t::Clear",
           "commit": "4a0a30f50d76",
-          "digest": "87fb9a466ff25a74b206534eab9ec07ab43461e62c71c321523e6be7090c3239"
+          "digest": "a249f39f784dbe75993d974f4e2bddbd32776921a583168f846ff7fcb747784c"
         },
         {
           "target": "src/game/jkx/weapon/BoltProjectile.cpp:jkxBoltProjectile::~jkxBoltProjectile",
@@ -58141,6 +58141,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.fighter-camera",
         "presentation.flight-sound",
         "presentation.goggles",
         "presentation.lightning-arcs",
@@ -58155,6 +58156,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.scene-dispatch",
         "presentation.screen-tint",
         "presentation.screenshot-format",
         "presentation.selector-timing",

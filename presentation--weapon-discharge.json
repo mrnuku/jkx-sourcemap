@@ -9,7 +9,7 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#review-presentation-weapon-discharge",
+          "reference": "jkx-presentation-source-inventory.md#h10-weapon-presentation",
           "reconciliation": {
             "structure": "pending",
             "callTree": "pending",
@@ -23,7 +23,7 @@
             "cgame/cg_weapons.cpp:CG_FireWeapon",
             "cgame/cg_weapons.cpp:CG_DoMuzzleFlash"
           ],
-          "notes": "Outcast marks flash time on fire and separately draws the effect. rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified.",
+          "notes": "Outcast marks flash time on fire and separately draws the effect. rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified. Prior review at jkx-presentation-source-inventory.md#review-presentation-weapon-discharge. H10. Fired selects alternate or fallback audio and FX before dynamic light. Compare shot-count smoke and release-specific media against H11 impacts.",
           "classification": "common",
           "status": {
             "rule": "partial"
@@ -36,7 +36,7 @@
           "decisionOwner": "JKX"
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#review-presentation-weapon-discharge",
+          "reference": "jkx-presentation-source-inventory.md#h10-weapon-presentation",
           "reconciliation": {
             "structure": "pending",
             "callTree": "pending",
@@ -50,7 +50,7 @@
             "cgame/cg_weapons.c:CG_FireWeapon",
             "cgame/cg_weapons.c:CG_AddPlayerWeapon"
           ],
-          "notes": "Outcast MP chooses shot sound and weapon flash. rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified.",
+          "notes": "Outcast MP chooses shot sound and weapon flash. rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified. Prior review at jkx-presentation-source-inventory.md#review-presentation-weapon-discharge. H10. Fired selects alternate or fallback audio and FX before dynamic light. Compare shot-count smoke and release-specific media against H11 impacts.",
           "classification": "common",
           "status": {
             "rule": "partial"
@@ -63,7 +63,7 @@
           "decisionOwner": "JKX"
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#review-presentation-weapon-discharge",
+          "reference": "jkx-presentation-source-inventory.md#h10-weapon-presentation",
           "reconciliation": {
             "structure": "pending",
             "callTree": "pending",
@@ -77,7 +77,7 @@
             "cgame/cg_weapons.cpp:CG_FireWeapon",
             "cgame/cg_weapons.cpp:CG_DoMuzzleFlash"
           ],
-          "notes": "Academy applies weapon-specific firing exceptions before flash presentation. rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified.",
+          "notes": "Academy applies weapon-specific firing exceptions before flash presentation. rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified. Prior review at jkx-presentation-source-inventory.md#review-presentation-weapon-discharge. H10. Fired selects alternate or fallback audio and FX before dynamic light. Compare shot-count smoke and release-specific media against H11 impacts.",
           "classification": "common",
           "status": {
             "rule": "partial"
@@ -90,7 +90,7 @@
           "decisionOwner": "JKX"
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#review-presentation-weapon-discharge",
+          "reference": "jkx-presentation-source-inventory.md#h10-weapon-presentation",
           "reconciliation": {
             "structure": "pending",
             "callTree": "pending",
@@ -104,7 +104,7 @@
             "cgame/cg_weapons.c:CG_FireWeapon",
             "cgame/cg_weapons.c:CG_AddPlayerWeapon"
           ],
-          "notes": "Academy MP uses separate alternate flash sound selection. rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified.",
+          "notes": "Academy MP uses separate alternate flash sound selection. rvWeapon invokes Fired for shared non-saber discharges. It chooses alternate or fallback audio and FX, suppresses baton muzzle effects and updates light. Full per-weapon sound variation and exceptions remain unverified. Prior review at jkx-presentation-source-inventory.md#review-presentation-weapon-discharge. H10. Fired selects alternate or fallback audio and FX before dynamic light. Compare shot-count smoke and release-specific media against H11 impacts.",
           "classification": "common",
           "status": {
             "rule": "partial"
@@ -607,7 +607,7 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose",
+          "reference": "jkx-presentation-source-inventory.md#h10-weapon-presentation",
           "reconciliation": {
             "structure": "pending",
             "callTree": "pending",
@@ -620,7 +620,7 @@
           "source": [
             "cgame/cg_weapons.cpp:CG_MapTorsoToWeaponFrame"
           ],
-          "notes": "CG_MapTorsoToWeaponFrame - Map the actor torso frame into view-weapon animation frames. The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent.",
+          "notes": "CG_MapTorsoToWeaponFrame - Map the actor torso frame into view-weapon animation frames. The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose. H10. The weapon state machine selects raise, putaway and shot clips. Retail per-frame torso synchronization remains dependent on converted hand frames.",
           "classification": "common",
           "status": {
             "rule": "partial"
@@ -629,7 +629,7 @@
           "decisionOwner": "JKX"
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose",
+          "reference": "jkx-presentation-source-inventory.md#h10-weapon-presentation",
           "reconciliation": {
             "structure": "pending",
             "callTree": "pending",
@@ -642,7 +642,7 @@
           "source": [
             "cgame/cg_weapons.c:CG_MapTorsoToWeaponFrame"
           ],
-          "notes": "CG_MapTorsoToWeaponFrame - Map the actor torso frame into view-weapon animation frames. The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent.",
+          "notes": "CG_MapTorsoToWeaponFrame - Map the actor torso frame into view-weapon animation frames. The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose. H10. The weapon state machine selects raise, putaway and shot clips. Retail per-frame torso synchronization remains dependent on converted hand frames.",
           "classification": "common",
           "status": {
             "rule": "partial"
@@ -651,7 +651,7 @@
           "decisionOwner": "JKX"
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose",
+          "reference": "jkx-presentation-source-inventory.md#h10-weapon-presentation",
           "reconciliation": {
             "structure": "pending",
             "callTree": "pending",
@@ -664,7 +664,7 @@
           "source": [
             "cgame/cg_weapons.cpp:CG_MapTorsoToWeaponFrame"
           ],
-          "notes": "CG_MapTorsoToWeaponFrame - Map the actor torso frame into view-weapon animation frames. The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent.",
+          "notes": "CG_MapTorsoToWeaponFrame - Map the actor torso frame into view-weapon animation frames. The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose. H10. The weapon state machine selects raise, putaway and shot clips. Retail per-frame torso synchronization remains dependent on converted hand frames.",
           "classification": "common",
           "status": {
             "rule": "partial"
@@ -673,7 +673,7 @@
           "decisionOwner": "JKX"
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose",
+          "reference": "jkx-presentation-source-inventory.md#h10-weapon-presentation",
           "reconciliation": {
             "structure": "pending",
             "callTree": "pending",
@@ -686,7 +686,7 @@
           "source": [
             "cgame/cg_weapons.c:CG_MapTorsoToWeaponFrame"
           ],
-          "notes": "CG_MapTorsoToWeaponFrame - Map the actor torso frame into view-weapon animation frames. The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent.",
+          "notes": "CG_MapTorsoToWeaponFrame - Map the actor torso frame into view-weapon animation frames. The shared firing path selects fire or altfire on the view weapon independently of the torso. Raise and putaway have their own clips and rvWeapon::Think updates the view model. Retail torso-to-hand frame remapping is absent. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-weapon-pose. H10. The weapon state machine selects raise, putaway and shot clips. Retail per-frame torso synchronization remains dependent on converted hand frames.",
           "classification": "common",
           "status": {
             "rule": "partial"
