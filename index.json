@@ -23477,7 +23477,7 @@
       "commit": "845d5038e4fe",
       "caller": "jkxStormtrooper::BobaUpdate via AI_BobaRespawn",
       "decision": "Boba_Flee and Boba_Respawn drive the hidden interval. JKX samples moving opponents until the final three seconds. Failed return selection clears the reservation and flee state and schedules a one-second retry before showing the actor.",
-      "digest": "b2387ec70506ecde04d1060d48a0d7ad542f7b8dd64f22a976a3d5b029606fa6"
+      "digest": "45cd40a9ff85a650b3c1c7640fb320f7ed2a0c22f560287b50e2a244f6861343"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::ReceiveBobaThrow",
@@ -28164,12 +28164,12 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::Present",
           "commit": "1d370b52f9eb",
-          "digest": "a9e045237380849f05c81ac6d01efe8a743af83926066cb76bd25800479042dc"
+          "digest": "184060f3c089c0d444b7b4821a69c07d08e75c0a23246b2253f2f4fd9ecd9a1d"
         },
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::~jkxMultiplayerPlayer",
           "commit": "1d370b52f9eb",
-          "digest": "f2589a909e61d01b10df8c9f062fe074d27b536fc1d543066a1b52527cff8df7"
+          "digest": "b7a7916e382a4f11dd8762f2f231106d04a20343a79fce28a958da90627f8a13"
         }
       ],
       "responsibility": "force.lightning",
@@ -28269,7 +28269,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::PresentShock",
           "commit": "9df065ccc8e8",
-          "digest": "73f05ee4f34c095ddbbcfee135ef376086fc0f7416ccab7d043c0dd92b1ce7db"
+          "digest": "b9af39246021e6bc111e79bfc64a15a68a36293870d2a6c75a76697a2190db65"
         }
       ],
       "responsibility": "force.lightning",
@@ -29903,7 +29903,7 @@
         {
           "target": "src/game/jkx/weapon/ForcePresentation.h:PresentSight",
           "commit": "358aeedae32e",
-          "digest": "3d957f923add79e02dfb537823be7ba3784637a2a9319b52d31e01a1ea8272ec"
+          "digest": "90f76b7e727b329be23dde354a541e36f0195e1dab9b95317f5b931441b797ed"
         }
       ],
       "responsibility": "force.seeing",
@@ -31161,7 +31161,7 @@
         {
           "target": "src/game/jkx/weapon/SaberMoveController.cpp:jkxSaberMoveController::BeginKyleGrab",
           "commit": "105c97c93596",
-          "digest": "b233e912e13e5bfd35f0209b2c5ca4489840be9b9c770ac05f558efc7d6b42f2"
+          "digest": "d04a2e483e9b6ee14e56ca9a30f62a3f818b9f7908d6c66c03d43c910ea90448"
         }
       ],
       "responsibility": "jedi.attack",
@@ -33826,7 +33826,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
           "commit": "2818fa897571",
-          "digest": "4c6b6659be325e9c8c408ce23026fa57f96ea054f12ec1ff295cbde1e56c80c4"
+          "digest": "b3dd45eb0e6684e240f4e573bc438b578d911c630b62f3624c5e212ad4ff9ac7"
         },
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentThrownBlade",
@@ -35078,7 +35078,7 @@
         {
           "target": "src/game/jkx/ai/ActorShock.h:PresentActorShock@1",
           "commit": "234f2010ad33",
-          "digest": "e6a385421b719a3554540d6cb9a5d728b2c037c35262a71d3940a4993424c9ba"
+          "digest": "317f723f914f7522d5f42b80e924e67ad4b3bc09bc3657fa5599b68f68a6672c"
         }
       ],
       "responsibility": "presentation.actor-shock",
@@ -35097,7 +35097,7 @@
         {
           "target": "src/game/jkx/ai/ActorShock.h:PresentActorShock@2",
           "commit": "9df065ccc8e8",
-          "digest": "bb8ef83e79d812862acc79a816fe48a4c6be2e617d95eaec80055cbe9592ac94"
+          "digest": "3a59e3fe8cefe24ed80034cb14650b146533b8cd7aaf3bd4f9a1a542cd277c78"
         }
       ],
       "responsibility": "presentation.actor-shock",
@@ -40124,7 +40124,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::Think",
           "commit": "253b17a21eb0",
-          "digest": "90ae095f02b78ca4d12148de81e9d0ca1a5d25d21cdaa0eb25200901ce732119"
+          "digest": "1178c10e9747c115ad79adfb4f12fbf2a9e086c3c5b73c6589d89bcffb1e5fa7"
         }
       ],
       "responsibility": "npc.specialist-bounty",
@@ -58157,6 +58157,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.reticle",
         "presentation.scene-dispatch",
         "presentation.screen-tint",
         "presentation.screenshot-format",
@@ -58177,6 +58178,7 @@
         "vehicle.walker-weapon-switch"
       ],
       "npc": [
+        "npc.boba-survival",
         "npc.boba-weapon",
         "npc.bolt-range",
         "npc.cinematic",

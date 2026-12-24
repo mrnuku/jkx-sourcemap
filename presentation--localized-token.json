@@ -2147,34 +2147,47 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-matrix-trail",
+          "reference": "jkx-presentation-source-inventory.md#h12-special-effects",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_MatrixEffect. CG_MatrixEffect - Derive a time-based action trail from the supplied start timestamp and entity pose. CG_MatrixEffect manages timed chase angle, range and timescale overrides from a combat thinker. JKX slowMoFall affects jump state and Force time scale is independent. CalculateRenderView has no corresponding timed combat orbit or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-matrix-trail",
+              "result": "split",
               "bindings": {
-                "cgame/cg_ents.cpp:CG_MatrixEffect": []
-              }
+                "cgame/cg_ents.cpp:CG_MatrixEffect": [
+                  "src/game/jkx/sp/camera/TimeView.inl:MatrixTimeSP",
+                  "src/game/jkx/sp/camera/TimeView.inl:MatrixViewSP",
+                  "src/game/jkx/sp/camera/TimeView.inl:idPlayer::StartMatrixEffectSP"
+                ]
+              },
+              "notes": "Wrap combat orbits and release the campaign clock. The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "CalculateRenderView has no timed Matrix orbit or corresponding reset. slowMoFall and Force time-scale updates are movement controls, independent of the combat camera.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-matrix-trail"
+              "result": "adapted",
+              "notes": "The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "CG_MatrixEffect manages timed chase angle, range and timescale overrides from a combat thinker. JKX slowMoFall affects jump state and Force time scale is independent. CalculateRenderView has no corresponding timed combat orbit or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-matrix-trail"
+              "result": "matched",
+              "notes": "The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             }
           },
           "source": [
             "cgame/cg_ents.cpp:CG_MatrixEffect"
           ],
-          "notes": "CG_MatrixEffect - Derive a time-based action trail from the supplied start timestamp and entity pose. CG_MatrixEffect manages timed chase angle, range and timescale overrides from a combat thinker. JKX slowMoFall affects jump state and Force time scale is independent. CalculateRenderView has no corresponding timed combat orbit or reset.",
-          "classification": "unresolved",
+          "notes": "CG_MatrixEffect - Derive a time-based action trail from the supplied start timestamp and entity pose. CG_MatrixEffect manages timed chase angle, range and timescale overrides from a combat thinker. JKX slowMoFall affects jump state and Force time scale is independent. CalculateRenderView has no corresponding timed combat orbit or reset. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-matrix-trail. H12. The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/sp/camera/TimeView.inl:MatrixTimeSP",
+          "reviewed": [
+            "cgame/cg_ents.cpp:CG_MatrixEffect"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers."
           }
         },
         "jk2mp": {
@@ -2187,34 +2200,48 @@
           "excluded": "CG_Player retains two Speed trail poses. Neither MP view runs the SP matrix thinker changing time and camera overrides."
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-matrix-trail",
+          "reference": "jkx-presentation-source-inventory.md#h12-special-effects",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_MatrixEffect. CG_MatrixEffect - Derive a time-based action trail from the supplied start timestamp and entity pose. CG_MatrixEffect manages timed chase angle, range and timescale overrides from a combat thinker. JKX slowMoFall affects jump state and Force time scale is independent. CalculateRenderView has no corresponding timed combat orbit or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-matrix-trail",
+              "result": "split",
               "bindings": {
-                "cgame/cg_ents.cpp:CG_MatrixEffect": []
-              }
+                "cgame/cg_ents.cpp:CG_MatrixEffect": [
+                  "src/game/jkx/sp/camera/TimeView.inl:MatrixTimeSP",
+                  "src/game/jkx/sp/camera/TimeView.inl:MatrixViewSP",
+                  "src/game/jkx/sp/camera/TimeView.inl:idPlayer::StartMatrixEffectSP",
+                  "src/game/jkx/weapon/SaberMoveController.cpp:jkxSaberMoveController::BeginKyleGrab"
+                ]
+              },
+              "notes": "Wrap combat orbits and release the campaign clock. The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "CalculateRenderView has no timed Matrix orbit or corresponding reset. slowMoFall and Force time-scale updates are movement controls, independent of the combat camera.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-matrix-trail"
+              "result": "adapted",
+              "notes": "The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "CG_MatrixEffect manages timed chase angle, range and timescale overrides from a combat thinker. JKX slowMoFall affects jump state and Force time scale is independent. CalculateRenderView has no corresponding timed combat orbit or reset.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-matrix-trail"
+              "result": "partial",
+              "notes": "The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             }
           },
           "source": [
             "cgame/cg_ents.cpp:CG_MatrixEffect"
           ],
-          "notes": "CG_MatrixEffect - Derive a time-based action trail from the supplied start timestamp and entity pose. CG_MatrixEffect manages timed chase angle, range and timescale overrides from a combat thinker. JKX slowMoFall affects jump state and Force time scale is independent. CalculateRenderView has no corresponding timed combat orbit or reset.",
-          "classification": "unresolved",
+          "notes": "CG_MatrixEffect - Derive a time-based action trail from the supplied start timestamp and entity pose. CG_MatrixEffect manages timed chase angle, range and timescale overrides from a combat thinker. JKX slowMoFall affects jump state and Force time scale is independent. CalculateRenderView has no corresponding timed combat orbit or reset. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-matrix-trail. H12. The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/sp/camera/TimeView.inl:MatrixTimeSP",
+          "reviewed": [
+            "cgame/cg_ents.cpp:CG_MatrixEffect"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers."
           }
         },
         "jk3mp": {
@@ -2226,7 +2253,76 @@
           },
           "excluded": "CG_Player retains two Speed trail poses. Neither MP view runs the SP matrix thinker changing time and camera overrides."
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "matrix-trail",
+          "id": "presentation.matrix-trail.sp.h12",
+          "mode": "sp",
+          "label": "Wrap combat orbits and release the campaign clock",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/sp/camera/TimeView.inl:MatrixTimeSP",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Wrap combat orbits and release the campaign clock. The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers.",
+                "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
+              },
+              "descriptor": {"file":"src/game/jkx/sp/camera/TimeView.inl","function":"jkx::MatrixTimeSP","usr":"c:TimeView.inl@N@jkx@F@MatrixTimeSP#&$@S@idPlayer#","kind":"Function","context":[],"line":32,"column":1,"endLine":47,"endColumn":2,"provisional":false,"fingerprint":"ea2a2ed4d5e2a6f712bbb69e2ac8149c8291e005be213e33267946b2988dcc8d","structure":"187a15914c3abb959e8e46c7e75be8b3e2672c54d518e0a503bbfdc5e2a19786","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx@E@gameTitle_t@GAME_JK3"},{"kind":"Member","name":"inCinematic","usr":"c:@S@idGameLocal@FI@inCinematic"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetCamera","usr":"c:@S@idGameLocal@F@GetCamera#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"DeclRef","name":"DeathViewDoneSP","usr":"c:@N@jkx@F@DeathViewDoneSP#I#I#b#b#b#b#"},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"DeclRef","name":"falling","usr":""},{"kind":"DeclRef","name":"falling","usr":""},{"kind":"Member","name":"HasGroundContacts","usr":"c:@S@idPhysics@F@HasGroundContacts#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetCVarBool","usr":"c:@S@idCVarSystem@F@GetCVarBool#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"DeclRef","name":"camera","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"DeathScaleSP","usr":"c:@N@jkx@F@DeathScaleSP#I#b#"},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"DeclRef","name":"falling","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/sp/camera/TimeView.inl:MatrixViewSP",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Wrap combat orbits and release the campaign clock. The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers.",
+                "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
+              },
+              "descriptor": {"file":"src/game/jkx/sp/camera/TimeView.inl","function":"jkx::MatrixViewSP","usr":"c:TimeView.inl@N@jkx@F@MatrixViewSP#&$@S@idPlayer#f#&f#S2_#S2_#","kind":"Function","context":[],"line":49,"column":1,"endLine":76,"endColumn":2,"provisional":false,"fingerprint":"88cfe75c024d948eda32dd57421fecbe51e68b4c500d9ca26e4c91999a3f9610","structure":"03453204912e639b6c7afaab7357f7acb07e904f71729f6401bc27894e3250bd","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"FindKey","usr":"c:@S@idDict@F@FindKey#*1C#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"MatrixPeriodSP","usr":"c:@N@jkx@F@MatrixPeriodSP#I#b#I#"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"falling","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"DeclRef","name":"MatrixPhaseSP","usr":"c:@N@jkx@F@MatrixPhaseSP#I#I#"},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"spin","usr":""},{"kind":"DeclRef","name":"angle","usr":""},{"kind":"DeclRef","name":"spin","usr":""},{"kind":"DeclRef","name":"phase","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"DeathViewDipSP","usr":"c:@N@jkx@F@DeathViewDipSP#I#"},{"kind":"DeclRef","name":"phase","usr":""},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"DeclRef","name":"falling","usr":""},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx@E@gameTitle_t@GAME_JK3"},{"kind":"DeclRef","name":"range","usr":""},{"kind":"DeclRef","name":"baseRange","usr":""},{"kind":"DeclRef","name":"dip","usr":""},{"kind":"DeclRef","name":"falling","usr":""},{"kind":"DeclRef","name":"pitchOffset","usr":""},{"kind":"DeclRef","name":"dip","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/sp/camera/TimeView.inl:idPlayer::StartMatrixEffectSP",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "Wrap combat orbits and release the campaign clock. The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers.",
+                "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
+              },
+              "descriptor": {"file":"src/game/jkx/sp/camera/TimeView.inl","function":"idPlayer::StartMatrixEffectSP","usr":"c:@S@idPlayer@F@StartMatrixEffectSP#I#I#b#b#I#","kind":"CXXMethod","context":[],"line":79,"column":1,"endLine":93,"endColumn":2,"provisional":false,"fingerprint":"7108ae2fe13a8fdb1adb20b7255243bbae159b2efd521676235f1cef15de133d","structure":"9b6a8c3a8035b82239fb9852cdaa72f47070b51ea080d3b27b487bc3d438ff5f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"UsesJediMovementBounds","usr":"c:@S@idPlayer@F@UsesJediMovementBounds#S"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"Member","name":"GetGameTimeScale","usr":"c:@S@idCommon@F@GetGameTimeScale#1"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"Member","name":"GetCVarFloat","usr":"c:@S@idCVarSystem@F@GetCVarFloat#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"inCinematic","usr":"c:@S@idGameLocal@FI@inCinematic"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetCamera","usr":"c:@S@idGameLocal@F@GetCamera#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"duration","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"grabSpins","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"spin","usr":""},{"kind":"Member","name":"SetBool","usr":"c:@S@idDict@F@SetBool#*1C#b#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"falling","usr":""},{"kind":"Member","name":"SetBool","usr":"c:@S@idDict@F@SetBool#*1C#b#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"protect","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/weapon/SaberMoveController.cpp:jkxSaberMoveController::BeginKyleGrab",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Wrap combat orbits and release the campaign clock. The campaign controller evaluates expiry, grounding and mission status before applying the shot. Academy adds camera cancellation and a fixed scale with independent spin periods for the two paired Kyle grabs. Vehicle target tracking and the third Kyle clip need their respective producers.",
+                "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
+              },
+              "descriptor": {"file":"src/game/jkx/weapon/SaberMoveController.cpp","function":"jkxSaberMoveController::BeginKyleGrab","usr":"c:@S@jkxSaberMoveController@F@BeginKyleGrab#&$@S@idActor#S0_#b#S","kind":"CXXMethod","context":[],"line":3688,"column":1,"endLine":3743,"endColumn":2,"provisional":false,"fingerprint":"a9c635f1e8ff8517af43f3727d7e14bbae554cfcd7197f57029f436048ec328d","structure":"57dcaea1f1cfded0efd311faebf5468d0000f37e45ef3d1c7e29dcbb517bb897","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"DeclRef","name":"HeldController","usr":"c:SaberMoveController.cpp@aN@F@HeldController#*$@S@idActor#"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"HeldController","usr":"c:SaberMoveController.cpp@aN@F@HeldController#*$@S@idActor#"},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"DeclRef","name":"throwGrab","usr":""},{"kind":"DeclRef","name":"throwGrab","usr":""},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx@E@gameTitle_t@GAME_JK3"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"animations","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"GrabAnimation","usr":"c:SaberMoveController.cpp@F@GrabAnimation#&1$@S@idAnimator#*1C#"},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idAnimatedEntity@F@GetAnimator#"},{"kind":"DeclRef","name":"actors","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"clips","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"animations","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Paired","usr":"c:@S@jkxSaberMoveController@F@Paired#1"},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"actors","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"IsHidden","usr":"c:@S@idEntity@F@IsHidden#1"},{"kind":"DeclRef","name":"actors","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actors","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"GrabAnimation","usr":"c:SaberMoveController.cpp@F@GrabAnimation#&1$@S@idAnimator#*1C#"},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idAnimatedEntity@F@GetAnimator#"},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"DeclRef","name":"throwGrab","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"actors","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"actors","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"other","usr":""},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"Normalize","usr":"c:@S@idVec3@F@Normalize#"},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"AlignLock","usr":"c:SaberMoveController.cpp@aN@F@AlignLock#&$@S@idActor#S0_#&1$@S@idVec3#f#&1$@S@idAngles#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"other","usr":""},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"gap","usr":""},{"kind":"DeclRef","name":"gap","usr":""},{"kind":"Member","name":"ToYaw","usr":"c:@S@idVec3@F@ToYaw#1"},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Reset","usr":"c:@S@jkxSaberMoveController@F@Reset#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"SetSaberMove","usr":"c:@S@jkxSaberMoveController@F@SetSaberMove#$@N@jkx@E@saberMoveName_t#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"LS_NONE","usr":"c:@N@jkx@E@saberMoveName_t@LS_NONE"},{"kind":"Member","name":"ClearBladeHistory","usr":"c:@S@jkxSaberMoveController@F@ClearBladeHistory#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@ST>1#T@idEntityPtr@F@operator=#*t0.0#"},{"kind":"Member","name":"partner","usr":"c:@S@jkxSaberMoveController@FI@partner"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"other","usr":""},{"kind":"Member","name":"lockPose","usr":"c:@S@jkxSaberMoveController@FI@lockPose"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"LOCK_BF2","usr":"c:@N@jkx@E@saberLockPose_t@LOCK_BF2"},{"kind":"DeclRef","name":"LOCK_BF1","usr":"c:@N@jkx@E@saberLockPose_t@LOCK_BF1"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"Member","name":"lockClipJK3","usr":"c:@S@jkxSaberMoveController@FI@lockClipJK3"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"clips","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"nextPress","usr":"c:@S@jkxSaberMoveController@FI@nextPress"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"lockBlendStart","usr":"c:@S@jkxSaberMoveController@FI@lockBlendStart"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idAnimatedEntity@F@GetAnimator#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"saberLockTime","usr":"c:@S@jkxSaberMoveController@FI@saberLockTime"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"AnimLength","usr":"c:@S@idAnimator@F@AnimLength#I#1"},{"kind":"DeclRef","name":"anim","usr":""},{"kind":"DeclRef","name":"animations","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"PlayAnim","usr":"c:@S@idAnimator@F@PlayAnim#I#I#I#I#"},{"kind":"DeclRef","name":"anim","usr":""},{"kind":"DeclRef","name":"ANIMCHANNEL_TORSO","usr":"c:Anim.h@ANIMCHANNEL_TORSO"},{"kind":"DeclRef","name":"animations","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"PlayAnim","usr":"c:@S@idAnimator@F@PlayAnim#I#I#I#I#"},{"kind":"DeclRef","name":"anim","usr":""},{"kind":"DeclRef","name":"ANIMCHANNEL_LEGS","usr":"c:Anim.h@ANIMCHANNEL_LEGS"},{"kind":"DeclRef","name":"animations","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx@E@gameTitle_t@GAME_JK3"},{"kind":"Member","name":"GetCVarInteger","usr":"c:@S@idCVarSystem@F@GetCVarInteger#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"AnimLength","usr":"c:@S@idAnimator@F@AnimLength#I#1"},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idAnimatedEntity@F@GetAnimator#"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"animations","usr":""},{"kind":"CXXConstruct","name":"idRandom","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"StartMatrixEffectSP","usr":"c:@S@idPlayer@F@StartMatrixEffectSP#I#I#b#b#I#"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"Member","name":"RandomInt","usr":"c:@S@idRandom@F@RandomInt#I#"},{"kind":"DeclRef","name":"visual","usr":""},{"kind":"DeclRef","name":"throwGrab","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idCVar@F@GetBool#1"},{"kind":"DeclRef","name":"d_saberBattleLog","usr":"c:SaberMoveController.cpp@d_saberBattleLog"},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetName","usr":"c:@S@idEntity@F@GetName#1"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"GetName","usr":"c:@S@idEntity@F@GetName#1"},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"DeclRef","name":"clips","usr":""},{"kind":"DeclRef","name":"clips","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_MatrixEffect"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_MatrixEffect"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.menu-actions",

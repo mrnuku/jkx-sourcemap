@@ -577,134 +577,294 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell",
+          "reference": "jkx-presentation-source-inventory.md#h12-special-effects",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_AddRefEntWithTransportEffect. CG_AddRefEntWithTransportEffect - Add the conditional pulsating overlay after submitting the base actor or object. Despite the helper name, RF_PULSATE highlights a living player's unlit returning saber. SaberFlightModel copies the hilt entity and updates its transform. PresentFlyingHilt submits it without the second yellow pulse pass.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell",
+              "result": "split",
               "bindings": {
-                "cgame/cg_ents.cpp:CG_AddRefEntWithTransportEffect": []
-              }
+                "cgame/cg_ents.cpp:CG_AddRefEntWithTransportEffect": [
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentReturnPulse"
+                ]
+              },
+              "notes": "Pulse a hilt on the visible return path. Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "SaberFlightModel updates the returning hilt transform and PresentFlyingHilt draws it (88b7e2fb4). No second yellow pulsing shell and hilt sprite pass accompanies the unlit return.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell"
+              "result": "adapted",
+              "notes": "Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Despite the helper name, RF_PULSATE highlights a living player's unlit returning saber. SaberFlightModel copies the hilt entity and updates its transform. PresentFlyingHilt submits it without the second yellow pulse pass.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell"
+              "result": "partial",
+              "notes": "Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             }
           },
           "source": [
             "cgame/cg_ents.cpp:CG_AddRefEntWithTransportEffect"
           ],
-          "notes": "CG_AddRefEntWithTransportEffect - Add the conditional pulsating overlay after submitting the base actor or object. Despite the helper name, RF_PULSATE highlights a living player's unlit returning saber. SaberFlightModel copies the hilt entity and updates its transform. PresentFlyingHilt submits it without the second yellow pulse pass.",
-          "classification": "unresolved",
+          "notes": "CG_AddRefEntWithTransportEffect - Add the conditional pulsating overlay after submitting the base actor or object. Despite the helper name, RF_PULSATE highlights a living player's unlit returning saber. SaberFlightModel copies the hilt entity and updates its transform. PresentFlyingHilt submits it without the second yellow pulse pass. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-transport-shell. H12. Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
+          "reviewed": [
+            "cgame/cg_ents.cpp:CG_AddRefEntWithTransportEffect"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff."
           }
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell",
+          "reference": "jkx-presentation-source-inventory.md#h12-special-effects",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_Player, CG_General. The owner marks its returning saber with bolt3 equal to 999 during manual rendering. CG_General tints the hilt and submits pulsing yellow sprites. WeaponSaber renders the flight model and blade but does not apply the yellow pulse and hilt sprites for the returning saber. Ordinary blade glow is independent.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell",
+              "result": "mixed",
               "bindings": {
-                "cgame/cg_players.c:CG_Player": [],
-                "cgame/cg_ents.c:CG_General": []
-              }
+                "cgame/cg_players.c:CG_Player": [
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentReturnPulse"
+                ],
+                "cgame/cg_ents.c:CG_General": [
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentReturnPulse"
+                ]
+              },
+              "notes": "Pulse a hilt on the visible return path. Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "SaberFlightModel updates the returning hilt transform and PresentFlyingHilt draws it (88b7e2fb4). No second yellow pulsing shell and hilt sprite pass accompanies the unlit return.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell"
+              "result": "adapted",
+              "notes": "Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "WeaponSaber renders the flight model and blade but does not apply the yellow pulse and hilt sprites for the returning saber. Ordinary blade glow is independent.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell"
+              "result": "partial",
+              "notes": "Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             }
           },
           "source": [
             "cgame/cg_players.c:CG_Player",
             "cgame/cg_ents.c:CG_General"
           ],
-          "notes": "The owner marks its returning saber with bolt3 equal to 999 during manual rendering. CG_General tints the hilt and submits pulsing yellow sprites. WeaponSaber renders the flight model and blade but does not apply the yellow pulse and hilt sprites for the returning saber. Ordinary blade glow is independent.",
-          "classification": "unresolved",
+          "notes": "The owner marks its returning saber with bolt3 equal to 999 during manual rendering. CG_General tints the hilt and submits pulsing yellow sprites. WeaponSaber renders the flight model and blade but does not apply the yellow pulse and hilt sprites for the returning saber. Ordinary blade glow is independent. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-transport-shell. H12. Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
+          "reviewed": [
+            "cgame/cg_players.c:CG_Player",
+            "cgame/cg_ents.c:CG_General"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff."
           }
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell",
+          "reference": "jkx-presentation-source-inventory.md#h12-special-effects",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_AddRefEntWithTransportEffect. CG_AddRefEntWithTransportEffect - Add the conditional pulsating overlay after submitting the base actor or object. Despite the helper name, RF_PULSATE highlights a living player's unlit returning saber. SaberFlightModel copies the hilt entity and updates its transform. PresentFlyingHilt submits it without the second yellow pulse pass.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell",
+              "result": "split",
               "bindings": {
-                "cgame/cg_ents.cpp:CG_AddRefEntWithTransportEffect": []
-              }
+                "cgame/cg_ents.cpp:CG_AddRefEntWithTransportEffect": [
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentReturnPulse"
+                ]
+              },
+              "notes": "Pulse a hilt on the visible return path. Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "SaberFlightModel updates the returning hilt transform and PresentFlyingHilt draws it (88b7e2fb4). No second yellow pulsing shell and hilt sprite pass accompanies the unlit return.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell"
+              "result": "adapted",
+              "notes": "Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Despite the helper name, RF_PULSATE highlights a living player's unlit returning saber. SaberFlightModel copies the hilt entity and updates its transform. PresentFlyingHilt submits it without the second yellow pulse pass.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell"
+              "result": "partial",
+              "notes": "Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             }
           },
           "source": [
             "cgame/cg_ents.cpp:CG_AddRefEntWithTransportEffect"
           ],
-          "notes": "CG_AddRefEntWithTransportEffect - Add the conditional pulsating overlay after submitting the base actor or object. Despite the helper name, RF_PULSATE highlights a living player's unlit returning saber. SaberFlightModel copies the hilt entity and updates its transform. PresentFlyingHilt submits it without the second yellow pulse pass.",
-          "classification": "unresolved",
+          "notes": "CG_AddRefEntWithTransportEffect - Add the conditional pulsating overlay after submitting the base actor or object. Despite the helper name, RF_PULSATE highlights a living player's unlit returning saber. SaberFlightModel copies the hilt entity and updates its transform. PresentFlyingHilt submits it without the second yellow pulse pass. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-transport-shell. H12. Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
+          "reviewed": [
+            "cgame/cg_ents.cpp:CG_AddRefEntWithTransportEffect"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff."
           }
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell",
+          "reference": "jkx-presentation-source-inventory.md#h12-special-effects",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_Player, CG_General. The owner marks its returning saber with bolt3 equal to 999 during manual rendering. CG_General tints the hilt and submits pulsing yellow sprites. WeaponSaber renders the flight model and blade but does not apply the yellow pulse and hilt sprites for the returning saber. Ordinary blade glow is independent.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell",
+              "result": "mixed",
               "bindings": {
-                "cgame/cg_players.c:CG_Player": [],
-                "cgame/cg_ents.c:CG_General": []
-              }
+                "cgame/cg_players.c:CG_Player": [
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentReturnPulse"
+                ],
+                "cgame/cg_ents.c:CG_General": [
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
+                  "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentReturnPulse"
+                ]
+              },
+              "notes": "Pulse a hilt on the visible return path. Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "SaberFlightModel updates the returning hilt transform and PresentFlyingHilt draws it (88b7e2fb4). No second yellow pulsing shell and hilt sprite pass accompanies the unlit return.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell"
+              "result": "adapted",
+              "notes": "Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "WeaponSaber renders the flight model and blade but does not apply the yellow pulse and hilt sprites for the returning saber. Ordinary blade glow is independent.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-transport-shell"
+              "result": "partial",
+              "notes": "Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+              "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
             }
           },
           "source": [
             "cgame/cg_players.c:CG_Player",
             "cgame/cg_ents.c:CG_General"
           ],
-          "notes": "The owner marks its returning saber with bolt3 equal to 999 during manual rendering. CG_General tints the hilt and submits pulsing yellow sprites. WeaponSaber renders the flight model and blade but does not apply the yellow pulse and hilt sprites for the returning saber. Ordinary blade glow is independent.",
-          "classification": "unresolved",
+          "notes": "The owner marks its returning saber with bolt3 equal to 999 during manual rendering. CG_General tints the hilt and submits pulsing yellow sprites. WeaponSaber renders the flight model and blade but does not apply the yellow pulse and hilt sprites for the returning saber. Ordinary blade glow is independent. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-transport-shell. H12. Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
+          "reviewed": [
+            "cgame/cg_players.c:CG_Player",
+            "cgame/cg_ents.c:CG_General"
+          ],
+          "decisionOwner": "Q4+JKX",
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff."
           }
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "transport-shell",
+          "id": "presentation.transport-shell.sp.h12",
+          "mode": "sp",
+          "label": "Pulse a hilt on the visible return path",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Pulse a hilt on the visible return path. Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+                "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
+              },
+              "descriptor": {"file":"src/game/jkx/weapon/WeaponSaber.cpp","function":"jkxWeaponSaber::PresentFlyingHilt","usr":"c:@S@jkxWeaponSaber@F@PresentFlyingHilt#&$@S@idAnimatedEntity#&1$@S@idVec3#&1$@S@idAngles#&S3_#&$@S@idMat3#","kind":"CXXMethod","context":[],"line":2279,"column":1,"endLine":2299,"endColumn":2,"provisional":false,"fingerprint":"247b6a99e72211c9103a69480b6a41bd5231e277619f8fd6d204912e60d4d0a0","structure":"895fc83dcefd5f1a462c8352c65cbd712183d393ad9a2acf878b9547c5246d5d","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"EquippedSaber","usr":"c:@N@jkx"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@rvWeapon@FI@spawnArgs"},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"CXXConstruct","name":"renderEntity_s","usr":""},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"SaberFlightModel","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"hilt","usr":""},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"position","usr":""},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"DeclRef","name":"model","usr":""},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"Member","name":"ClearThrow","usr":"c:@S@jkxWeaponSaber@F@ClearThrow#"},{"kind":"Member","name":"SetAngles","usr":"c:@S@idDict@F@SetAngles#*1C#&1$@S@idAngles#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"Member","name":"Hide","usr":"c:@S@idEntity@F@Hide#"},{"kind":"DeclRef","name":"hilt","usr":""},{"kind":"Member","name":"ClearFirstPersonHilt","usr":"c:@S@jkxWeaponSaber@F@ClearFirstPersonHilt#"},{"kind":"Member","name":"entityNum","usr":"c:@S@renderEntity_s@FI@entityNum"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"Member","name":"thrownHiltHandle","usr":"c:@S@jkxWeaponSaber@FI@thrownHiltHandle"},{"kind":"Member","name":"thrownHiltHandle","usr":"c:@S@jkxWeaponSaber@FI@thrownHiltHandle"},{"kind":"Member","name":"AddEntityDef","usr":"c:@S@idRenderWorld@F@AddEntityDef#*1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"Member","name":"UpdateEntityDef","usr":"c:@S@idRenderWorld@F@UpdateEntityDef#I#*1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"Member","name":"thrownHiltHandle","usr":"c:@S@jkxWeaponSaber@FI@thrownHiltHandle"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"Member","name":"PresentReturnPulse","usr":"c:@S@jkxWeaponSaber@F@PresentReturnPulse#&1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"model","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentReturnPulse",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Pulse a hilt on the visible return path. Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+                "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
+              },
+              "descriptor": {"file":"src/game/jkx/weapon/WeaponSaber.cpp","function":"jkxWeaponSaber::PresentReturnPulse","usr":"c:@S@jkxWeaponSaber@F@PresentReturnPulse#&1$@S@renderEntity_s#","kind":"CXXMethod","context":[],"line":2216,"column":1,"endLine":2277,"endColumn":2,"provisional":false,"fingerprint":"841b3265e7a6b6b51bff4daf40a33af05f6a02cbc529d04c181b975184a9a554","structure":"9cfe75325108ff0bdaf58d42d7b0b8b434632a625792341f31335e97b9c8dcbb","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"Type","usr":"c:@S@jkxMultiplayerPlayer"},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"SaberPulseMP","usr":"c:@N@jkx"},{"kind":"Member","name":"flight","usr":"c:@S@jkxWeaponSaber@FI@flight"},{"kind":"DeclRef","name":"FLIGHT_RETURNING","usr":"c:@S@jkxWeaponSaber@E@flight_t@FLIGHT_RETURNING"},{"kind":"Member","name":"SpinningHiltMP","usr":"c:@S@jkxMultiplayerPlayer@F@SpinningHiltMP#"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"SaberPulseSP","usr":"c:@N@jkx"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"Member","name":"flight","usr":"c:@S@jkxWeaponSaber@FI@flight"},{"kind":"DeclRef","name":"FLIGHT_RETURNING","usr":"c:@S@jkxWeaponSaber@E@flight_t@FLIGHT_RETURNING"},{"kind":"Member","name":"flight","usr":"c:@S@jkxWeaponSaber@FI@flight"},{"kind":"DeclRef","name":"FLIGHT_DROPPED","usr":"c:@S@jkxWeaponSaber@E@flight_t@FLIGHT_DROPPED"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@rvWeapon@FI@spawnArgs"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"pulse","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"Member","name":"ClearReturnPulse","usr":"c:@S@jkxWeaponSaber@F@ClearReturnPulse#"},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idPlayer@F@GetRenderView#"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"DeclRef","name":"shell","usr":""},{"kind":"DeclRef","name":"glow","usr":""},{"kind":"Member","name":"ClearReturnPulse","usr":"c:@S@jkxWeaponSaber@F@ClearReturnPulse#"},{"kind":"DeclRef","name":"SaberPulseStrength","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Sin","usr":"c:@S@idMath"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"EquippedSaber","usr":"c:@N@jkx"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"SaberThrowHand","usr":"c:@N@jkx"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"hand","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"returnPulse","usr":"c:@S@jkxWeaponSaber@FI@returnPulse"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"guiding","usr":""},{"kind":"DeclRef","name":"pulse","usr":""},{"kind":"DeclRef","name":"handle","usr":""},{"kind":"Member","name":"FreeEntityDef","usr":"c:@S@idRenderWorld@F@FreeEntityDef#I#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"DeclRef","name":"handle","usr":""},{"kind":"DeclRef","name":"handle","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@renderEntity_s@F@operator=#&1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"model","usr":""},{"kind":"Member","name":"callback","usr":"c:@S@renderEntity_s@FI@callback"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"callbackData","usr":"c:@S@renderEntity_s@FI@callbackData"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"customShader","usr":"c:@S@renderEntity_s@FI@customShader"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"shell","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"origin","usr":"c:@S@renderEntity_s@FI@origin"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"hand","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"Member","name":"origin","usr":"c:@S@renderEntity_s@FI@origin"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#1"},{"kind":"Member","name":"axis","usr":"c:@S@renderEntity_s@FI@axis"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"Member","name":"axis","usr":"c:@S@renderEntity_s@FI@axis"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"viewaxis","usr":"c:@S@renderView_s@FI@viewaxis"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idBounds@F@operator=#&&$@S@idBounds#"},{"kind":"Member","name":"bounds","usr":"c:@S@renderEntity_s@FI@bounds"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"Expand","usr":"c:@S@idBounds@F@Expand#f#1"},{"kind":"CXXConstruct","name":"idBounds","usr":"c:@S@idBounds"},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"DeclRef","name":"size","usr":""},{"kind":"Member","name":"hModel","usr":"c:@S@renderEntity_s@FI@hModel"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"FindModel","usr":"c:@S@idRenderModelManager@F@FindModel#*1C#"},{"kind":"DeclRef","name":"renderModelManager","usr":"c:@renderModelManager"},{"kind":"Member","name":"customShader","usr":"c:@S@renderEntity_s@FI@customShader"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"glow","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"SHADERPARM_SPRITE_WIDTH","usr":"c:RenderWorld.h@SHADERPARM_SPRITE_WIDTH"},{"kind":"DeclRef","name":"size","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"SHADERPARM_SPRITE_HEIGHT","usr":"c:RenderWorld.h@SHADERPARM_SPRITE_HEIGHT"},{"kind":"DeclRef","name":"size","usr":""},{"kind":"Member","name":"entityNum","usr":"c:@S@renderEntity_s@FI@entityNum"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"entityNum","usr":"c:@S@renderEntity_s@FI@entityNum"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"Member","name":"noShadow","usr":"c:@S@renderEntity_s@FI@noShadow"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"SHADERPARM_RED","usr":"c:RenderWorld.h@SHADERPARM_RED"},{"kind":"DeclRef","name":"light","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"SHADERPARM_GREEN","usr":"c:RenderWorld.h@SHADERPARM_GREEN"},{"kind":"DeclRef","name":"light","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"SHADERPARM_BLUE","usr":"c:RenderWorld.h@SHADERPARM_BLUE"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"SHADERPARM_ALPHA","usr":"c:RenderWorld.h@SHADERPARM_ALPHA"},{"kind":"DeclRef","name":"handle","usr":""},{"kind":"DeclRef","name":"handle","usr":""},{"kind":"Member","name":"AddEntityDef","usr":"c:@S@idRenderWorld@F@AddEntityDef#*1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"UpdateEntityDef","usr":"c:@S@idRenderWorld@F@UpdateEntityDef#I#*1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"DeclRef","name":"handle","usr":""},{"kind":"DeclRef","name":"layer","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_AddRefEntWithTransportEffect"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_ents.cpp:CG_AddRefEntWithTransportEffect"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "transport-shell",
+          "id": "presentation.transport-shell.mp.h12",
+          "mode": "mp",
+          "label": "Pulse a hilt on the visible return path",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentFlyingHilt",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Pulse a hilt on the visible return path. Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+                "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
+              },
+              "descriptor": {"file":"src/game/jkx/weapon/WeaponSaber.cpp","function":"jkxWeaponSaber::PresentFlyingHilt","usr":"c:@S@jkxWeaponSaber@F@PresentFlyingHilt#&$@S@idAnimatedEntity#&1$@S@idVec3#&1$@S@idAngles#&S3_#&$@S@idMat3#","kind":"CXXMethod","context":[],"line":2279,"column":1,"endLine":2299,"endColumn":2,"provisional":false,"fingerprint":"247b6a99e72211c9103a69480b6a41bd5231e277619f8fd6d204912e60d4d0a0","structure":"895fc83dcefd5f1a462c8352c65cbd712183d393ad9a2acf878b9547c5246d5d","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"EquippedSaber","usr":"c:@N@jkx"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@rvWeapon@FI@spawnArgs"},{"kind":"Member","name":"FindEntityDefDict","usr":"c:@S@idGameLocal@F@FindEntityDefDict#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"CXXConstruct","name":"renderEntity_s","usr":""},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"SaberFlightModel","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"hilt","usr":""},{"kind":"DeclRef","name":"definition","usr":""},{"kind":"DeclRef","name":"position","usr":""},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"DeclRef","name":"model","usr":""},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"Member","name":"ClearThrow","usr":"c:@S@jkxWeaponSaber@F@ClearThrow#"},{"kind":"Member","name":"SetAngles","usr":"c:@S@idDict@F@SetAngles#*1C#&1$@S@idAngles#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"Member","name":"Hide","usr":"c:@S@idEntity@F@Hide#"},{"kind":"DeclRef","name":"hilt","usr":""},{"kind":"Member","name":"ClearFirstPersonHilt","usr":"c:@S@jkxWeaponSaber@F@ClearFirstPersonHilt#"},{"kind":"Member","name":"entityNum","usr":"c:@S@renderEntity_s@FI@entityNum"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"Member","name":"thrownHiltHandle","usr":"c:@S@jkxWeaponSaber@FI@thrownHiltHandle"},{"kind":"Member","name":"thrownHiltHandle","usr":"c:@S@jkxWeaponSaber@FI@thrownHiltHandle"},{"kind":"Member","name":"AddEntityDef","usr":"c:@S@idRenderWorld@F@AddEntityDef#*1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"Member","name":"UpdateEntityDef","usr":"c:@S@idRenderWorld@F@UpdateEntityDef#I#*1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"Member","name":"thrownHiltHandle","usr":"c:@S@jkxWeaponSaber@FI@thrownHiltHandle"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"Member","name":"PresentReturnPulse","usr":"c:@S@jkxWeaponSaber@F@PresentReturnPulse#&1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"model","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::PresentReturnPulse",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk2mp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Pulse a hilt on the visible return path. Campaigns highlight the living local owner’s returning or dropped unlit hilt. Both arenas use the non-spinning flight branch and the hand guide. Native additive sprites preserve the existing blade halo. Compare material falloff.",
+                "evidence": "jkx-presentation-source-inventory.md#h12-special-effects"
+              },
+              "descriptor": {"file":"src/game/jkx/weapon/WeaponSaber.cpp","function":"jkxWeaponSaber::PresentReturnPulse","usr":"c:@S@jkxWeaponSaber@F@PresentReturnPulse#&1$@S@renderEntity_s#","kind":"CXXMethod","context":[],"line":2216,"column":1,"endLine":2277,"endColumn":2,"provisional":false,"fingerprint":"841b3265e7a6b6b51bff4daf40a33af05f6a02cbc529d04c181b975184a9a554","structure":"9cfe75325108ff0bdaf58d42d7b0b8b434632a625792341f31335e97b9c8dcbb","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"Type","usr":"c:@S@jkxMultiplayerPlayer"},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"SaberPulseMP","usr":"c:@N@jkx"},{"kind":"Member","name":"flight","usr":"c:@S@jkxWeaponSaber@FI@flight"},{"kind":"DeclRef","name":"FLIGHT_RETURNING","usr":"c:@S@jkxWeaponSaber@E@flight_t@FLIGHT_RETURNING"},{"kind":"Member","name":"SpinningHiltMP","usr":"c:@S@jkxMultiplayerPlayer@F@SpinningHiltMP#"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"SaberPulseSP","usr":"c:@N@jkx"},{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"Member","name":"flight","usr":"c:@S@jkxWeaponSaber@FI@flight"},{"kind":"DeclRef","name":"FLIGHT_RETURNING","usr":"c:@S@jkxWeaponSaber@E@flight_t@FLIGHT_RETURNING"},{"kind":"Member","name":"flight","usr":"c:@S@jkxWeaponSaber@FI@flight"},{"kind":"DeclRef","name":"FLIGHT_DROPPED","usr":"c:@S@jkxWeaponSaber@E@flight_t@FLIGHT_DROPPED"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@rvWeapon@FI@spawnArgs"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"pulse","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"Member","name":"ClearReturnPulse","usr":"c:@S@jkxWeaponSaber@F@ClearReturnPulse#"},{"kind":"Member","name":"GetRenderView","usr":"c:@S@idPlayer@F@GetRenderView#"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"DeclRef","name":"shell","usr":""},{"kind":"DeclRef","name":"glow","usr":""},{"kind":"Member","name":"ClearReturnPulse","usr":"c:@S@jkxWeaponSaber@F@ClearReturnPulse#"},{"kind":"DeclRef","name":"SaberPulseStrength","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Sin","usr":"c:@S@idMath"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"EquippedSaber","usr":"c:@N@jkx"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"SaberThrowHand","usr":"c:@N@jkx"},{"kind":"Member","name":"owner","usr":"c:@S@rvWeapon@FI@owner"},{"kind":"DeclRef","name":"hand","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"returnPulse","usr":"c:@S@jkxWeaponSaber@FI@returnPulse"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"guiding","usr":""},{"kind":"DeclRef","name":"pulse","usr":""},{"kind":"DeclRef","name":"handle","usr":""},{"kind":"Member","name":"FreeEntityDef","usr":"c:@S@idRenderWorld@F@FreeEntityDef#I#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"DeclRef","name":"handle","usr":""},{"kind":"DeclRef","name":"handle","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@renderEntity_s@F@operator=#&1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"model","usr":""},{"kind":"Member","name":"callback","usr":"c:@S@renderEntity_s@FI@callback"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"callbackData","usr":"c:@S@renderEntity_s@FI@callbackData"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"customShader","usr":"c:@S@renderEntity_s@FI@customShader"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"shell","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"Member","name":"origin","usr":"c:@S@renderEntity_s@FI@origin"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"hand","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"Member","name":"origin","usr":"c:@S@renderEntity_s@FI@origin"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#1"},{"kind":"Member","name":"axis","usr":"c:@S@renderEntity_s@FI@axis"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&1$@S@idMat3#"},{"kind":"Member","name":"axis","usr":"c:@S@renderEntity_s@FI@axis"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"viewaxis","usr":"c:@S@renderView_s@FI@viewaxis"},{"kind":"DeclRef","name":"view","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idBounds@F@operator=#&&$@S@idBounds#"},{"kind":"Member","name":"bounds","usr":"c:@S@renderEntity_s@FI@bounds"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"Expand","usr":"c:@S@idBounds@F@Expand#f#1"},{"kind":"CXXConstruct","name":"idBounds","usr":"c:@S@idBounds"},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"DeclRef","name":"size","usr":""},{"kind":"Member","name":"hModel","usr":"c:@S@renderEntity_s@FI@hModel"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"FindModel","usr":"c:@S@idRenderModelManager@F@FindModel#*1C#"},{"kind":"DeclRef","name":"renderModelManager","usr":"c:@renderModelManager"},{"kind":"Member","name":"customShader","usr":"c:@S@renderEntity_s@FI@customShader"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"glow","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"SHADERPARM_SPRITE_WIDTH","usr":"c:RenderWorld.h@SHADERPARM_SPRITE_WIDTH"},{"kind":"DeclRef","name":"size","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"SHADERPARM_SPRITE_HEIGHT","usr":"c:RenderWorld.h@SHADERPARM_SPRITE_HEIGHT"},{"kind":"DeclRef","name":"size","usr":""},{"kind":"Member","name":"entityNum","usr":"c:@S@renderEntity_s@FI@entityNum"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"entityNum","usr":"c:@S@renderEntity_s@FI@entityNum"},{"kind":"DeclRef","name":"model","usr":""},{"kind":"Member","name":"noShadow","usr":"c:@S@renderEntity_s@FI@noShadow"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"SHADERPARM_RED","usr":"c:RenderWorld.h@SHADERPARM_RED"},{"kind":"DeclRef","name":"light","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"SHADERPARM_GREEN","usr":"c:RenderWorld.h@SHADERPARM_GREEN"},{"kind":"DeclRef","name":"light","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"SHADERPARM_BLUE","usr":"c:RenderWorld.h@SHADERPARM_BLUE"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"DeclRef","name":"SHADERPARM_ALPHA","usr":"c:RenderWorld.h@SHADERPARM_ALPHA"},{"kind":"DeclRef","name":"handle","usr":""},{"kind":"DeclRef","name":"handle","usr":""},{"kind":"Member","name":"AddEntityDef","usr":"c:@S@idRenderWorld@F@AddEntityDef#*1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"DeclRef","name":"layer","usr":""},{"kind":"Member","name":"UpdateEntityDef","usr":"c:@S@idRenderWorld@F@UpdateEntityDef#I#*1$@S@renderEntity_s#"},{"kind":"DeclRef","name":"gameRenderWorld","usr":"c:@gameRenderWorld"},{"kind":"DeclRef","name":"handle","usr":""},{"kind":"DeclRef","name":"layer","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_players.c:CG_Player"
+            },
+            {
+              "symbol": "cgame/cg_ents.c:CG_General"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_players.c:CG_Player"
+            },
+            {
+              "symbol": "cgame/cg_ents.c:CG_General"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.turret-aim",
