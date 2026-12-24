@@ -22440,7 +22440,7 @@
       "commit": "65087a93361d",
       "caller": "idPlayer::SavePersistantInfo",
       "decision": "Preserve tier metadata and rebuild owned slot bindings. A committed loadout suppresses the default weapon grant, selects the saber and resets ammunition before applying chosen quantities. Compare UI_RecordWeapons.",
-      "digest": "1637975370976043f516a558205cf6fdf2e4b9a8d89a4c954ef5609dbbfd2c9a"
+      "digest": "e8e0e6ced689ecf98a8fd7307ed6edf0bbed2cf4e3404080318cf33dd55417c6"
     },
     {
       "target": "src/game/jkx/GameTitle.h:ParseGameTitle",
@@ -28949,7 +28949,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:UpdatePointer",
           "commit": "2a39232e5304",
-          "digest": "1aabe30bdb521e2052fa3d84a2bdf167c175767a6454690f006cea77d4a68064"
+          "digest": "f69f969aa9725bcf55bd45bcba560b2f36e5747f1b779ba141203725a978fc02"
         }
       ],
       "kind": "decision",
@@ -58028,6 +58028,7 @@
         "bots.roster"
       ],
       "presentation": [
+        "presentation.actor-shadow",
         "presentation.animated-prop",
         "presentation.animation-cues",
         "presentation.attack-camera",
@@ -58062,6 +58063,7 @@
         "presentation.localized-token",
         "presentation.menu-bind",
         "presentation.menu-conditions",
+        "presentation.menu-override",
         "presentation.menu-preview",
         "presentation.menu-script-state",
         "presentation.menu-sound",
@@ -58400,6 +58402,7 @@
         "saber.style-persistence"
       ],
       "player-g-m": [
+        "player.look",
         "player.monster-capture",
         "player.movement-trace",
         "player.mp-flip-pose",
