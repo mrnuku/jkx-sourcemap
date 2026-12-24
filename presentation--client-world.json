@@ -160,37 +160,89 @@
           "excluded": "Actor cloaking and visibility are distinct from the Academy MP cloakFuel meter. No such resource reaches these CG_Draw2D paths."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-cloak-fuel",
+          "reference": "jkx-presentation-source-inventory.md#h15-meters",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_DrawCloakFuel. CG_DrawCloakFuel - Display remaining cloak charge as a conditional HUD bar. DrawHUDJK3 and DrawMatch have no conditional cloak reserve bar. Cloak state and availability must be established separately.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-cloak-fuel",
+              "result": "split",
               "bindings": {
-                "cgame/cg_draw.c:CG_DrawCloakFuel": []
-              }
+                "cgame/cg_draw.c:CG_DrawCloakFuel": [
+                  "src/game/jkx/jk3mp/hud/Gauges.inl:DrawEquipmentGaugesJK3MP",
+                  "src/game/jkx/jk3mp/hud/Gauges.inl:DrawEquipmentBarJK3MP"
+                ]
+              },
+              "notes": "Cloak charge and adjacent jetpack offset. The viewed Academy player drives the equipment stack. Matching equipment lives supply depleted fuel. The E-Web requires a current gun and moves left for each visible fuel bar. Native bars preserve the separate jetpack fill origin.",
+              "evidence": "jkx-presentation-source-inventory.md#h15-meters"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "DrawHUDJK3 and DrawMatch receive the MP resource and match state but never draw a cloak charge bar. This does not establish whether cloak can activate.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-cloak-fuel"
+              "result": "adapted",
+              "notes": "The viewed Academy player drives the equipment stack. Matching equipment lives supply depleted fuel. The E-Web requires a current gun and moves left for each visible fuel bar. Native bars preserve the separate jetpack fill origin.",
+              "evidence": "jkx-presentation-source-inventory.md#h15-meters"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "DrawHUDJK3 and DrawMatch have no conditional cloak reserve bar. Cloak state and availability must be established separately.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-cloak-fuel"
+              "result": "matched",
+              "notes": "The viewed Academy player drives the equipment stack. Matching equipment lives supply depleted fuel. The E-Web requires a current gun and moves left for each visible fuel bar. Native bars preserve the separate jetpack fill origin.",
+              "evidence": "jkx-presentation-source-inventory.md#h15-meters"
             }
           },
           "source": [
             "cgame/cg_draw.c:CG_DrawCloakFuel"
           ],
-          "notes": "CG_DrawCloakFuel - Display remaining cloak charge as a conditional HUD bar. DrawHUDJK3 and DrawMatch have no conditional cloak reserve bar. Cloak state and availability must be established separately.",
-          "classification": "unresolved",
+          "notes": "CG_DrawCloakFuel - Display remaining cloak charge as a conditional HUD bar. DrawHUDJK3 and DrawMatch have no conditional cloak reserve bar. Cloak state and availability must be established separately. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-cloak-fuel. H15. The viewed Academy player drives the equipment stack. Matching equipment lives supply depleted fuel. The E-Web requires a current gun and moves left for each visible fuel bar. Native bars preserve the separate jetpack fill origin.",
+          "classification": "exclusive",
           "status": {
-            "rule": "missing"
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/jk3mp/hud/Gauges.inl:DrawEquipmentGaugesJK3MP",
+          "reviewed": [
+            "cgame/cg_draw.c:CG_DrawCloakFuel"
+          ],
+          "decisionOwner": "JKX",
+          "ownershipPlan": {
+            "owner": "JKX",
+            "confidence": "Confirmed",
+            "basis": "The viewed Academy player drives the equipment stack. Matching equipment lives supply depleted fuel. The E-Web requires a current gun and moves left for each visible fuel bar. Native bars preserve the separate jetpack fill origin."
           }
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "cloak-fuel",
+          "id": "presentation.cloak-fuel.mp.h15",
+          "mode": "mp",
+          "label": "Cloak charge and adjacent jetpack offset",
+          "relationship": "exclusive",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3mp/hud/Gauges.inl:DrawEquipmentGaugesJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Cloak charge and adjacent jetpack offset. The viewed Academy player drives the equipment stack. Matching equipment lives supply depleted fuel. The E-Web requires a current gun and moves left for each visible fuel bar. Native bars preserve the separate jetpack fill origin.",
+                "evidence": "jkx-presentation-source-inventory.md#h15-meters"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/hud/Gauges.inl","function":"DrawEquipmentGaugesJK3MP","usr":"c:Gauges.inl@F@DrawEquipmentGaugesJK3MP#&1I#S0_#","kind":"Function","context":[],"line":21,"column":1,"endLine":38,"endColumn":2,"provisional":false,"fingerprint":"6c2e339ae52bb3647a4b0e5bd4be26ce0523270dcc99c46a7af098bf9332ebca","structure":"65bf9159d4e03ecd609004ffd1c81689d2bd150c5bfeea0412c52d25c0d8aa4d","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"jetpack","usr":""},{"kind":"DeclRef","name":"cloak","usr":""},{"kind":"DeclRef","name":"gun","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/hud/Gauges.inl:DrawEquipmentBarJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Cloak charge and adjacent jetpack offset. The viewed Academy player drives the equipment stack. Matching equipment lives supply depleted fuel. The E-Web requires a current gun and moves left for each visible fuel bar. Native bars preserve the separate jetpack fill origin.",
+                "evidence": "jkx-presentation-source-inventory.md#h15-meters"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/hud/Gauges.inl","function":"DrawEquipmentBarJK3MP","usr":"c:Gauges.inl@F@DrawEquipmentBarJK3MP#f#f#f#b#b#","kind":"Function","context":[],"line":3,"column":1,"endLine":19,"endColumn":2,"provisional":false,"fingerprint":"bcc43315437f13a6c3575f866882c5774f1bbb7aa299a8e1fcbee5698e3a70a6","structure":"aee9743e422b21f0bc7dae50cf65a473518ae7414315ec2df81fce88fb48e707","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"white","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"SetColor","usr":"c:@S@idRenderSystem@F@SetColor#&1$@S@idVec4#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"cloak","usr":""},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"jetpack","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"white","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"Member","name":"SetColor","usr":"c:@S@idRenderSystem@F@SetColor#&1$@S@idVec4#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"cloak","usr":""},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"height","usr":""},{"kind":"DeclRef","name":"white","usr":""},{"kind":"Member","name":"SetColor","usr":"c:@S@idRenderSystem@F@SetColor#&1$@S@idVec4#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_draw.c:CG_DrawCloakFuel"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.cloud-layer",

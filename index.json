@@ -22162,7 +22162,7 @@
       "commit": "8fb24a07ea63",
       "caller": "idPlayer::DrawReticle",
       "decision": "Combine the target’s active trick deadline and the local client bit before allowing a name and team tint, matching the role of CG_IsMindTricked. No claim about snapshot completeness.",
-      "digest": "c0bf60ed8cae4bfea4800f6710c16268d563fb362886b3e5fbacbece061b040f"
+      "digest": "4881b9e2bbd1caf03e61707c95b2e27666f1ed6100a4e24a57b2ea65319014f6"
     },
     {
       "target": "src/game/jkx/sp/script/Score.cpp:StartMapScore",
@@ -22258,16 +22258,18 @@
       "digest": "9c6af2d96bfb2e027b6dbbeaf7ff769951263d5cec5fd264708b18434ad86bfb"
     },
     {
-      "target": "src/game/jkx/hud/ClassicHudJK3.cpp:SaberStyleIcon",
+      "target": "src/game/jkx/hud/Meter.h:MeterStyle",
       "responsibility": "presentation.dials",
       "variants": [
+        "jk2sp",
+        "jk2mp",
         "jk3sp",
         "jk3mp"
       ],
       "commit": "827730f2258c",
-      "caller": "jkxClassicHud::DrawHUDJK3",
+      "caller": "jkxClassicHud::DrawHUDJK2 and jkxClassicHud::DrawHUDJK3",
       "decision": "Group Tavion with fast, dual and staff with medium, Desann with strong. CG_DrawSaberStyle chooses the icon independently of style legality.",
-      "digest": "cf65aed810423553928b1b91caef3e7bb23be978f7d4ef0ff55328a28189bd79"
+      "digest": "e987b991fc656ce116c6c927ce79f09dd5b285c1274192f212278bcc25fadea1"
     },
     {
       "target": "src/game/jkx/hud/ClassicHudJK3.cpp:jkxClassicHud::InventoryCommand",
@@ -22282,7 +22284,7 @@
       "digest": "a8b48a5bb8fd6babb6c87b4f624f8cd2b7bdb81b88d9777e9dc6fa90f105d43a"
     },
     {
-      "target": "src/game/jkx/hud/ClassicHudJK3.cpp:jkxClassicHud::DrawVehicleHud",
+      "target": "src/game/jkx/sp/hud/Vehicle.inl:jkxClassicHud::DrawVehicleHud",
       "responsibility": "presentation.vehicle-gauges",
       "variants": [
         "jk2sp",
@@ -22292,10 +22294,10 @@
       "caller": "idPlayer::DrawHUD",
       "decision": "Use the mount title for the combined rider and AT-ST health fraction or Academy vehicle gauges. The Academy turbo strip tests elapsed recharge. Compare CG_DrawVehicleHud separately from driver physics.",
       "proposal": true,
-      "digest": "6d1d69f55445c39e98bb00a72fc3b0944ce55afcc7d34016c2c9bd69f2ce3953"
+      "digest": "9f92e4f1d16a0d59e5c49d16ada20020f767ad71cb8d1e2f96d66f08ffe6d738"
     },
     {
-      "target": "src/game/jkx/hud/ClassicHudJK2.cpp:jkxClassicHud::DrawClassicEmplaced",
+      "target": "src/game/jkx/sp/hud/Vehicle.inl:jkxClassicHud::DrawClassicEmplaced",
       "responsibility": "presentation.emplaced-health",
       "variants": [
         "jk2sp",
@@ -22305,7 +22307,7 @@
       "caller": "idPlayer::DrawHUD",
       "decision": "Choose gun health for a damageable emplacement and rider health otherwise. Compare Outcast EF_LOCKED_TO_WEAPON and Academy CG_DrawEmplacedGunHealth independently of gun camera positioning.",
       "proposal": true,
-      "digest": "9c83da262b5fd298029f4c7421d5417ef544d91920549aa52b2c7426b40998a2"
+      "digest": "de1fdc415664d3a688932c124b4c86feeb68d1e30905f3c21fb1637bd464c48e"
     },
     {
       "target": "src/game/jkx/sp/hud/Datapad.cpp:jkxDatapad::UpdateMissionPage",
@@ -24577,7 +24579,7 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK2.cpp:ClassicTicks",
           "commit": "f7d937d11bad",
-          "digest": "0ec34fe6ab17ba3b1311c557f1446eb9a2318e056c47198786ce8025631cf749"
+          "digest": "d0a871e68bd12a45dfaef5685e0c8ee024381947fa3a99aeac30f2d9027d972c"
         }
       ],
       "kind": "support",
@@ -24626,7 +24628,7 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK3.cpp:DrawTics",
           "commit": "006df8bd24a2",
-          "digest": "a89bdb150ef1537694e69e509556896c44063bfbcde4fef48f7718f64f952f41"
+          "digest": "2659d2c04eb6d4fc5fdf6b18f4da1a7157567553f33213dac9619b7cb1ae952a"
         }
       ],
       "kind": "support",
@@ -24657,9 +24659,9 @@
     {
       "targets": [
         {
-          "target": "src/game/jkx/hud/ClassicHudJK3.cpp:VehicleTics",
+          "target": "src/game/jkx/hud/ClassicHudJK3.cpp:jkxClassicHud::VehicleTics",
           "commit": "6d87023fa240",
-          "digest": "14c1ccae71f7f69126ce2793a9ee881a780e24773ad4ab8f986b8da69385e176"
+          "digest": "21108921229c9758bcf387875676ef9d7877004311090b1b27a120b348908d44"
         }
       ],
       "kind": "support",
@@ -41865,7 +41867,7 @@
       "target": "presentation.emplaced-health",
       "reference": "jkx-presentation-source-inventory.md#reverse-presentation-emplaced-health",
       "definitions": [
-        "src/game/jkx/hud/ClassicHudJK2.cpp:jkxClassicHud::DrawClassicEmplaced"
+        "src/game/jkx/sp/hud/Vehicle.inl:jkxClassicHud::DrawClassicEmplaced"
       ]
     },
     "presentation.inventory-command": {
@@ -41917,7 +41919,7 @@
       "target": "presentation.vehicle-gauges",
       "reference": "jkx-presentation-source-inventory.md#reverse-presentation-vehicle-gauges",
       "definitions": [
-        "src/game/jkx/hud/ClassicHudJK3.cpp:jkxClassicHud::DrawVehicleHud"
+        "src/game/jkx/sp/hud/Vehicle.inl:jkxClassicHud::DrawVehicleHud"
       ]
     },
     "presentation.weapon-discharge": {
@@ -47720,15 +47722,6 @@
         "jk3sp/cgame/cg_ents.cpp:CG_Missile"
       ],
       "parent": "presentation.bolt-flight"
-    },
-    {
-      "disposition": "mapped",
-      "reason": "CG_DrawCrosshair consumes the current target or vehicle maximum health and calls CG_DrawHealthBar for projected health feedback. The registered retail relationship is unresolved.",
-      "evidence": "jkx-presentation-source-inventory.md#retail-first-callers",
-      "definitions": [
-        "jk3mp/cgame/cg_draw.c:CG_DrawHealthBar"
-      ],
-      "parent": "presentation.actor-health-bars"
     },
     {
       "disposition": "mapped",
@@ -58441,6 +58434,7 @@
         "saber.return",
         "saber.scripted-drop",
         "saber.special-pose",
+        "saber.strong-leap",
         "saber.style-cycle",
         "saber.style-persistence"
       ],
