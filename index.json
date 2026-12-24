@@ -56426,24 +56426,6 @@
     },
     {
       "disposition": "mapped",
-      "parent": "presentation.effect-bezier",
-      "reason": "Disruptor miss submits smoke control points to FX_AddBezier for client CBezier::Draw. Also supports weapon.terminal-fx. Select disruptor hit or alternate miss feedback from the terminal event.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-effect-bezier",
-      "definitions": [
-        "jk2mp/cgame/fx_disruptor.c:FX_DisruptorAltMiss"
-      ]
-    },
-    {
-      "disposition": "mapped",
-      "parent": "presentation.effect-bezier",
-      "reason": "Disruptor miss submits smoke control points to FX_AddBezier for client CBezier::Draw. Also supports weapon.terminal-fx. Select disruptor hit or alternate miss feedback from the terminal event.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-effect-bezier",
-      "definitions": [
-        "jk3mp/cgame/fx_disruptor.c:FX_DisruptorAltMiss"
-      ]
-    },
-    {
-      "disposition": "mapped",
       "parent": "presentation.character-choice",
       "reason": "OpenJK builds code/ui under JK2_MODE. Shared OpenJK UI_Init builds the species list even in JK2_MODE and registers a character cvar action. Count the compiled menu adapter only. Outcast's fixed Kyle campaign does not imply Academy customization.",
       "evidence": "jkx-presentation-source-inventory.md#scope-presentation-character-choice",
@@ -58159,6 +58141,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.flight-sound",
         "presentation.goggles",
         "presentation.lightning-arcs",
         "presentation.loading",
@@ -58172,6 +58155,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.screen-tint",
         "presentation.screenshot-format",
         "presentation.selector-timing",
         "presentation.server-command-dispatch",
@@ -58471,6 +58455,7 @@
       "player.channel-holds": 2,
       "player.commands": 2,
       "player.force-jump": 2,
+      "world.shader-remap": 2,
       "world.shield-station": 2,
       "mission.autosave": 3,
       "world.ammo-station": 2,
