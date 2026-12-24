@@ -26614,7 +26614,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::JumpPose",
           "commit": "abc7b9e54906",
-          "digest": "c5071d6d93ea0e74fb943fd5e6a4c7b77619990eb548265a4444d50e4ebb15f4"
+          "digest": "a71cd7a82a3c47cb90c4706881ad14225485bec6e18ba95fd26900e9abb995e8"
         },
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::StartJumpMove",
@@ -39040,7 +39040,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::UpdateFace",
           "commit": "27578ecdcd30",
-          "digest": "2a11fe1f390f2103f9d550999cd9df0d25e320b9eaceb4bb3437c0fafe462f01"
+          "digest": "8865186dfb036d0cc346323d896da4fefe8cd9880ace367e45525b76f4ae3570"
         }
       ],
       "responsibility": "mission.voice",
@@ -58116,6 +58116,7 @@
         "npc.orders",
         "npc.pain",
         "npc.reactive-gaze",
+        "npc.scout-arrival",
         "npc.search",
         "npc.seeker-fire",
         "npc.server-saber-toggle",
@@ -58151,6 +58152,7 @@
         "player.flight-dispatch"
       ],
       "player-n-s": [
+        "player.roll-command",
         "player.saber-gait",
         "player.saber-speed",
         "player.slide",

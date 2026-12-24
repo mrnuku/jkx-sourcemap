@@ -197,34 +197,34 @@
           "excluded": "Outcast SP has no multiplayer deferred client roster."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#h1-media-registration",
+          "reference": "jkx-presentation-source-inventory.md#x4-actor-poses",
           "reconciliation": {
             "structure": {
               "result": "split",
+              "notes": "Revalidate the selected skin and voice on deferred replacement. Native residency and JKX deferred drains retain a compatible rig while waiting. Changes to Academy tint or voice cannot reuse a stale presentation. The Outcast hunk guard has no native equivalent. Earlier review jkx-presentation-source-inventory.md#h1-media-registration. X4 actor poses. Blocked on Q4 model manager budget reporting. Verify a cold replacement below, at and above 4000000 bytes. Existing compatible residency and explicit drains remain available.",
+              "evidence": "jkx-presentation-source-inventory.md#x4-actor-poses",
               "bindings": {
                 "cgame/cg_players.c:CG_ActualLoadDeferredPlayers": [
                   "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::LoadDeferredPlayers",
                   "src/game/jkx/mp/Character.inl:jkxMultiplayerPlayer::SetupGameModelMP"
                 ]
-              },
-              "notes": "Revalidate the selected skin and voice on deferred replacement. Native residency and JKX deferred drains retain a compatible rig while waiting. Changes to Academy tint or voice cannot reuse a stale presentation. The Outcast hunk guard has no native equivalent.",
-              "evidence": "jkx-presentation-source-inventory.md#h1-media-registration"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Native residency and JKX deferred drains retain a compatible rig while waiting. Changes to Academy tint or voice cannot reuse a stale presentation. The Outcast hunk guard has no native equivalent.",
-              "evidence": "jkx-presentation-source-inventory.md#h1-media-registration"
+              "notes": "Native residency and JKX deferred drains retain a compatible rig while waiting. Changes to Academy tint or voice cannot reuse a stale presentation. The Outcast hunk guard has no native equivalent. Earlier review jkx-presentation-source-inventory.md#h1-media-registration. X4 actor poses. Blocked on Q4 model manager budget reporting. Verify a cold replacement below, at and above 4000000 bytes. Existing compatible residency and explicit drains remain available.",
+              "evidence": "jkx-presentation-source-inventory.md#x4-actor-poses"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Native residency and JKX deferred drains retain a compatible rig while waiting. Changes to Academy tint or voice cannot reuse a stale presentation. The Outcast hunk guard has no native equivalent.",
-              "evidence": "jkx-presentation-source-inventory.md#h1-media-registration"
+              "notes": "Native residency and JKX deferred drains retain a compatible rig while waiting. Changes to Academy tint or voice cannot reuse a stale presentation. The Outcast hunk guard has no native equivalent. Earlier review jkx-presentation-source-inventory.md#h1-media-registration. X4 actor poses. Blocked on Q4 model manager budget reporting. Verify a cold replacement below, at and above 4000000 bytes. Existing compatible residency and explicit drains remain available.",
+              "evidence": "jkx-presentation-source-inventory.md#x4-actor-poses"
             }
           },
           "source": [
             "cgame/cg_players.c:CG_ActualLoadDeferredPlayers"
           ],
-          "notes": "A compatible remote body remains until a scoreboard, command or listen-host bot request drains the queue. Imperial Labs replaced Kyle with Morgan once, retaining three blends and hand binding. Raven’s 4,000,000-byte hunk cutoff has no Q4 pool equivalent. Prior review at jkx-presentation-source-inventory.md#review-presentation-deferred-models. H1. Native residency and JKX deferred drains retain a compatible rig while waiting. Changes to Academy tint or voice cannot reuse a stale presentation. The Outcast hunk guard has no native equivalent.",
+          "notes": "A compatible remote body remains until a scoreboard, command or listen-host bot request drains the queue. Imperial Labs replaced Kyle with Morgan once, retaining three blends and hand binding. Raven’s 4,000,000-byte hunk cutoff has no Q4 pool equivalent. Prior review at jkx-presentation-source-inventory.md#review-presentation-deferred-models. H1. Native residency and JKX deferred drains retain a compatible rig while waiting. Changes to Academy tint or voice cannot reuse a stale presentation. The Outcast hunk guard has no native equivalent. Earlier review jkx-presentation-source-inventory.md#h1-media-registration. X4 actor poses. Blocked on Q4 model manager budget reporting. Verify a cold replacement below, at and above 4000000 bytes. Existing compatible residency and explicit drains remain available.",
           "classification": "specialized",
           "status": {
             "rule": "partial"
