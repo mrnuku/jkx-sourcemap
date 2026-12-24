@@ -31976,7 +31976,7 @@
         {
           "target": "src/game/jkx/weapon/SaberPresentation.cpp:jkxSaberPresentation::ClearTrail",
           "commit": "e4b731e635b4",
-          "digest": "27c76c8c898f32e9a37dae586121620b5f2342a12ef4673b6f00d39503555dcf"
+          "digest": "a35be3780080e47ff3fa051f17429374faaa323f5a23ca7c9814b3ec8eb58304"
         },
         {
           "target": "src/game/jkx/weapon/SaberPresentation.cpp:jkxSaberPresentation::~jkxSaberPresentation",
@@ -32015,7 +32015,7 @@
         {
           "target": "src/game/jkx/weapon/SaberPresentation.cpp:jkxSaberPresentation::PresentTrail",
           "commit": "e4b731e635b4",
-          "digest": "28bf2c536166a8ae76736cb9bfc17e25fd004c6491386a1504c727c86a2c578a"
+          "digest": "c0bf8c3b8e8c3299fb176445cacdd389589483bd75b7fc3703b96949c67ee370"
         },
         {
           "target": "src/game/jkx/weapon/SaberPresentation.h:BladeHandle",
