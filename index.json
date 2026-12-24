@@ -22116,7 +22116,7 @@
       "commit": "27578ecdcd30",
       "caller": "idAI::Spawn",
       "decision": "Resolve voice_profile into pain, death and chatter cue bindings before playback. The campaign path substitutes converted profiles for CG_RegisterCustomSounds and skips MP.",
-      "digest": "bd93d4b079602f100a4310489410d95a15c418c6bd7d6f84b2040b74882f9962"
+      "digest": "56ccfd638b87747844563a1a0ba4f82504b664f39cea20187e1ba97f02183a06"
     },
     {
       "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::PlayNumberedVoice",
@@ -22704,7 +22704,7 @@
       "commit": "d1972bd7743d",
       "caller": "ForceDrainJK3",
       "decision": "DeflectGrab can bypass exclusions for Alora, high rank, weapon busy and civilians. Accepted resistance plays a deflection and pushes the caster.",
-      "digest": "91d6246a7aa3a903bd4b6ebbb28008aa8b9618d3c9f4dba25f3f2265c9ab4f75"
+      "digest": "6fda4a5e2616ee51f364c178c38390bd01a5d4a98a7befae0bec59afc7dc254c"
     },
     {
       "target": "src/game/jkx/force/Powers.h:CanHoldJK3",
@@ -36221,7 +36221,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::DeflectThrownHilt",
           "commit": "2818fa897571",
-          "digest": "fc96eed4eca05b3ea4b5f8b79a39af46edfa840a284d7794fbfa080805ef27d9"
+          "digest": "709828053d06862de0bc4cc51712f3e1a66f4f5bd427b61306f5fc49f7a0fe26"
         },
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::KnockAwayThrow",
@@ -36610,7 +36610,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::RepelGrip",
           "commit": "d10fc8edb615",
-          "digest": "5e23cd6199fe7fa7d33f10d89c7407c92a2a23913f193b80c46ea0b9f6e15265"
+          "digest": "8f255f9ee7ff00aa43b529b49d6591403fb0f2df5ca6b9c14c48ab45095ab6e5"
         }
       ],
       "responsibility": "force.counter",
@@ -36778,7 +36778,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::ResistLightning",
           "commit": "9e753edb97b0",
-          "digest": "c553d47bd5f876b5cac7337719ec19c6068b6e90254bccf171179cb383db84dc"
+          "digest": "0ed4934808058be908c331eac50c7460195230ca13b78fc50b2d5033aed53374"
         }
       ],
       "responsibility": "force.lightning",
@@ -57991,6 +57991,7 @@
   "storage": {
     "ranges": {
       "network": [
+        "network.command-events",
         "network.command-phases",
         "network.command-replay",
         "network.command-rng",
@@ -58023,6 +58024,7 @@
         "bots.roster"
       ],
       "presentation": [
+        "presentation.bolt-flight",
         "presentation.buffered-announcements",
         "presentation.chat-stack",
         "presentation.client-command-dispatch",

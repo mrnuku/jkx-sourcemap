@@ -1391,6 +1391,8 @@
           "reconciliation": {
             "structure": {
               "result": "mixed",
+              "notes": "The Academy sequence resolves the active character hilt and hand axis and suppresses ignition on repeat. Scene playback remains pending. Earlier review jkx-mission-source-inventory.md#m7-equipment-and-powers. X2.1 The native cinematic prop followed the chosen staff at four moving right-hand samples during the authored getdown runner, visible and unlit with no measured transform error.",
+              "evidence": "jkx-mission-source-inventory.md#x2-getdown",
               "bindings": {
                 "game/Q3_Interface.cpp:Q3_SetSaberActive": [
                   "src/tools/q3converter/Q3Icarus.cpp:ReadUnlitHilt",
@@ -1400,19 +1402,17 @@
                   "src/tools/q3converter/Q3Icarus.cpp:ReadUnlitHilt",
                   "src/game/Actor.cpp:idActor::Event_CinematicHandProp"
                 ]
-              },
-              "notes": "The Academy sequence resolves the active character hilt and hand axis and suppresses ignition on repeat. Scene playback remains pending.",
-              "evidence": "jkx-mission-source-inventory.md#m7-equipment-and-powers"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Campaign conversion and the live script receiver own this operation. The Academy sequence resolves the active character hilt and hand axis and suppresses ignition on repeat. Scene playback remains pending.",
-              "evidence": "jkx-mission-source-inventory.md#m7-equipment-and-powers"
+              "notes": "Campaign conversion and the live script receiver own this operation. The Academy sequence resolves the active character hilt and hand axis and suppresses ignition on repeat. Scene playback remains pending. Earlier review jkx-mission-source-inventory.md#m7-equipment-and-powers. X2.1 The native cinematic prop followed the chosen staff at four moving right-hand samples during the authored getdown runner, visible and unlit with no measured transform error.",
+              "evidence": "jkx-mission-source-inventory.md#x2-getdown"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "The Academy sequence resolves the active character hilt and hand axis and suppresses ignition on repeat. Scene playback remains pending.",
-              "evidence": "jkx-mission-source-inventory.md#m7-equipment-and-powers"
+              "result": "matched",
+              "notes": "The Academy sequence resolves the active character hilt and hand axis and suppresses ignition on repeat. Scene playback remains pending. Earlier review jkx-mission-source-inventory.md#m7-equipment-and-powers. X2.1 The native cinematic prop followed the chosen staff at four moving right-hand samples during the authored getdown runner, visible and unlit with no measured transform error.",
+              "evidence": "jkx-mission-source-inventory.md#x2-getdown"
             }
           },
           "source": [
@@ -1421,13 +1421,13 @@
           ],
           "decisionOwner": "JKX",
           "classification": "exclusive",
-          "notes": "JKX recognizes the unlit cinematic state and binds a configured hilt through the Q4 actor attachment system. Event_CinematicHandProp validates the hand, converted model and current attachment before spawning the held prop. The getdown actors and actual world transforms need observation in the scene. M7 review. Campaign conversion and the live script receiver own this operation. The Academy sequence resolves the active character hilt and hand axis and suppresses ignition on repeat. Scene playback remains pending.",
+          "notes": "JKX recognizes the unlit cinematic state and binds a configured hilt through the Q4 actor attachment system. Event_CinematicHandProp validates the hand, converted model and current attachment before spawning the held prop. The getdown actors and actual world transforms need observation in the scene. M7 review. Campaign conversion and the live script receiver own this operation. The Academy sequence resolves the active character hilt and hand axis and suppresses ignition on repeat. Scene playback remains pending. Earlier review jkx-mission-source-inventory.md#m7-equipment-and-powers. X2.1 The native cinematic prop followed the chosen staff at four moving right-hand samples during the authored getdown runner, visible and unlit with no measured transform error.",
           "status": {
             "hilt": "implemented",
-            "scene": "partial"
+            "scene": "implemented"
           },
           "owner": "src/tools/q3converter/Q3Icarus.cpp:ReadUnlitHilt",
-          "reference": "jkx-mission-source-inventory.md#m7-equipment-and-powers",
+          "reference": "jkx-mission-source-inventory.md#x2-getdown",
           "reviewed": [
             "game/Q3_Interface.cpp:Q3_SetSaberActive",
             "game/Q3_Interface.cpp:Q3_SetSaberBladeActive"
