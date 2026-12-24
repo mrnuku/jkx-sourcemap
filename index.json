@@ -22681,7 +22681,7 @@
       "commit": "2a39232e5304",
       "caller": "jkxCampaign::Draw",
       "decision": "Render the fixed saber and pistol plus two gun slots and one explosive slot. Confirm mode replaces focus feedback with mission briefing text. Compare UI_AddWeaponSelection independently of committing the loadout.",
-      "digest": "7daf3e18f4f4ad4d9bc1582df07790f49d4c1dd1cf38829abf72891bdd363ee1"
+      "digest": "f2ed81a53c86513ccb620fae75aaedffbaefb9d5daf990159304fd7e787232d0"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::BreakGrip",
@@ -28860,7 +28860,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
           "commit": "65087a93361d",
-          "digest": "a21ade1976cbd079ccd81488bcf6e36c2304d6641966597351993b06d820fde8"
+          "digest": "6a29cbae28b506c4e30971da0be7c2bdee597c5296d47ec2bc9bf21cfad977c4"
         }
       ],
       "kind": "decision",
@@ -28892,12 +28892,12 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Force",
           "commit": "2a39232e5304",
-          "digest": "7523b33a94e3cae5eef9a74c0b2297db46be7b84037d68da1fc9548a64d9dde1"
+          "digest": "38a13b75c5af5f633e10dde2f0183929f34de5454377415fec3e422b5a83bfda"
         },
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Missions",
           "commit": "2a39232e5304",
-          "digest": "b4b8c6843c52f3bb0f9c72130717e2b36aaebaf8e74e1873ef2d43f775e9b64c"
+          "digest": "5f2355de06d0ab62f75da9858a43b1ebbcb6ce9996d1e3d201d3273b8b0f8245"
         }
       ],
       "kind": "decision",
@@ -28913,7 +28913,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Help",
           "commit": "641a732a0609",
-          "digest": "96e07a60ee2120c97c2818f597e950c02ce930be6febcc84d1cdcfcee23d3d12"
+          "digest": "79de24d6e1ee460b9af25200d7ce1c6cf5a7d08fe50881f7c3299407071bbc6c"
         },
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:HelpRect",
@@ -28939,7 +28939,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:MenuHit",
           "commit": "2a39232e5304",
-          "digest": "801ecaa15d1999e18a3e1bb68a77b605740ca8595988c96781875a9281b6f8ed"
+          "digest": "bba7d0231506e79b2d5203fd081d1feb314c00c40e9ae10915fbe7bb65b2aabc"
         },
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Rows",
@@ -28949,7 +28949,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:UpdatePointer",
           "commit": "2a39232e5304",
-          "digest": "9b42184ba87919da4b055b6ff747be4b9cc3a64a194effa98168e5e6f4e11f69"
+          "digest": "1aabe30bdb521e2052fa3d84a2bdf167c175767a6454690f006cea77d4a68064"
         }
       ],
       "kind": "decision",
@@ -58060,6 +58060,7 @@
         "presentation.localized-token",
         "presentation.menu-bind",
         "presentation.menu-conditions",
+        "presentation.menu-sound",
         "presentation.menu-text",
         "presentation.menu-transitions",
         "presentation.model-axis",
