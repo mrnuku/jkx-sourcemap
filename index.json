@@ -38856,7 +38856,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Present",
           "commit": "2b48d06166ad",
-          "digest": "6b461d9e2695aa4f0363ce1264124d2df54a095b2640f2a890668c6989af69a6"
+          "digest": "13611791a49e4aa9b22a4abd494ad387c70400b570eb3e01742c8348c410f079"
         }
       ],
       "responsibility": "npc.cinematic",
@@ -40488,7 +40488,7 @@
         {
           "target": "src/game/jkx/sp/script/PropertyEvents.inl:idEntity::Event_SetActorUnsupported",
           "commit": "63af3d598d66",
-          "digest": "5e43517ac6482bfd9832bbd144a23a84616094e7eefc90745c3352caccdda6c4"
+          "digest": "57b591b57db660f329a7c3afe0fdef0130931f5d73dd7d4fe9be36bfdcc8d77d"
         }
       ],
       "kind": "support",
