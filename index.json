@@ -23515,7 +23515,7 @@
       "caller": "idAI::Killed",
       "decision": "Outcast DeathFX handles mouse destruction. JKX clears remote control, collision and source aliases before activating the configured respawn target, then waits for the sound or one second before removal. This is separate from original spawner activation.",
       "proposal": true,
-      "digest": "cddc58513e34261a2a2eb4915c7ec1a963e55b94dea1ac820d7e9046e06e4e3a"
+      "digest": "c75356df8cfa4e87e0a6501c48c5a526fb261a2ff301ec68098dc7c4c8832035"
     },
     {
       "target": "src/game/jkx/ai/MouseDroid.cpp:jkxMouseDroid::Think",
@@ -23634,7 +23634,7 @@
       "commit": "5e4f5aa36c6e",
       "caller": "PlaySaberPain",
       "decision": "A crouch, named left or right aerial, forward aerial or cartwheel keeps the pain reaction on the legs. Eligibility precedes channel playback.",
-      "digest": "6f050ca191ed48eb6051ccceb8da2019fda9a636ca69fe213bf04a6567b1c58d"
+      "digest": "a128850157878cb9a48162d2c565a44a567b54b570d3cd9df9a1c72ccd6cdbaf"
     },
     {
       "target": "src/game/jkx/jk2mp/Movement.h:KickFlipDamage",
@@ -35413,7 +35413,7 @@
         {
           "target": "src/game/jkx/ai/Gonk.cpp:jkxGonk::OnDeath",
           "commit": "e1441733f9d5",
-          "digest": "d9ade784abd56ee46cc112664840153058fe84f9f3bd98d35c2c0bb1e969d666"
+          "digest": "0544eda4c0d0f4486ffcf53e9189800f2c3b498e621b19be083dbcee28b4f90e"
         }
       ],
       "responsibility": "npc.gonk",
@@ -35555,7 +35555,7 @@
         {
           "target": "src/game/jkx/ai/ImperialProbe.cpp:jkxImperialProbe::OnDeath",
           "commit": "bf00c8484950",
-          "digest": "c0c55bcaa765f4bbdf2ee66dd27ca063d3088f8fa029a1d8acdcc89083358faf"
+          "digest": "1d0bfe15c0e3195fa54347b5577023cbf8f61809c43dc42e38b4788859b307b6"
         }
       ],
       "responsibility": "npc.probe-death",
@@ -35717,7 +35717,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:PainDefenseJK3",
           "commit": "5a73b003b2aa",
-          "digest": "7578111ed5eac42030c517fb2705a10975cd21649ae4a0c145eb7fad6597813c"
+          "digest": "9bfc8184c96fa7c0cbf305a8872626bfb0e8df97daca2f0d06279f25cbbd537f"
         }
       ],
       "responsibility": "jedi.pain",
@@ -35885,7 +35885,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::Damage",
           "commit": "708481b576be",
-          "digest": "1ebf29856411b0a5c87b3ee55da315e11998726316f7d0a7ac580b4519c7b2e9"
+          "digest": "594ce759fcfbe0c79428ea6dab759150d8e4b4d17bba75734620487c69eb4d4e"
         }
       ],
       "responsibility": "jedi.pain",
@@ -39672,7 +39672,7 @@
         {
           "target": "src/game/jkx/ai/Sentry.cpp:jkxSentry::OnDeath",
           "commit": "00eacaacab86",
-          "digest": "c7ad7aaad36dc912727838f620e3e2b0b7e80c319a4ec7ab40084c71e0fb4062"
+          "digest": "b38c76fa61f1a5a32309c5c21b4b2e6c369149cef4ef9beda58ddd61a08180bb"
         }
       ],
       "responsibility": "npc.flying-sentry",
@@ -41038,7 +41038,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::GetEyePosition",
           "commit": "2fb82fca550d",
-          "digest": "c9f4da6d932f492ec4d119c2176b972580fedaff9fc2bac0a32c8dea0a9e8995"
+          "digest": "8833fb55fec1635ed0679c5baa9863ac3c3462cf869cf489f96bb53ef6102612"
         },
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::GetNominalShotRay",
@@ -58117,6 +58117,7 @@
         "npc.node-proximity",
         "npc.orders",
         "npc.pain",
+        "npc.rancor-contact",
         "npc.rancor-pursuit",
         "npc.reactive-gaze",
         "npc.scout-arrival",
@@ -58228,6 +58229,7 @@
         "weapon.flechette-proximity"
       ],
       "jedi": [
+        "jedi.deflect-cue",
         "jedi.destroyer",
         "jedi.direction",
         "jedi.distance",

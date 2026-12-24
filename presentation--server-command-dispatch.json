@@ -2626,10 +2626,12 @@
           "excluded": "SP has no HI_SHIELD placement and CG_Special portable barrier dispatch. Personal armor and shield stations draw separately."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
+          "reference": "jkx-presentation-source-inventory.md#x4-damage-and-corpse-cleanup",
           "reconciliation": {
             "structure": {
               "result": "merged",
+              "notes": "Orient portable field and show damage static. Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X4 damage and corpse cleanup. BuildField has truncated half extents. Shield snapshot owner must preserve odd spans before comparing 50 ms line overlap and damage expiry on both axes.",
+              "evidence": "jkx-presentation-source-inventory.md#x4-damage-and-corpse-cleanup",
               "bindings": {
                 "cgame/cg_ents.c:CG_Special": [
                   "src/game/jkx/jk2mp/PortableShield.cpp:jkxPortableShield::BuildField"
@@ -2640,19 +2642,17 @@
                 "cgame/cg_ents.c:FX_DrawPortableShield": [
                   "src/game/jkx/jk2mp/PortableShield.cpp:jkxPortableShield::BuildField"
                 ]
-              },
-              "notes": "Orient portable field and show damage static. Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents.",
-              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents.",
-              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              "notes": "Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X4 damage and corpse cleanup. BuildField has truncated half extents. Shield snapshot owner must preserve odd spans before comparing 50 ms line overlap and damage expiry on both axes.",
+              "evidence": "jkx-presentation-source-inventory.md#x4-damage-and-corpse-cleanup"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents.",
-              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              "notes": "Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X4 damage and corpse cleanup. BuildField has truncated half extents. Shield snapshot owner must preserve odd spans before comparing 50 ms line overlap and damage expiry on both axes.",
+              "evidence": "jkx-presentation-source-inventory.md#x4-damage-and-corpse-cleanup"
             }
           },
           "source": [
@@ -2660,7 +2660,7 @@
             "cgame/cg_ents.c:FX_AddOrientedLine",
             "cgame/cg_ents.c:FX_DrawPortableShield"
           ],
-          "notes": "CG_Special - Dispatch the active portable shield model and draw its oriented surface using the stored team and dimensions. ApplyImpulseCommand deploys the shield. CreateShield and ReadFromSnapshot build the oriented field from traced bounds using an Outcast material. Team tint needs comparison. See 174c3f398. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-shield-surface. H11. Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents.",
+          "notes": "CG_Special - Dispatch the active portable shield model and draw its oriented surface using the stored team and dimensions. ApplyImpulseCommand deploys the shield. CreateShield and ReadFromSnapshot build the oriented field from traced bounds using an Outcast material. Team tint needs comparison. See 174c3f398. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-shield-surface. H11. Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X4 damage and corpse cleanup. BuildField has truncated half extents. Shield snapshot owner must preserve odd spans before comparing 50 ms line overlap and damage expiry on both axes.",
           "classification": "common",
           "status": {
             "rule": "partial"
@@ -2687,10 +2687,12 @@
           "excluded": "SP has no HI_SHIELD placement and CG_Special portable barrier dispatch. Personal armor and shield stations draw separately."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#h11-impacts",
+          "reference": "jkx-presentation-source-inventory.md#x4-damage-and-corpse-cleanup",
           "reconciliation": {
             "structure": {
               "result": "merged",
+              "notes": "Orient portable field and show damage static. Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X4 damage and corpse cleanup. BuildField has truncated half extents. Shield snapshot owner must preserve odd spans before comparing 50 ms line overlap and damage expiry on both axes.",
+              "evidence": "jkx-presentation-source-inventory.md#x4-damage-and-corpse-cleanup",
               "bindings": {
                 "cgame/cg_ents.c:CG_Special": [
                   "src/game/jkx/jk2mp/PortableShield.cpp:jkxPortableShield::BuildField"
@@ -2701,19 +2703,17 @@
                 "cgame/cg_ents.c:FX_DrawPortableShield": [
                   "src/game/jkx/jk2mp/PortableShield.cpp:jkxPortableShield::BuildField"
                 ]
-              },
-              "notes": "Orient portable field and show damage static. Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents.",
-              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents.",
-              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              "notes": "Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X4 damage and corpse cleanup. BuildField has truncated half extents. Shield snapshot owner must preserve odd spans before comparing 50 ms line overlap and damage expiry on both axes.",
+              "evidence": "jkx-presentation-source-inventory.md#x4-damage-and-corpse-cleanup"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents.",
-              "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+              "notes": "Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X4 damage and corpse cleanup. BuildField has truncated half extents. Shield snapshot owner must preserve odd spans before comparing 50 ms line overlap and damage expiry on both axes.",
+              "evidence": "jkx-presentation-source-inventory.md#x4-damage-and-corpse-cleanup"
             }
           },
           "source": [
@@ -2721,7 +2721,7 @@
             "cgame/cg_ents.c:FX_AddOrientedLine",
             "cgame/cg_ents.c:FX_DrawPortableShield"
           ],
-          "notes": "CG_Special - Dispatch the active portable shield model and draw its oriented surface using the stored team and dimensions. PickupArenaItem grants item_shield, ApplyImpulseCommand accepts impulse 53 and CreateShield or ReadFromSnapshot builds the native field using jk2mp/portable_shield. The Academy Classic selector omits this item and the retail line effect differs. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-shield-surface. H11. Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents.",
+          "notes": "CG_Special - Dispatch the active portable shield model and draw its oriented surface using the stored team and dimensions. PickupArenaItem grants item_shield, ApplyImpulseCommand accepts impulse 53 and CreateShield or ReadFromSnapshot builds the native field using jk2mp/portable_shield. The Academy Classic selector omits this item and the retail line effect differs. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-shield-surface. H11. Both deployments use the same facing, half extents and authored texture animation. Persistent quads differ from overlapping fifty millisecond lines and snapshots truncate odd extents. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X4 damage and corpse cleanup. BuildField has truncated half extents. Shield snapshot owner must preserve odd spans before comparing 50 ms line overlap and damage expiry on both axes.",
           "classification": "common",
           "status": {
             "rule": "partial"

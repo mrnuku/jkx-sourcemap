@@ -466,10 +466,12 @@
           "excluded": "campaign scripts and objectives do not use team match rules."
         },
         "jk3mp": {
-          "reference": "jkx-modes-source-inventory.md#d2-match-results",
+          "reference": "jkx-modes-source-inventory.md#x4-damage-and-corpse-cleanup",
           "reconciliation": {
             "structure": {
               "result": "mixed",
+              "notes": "Both titles reject dead, spectator and review callers, then use their own duel restrictions. JKX bypasses damage filters after authorization and native death retains attribution. Academy delayed Siege observers need D8 admission checks. Earlier review jkx-modes-source-inventory.md#d2-match-results. X4 damage and corpse cleanup. The Siege reinforcement owner already sets spectator until release. Both command paths reject queued, dead and review clients. Check the same client before and after the wave.",
+              "evidence": "jkx-modes-source-inventory.md#x4-damage-and-corpse-cleanup",
               "bindings": {
                 "game/g_cmds.c:Cmd_Kill_f": [
                   "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::AllowKillCommandMP",
@@ -479,29 +481,27 @@
                 "game/g_cmds.c:G_Kill": [
                   "src/game/Player.cpp:idPlayer::Kill"
                 ]
-              },
-              "notes": "Both titles reject dead, spectator and review callers, then use their own duel restrictions. JKX bypasses damage filters after authorization and native death retains attribution. Academy delayed Siege observers need D8 admission checks.",
-              "evidence": "jkx-modes-source-inventory.md#d2-match-results"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Admit kill commands before direct arena death resolution. Both titles reject dead, spectator and review callers, then use their own duel restrictions. JKX bypasses damage filters after authorization and native death retains attribution. Academy delayed Siege observers need D8 admission checks.",
-              "evidence": "jkx-modes-source-inventory.md#d2-match-results"
+              "notes": "Admit kill commands before direct arena death resolution. Both titles reject dead, spectator and review callers, then use their own duel restrictions. JKX bypasses damage filters after authorization and native death retains attribution. Academy delayed Siege observers need D8 admission checks. Earlier review jkx-modes-source-inventory.md#d2-match-results. X4 damage and corpse cleanup. The Siege reinforcement owner already sets spectator until release. Both command paths reject queued, dead and review clients. Check the same client before and after the wave.",
+              "evidence": "jkx-modes-source-inventory.md#x4-damage-and-corpse-cleanup"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Both titles reject dead, spectator and review callers, then use their own duel restrictions. JKX bypasses damage filters after authorization and native death retains attribution. Academy delayed Siege observers need D8 admission checks.",
-              "evidence": "jkx-modes-source-inventory.md#d2-match-results"
+              "result": "matched",
+              "notes": "Both titles reject dead, spectator and review callers, then use their own duel restrictions. JKX bypasses damage filters after authorization and native death retains attribution. Academy delayed Siege observers need D8 admission checks. Earlier review jkx-modes-source-inventory.md#d2-match-results. X4 damage and corpse cleanup. The Siege reinforcement owner already sets spectator until release. Both command paths reject queued, dead and review clients. Check the same client before and after the wave.",
+              "evidence": "jkx-modes-source-inventory.md#x4-damage-and-corpse-cleanup"
             }
           },
           "source": [
             "game/g_cmds.c:Cmd_Kill_f",
             "game/g_cmds.c:G_Kill"
           ],
-          "notes": "Cmd_Kill_f delegates directly to G_Kill for suicide eligibility and execution. WantKilled calls idPlayer::Kill. Spectators enter free view and living players receive damage_suicide. Compare private duel and Siege eligibility separately. V10. Academy pilots in a mobile seat reach Killed directly after command acceptance because ordinary damage ignores a hidden driver. The zero-latency observer regression checks a single forced release. D2 review. Both titles reject dead, spectator and review callers, then use their own duel restrictions. JKX bypasses damage filters after authorization and native death retains attribution. Academy delayed Siege observers need D8 admission checks.",
+          "notes": "Cmd_Kill_f delegates directly to G_Kill for suicide eligibility and execution. WantKilled calls idPlayer::Kill. Spectators enter free view and living players receive damage_suicide. Compare private duel and Siege eligibility separately. V10. Academy pilots in a mobile seat reach Killed directly after command acceptance because ordinary damage ignores a hidden driver. The zero-latency observer regression checks a single forced release. D2 review. Both titles reject dead, spectator and review callers, then use their own duel restrictions. JKX bypasses damage filters after authorization and native death retains attribution. Academy delayed Siege observers need D8 admission checks. Earlier review jkx-modes-source-inventory.md#d2-match-results. X4 damage and corpse cleanup. The Siege reinforcement owner already sets spectator until release. Both command paths reject queued, dead and review clients. Check the same client before and after the wave.",
           "classification": "specialized",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "owner": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::AllowKillCommandMP",
           "decisionOwner": "Q4+JKX",
