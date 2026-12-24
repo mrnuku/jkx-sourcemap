@@ -58141,6 +58141,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.player-events",
         "presentation.pose-aim",
         "presentation.remote-weapon-binding",
         "presentation.reticle",
