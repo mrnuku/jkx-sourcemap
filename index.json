@@ -22590,7 +22590,7 @@
       "caller": "idPlayer::DamageAtContact",
       "decision": "After armor absorption attach the hit to the supplied or nearest animated joint and replace the older of two slots. This JKX feedback is independent of the shield damage split.",
       "proposal": true,
-      "digest": "9080240163e510056817d457fad6cdd72460d57c393bbb64dffb72f453a5004c"
+      "digest": "af8541640165b7adc869056b62c84a6a3824fb83f08607fc6c6181554771d72a"
     },
     {
       "target": "src/game/jkx/gamesys/ShieldImpact.inl:idPlayerView::PresentShieldShell",
@@ -22603,7 +22603,7 @@
       "caller": "idPlayerView::SingleView",
       "decision": "Reconstruct each active shield center in the current pose and retire the shell after 500 ms or loss of the visible body. Native rendering does not alter damage.",
       "proposal": true,
-      "digest": "dec8c11d4a98ee6fee55c47b0c2317e85b25f6891c5fa2b1226a5c6f22d0ed43"
+      "digest": "6b538b9643b79bc313180c8c372cb7ebccb35f454cd1de10769288daf6a69731"
     },
     {
       "target": "src/game/jkx/weapon/WeaponPresentation.cpp:jkxWeaponPresentation::PresentCharge",
@@ -23610,7 +23610,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "899614e190eaa88d54a17fce6d2fa63588729263f775e69db2f64161ce54c573"
+      "digest": "d2b6f60d754450fa292e70f005e532cca806bafab7b3c52997f201b321cb20d8"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -24511,12 +24511,12 @@
         {
           "target": "src/game/jkx/gamesys/ShieldContact.h:ShieldContactPoint",
           "commit": "271840e8533f",
-          "digest": "c35d4b0427fcddbb5c02ccf4e442ff2b16eaea5a0c1ad6788dcd8b2cd25efde9"
+          "digest": "349f42b729dec672e8d610a8ea2d81ae8907918a022fd48d19b89170dc8d2a37"
         },
         {
           "target": "src/game/jkx/gamesys/ShieldImpact.inl:idPlayerView::FreeShieldShell",
           "commit": "32d5ea0123b2",
-          "digest": "f9002aa19ed4ce72a4891245617ca58f66c5dded0082ba9b53557f94fa051cc4"
+          "digest": "58879b0d7253ccad1f08b0637841f1ff6f547b77411a8ee1afa080b033492333"
         }
       ],
       "kind": "support",
@@ -38856,7 +38856,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Present",
           "commit": "2b48d06166ad",
-          "digest": "e5ade9036865bf05555c59055ad40e0a8863ee590e24393b4bef573e66609818"
+          "digest": "6b461d9e2695aa4f0363ce1264124d2df54a095b2640f2a890668c6989af69a6"
         }
       ],
       "responsibility": "npc.cinematic",
@@ -58035,6 +58035,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.effect-delay",
         "presentation.effect-flash",
         "presentation.effect-player",
         "presentation.effect-trail",
@@ -58215,6 +58216,7 @@
         "weapon.flechette-proximity"
       ],
       "jedi": [
+        "jedi.destroyer",
         "jedi.direction",
         "jedi.distance",
         "jedi.dodge",
@@ -58377,6 +58379,7 @@
         "world.light-switch",
         "world.lightning-strike",
         "world.loose-object",
+        "world.map-turret",
         "world.model-throw"
       ]
     },
@@ -58390,7 +58393,7 @@
       "world.shader-remap": 2,
       "world.shield-station": 2,
       "systems.client-end-frame": 2,
-      "mission.autosave": 3,
+      "mission.autosave": 4,
       "world.ammo-station": 2,
       "world.arena-fall": 2,
       "world.emplacement": 2,
