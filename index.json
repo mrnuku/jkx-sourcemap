@@ -22392,7 +22392,7 @@
       "caller": "jkxCampaign::Open",
       "decision": "Choose the story or victory speaker from mission and tier metadata, then play the authored radio line unless suppressed. This affects the selection summary independently of map confirmation.",
       "proposal": true,
-      "digest": "67f88090a1d93237f41e8b42d0938ec18bf4222e97ebed00174da046659908ea"
+      "digest": "92c7d1dde84d4044d24c057a9f97064fbf0986a93612d61d71fa7e638ce0c9f7"
     },
     {
       "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Portrait",
@@ -22681,7 +22681,7 @@
       "commit": "2a39232e5304",
       "caller": "jkxCampaign::Draw",
       "decision": "Render the fixed saber and pistol plus two gun slots and one explosive slot. Confirm mode replaces focus feedback with mission briefing text. Compare UI_AddWeaponSelection independently of committing the loadout.",
-      "digest": "2bc4e90b308bddf43cacdffb65f12537eee0016ebd67dbe57f67fe35416cdcf1"
+      "digest": "7daf3e18f4f4ad4d9bc1582df07790f49d4c1dd1cf38829abf72891bdd363ee1"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::BreakGrip",
@@ -28860,7 +28860,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
           "commit": "65087a93361d",
-          "digest": "8c2067982cc43f779dafdbe9e00add2509a16a7e4ad7fc3a19393cab2f3b3385"
+          "digest": "a21ade1976cbd079ccd81488bcf6e36c2304d6641966597351993b06d820fde8"
         }
       ],
       "kind": "decision",
@@ -28876,7 +28876,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Completed",
           "commit": "65087a93361d",
-          "digest": "4871c91725d57f3c4d52ff08bf6166aaf370cf53a26de693791425cf9fb0b62d"
+          "digest": "e283764a30ad63ef0c120d1c09dc2ef64c4729bf41368d86235fde5e66af7366"
         }
       ],
       "kind": "decision",
@@ -28897,7 +28897,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Missions",
           "commit": "2a39232e5304",
-          "digest": "8f1c653c75e8a4acea2601ab8ee3946242487faa9e8403347d07b98a623c2abc"
+          "digest": "a237b4384cff1729f5669e76ad41e191563d8acb072286537c4ca7630255825f"
         }
       ],
       "kind": "decision",
@@ -28939,7 +28939,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:MenuHit",
           "commit": "2a39232e5304",
-          "digest": "6f5408a24e09ca3a1c61889e396997e302870b4811bf4e88ceaeb9f9e5aab236"
+          "digest": "2508ce4f7a3dbfba3b494c266f6f434e94f90013f5a6155da9593edaf0a800db"
         },
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Rows",
@@ -58051,6 +58051,7 @@
         "presentation.fighter-camera",
         "presentation.flight-sound",
         "presentation.goggles",
+        "presentation.inventory",
         "presentation.inventory-command",
         "presentation.inventory-strip",
         "presentation.jetpack-model",
