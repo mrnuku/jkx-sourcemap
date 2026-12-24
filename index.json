@@ -22392,7 +22392,7 @@
       "caller": "jkxCampaign::Open",
       "decision": "Choose the story or victory speaker from mission and tier metadata, then play the authored radio line unless suppressed. This affects the selection summary independently of map confirmation.",
       "proposal": true,
-      "digest": "92c7d1dde84d4044d24c057a9f97064fbf0986a93612d61d71fa7e638ce0c9f7"
+      "digest": "e4345313ec6c636cbce27b9f7651fc9d3bc54047cf89184ea8960c8120e60f1e"
     },
     {
       "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Portrait",
@@ -22440,7 +22440,7 @@
       "commit": "65087a93361d",
       "caller": "idPlayer::SavePersistantInfo",
       "decision": "Preserve tier metadata and rebuild owned slot bindings. A committed loadout suppresses the default weapon grant, selects the saber and resets ammunition before applying chosen quantities. Compare UI_RecordWeapons.",
-      "digest": "fa4e0caad417b139f27c76240b230139834e5635ff324386bfebaa8f3ebad2e3"
+      "digest": "1637975370976043f516a558205cf6fdf2e4b9a8d89a4c954ef5609dbbfd2c9a"
     },
     {
       "target": "src/game/jkx/GameTitle.h:ParseGameTitle",
@@ -28897,7 +28897,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Missions",
           "commit": "2a39232e5304",
-          "digest": "a237b4384cff1729f5669e76ad41e191563d8acb072286537c4ca7630255825f"
+          "digest": "b4b8c6843c52f3bb0f9c72130717e2b36aaebaf8e74e1873ef2d43f775e9b64c"
         }
       ],
       "kind": "decision",
@@ -28939,12 +28939,12 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:MenuHit",
           "commit": "2a39232e5304",
-          "digest": "2508ce4f7a3dbfba3b494c266f6f434e94f90013f5a6155da9593edaf0a800db"
+          "digest": "801ecaa15d1999e18a3e1bb68a77b605740ca8595988c96781875a9281b6f8ed"
         },
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Rows",
           "commit": "65087a93361d",
-          "digest": "cfaa8bfaf9ff81779bcee132e7537ab845c8d0ed38569d70bf5064c0ba862f70"
+          "digest": "23181f875a939204fc1256690e0db95b20516162416bed9b74f4594c2d80fbb9"
         },
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:UpdatePointer",
@@ -58311,6 +58311,7 @@
         "mission.remote-view",
         "mission.render-flags",
         "mission.score-threat",
+        "mission.selection",
         "mission.sequence-dispatch",
         "mission.sequence-flush",
         "mission.server-variables",
