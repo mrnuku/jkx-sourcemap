@@ -861,14 +861,39 @@
           "excluded": "SP G_Sound does not feed the MP EF_SOUNDTRACKER loop."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#review-presentation-sound-tracking",
+          "reference": "jkx-presentation-source-inventory.md#h7-world-audio",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/cg_view.c:CG_UpdateSoundTrackers": [
+                  "src/game/Entity.cpp:idEntity::UpdateSound",
+                  "src/game/jkx/mp/Player.cpp:ClearSoundTrackersMP",
+                  "src/game/jkx/mp/ChargedJump.inl:jkxMultiplayerPlayer::ChargeJumpMP"
+                ],
+                "game/g_utils.c:G_Sound": [
+                  "src/game/Entity.cpp:idEntity::UpdateSound",
+                  "src/game/jkx/mp/Player.cpp:ClearSoundTrackersMP",
+                  "src/game/jkx/mp/ChargedJump.inl:jkxMultiplayerPlayer::ChargeJumpMP"
+                ],
+                "game/g_utils.c:G_MuteSound": [
+                  "src/game/Entity.cpp:idEntity::UpdateSound",
+                  "src/game/jkx/mp/Player.cpp:ClearSoundTrackersMP",
+                  "src/game/jkx/mp/ChargedJump.inl:jkxMultiplayerPlayer::ChargeJumpMP"
+                ]
+              },
+              "notes": "Tracked action channels. Player emitter tracks position and listener identity. Stop charge on release and clear tracked channels at life changes. General arbitrary tracker replacement remains unverified.",
+              "evidence": "jkx-presentation-source-inventory.md#h7-world-audio"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Player emitter tracks position and listener identity. Stop charge on release and clear tracked channels at life changes. General arbitrary tracker replacement remains unverified.",
+              "evidence": "jkx-presentation-source-inventory.md#h7-world-audio"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "idEntity::UpdateSound follows physics position, transform and velocity on the allocated emitter. StopSound mutes channels separately. This does not establish indexed tracker reassignment or local listener substitution.",
-              "evidence": "jkx-presentation-source-inventory.md#review-presentation-sound-tracking"
+              "notes": "Player emitter tracks position and listener identity. Stop charge on release and clear tracked channels at life changes. General arbitrary tracker replacement remains unverified.",
+              "evidence": "jkx-presentation-source-inventory.md#h7-world-audio"
             }
           },
           "source": [
@@ -876,13 +901,22 @@
             "game/g_utils.c:G_Sound",
             "game/g_utils.c:G_MuteSound"
           ],
-          "notes": "CG_UpdateSoundTrackers substitutes the local view origin for its tracked client. idEntity::UpdateSound follows physics position, transform and velocity on the allocated emitter. StopSound mutes channels separately. This does not establish indexed tracker reassignment or local listener substitution.",
-          "classification": "native",
+          "notes": "CG_UpdateSoundTrackers substitutes the local view origin for its tracked client. idEntity::UpdateSound follows physics position, transform and velocity on the allocated emitter. StopSound mutes channels separately. This does not establish indexed tracker reassignment or local listener substitution. Prior review at jkx-presentation-source-inventory.md#review-presentation-sound-tracking. H7. Player emitter tracks position and listener identity. Stop charge on release and clear tracked channels at life changes. General arbitrary tracker replacement remains unverified.",
+          "classification": "common",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/game/Entity.cpp:idEntity::UpdateSound",
-          "decisionOwner": "Q4"
+          "owner": "src/game/jkx/mp/Player.cpp:ClearSoundTrackersMP",
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_view.c:CG_UpdateSoundTrackers",
+            "game/g_utils.c:G_Sound",
+            "game/g_utils.c:G_MuteSound"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Player emitter tracks position and listener identity. Stop charge on release and clear tracked channels at life changes. General arbitrary tracker replacement remains unverified."
+          }
         },
         "jk3sp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-sound-tracking",
@@ -894,14 +928,39 @@
           "excluded": "Academy SP has no networked sound tracker scan."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#review-presentation-sound-tracking",
+          "reference": "jkx-presentation-source-inventory.md#h7-world-audio",
           "reconciliation": {
-            "structure": "pending",
-            "callTree": "pending",
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "cgame/cg_view.c:CG_UpdateSoundTrackers": [
+                  "src/game/Entity.cpp:idEntity::UpdateSound",
+                  "src/game/jkx/mp/Player.cpp:ClearSoundTrackersMP",
+                  "src/game/jkx/mp/ChargedJump.inl:jkxMultiplayerPlayer::ChargeJumpMP"
+                ],
+                "game/g_utils.c:G_Sound": [
+                  "src/game/Entity.cpp:idEntity::UpdateSound",
+                  "src/game/jkx/mp/Player.cpp:ClearSoundTrackersMP",
+                  "src/game/jkx/mp/ChargedJump.inl:jkxMultiplayerPlayer::ChargeJumpMP"
+                ],
+                "game/g_utils.c:G_MuteSound": [
+                  "src/game/Entity.cpp:idEntity::UpdateSound",
+                  "src/game/jkx/mp/Player.cpp:ClearSoundTrackersMP",
+                  "src/game/jkx/mp/ChargedJump.inl:jkxMultiplayerPlayer::ChargeJumpMP"
+                ]
+              },
+              "notes": "Tracked action channels. Player emitter tracks position and listener identity. Stop charge on release and clear tracked channels at life changes. General arbitrary tracker replacement remains unverified.",
+              "evidence": "jkx-presentation-source-inventory.md#h7-world-audio"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Player emitter tracks position and listener identity. Stop charge on release and clear tracked channels at life changes. General arbitrary tracker replacement remains unverified.",
+              "evidence": "jkx-presentation-source-inventory.md#h7-world-audio"
+            },
             "behavior": {
               "result": "partial",
-              "notes": "idEntity::UpdateSound follows physics position, transform and velocity on the allocated emitter. StopSound mutes channels separately. This does not establish indexed tracker reassignment or local listener substitution.",
-              "evidence": "jkx-presentation-source-inventory.md#review-presentation-sound-tracking"
+              "notes": "Player emitter tracks position and listener identity. Stop charge on release and clear tracked channels at life changes. General arbitrary tracker replacement remains unverified.",
+              "evidence": "jkx-presentation-source-inventory.md#h7-world-audio"
             }
           },
           "source": [
@@ -909,13 +968,22 @@
             "game/g_utils.c:G_Sound",
             "game/g_utils.c:G_MuteSound"
           ],
-          "notes": "CG_UpdateSoundTrackers validates the entity number and updates loop positions. idEntity::UpdateSound follows physics position, transform and velocity on the allocated emitter. StopSound mutes channels separately. This does not establish indexed tracker reassignment or local listener substitution.",
-          "classification": "native",
+          "notes": "CG_UpdateSoundTrackers validates the entity number and updates loop positions. idEntity::UpdateSound follows physics position, transform and velocity on the allocated emitter. StopSound mutes channels separately. This does not establish indexed tracker reassignment or local listener substitution. Prior review at jkx-presentation-source-inventory.md#review-presentation-sound-tracking. H7. Player emitter tracks position and listener identity. Stop charge on release and clear tracked channels at life changes. General arbitrary tracker replacement remains unverified.",
+          "classification": "common",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/game/Entity.cpp:idEntity::UpdateSound",
-          "decisionOwner": "Q4"
+          "owner": "src/game/jkx/mp/Player.cpp:ClearSoundTrackersMP",
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "cgame/cg_view.c:CG_UpdateSoundTrackers",
+            "game/g_utils.c:G_Sound",
+            "game/g_utils.c:G_MuteSound"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "Player emitter tracks position and listener identity. Stop charge on release and clear tracked channels at life changes. General arbitrary tracker replacement remains unverified."
+          }
         }
       },
       "blockMap": [
@@ -938,6 +1006,62 @@
                 "notes": "UpdateVisuals and StartSoundShader refresh the emitter from the physics-to-sound transform or entity origin. The owner and speaker follow the same positional update whenever a sound handle resolves. (c54fdfc3)",
                 "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
               }
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_view.c:CG_UpdateSoundTrackers"
+            },
+            {
+              "symbol": "game/g_utils.c:G_Sound"
+            },
+            {
+              "symbol": "game/g_utils.c:G_MuteSound"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_view.c:CG_UpdateSoundTrackers"
+            },
+            {
+              "symbol": "game/g_utils.c:G_Sound"
+            },
+            {
+              "symbol": "game/g_utils.c:G_MuteSound"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "sound-tracking",
+          "id": "presentation.sound-tracking.mp.h7",
+          "mode": "mp",
+          "label": "Tracked action channels",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/Player.cpp:ClearSoundTrackersMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Tracked action channels. Player emitter tracks position and listener identity. Stop charge on release and clear tracked channels at life changes. General arbitrary tracker replacement remains unverified.",
+                "evidence": "jkx-presentation-source-inventory.md#h7-world-audio"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/Player.cpp","function":"ClearSoundTrackersMP","usr":"c:Player.cpp@F@ClearSoundTrackersMP#&$@S@jkxMultiplayerPlayer#","kind":"Function","context":[],"line":961,"column":1,"endLine":969,"endColumn":2,"provisional":false,"fingerprint":"a09de492f6b3f9bb51ea6eb39298d1142c200ee820343c3267442a2634c9a2fd","structure":"57126a165c07751451305cb64c9a6a168ed5f814c9a4771c80cd992fbbf1dfe4","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetSoundEmitter","usr":"c:@S@idEntity@F@GetSoundEmitter#1"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"EmitterForIndex","usr":"c:@S@idSoundSystem@F@EmitterForIndex#I#I#"},{"kind":"DeclRef","name":"soundSystem","usr":"c:@soundSystem"},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"emitter","usr":""},{"kind":"DeclRef","name":"tracker","usr":""},{"kind":"DeclRef","name":"tracker","usr":""},{"kind":"Member","name":"StopSound","usr":"c:@S@idSoundEmitter@F@StopSound#I#"},{"kind":"DeclRef","name":"emitter","usr":""},{"kind":"DeclRef","name":"SND_CHANNEL_CUSTOM","usr":"c:@EA@gameSoundChannel_t@SND_CHANNEL_CUSTOM"},{"kind":"DeclRef","name":"tracker","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/mp/ChargedJump.inl:jkxMultiplayerPlayer::ChargeJumpMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Tracked action channels. Player emitter tracks position and listener identity. Stop charge on release and clear tracked channels at life changes. General arbitrary tracker replacement remains unverified.",
+                "evidence": "jkx-presentation-source-inventory.md#h7-world-audio"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/ChargedJump.inl","function":"jkxMultiplayerPlayer::ChargeJumpMP","usr":"c:@S@jkxMultiplayerPlayer@F@ChargeJumpMP#&1$@S@usercmd_t#b#","kind":"CXXMethod","context":[],"line":5,"column":1,"endLine":76,"endColumn":2,"provisional":false,"fingerprint":"b338e66ea48e1a528a0b17a58f41f21bdb6cad4f1c71d53a96bffb690673bdc5","structure":"795740ae9ac57d2b6aaa2e07a8b7a97430c18f1b15ab79fc08d47aef2602e2a1","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"framenum","usr":"c:@S@idGameLocal@FI@framenum"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"rollGaits","usr":"c:@S@jkxMultiplayerPlayer@FI@rollGaits"},{"kind":"DeclRef","name":"frame","usr":""},{"kind":"Member","name":"rollGaits","usr":"c:@S@jkxMultiplayerPlayer@FI@rollGaits"},{"kind":"DeclRef","name":"frame","usr":""},{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"OwnsCommandMP","usr":"c:@S@jkxMultiplayerPlayer@F@OwnsCommandMP#&1$@S@jkxMultiplayerPlayer@S@rollGait_t#I#1"},{"kind":"DeclRef","name":"last","usr":""},{"kind":"DeclRef","name":"frame","usr":""},{"kind":"Member","name":"jumpCharge","usr":"c:@N@jkx@S@predictionState_t@FI@jumpCharge"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"valid","usr":""},{"kind":"Member","name":"jumpCharge","usr":"c:@S@jkxMultiplayerPlayer@S@rollGait_t@FI@jumpCharge"},{"kind":"DeclRef","name":"last","usr":""},{"kind":"Member","name":"jumpAddTime","usr":"c:@N@jkx@S@predictionState_t@FI@jumpAddTime"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"valid","usr":""},{"kind":"Member","name":"jumpAddTime","usr":"c:@S@jkxMultiplayerPlayer@S@rollGait_t@FI@jumpAddTime"},{"kind":"DeclRef","name":"last","usr":""},{"kind":"Member","name":"ForceRank","usr":"c:@S@jkxMultiplayerPlayer@F@ForceRank#*1C#1"},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"Member","name":"lifted","usr":"c:@N@jkx@S@predictionState_t@FI@lifted"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"active","usr":"c:@N@jkx@S@jetpack_t@FI@active"},{"kind":"Member","name":"jetpack","usr":"c:@N@jkx@S@predictionState_t@FI@jetpack"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"CanStartForcePower","usr":"c:@S@jkxMultiplayerPlayer@F@CanStartForcePower#I#1"},{"kind":"DeclRef","name":"Levitation","usr":"c:@N@jkx"},{"kind":"Member","name":"jumpCharge","usr":"c:@N@jkx@S@predictionState_t@FI@jumpCharge"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"allowed","usr":""},{"kind":"DeclRef","name":"charged","usr":""},{"kind":"DeclRef","name":"selected","usr":""},{"kind":"Member","name":"stepSupported","usr":"c:@S@jkxMultiplayerPlayer@FI@stepSupported"},{"kind":"Member","name":"jumpCharge","usr":"c:@N@jkx@S@predictionState_t@FI@jumpCharge"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"jumpAddTime","usr":"c:@N@jkx@S@predictionState_t@FI@jumpAddTime"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"selected","usr":""},{"kind":"DeclRef","name":"charged","usr":""},{"kind":"Member","name":"stepSupported","usr":"c:@S@jkxMultiplayerPlayer@FI@stepSupported"},{"kind":"Member","name":"forcePower","usr":"c:@N@jkx@S@predictionState_t@FI@forcePower"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"jumpAddTime","usr":"c:@N@jkx@S@predictionState_t@FI@jumpAddTime"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"charged","usr":""},{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"jumpSoundTracked","usr":"c:@S@jkxMultiplayerPlayer@FI@jumpSoundTracked"},{"kind":"Member","name":"StartSoundShader","usr":"c:@S@idEntity@F@StartSoundShader#*1$@S@idSoundShader#I#I#b#*I#"},{"kind":"Member","name":"FindSound","usr":"c:@S@idDeclManager@F@FindSound#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"SND_CHANNEL_CUSTOM","usr":"c:@EA@gameSoundChannel_t@SND_CHANNEL_CUSTOM"},{"kind":"DeclRef","name":"jumpTrackerMP","usr":"c:@N@jkx"},{"kind":"Member","name":"jumpCharge","usr":"c:@N@jkx@S@predictionState_t@FI@jumpCharge"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"ChargeJumpStepMP","usr":"c:@N@jkx"},{"kind":"Member","name":"jumpCharge","usr":"c:@N@jkx@S@predictionState_t@FI@jumpCharge"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"Member","name":"jumpAddTime","usr":"c:@N@jkx@S@predictionState_t@FI@jumpAddTime"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"charged","usr":""},{"kind":"Member","name":"jumpHeld","usr":"c:@N@jkx@S@predictionState_t@FI@jumpHeld"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"GetPlayerPhysics","usr":"c:@S@idPlayer@F@GetPlayerPhysics#"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#1"},{"kind":"Member","name":"GetGravityNormal","usr":"c:@S@idPhysics_Base@F@GetGravityNormal#1"},{"kind":"DeclRef","name":"physics","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"Member","name":"GetLinearVelocity","usr":"c:@S@idPhysics_Player@F@GetLinearVelocity#I#1"},{"kind":"DeclRef","name":"physics","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"DeclRef","name":"up","usr":""},{"kind":"DeclRef","name":"ChargedLaunchMP","usr":"c:@N@jkx"},{"kind":"Member","name":"jumpCharge","usr":"c:@N@jkx@S@predictionState_t@FI@jumpCharge"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"vertical","usr":""},{"kind":"DeclRef","name":"operator-=","usr":"c:@S@idVec3@F@operator-=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#"},{"kind":"Member","name":"ToMat3","usr":"c:@S@idAngles@F@ToMat3#1"},{"kind":"Member","name":"yaw","usr":"c:@S@idAngles@FI@yaw"},{"kind":"Member","name":"viewAngles","usr":"c:@S@idPlayer@FI@viewAngles"},{"kind":"DeclRef","name":"ChargedJumpRight","usr":"c:@N@jkx"},{"kind":"Member","name":"forwardmove","usr":"c:@S@usercmd_t@FI@forwardmove"},{"kind":"DeclRef","name":"cmd","usr":""},{"kind":"Member","name":"rightmove","usr":"c:@S@usercmd_t@FI@rightmove"},{"kind":"DeclRef","name":"cmd","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idVec3@F@operator+=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"up","usr":""},{"kind":"DeclRef","name":"speed","usr":""},{"kind":"DeclRef","name":"vertical","usr":""},{"kind":"Member","name":"SetLinearVelocity","usr":"c:@S@idPhysics_Player@F@SetLinearVelocity#&1$@S@idVec3#I#"},{"kind":"DeclRef","name":"physics","usr":""},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"jumpStart","usr":"c:@N@jkx@S@predictionState_t@FI@jumpStart"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics_Actor@F@GetOrigin#I#1"},{"kind":"DeclRef","name":"physics","usr":""},{"kind":"DeclRef","name":"up","usr":""},{"kind":"Member","name":"jumping","usr":"c:@N@jkx@S@predictionState_t@FI@jumping"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"levitating","usr":"c:@N@jkx@S@predictionState_t@FI@levitating"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"jumpCharge","usr":"c:@N@jkx@S@predictionState_t@FI@jumpCharge"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"jumpAddTime","usr":"c:@N@jkx@S@predictionState_t@FI@jumpAddTime"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"SpendLevitationMP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"DeclRef","name":"speed","usr":""},{"kind":"Member","name":"forcePower","usr":"c:@N@jkx@S@predictionState_t@FI@forcePower"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"forwardmove","usr":"c:@S@usercmd_t@FI@forwardmove"},{"kind":"DeclRef","name":"cmd","usr":""},{"kind":"Member","name":"rightmove","usr":"c:@S@usercmd_t@FI@rightmove"},{"kind":"DeclRef","name":"cmd","usr":""},{"kind":"DeclRef","name":"flip","usr":""},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"weapon","usr":"c:@S@idPlayer@FI@weapon"},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"Member","name":"weapon","usr":"c:@S@idPlayer@FI@weapon"},{"kind":"DeclRef","name":"Type","usr":"c:@S@jkxWeaponSaber"},{"kind":"DeclRef","name":"flip","usr":""},{"kind":"DeclRef","name":"HiltRestrictsMovementJK3","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"forwardmove","usr":"c:@S@usercmd_t@FI@forwardmove"},{"kind":"DeclRef","name":"cmd","usr":""},{"kind":"Member","name":"forwardmove","usr":"c:@S@usercmd_t@FI@forwardmove"},{"kind":"DeclRef","name":"cmd","usr":""},{"kind":"Member","name":"rightmove","usr":"c:@S@usercmd_t@FI@rightmove"},{"kind":"DeclRef","name":"cmd","usr":""},{"kind":"Member","name":"rightmove","usr":"c:@S@usercmd_t@FI@rightmove"},{"kind":"DeclRef","name":"cmd","usr":""},{"kind":"DeclRef","name":"flip","usr":""},{"kind":"DeclRef","name":"FlipForward","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"ForceForward","usr":"c:@N@jkx"},{"kind":"Member","name":"StartJumpMove","usr":"c:@S@jkxMultiplayerPlayer@F@StartJumpMove#$@N@jkx@E@jumpMove_t#"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"direction","usr":""},{"kind":"Member","name":"chargedLaunch","usr":"c:@S@jkxMultiplayerPlayer@FI@chargedLaunch"},{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"BotForceSoundMP","usr":"c:@N@jkx"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"Member","name":"StartSoundShader","usr":"c:@S@idEntity@F@StartSoundShader#*1$@S@idSoundShader#I#I#b#*I#"},{"kind":"Member","name":"FindSound","usr":"c:@S@idDeclManager@F@FindSound#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"SND_CHANNEL_BODY","usr":"c:@EA@gameSoundChannel_t@SND_CHANNEL_BODY"},{"kind":"Member","name":"isServer","usr":"c:@S@idGameLocal@FI@isServer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"jumpSoundTracked","usr":"c:@S@jkxMultiplayerPlayer@FI@jumpSoundTracked"},{"kind":"DeclRef","name":"JumpCueActiveMP","usr":"c:@N@jkx"},{"kind":"Member","name":"jumpCharge","usr":"c:@N@jkx@S@predictionState_t@FI@jumpCharge"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"DeclRef","name":"rank","usr":""},{"kind":"Member","name":"forcePower","usr":"c:@N@jkx@S@predictionState_t@FI@forcePower"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"StopSound","usr":"c:@S@idEntity@F@StopSound#I#b#"},{"kind":"DeclRef","name":"SND_CHANNEL_CUSTOM","usr":"c:@EA@gameSoundChannel_t@SND_CHANNEL_CUSTOM"},{"kind":"DeclRef","name":"jumpTrackerMP","usr":"c:@N@jkx"},{"kind":"Member","name":"jumpSoundTracked","usr":"c:@S@jkxMultiplayerPlayer@FI@jumpSoundTracked"},{"kind":"Member","name":"jumpCharge","usr":"c:@S@jkxMultiplayerPlayer@S@rollGait_t@FI@jumpCharge"},{"kind":"DeclRef","name":"sample","usr":""},{"kind":"Member","name":"jumpCharge","usr":"c:@N@jkx@S@predictionState_t@FI@jumpCharge"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"},{"kind":"Member","name":"jumpAddTime","usr":"c:@S@jkxMultiplayerPlayer@S@rollGait_t@FI@jumpAddTime"},{"kind":"DeclRef","name":"sample","usr":""},{"kind":"Member","name":"jumpAddTime","usr":"c:@N@jkx@S@predictionState_t@FI@jumpAddTime"},{"kind":"Member","name":"predicted","usr":"c:@S@jkxMultiplayerPlayer@FI@predicted"}]}
             }
           ],
           "jk2": [

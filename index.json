@@ -22128,7 +22128,7 @@
       "commit": "42a4c33cc4f7",
       "caller": "jkxJedi::VictorySpeech",
       "decision": "Resolve numbered lines against the converted sound shader, falling back to its first sample. Unlike CG_RegisterCustomSounds this decision happens after chatter suppression.",
-      "digest": "581e6dba3fec3fb3c29541af7f874828f92fda0394530a040e26da18b908f545"
+      "digest": "1878036ef922db3ddd9f10dfa6c284a83d3a881c801c1926e356c58c1389a095"
     },
     {
       "target": "src/game/jkx/jk3sp/Character.cpp:CharacterSound",
@@ -23513,7 +23513,7 @@
       "caller": "idAI::Killed",
       "decision": "Outcast DeathFX handles mouse destruction. JKX clears remote control, collision and source aliases before activating the configured respawn target, then waits for the sound or one second before removal. This is separate from original spawner activation.",
       "proposal": true,
-      "digest": "c9bd177d9515938739fbdd52411df2e6b4a00405939ac26ca8bae51a162f9329"
+      "digest": "cddc58513e34261a2a2eb4915c7ec1a963e55b94dea1ac820d7e9046e06e4e3a"
     },
     {
       "target": "src/game/jkx/ai/MouseDroid.cpp:jkxMouseDroid::Think",
@@ -28303,7 +28303,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::SentryExplosion",
           "commit": "87ca3c616280",
-          "digest": "2e50aac64493f7925551f4a98e7575db3013c33a4570d4451a10fddcbecbb1ea"
+          "digest": "a3ce1302272fac69952d9540e4a41f5b8d9da07a15039b61ffe838e4a7ac87d3"
         }
       ],
       "responsibility": "weapon.sentry",
@@ -29362,7 +29362,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Speeder.inl:PilotUpdateFlyBy",
           "commit": "724df65052eb",
-          "digest": "63b0a6a2208d7f37ca87ef2765a13dd41cfa7d5694565b7c85cb943aa0d26f82"
+          "digest": "d03dd7fca6c748ccb9bfba4a01593d650ff12bbad7ff5de8188620031aa83329"
         },
         {
           "target": "src/game/jkx/jk3sp/vehicle/Speeder.inl:jkxMount::PilotFlyBy",
@@ -30429,7 +30429,7 @@
         {
           "target": "src/game/jkx/weapon/SaberBlade.h:PlayHiltSound",
           "commit": "2818fa897571",
-          "digest": "5c10b7ad52036605d62101d9ea6293893c448154dae6792261b5327e7f15951b"
+          "digest": "986be28f33afa83b122ac9654a92d0dd31777901d761f6a9a6263bca68e1aa78"
         },
         {
           "target": "src/game/jkx/weapon/SaberBlade.h:SaberHumSample",
@@ -35537,7 +35537,7 @@
         {
           "target": "src/game/jkx/ai/ImperialProbe.cpp:jkxImperialProbe::UpdateMotor",
           "commit": "34adb7d956d1",
-          "digest": "fb2537048d4d0c0a38c704b0429611a58f9efcccf1e164b8304ef48a3b18e83c"
+          "digest": "4fce7b118c84b307dde92995c1c3ee657695b802ee69ef321555d07c69bde96a"
         }
       ],
       "responsibility": "npc.probe-hunt",
@@ -35553,7 +35553,7 @@
         {
           "target": "src/game/jkx/ai/ImperialProbe.cpp:jkxImperialProbe::OnDeath",
           "commit": "bf00c8484950",
-          "digest": "0d924fce87daf4e2b19e603542553683787079d06c1a7c1886c7b9e12eaf4606"
+          "digest": "c0c55bcaa765f4bbdf2ee66dd27ca063d3088f8fa029a1d8acdcc89083358faf"
         }
       ],
       "responsibility": "npc.probe-death",
@@ -47732,24 +47732,6 @@
     },
     {
       "disposition": "mapped",
-      "reason": "TranslateSyscalls binds AS_GetBModelSound. CG_EntityEvent supplies eventParm and CG_PlayDoorLoopSound supplies CG_BMS_MID. Scope is the stage lookup transport, not stage selection by the trap. The registered retail relationship is unresolved.",
-      "evidence": "jkx-presentation-source-inventory.md#retail-first-callers",
-      "definitions": [
-        "jk3mp/cgame/cg_syscalls.c:trap_AS_GetBModelSound"
-      ],
-      "parent": "presentation.brush-sound-stage"
-    },
-    {
-      "disposition": "mapped",
-      "reason": "TranslateSyscalls binds S_UpdateAmbientSet. The cg_view call supplies CS_AMBIENT_SET and cg.refdef.vieworg. The trap forwards the selected set and listener position. The registered retail relationship is unresolved.",
-      "evidence": "jkx-presentation-source-inventory.md#retail-first-callers",
-      "definitions": [
-        "jk3mp/cgame/cg_syscalls.c:trap_S_UpdateAmbientSet"
-      ],
-      "parent": "presentation.ambient-sets"
-    },
-    {
-      "disposition": "mapped",
       "reason": "WP_SaberDamageForTrace invokes the collision effect path. G_PlayEffect uses collision position and normal, with Academy also checking g_saberNoEffects and nonzero effect. Other damage accumulation inside this function remains separate.",
       "evidence": "jkx-saber-source-inventory.md#retail-first-callers",
       "definitions": [
@@ -58167,6 +58149,7 @@
         "bots.roster"
       ],
       "presentation": [
+        "presentation.client-command-dispatch",
         "presentation.client-config",
         "presentation.client-reset",
         "presentation.client-world",
@@ -58176,6 +58159,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.lightning-arcs",
         "presentation.loading",
         "presentation.localized-token",
         "presentation.menu-bind",
@@ -58238,6 +58222,7 @@
         "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot",
+        "npc.trooper-pursuit",
         "npc.trooper-withdrawal",
         "npc.turret-enemy",
         "npc.tusken-patrol",
@@ -58293,6 +58278,7 @@
         "force.mp-validation"
       ],
       "force-n-s": [
+        "force.reserve",
         "force.seeing",
         "force.speed"
       ],
@@ -58489,7 +58475,7 @@
       "force.throw": 2,
       "world.target-give": 2,
       "world.toggle-wall": 2,
-      "world.level-defaults": 2
+      "world.level-defaults": 3
     }
   }
 }

@@ -1,0 +1,116 @@
+{
+  "responsibilities": [
+    {
+      "id": "presentation.lightning-arcs",
+      "area": "presentation",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Connect lightning arc endpoints"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-lightning-arcs",
+          "reconciliation": {
+            "structure": {
+              "result": "inactive",
+              "notes": "No operative retail path for Connect lightning arc endpoints.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-lightning-arcs",
+              "bindings": {
+                "cgame/cg_players.cpp:CG_LightningBolt": []
+              }
+            },
+            "callTree": {
+              "result": "inactive",
+              "notes": "Raven 85f5846 cg_weapons.cpp:1118 and OpenJK 260c59c2:1172 call CG_LightningBolt after storing the muzzle. Both implementations return for non-firing actors, then return unconditionally for firing actors because the DEMP2 condition is commented out. The trace and beam code is also commented out. This anchor never draws an arc.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-lightning-arcs"
+            },
+            "behavior": {
+              "result": "inactive",
+              "notes": "Raven 85f5846 cg_weapons.cpp:1118 and OpenJK 260c59c2:1172 call CG_LightningBolt after storing the muzzle. Both implementations return for non-firing actors, then return unconditionally for firing actors because the DEMP2 condition is commented out. The trace and beam code is also commented out. This anchor never draws an arc.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-lightning-arcs"
+            }
+          },
+          "source": [
+            "cgame/cg_players.cpp:CG_LightningBolt"
+          ],
+          "notes": "Raven 85f5846 cg_weapons.cpp:1118 and OpenJK 260c59c2:1172 call CG_LightningBolt after storing the muzzle. Both implementations return for non-firing actors, then return unconditionally for firing actors because the DEMP2 condition is commented out. The trace and beam code is also commented out. This anchor never draws an arc.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "inactive"
+          }
+        },
+        "jk2mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-lightning-arcs",
+          "reconciliation": {
+            "structure": {
+              "result": "inactive",
+              "notes": "No operative retail path for Connect lightning arc endpoints.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-lightning-arcs",
+              "bindings": {
+                "cgame/cg_players.c:CG_AddLightningBeam": []
+              }
+            },
+            "callTree": {
+              "result": "inactive",
+              "notes": "The full 85f5846 tree has one CG_AddLightningBeam call in CG_AddRandomLightning at CODE-mp/cgame/cg_players.c:4103. Its wrapper has no caller or callback registration. The VM map lists linked symbols only. The separate cg_weapons CG_LightningBolt stub does not call either function. OpenJK codemp is Academy MP and cannot establish an Outcast trigger.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-lightning-arcs"
+            },
+            "behavior": {
+              "result": "inactive",
+              "notes": "The full 85f5846 tree has one CG_AddLightningBeam call in CG_AddRandomLightning at CODE-mp/cgame/cg_players.c:4103. Its wrapper has no caller or callback registration. The VM map lists linked symbols only. The separate cg_weapons CG_LightningBolt stub does not call either function. OpenJK codemp is Academy MP and cannot establish an Outcast trigger.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-lightning-arcs"
+            }
+          },
+          "source": [
+            "cgame/cg_players.c:CG_AddLightningBeam"
+          ],
+          "notes": "The full 85f5846 tree has one CG_AddLightningBeam call in CG_AddRandomLightning at CODE-mp/cgame/cg_players.c:4103. Its wrapper has no caller or callback registration. The VM map lists linked symbols only. The separate cg_weapons CG_LightningBolt stub does not call either function. OpenJK codemp is Academy MP and cannot establish an Outcast trigger.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "inactive"
+          }
+        },
+        "jk3sp": {
+          "reference": "jkx-presentation-source-inventory.md#scope-presentation-lightning-arcs",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": "pending"
+          },
+          "excluded": "CG_LightningBolt calls in Academy SP cg_weapons are commented out."
+        },
+        "jk3mp": {
+          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-lightning-arcs",
+          "reconciliation": {
+            "structure": {
+              "result": "inactive",
+              "notes": "No operative retail path for Connect lightning arc endpoints.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-lightning-arcs",
+              "bindings": {
+                "cgame/cg_players.c:CG_AddLightningBeam": []
+              }
+            },
+            "callTree": {
+              "result": "inactive",
+              "notes": "Raven d71d53e codemp/cgame/cg_players.c:6631 and OpenJK 260c59c2:6791 contain the sole CG_AddLightningBeam call inside CG_AddRandomLightning. Neither tree references that wrapper beyond its definition. Its 50 ms Bezier submission therefore has no active trigger. Force casting is a separate route.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-lightning-arcs"
+            },
+            "behavior": {
+              "result": "inactive",
+              "notes": "Raven d71d53e codemp/cgame/cg_players.c:6631 and OpenJK 260c59c2:6791 contain the sole CG_AddLightningBeam call inside CG_AddRandomLightning. Neither tree references that wrapper beyond its definition. Its 50 ms Bezier submission therefore has no active trigger. Force casting is a separate route.",
+              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-lightning-arcs"
+            }
+          },
+          "source": [
+            "cgame/cg_players.c:CG_AddLightningBeam"
+          ],
+          "notes": "Raven d71d53e codemp/cgame/cg_players.c:6631 and OpenJK 260c59c2:6791 contain the sole CG_AddLightningBeam call inside CG_AddRandomLightning. Neither tree references that wrapper beyond its definition. Its 50 ms Bezier submission therefore has no active trigger. Force casting is a separate route.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "inactive"
+          }
+        }
+      }
+    }
+  ]
+}
