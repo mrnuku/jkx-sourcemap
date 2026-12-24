@@ -22057,7 +22057,7 @@
       "caller": "jkxMount::RunPrePhysics",
       "decision": "Academy g_vehicles weaponStatus lastAmmoInc governs replenishment. JKX increments each equipped slot by one on expiry and separately gates firing by rider saber, driver health, cooldown, ammunition and shooting permission. This excludes legacy AT-ST guns.",
       "proposal": true,
-      "digest": "ddf1b883f47c5f8bc7acc86a821d785fd43244fff07cb4f5e2d60a09771bb723"
+      "digest": "240163c83c004fe4e264093a1c558306c24a222ed4c5368f78c2fc2b68d3fddd"
     },
     {
       "target": "src/game/jkx/jk3sp/vehicle/Pilot.inl:jkxNPC::PilotUpdateEnemy",
@@ -22618,7 +22618,7 @@
       "caller": "rvWeapon::PresentCharge",
       "decision": "Select the muzzle sprite for Bryar, Bowcaster or DEMP2 and clear unsupported or hidden charge states. Compare cg_weapons before launch, independently of moving bolt layers. No separate WP_BRYAR_OLD branch here.",
       "proposal": true,
-      "digest": "215b37844bc02c206a72b261c48eba50feffd9535ebff3a92918805ee29c5b82"
+      "digest": "88c2e217417e0d803ba4e5cd34060376511a26abea88ae468295cc425358ef0b"
     },
     {
       "target": "src/game/jkx/weapon/WeaponPresentation.cpp:jkxWeaponPresentation::PresentChargeLight",
@@ -22648,7 +22648,7 @@
       "caller": "rvWeapon::AttackWithAmmoCost",
       "decision": "Clear charging and fall back from alternate to primary sound and muzzle cues. The baton and no-FX setting suppress visual feedback after sound. Compare cg_weapons independently of projectile flight.",
       "proposal": true,
-      "digest": "843a4a9c69fa1c826101e1d9ddd0e55fbb79b326b5a6dd2a74acf127bcf96c44"
+      "digest": "3394f7bc0a42e795360342c872dbba74257181b8e514163367e2e90d4ea1b2f6"
     },
     {
       "target": "src/game/jkx/sp/hud/DatapadJK2.cpp:jkxDatapad::ClickJK2",
@@ -24226,7 +24226,7 @@
         {
           "target": "src/game/jkx/gamesys/Crosshair.inl:ReticleMaterial",
           "commit": "3f2461df47d2",
-          "digest": "dcae2f85956e0e66818e8ebe14b8d42c14b841d86e2b9f1c528758c4b702c9db"
+          "digest": "78c882442028ba2613b33709c88405311b981d722116f15fa9fbde6e5d5206cf"
         }
       ],
       "kind": "decision",
@@ -24320,7 +24320,7 @@
         {
           "target": "src/game/jkx/gamesys/LightAmpGoggles.inl:idPlayerView::DrawGoggles",
           "commit": "e0e4ebbb388b",
-          "digest": "9d472108e19ce2fc2a95b6e005f53b97eaf33dad103f17b57c66161233cfce96"
+          "digest": "b3f3074f8ff5f2ed84c1795826f3ea2dce2c8a32508e074c0198bd11899b50ab"
         },
         {
           "target": "src/game/jkx/gamesys/LightAmpGoggles.inl:idPlayerView::FreeGogglesLight",
@@ -27047,7 +27047,7 @@
         {
           "target": "src/game/jkx/mp/Player.h:CanLockSaber",
           "commit": "bd5b569d145e",
-          "digest": "51fb167c696372c855cab95ec20c033bb458c1e77d1aab167524da7739632fcc"
+          "digest": "d7f74cf70786873b33ac9bd9466ed56329bab6e047aef879d77450ffefe00770"
         }
       ],
       "responsibility": "saber.lock-entry",
@@ -32619,7 +32619,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponBowcaster.h:ChargeStart",
           "commit": "1544a58551ef",
-          "digest": "c0aded77f1ee03be7dfa8af6b5517a3ec92ea9965c4113dd1cb74a48aea21ba7"
+          "digest": "1de9289fbfffae027bf7833bba733457d62c17f4c73b8c712fb80b694f329623"
         },
         {
           "target": "src/game/jkx/weapon/WeaponBryar.cpp:jkxWeaponBryar::ChargeStart",
@@ -32629,7 +32629,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponDEMP2.h:ChargeStart",
           "commit": "1544a58551ef",
-          "digest": "c0aded77f1ee03be7dfa8af6b5517a3ec92ea9965c4113dd1cb74a48aea21ba7"
+          "digest": "1de9289fbfffae027bf7833bba733457d62c17f4c73b8c712fb80b694f329623"
         }
       ],
       "responsibility": "weapon.charge",
@@ -33263,7 +33263,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponRocket.cpp:jkxWeaponRocket::ClearLock",
           "commit": "1544a58551ef",
-          "digest": "446c9329abec6ad07eedc4f4d75b1aff4d86279bf9e5d0675d0cb761dacd3d65"
+          "digest": "bff5c66ccac4b212012ec3ead11cf5339e85351afcc0bb8e0ff4a99495c6b628"
         },
         {
           "target": "src/game/jkx/weapon/WeaponRocket.cpp:jkxWeaponRocket::FireProfile",
@@ -33287,7 +33287,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponRocket.cpp:jkxWeaponRocket::IsLockCandidate",
           "commit": "1544a58551ef",
-          "digest": "7cfde06da94254d839c778f514f129f52ca17de456c787c46c71fc3c697ac2d4"
+          "digest": "cf991f11809601ededbd29de76b9c5e70eccda52c412c8820c2706e440948dc2"
         }
       ],
       "responsibility": "weapon.rocket",
@@ -33306,7 +33306,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponRocket.cpp:jkxWeaponRocket::Restore",
           "commit": "1544a58551ef",
-          "digest": "2ab18d7786a102c8e8be651fd00249fa06cac4f14e4d5fee65462a68e4bf4647"
+          "digest": "215f740a146dc8c21b2197b1cf5b4c5a6328c15d6615d054f806a9c08899daa1"
         },
         {
           "target": "src/game/jkx/weapon/WeaponRocket.cpp:jkxWeaponRocket::Save",
@@ -40886,7 +40886,7 @@
         {
           "target": "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::GetEyePosition",
           "commit": "1544a58551ef",
-          "digest": "f266484209a6b732005caaf12ad18b585b6f027febda9e00bc1baf65dd84bb12"
+          "digest": "2e361077d6d5c46bafb3acdc5bbf025a47631b48485bb7140534b6db6a01a17a"
         },
         {
           "target": "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::GetNominalShotRay",
@@ -58023,6 +58023,7 @@
         "bots.roster"
       ],
       "presentation": [
+        "presentation.chat-stack",
         "presentation.client-command-dispatch",
         "presentation.client-config",
         "presentation.client-reset",
@@ -58070,6 +58071,7 @@
         "presentation.weapon-discharge"
       ],
       "vehicle": [
+        "vehicle.fighter-landing",
         "vehicle.fighter-turn",
         "vehicle.flight-control",
         "vehicle.legacy",
@@ -58356,6 +58358,7 @@
         "saber.style-persistence"
       ],
       "player-g-m": [
+        "player.monster-capture",
         "player.movement-trace",
         "player.mp-flip-pose",
         "player.mp-taunt",
