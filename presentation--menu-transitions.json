@@ -120,16 +120,16 @@
           "decisionOwner": "Q4"
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-transitions",
+          "reference": "jkx-presentation-source-inventory.md#h22-menu-runtime",
           "reconciliation": {
             "structure": {
               "result": "mixed",
-              "notes": "Active path through RunEvent, ApplyMotion. Unbound: ItemParse_Appearance_slot, LerpColor, MenuParse_appearanceIncrement, MenuParse_fadeAmount, MenuParse_fadeClamp, MenuParse_fadeCycle, Menu_OrbitItemByName, Menu_Transition3ItemByName, Menu_TransitionItemByName, Script_Orbit, Script_Transition, Script_Transition2, Script_Transition3.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-transitions",
               "bindings": {
                 "ui/ui_shared.cpp:Fade": [
                   "src/ui/retained/Runtime.cpp:Runtime::RunEvent",
-                  "src/ui/retained/Runtime.cpp:ApplyMotion"
+                  "src/ui/retained/Runtime.cpp:ApplyMotion",
+                  "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
+                  "src/game/jkx/sp/hud/MenuFocus.h:MissionStepJK3"
                 ],
                 "ui/ui_shared.cpp:ItemParse_Appearance_slot": [],
                 "ui/ui_shared.cpp:LerpColor": [],
@@ -142,8 +142,14 @@
                   "src/ui/retained/Runtime.cpp:ApplyMotion"
                 ],
                 "ui/ui_shared.cpp:Menu_OrbitItemByName": [],
-                "ui/ui_shared.cpp:Menu_Transition3ItemByName": [],
-                "ui/ui_shared.cpp:Menu_TransitionItemByName": [],
+                "ui/ui_shared.cpp:Menu_Transition3ItemByName": [
+                  "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
+                  "src/game/jkx/sp/hud/MenuFocus.h:MissionStepJK3"
+                ],
+                "ui/ui_shared.cpp:Menu_TransitionItemByName": [
+                  "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
+                  "src/game/jkx/sp/hud/MenuFocus.h:MissionStepJK3"
+                ],
                 "ui/ui_shared.cpp:Script_FadeIn": [
                   "src/ui/retained/Runtime.cpp:Runtime::RunEvent",
                   "src/ui/retained/Runtime.cpp:ApplyMotion"
@@ -153,20 +159,31 @@
                   "src/ui/retained/Runtime.cpp:ApplyMotion"
                 ],
                 "ui/ui_shared.cpp:Script_Orbit": [],
-                "ui/ui_shared.cpp:Script_Transition": [],
-                "ui/ui_shared.cpp:Script_Transition2": [],
-                "ui/ui_shared.cpp:Script_Transition3": []
-              }
+                "ui/ui_shared.cpp:Script_Transition": [
+                  "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
+                  "src/game/jkx/sp/hud/MenuFocus.h:MissionStepJK3"
+                ],
+                "ui/ui_shared.cpp:Script_Transition2": [
+                  "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
+                  "src/game/jkx/sp/hud/MenuFocus.h:MissionStepJK3"
+                ],
+                "ui/ui_shared.cpp:Script_Transition3": [
+                  "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
+                  "src/game/jkx/sp/hud/MenuFocus.h:MissionStepJK3"
+                ]
+              },
+              "notes": "Mission map zoom and marker fade. The Academy campaign captures the page change time before Q4 draws the authored galaxy and close stars. Named orbit and unrestricted transition scripts are separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h22-menu-runtime"
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Runtime::RunEvent samples motion at event time and ApplyMotion pushes changed properties to Rml. The retained load and MP modal timelines animate opacity. No Raven named-item orbit or frame-step interpolation equivalence is established.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-transitions"
+              "notes": "The Academy campaign captures the page change time before Q4 draws the authored galaxy and close stars. Named orbit and unrestricted transition scripts are separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h22-menu-runtime"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Runtime::RunEvent samples motion at event time and ApplyMotion pushes changed properties to Rml. The retained load and MP modal timelines animate opacity. No Raven named-item orbit or frame-step interpolation equivalence is established.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-menu-transitions"
+              "notes": "The Academy campaign captures the page change time before Q4 draws the authored galaxy and close stars. Named orbit and unrestricted transition scripts are separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h22-menu-runtime"
             }
           },
           "source": [
@@ -188,13 +205,41 @@
             "ui/ui_shared.cpp:Script_Transition2",
             "ui/ui_shared.cpp:Script_Transition3"
           ],
-          "notes": "Runtime::RunEvent samples motion at event time and ApplyMotion pushes changed properties to Rml. The retained load and MP modal timelines animate opacity. No Raven named-item orbit or frame-step interpolation equivalence is established.",
-          "classification": "native",
+          "notes": "Runtime::RunEvent samples motion at event time and ApplyMotion pushes changed properties to Rml. The retained load and MP modal timelines animate opacity. No Raven named-item orbit or frame-step interpolation equivalence is established. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-menu-transitions. H22. The Academy campaign captures the page change time before Q4 draws the authored galaxy and close stars. Named orbit and unrestricted transition scripts are separate.",
+          "classification": "specialized",
           "status": {
             "rule": "partial"
           },
-          "owner": "src/ui/retained/Runtime.cpp:Runtime::RunEvent",
-          "decisionOwner": "Q4"
+          "owner": "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
+          "decisionOwner": "Q4+JKX",
+          "reviewed": [
+            "ui/ui_shared.cpp:Fade",
+            "ui/ui_shared.cpp:ItemParse_Appearance_slot",
+            "ui/ui_shared.cpp:LerpColor",
+            "ui/ui_shared.cpp:MenuParse_appearanceIncrement",
+            "ui/ui_shared.cpp:MenuParse_fadeAmount",
+            "ui/ui_shared.cpp:MenuParse_fadeClamp",
+            "ui/ui_shared.cpp:MenuParse_fadeCycle",
+            "ui/ui_shared.cpp:Menu_FadeItemByName",
+            "ui/ui_shared.cpp:Menu_OrbitItemByName",
+            "ui/ui_shared.cpp:Menu_Transition3ItemByName",
+            "ui/ui_shared.cpp:Menu_TransitionItemByName",
+            "ui/ui_shared.cpp:Script_FadeIn",
+            "ui/ui_shared.cpp:Script_FadeOut",
+            "ui/ui_shared.cpp:Script_Orbit",
+            "ui/ui_shared.cpp:Script_Transition",
+            "ui/ui_shared.cpp:Script_Transition2",
+            "ui/ui_shared.cpp:Script_Transition3"
+          ],
+          "boundary": {
+            "intent": "intentional",
+            "reason": "The Academy campaign captures the page change time before Q4 draws the authored galaxy and close stars. Named orbit and unrestricted transition scripts are separate."
+          },
+          "ownershipPlan": {
+            "owner": "Q4+JKX",
+            "confidence": "Confirmed",
+            "basis": "The Academy campaign captures the page change time before Q4 draws the authored galaxy and close stars. Named orbit and unrestricted transition scripts are separate."
+          }
         },
         "jk3mp": {
           "reference": "jkx-presentation-source-inventory.md#implementation-presentation-menu-transitions",
@@ -514,6 +559,58 @@
             },
             {
               "symbol": "ui/ui_shared.c:Script_Transition3"
+            }
+          ]
+        },
+        {
+          "subsystem": "presentation",
+          "responsibility": "menu-transitions",
+          "id": "presentation.menu-transitions.sp.h22",
+          "mode": "sp",
+          "label": "Mission map zoom and marker fade",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Mission map zoom and marker fade. The Academy campaign captures the page change time before Q4 draws the authored galaxy and close stars. Named orbit and unrestricted transition scripts are separate.",
+                "evidence": "jkx-presentation-source-inventory.md#h22-menu-runtime"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3sp/script/Campaign.cpp","function":"(anonymous namespace)::SetPage","usr":"c:Campaign.cpp@aN@F@SetPage#&$@S@idDict#I#","kind":"Function","context":[],"line":83,"column":1,"endLine":110,"endColumn":2,"provisional":false,"fingerprint":"2feb22608eb2be8f0cc844f6749a12f8542838921f4dd2b813571926e49c5525","structure":"1aadb09c776c90a12c418b19b0746cb22618dae2d4e9af1f9ed397b94325e1b6","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"page","usr":""},{"kind":"DeclRef","name":"BRIEFING","usr":"c:@aN@E@page_t@BRIEFING"},{"kind":"DeclRef","name":"old","usr":""},{"kind":"DeclRef","name":"MISSIONS","usr":"c:@aN@E@page_t@MISSIONS"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"page","usr":""},{"kind":"DeclRef","name":"MISSIONS","usr":"c:@aN@E@page_t@MISSIONS"},{"kind":"DeclRef","name":"old","usr":""},{"kind":"DeclRef","name":"BRIEFING","usr":"c:@aN@E@page_t@BRIEFING"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"page","usr":""},{"kind":"DeclRef","name":"MISSIONS","usr":"c:@aN@E@page_t@MISSIONS"},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"page","usr":""},{"kind":"Member","name":"SetBool","usr":"c:@S@idDict@F@SetBool#*1C#b#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"page","usr":""},{"kind":"DeclRef","name":"FORCE","usr":"c:@aN@E@page_t@FORCE"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"EnabledRows","usr":"c:Campaign.cpp@aN@F@EnabledRows#&1$@S@idDict#I#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"page","usr":""},{"kind":"DeclRef","name":"page","usr":""},{"kind":"DeclRef","name":"FORCE","usr":"c:@aN@E@page_t@FORCE"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"CampaignFocus","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"first","usr":""},{"kind":"DeclRef","name":"Rows","usr":"c:Campaign.cpp@aN@F@Rows#&1$@S@idDict#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"DeclRef","name":"enabled","usr":""},{"kind":"Member","name":"SetBool","usr":"c:@S@idDict@F@SetBool#*1C#b#"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"page","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"state","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/sp/hud/MenuFocus.h:MissionStepJK3",
+              "sharing": {
+                "variants": [
+                  "jk3sp"
+                ],
+                "notes": "Mission map zoom and marker fade. The Academy campaign captures the page change time before Q4 draws the authored galaxy and close stars. Named orbit and unrestricted transition scripts are separate.",
+                "evidence": "jkx-presentation-source-inventory.md#h22-menu-runtime"
+              },
+              "descriptor": {"file":"src/game/jkx/sp/hud/MenuFocus.h","function":"jkx::MissionStepJK3","usr":"c:@N@jkx@F@MissionStepJK3#I#I#I#","kind":"Function","context":[],"line":48,"column":1,"endLine":50,"endColumn":2,"provisional":false,"fingerprint":"7706eb68164c240efd6570efa44865bbae3f629869947be8fb5f4b812707454b","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"DeclRef","name":"interval","usr":""},{"kind":"DeclRef","name":"steps","usr":""},{"kind":"DeclRef","name":"elapsed","usr":""},{"kind":"DeclRef","name":"interval","usr":""},{"kind":"DeclRef","name":"steps","usr":""}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_shared.cpp:Fade"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Menu_Transition3ItemByName"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Menu_TransitionItemByName"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Script_Transition"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Script_Transition2"
+            },
+            {
+              "symbol": "ui/ui_shared.cpp:Script_Transition3"
             }
           ]
         }

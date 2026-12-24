@@ -22681,7 +22681,7 @@
       "commit": "2a39232e5304",
       "caller": "jkxCampaign::Draw",
       "decision": "Render the fixed saber and pistol plus two gun slots and one explosive slot. Confirm mode replaces focus feedback with mission briefing text. Compare UI_AddWeaponSelection independently of committing the loadout.",
-      "digest": "5192fde7d8ce51a690b84a65e6928a55ab890713cd0fa71dc483f3c246eb09e8"
+      "digest": "2bc4e90b308bddf43cacdffb65f12537eee0016ebd67dbe57f67fe35416cdcf1"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::BreakGrip",
@@ -28860,7 +28860,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
           "commit": "65087a93361d",
-          "digest": "480355650c88a9edc4f02efae2eba73ae5ad96fdf68ea550410d15a5b9972bc5"
+          "digest": "f6b0c869ae823c2eae7ff7989c81fc61eda222d5d39a4d0ef8741c3f3bbf5101"
         }
       ],
       "kind": "decision",
@@ -28897,7 +28897,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Missions",
           "commit": "2a39232e5304",
-          "digest": "f918d2e08588e31df36412617c30abf688fd2cf42ab830cefdf706c79c3b5d24"
+          "digest": "452c22b751e5e5ab1495d31d8dd76f0f4639dc87edb1ddc3bd5aaa76a3cc77c2"
         }
       ],
       "kind": "decision",
@@ -28949,7 +28949,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:UpdatePointer",
           "commit": "2a39232e5304",
-          "digest": "85880ad94d210f0b29bf3abc2b1ca13f25c9ace3db616bfbd8c1b11aaa513e65"
+          "digest": "a5e4590acd893046971999ec31dca5d35df76bbde3c2f5ce5d23399f99d68cf0"
         }
       ],
       "kind": "decision",
@@ -56429,27 +56429,6 @@
     },
     {
       "disposition": "mapped",
-      "parent": "presentation.display-input",
-      "reason": "OpenJK builds code/ui under JK2_MODE. Shared SP UI captures key and mouse events through its menu input callbacks instead of a separate MP cgame event handler.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-display-input",
-      "definitions": [
-        "jk2sp/ui/ui_main.cpp:_UI_KeyEvent",
-        "jk2sp/ui/ui_main.cpp:_UI_MouseEvent"
-      ]
-    },
-    {
-      "disposition": "mapped",
-      "parent": "presentation.menu-actions",
-      "reason": "OpenJK builds code/ui under JK2_MODE. Shared display callbacks dispatch item keys and action scripts. JK2_MODE changes available actions, not the handler contract.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-menu-actions",
-      "definitions": [
-        "jk2sp/ui/ui_main.cpp:UI_RunMenuScript",
-        "jk2sp/ui/ui_shared.cpp:Item_Action",
-        "jk2sp/ui/ui_shared.cpp:Item_HandleKey"
-      ]
-    },
-    {
-      "disposition": "mapped",
       "parent": "presentation.menu-bind",
       "reason": "OpenJK builds code/ui under JK2_MODE. Bind control key capture updates the binding table and applies the resulting assignments through shared controls code.",
       "evidence": "jkx-presentation-source-inventory.md#scope-presentation-menu-bind",
@@ -56491,16 +56470,6 @@
     },
     {
       "disposition": "mapped",
-      "parent": "presentation.menu-focus",
-      "reason": "OpenJK builds code/ui under JK2_MODE. Pointer traversal and item focus updates apply to the JK2_MODE menu tree, including enter and leave callbacks.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-menu-focus",
-      "definitions": [
-        "jk2sp/ui/ui_shared.cpp:Display_MouseMove",
-        "jk2sp/ui/ui_shared.cpp:Item_SetFocus"
-      ]
-    },
-    {
-      "disposition": "mapped",
       "parent": "presentation.menu-groups",
       "reason": "OpenJK builds code/ui under JK2_MODE. Named show and hide commands match item names or groups before updating visibility and active cinematics.",
       "evidence": "jkx-presentation-source-inventory.md#scope-presentation-menu-groups",
@@ -56517,17 +56486,6 @@
       "definitions": [
         "jk2sp/ui/ui_shared.cpp:Item_SetScreenCoords",
         "jk2sp/ui/ui_shared.cpp:Item_UpdatePosition"
-      ]
-    },
-    {
-      "disposition": "mapped",
-      "parent": "presentation.menu-lifecycle",
-      "reason": "OpenJK builds code/ui under JK2_MODE. The SP client opens mainMenu via UI_SetActiveMenu. Shared menu loading and closing are compiled for the JK2_MODE executable.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-menu-lifecycle",
-      "definitions": [
-        "jk2sp/ui/ui_atoms.cpp:UI_SetActiveMenu",
-        "jk2sp/ui/ui_main.cpp:UI_LoadMenus",
-        "jk2sp/ui/ui_shared.cpp:Menus_CloseAll"
       ]
     },
     {
@@ -56610,17 +56568,6 @@
       "definitions": [
         "jk2sp/ui/ui_shared.cpp:Item_Slider_HandleKey",
         "jk2sp/ui/ui_shared.cpp:Item_Slider_ThumbPosition"
-      ]
-    },
-    {
-      "disposition": "mapped",
-      "parent": "presentation.menu-sound",
-      "reason": "OpenJK builds code/ui under JK2_MODE. Shared menu scripts expose sound and voice commands and parse the looping track on menu activation.",
-      "evidence": "jkx-presentation-source-inventory.md#scope-presentation-menu-sound",
-      "definitions": [
-        "jk2sp/ui/ui_shared.cpp:MenuParse_soundLoop",
-        "jk2sp/ui/ui_shared.cpp:Script_Play",
-        "jk2sp/ui/ui_shared.cpp:Script_PlayVoice"
       ]
     },
     {
