@@ -28818,7 +28818,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Paragraph",
           "commit": "459b6754a674",
-          "digest": "869f1ccde298902e454e856d99798a7b116ff20a667c2da77d6ebaa94646bff0"
+          "digest": "149d370bd6f5c65c0286c617dd0b2e95c47da83e477d0f90c6fca2e709df6ede"
         },
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Width",
@@ -28860,7 +28860,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:SetPage",
           "commit": "65087a93361d",
-          "digest": "6a29cbae28b506c4e30971da0be7c2bdee597c5296d47ec2bc9bf21cfad977c4"
+          "digest": "ac9ccc081697d586faac01803b0cb9b4dc8225f1ba0157d5b57f31af03524637"
         }
       ],
       "kind": "decision",
@@ -28892,12 +28892,12 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Force",
           "commit": "2a39232e5304",
-          "digest": "38a13b75c5af5f633e10dde2f0183929f34de5454377415fec3e422b5a83bfda"
+          "digest": "4e661cb72667b222e89fbe65e096c08aadacacb61e86fc64ae1690167131edef"
         },
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Missions",
           "commit": "2a39232e5304",
-          "digest": "5f2355de06d0ab62f75da9858a43b1ebbcb6ce9996d1e3d201d3273b8b0f8245"
+          "digest": "5862c452a1cfbce919408380ca1d356ce09c138793f9b906dd9ec77f4d403bed"
         }
       ],
       "kind": "decision",
@@ -28981,7 +28981,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:Summary",
           "commit": "2f656ea6c93c",
-          "digest": "11c7274978376406af627175345d0c6fcc89259e2632152720e3af3b1dde43a6"
+          "digest": "f36db793d439ddde18554a4542ed7e3bf70089564b26070e436975f61553d274"
         }
       ],
       "kind": "decision",
@@ -28997,7 +28997,7 @@
         {
           "target": "src/game/jkx/jk3sp/script/Campaign.cpp:jkxCampaign::Draw",
           "commit": "2a39232e5304",
-          "digest": "2ed2989cb63685cc5b0a37233753a195e4e3a3b3ef0e368606a3e62b2f3ced9c"
+          "digest": "d7f7a384e0b68f36e9338ad3d32cf0cb3fcfd568191846dc86fbe276b994d81e"
         }
       ],
       "kind": "decision",
@@ -58001,6 +58001,7 @@
         "network.snapshot"
       ],
       "modes": [
+        "modes.match-identity",
         "modes.match-vote",
         "modes.objective-award",
         "modes.objective-notice",
@@ -58060,6 +58061,7 @@
         "presentation.localized-token",
         "presentation.menu-bind",
         "presentation.menu-conditions",
+        "presentation.menu-script-state",
         "presentation.menu-sound",
         "presentation.menu-text",
         "presentation.menu-transitions",
