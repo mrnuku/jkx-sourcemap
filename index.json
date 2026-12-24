@@ -58011,6 +58011,7 @@
         "modes.spectator-start"
       ],
       "force-a-f": [
+        "force.counter",
         "force.dispatch",
         "force.drain",
         "force.eligibility"
@@ -58025,6 +58026,7 @@
         "bots.roster"
       ],
       "presentation": [
+        "presentation.attack-camera",
         "presentation.bolt-flight",
         "presentation.buffered-announcements",
         "presentation.chat-stack",
@@ -58153,6 +58155,7 @@
         "player.flight-dispatch"
       ],
       "player-n-s": [
+        "player.roll",
         "player.roll-command",
         "player.saber-gait",
         "player.saber-speed",
@@ -58220,6 +58223,7 @@
         "weapon.concussion-sp",
         "weapon.demp",
         "weapon.disruptor",
+        "weapon.fire-definitions",
         "weapon.flechette",
         "weapon.flechette-proximity"
       ],
@@ -58408,7 +58412,7 @@
       "world.emplacement": 2,
       "force.throw": 2,
       "world.target-give": 2,
-      "world.toggle-wall": 2,
+      "world.toggle-wall": 3,
       "world.level-defaults": 3
     }
   }
