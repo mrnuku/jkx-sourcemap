@@ -23608,7 +23608,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "0c8f12d0bd2a127c85dfc753f55263b87e273f6b1b9ad41e57dd785ad6184e61"
+      "digest": "899614e190eaa88d54a17fce6d2fa63588729263f775e69db2f64161ce54c573"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -38854,7 +38854,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Present",
           "commit": "2b48d06166ad",
-          "digest": "6dc11f9ad0be9f5dc797e676828bff92e15683009f39ff3d4fc518d53568547e"
+          "digest": "e5ade9036865bf05555c59055ad40e0a8863ee590e24393b4bef573e66609818"
         }
       ],
       "responsibility": "npc.cinematic",
@@ -39486,12 +39486,12 @@
         {
           "target": "src/game/jkx/ai/PortableSentry.cpp:jkxPortableSentry::ReadFromSnapshot",
           "commit": "8222b613e3f5",
-          "digest": "9bddbd0887aa187f40c677029cd26bad39acf11e84840683131543d83c7b49be"
+          "digest": "40429516dd64de2ad3d67534be7806fe0a876d7d7ee25b9e0226cbeb9bbf32c1"
         },
         {
           "target": "src/game/jkx/ai/PortableSentry.cpp:jkxPortableSentry::WriteToSnapshot",
           "commit": "8222b613e3f5",
-          "digest": "7a924ec79714bd6d90098df26128f3ec922cfb946c1dc0e8c260757828579c3d"
+          "digest": "8a83ec917593e5d31be7100134e78c4ca2bcfa1b2a9924eed9e08219b508767e"
         }
       ],
       "responsibility": "npc.portable-target",
@@ -40969,7 +40969,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::DriveATST",
           "commit": "c7bfcd699bd7",
-          "digest": "2c4a91b6daddd461c8781cf7216f60e8aac166b96c8ea261c0f0d34452224880"
+          "digest": "48d586687ed2e3fe30c46064ea0218ec4633a2027b433932a7dd33ab357ff557"
         }
       ],
       "kind": "decision",
@@ -40986,7 +40986,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::Event_DeathUpdate",
           "commit": "12e3b5bf3b81",
-          "digest": "8911317eba5c566067c25952c60c2f21159629d3f9bb2ca4b925f2c00c5079ad"
+          "digest": "d974df86fdb8d37339ac64733a69cb85da0f04c19b762628d157d530b3e20508"
         }
       ],
       "kind": "mixed",
@@ -41145,7 +41145,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::UpdateExhaust",
           "commit": "7a6530634ad8",
-          "digest": "c5023969954ca7252c3ff776a0b8cdee1713ba5286118dbfa2125ec3ab3ddd04"
+          "digest": "616a3579bb5cf3fb7721d9275d33e3c7aeb8ea9fd533b5f2867fc111eee40054"
         }
       ],
       "kind": "decision",
@@ -58171,6 +58171,7 @@
         "presentation.weapon-discharge"
       ],
       "vehicle": [
+        "vehicle.flight-control",
         "vehicle.legacy",
         "vehicle.profile",
         "vehicle.rider-pose",
@@ -58214,6 +58215,7 @@
         "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot",
+        "npc.trooper-profile",
         "npc.trooper-pursuit",
         "npc.trooper-withdrawal",
         "npc.turret-enemy",
@@ -58404,6 +58406,9 @@
         "weapon.mp-eweb",
         "weapon.mp-holdable-grant",
         "weapon.mp-jetpack"
+      ],
+      "weapon-t-z": [
+        "weapon.usability"
       ],
       "weapon-n-s": [
         "weapon.pickup-touch",
