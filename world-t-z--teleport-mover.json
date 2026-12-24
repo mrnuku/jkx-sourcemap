@@ -1,0 +1,94 @@
+{
+  "responsibilities": [
+    {
+      "id": "world.teleport-mover",
+      "area": "world",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Redirect a moving object through a teleport"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-world-source-inventory.md#implementation-world-teleport-mover",
+          "reconciliation": {
+            "structure": {
+              "result": "inactive",
+              "notes": "Both releases comment out G_MoverTouchTeleportTriggers in g_object.cpp and g_missile.cpp. The active mover pass only calls push triggers. G_TouchTriggersLerped requires a client. No non-client driver calls TeleportMover. OpenJK retains the disabled calls.",
+              "evidence": "jkx-world-source-inventory.md#w7-teleport-destinations",
+              "bindings": {
+                "game/g_misc.cpp:TeleportMover": []
+              }
+            },
+            "callTree": {
+              "result": "inactive",
+              "notes": "Both releases comment out G_MoverTouchTeleportTriggers in g_object.cpp and g_missile.cpp. The active mover pass only calls push triggers. G_TouchTriggersLerped requires a client. No non-client driver calls TeleportMover. OpenJK retains the disabled calls.",
+              "evidence": "jkx-world-source-inventory.md#w7-teleport-destinations"
+            },
+            "behavior": {
+              "result": "inactive",
+              "notes": "Both releases comment out G_MoverTouchTeleportTriggers in g_object.cpp and g_missile.cpp. The active mover pass only calls push triggers. G_TouchTriggersLerped requires a client. No non-client driver calls TeleportMover. OpenJK retains the disabled calls.",
+              "evidence": "jkx-world-source-inventory.md#w7-teleport-destinations"
+            }
+          },
+          "source": [
+            "game/g_misc.cpp:TeleportMover"
+          ],
+          "notes": "Both releases comment out G_MoverTouchTeleportTriggers in g_object.cpp and g_missile.cpp. The active mover pass only calls push triggers. G_TouchTriggersLerped requires a client. No non-client driver calls TeleportMover. OpenJK retains the disabled calls.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "inactive"
+          }
+        },
+        "jk2mp": {
+          "reference": "jkx-world-source-inventory.md#scope-world-teleport-mover",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": "pending"
+          },
+          "excluded": "trigger_teleporter_touch rejects entrants without a client before calling TeleportPlayer. The non-player path that rotates a moving trajectory through the destination is absent."
+        },
+        "jk3sp": {
+          "reference": "jkx-world-source-inventory.md#implementation-world-teleport-mover",
+          "reconciliation": {
+            "structure": {
+              "result": "inactive",
+              "notes": "Both releases comment out G_MoverTouchTeleportTriggers in g_object.cpp and g_missile.cpp. The active mover pass only calls push triggers. G_TouchTriggersLerped requires a client. No non-client driver calls TeleportMover. OpenJK retains the disabled calls.",
+              "evidence": "jkx-world-source-inventory.md#w7-teleport-destinations",
+              "bindings": {
+                "game/g_misc.cpp:TeleportMover": []
+              }
+            },
+            "callTree": {
+              "result": "inactive",
+              "notes": "Both releases comment out G_MoverTouchTeleportTriggers in g_object.cpp and g_missile.cpp. The active mover pass only calls push triggers. G_TouchTriggersLerped requires a client. No non-client driver calls TeleportMover. OpenJK retains the disabled calls.",
+              "evidence": "jkx-world-source-inventory.md#w7-teleport-destinations"
+            },
+            "behavior": {
+              "result": "inactive",
+              "notes": "Both releases comment out G_MoverTouchTeleportTriggers in g_object.cpp and g_missile.cpp. The active mover pass only calls push triggers. G_TouchTriggersLerped requires a client. No non-client driver calls TeleportMover. OpenJK retains the disabled calls.",
+              "evidence": "jkx-world-source-inventory.md#w7-teleport-destinations"
+            }
+          },
+          "source": [
+            "game/g_misc.cpp:TeleportMover"
+          ],
+          "notes": "Both releases comment out G_MoverTouchTeleportTriggers in g_object.cpp and g_missile.cpp. The active mover pass only calls push triggers. G_TouchTriggersLerped requires a client. No non-client driver calls TeleportMover. OpenJK retains the disabled calls.",
+          "classification": "unresolved",
+          "status": {
+            "rule": "inactive"
+          }
+        },
+        "jk3mp": {
+          "reference": "jkx-world-source-inventory.md#scope-world-teleport-mover",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": "pending"
+          },
+          "excluded": "trigger_teleporter_touch rejects entrants without a client before calling TeleportPlayer. The non-player path that rotates a moving trajectory through the destination is absent."
+        }
+      }
+    }
+  ]
+}

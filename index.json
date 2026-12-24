@@ -22281,7 +22281,7 @@
       "caller": "idGameLocal::InitConsoleCommands",
       "decision": "Restrict campaign invuse and cycling to a living Academy Classic player outside cinematics and the datapad. Skip unavailable items and dispatch the selected command. MP delegates to its own handlers.",
       "proposal": true,
-      "digest": "a8b48a5bb8fd6babb6c87b4f624f8cd2b7bdb81b88d9777e9dc6fa90f105d43a"
+      "digest": "0b3e3fe6cad6a00b7a55acf929c62c3c248265bbfe4fcddd2c87a4b21052b6b4"
     },
     {
       "target": "src/game/jkx/sp/hud/Vehicle.inl:jkxClassicHud::DrawVehicleHud",
@@ -24601,7 +24601,7 @@
         {
           "target": "src/game/jkx/hud/ClassicHudJK2.cpp:DrawClassicSelector",
           "commit": "1fc71ce471ee",
-          "digest": "9b528108d3f63fbcde2a0ad2520df15bf129cf555a648fda571730ddcdb4f521"
+          "digest": "53f39d85a5217d858fd4d06f0cb124c49700d9e90c7008c3975e455112f275f9"
         }
       ],
       "kind": "decision",
@@ -24645,7 +24645,7 @@
         {
           "target": "src/game/jkx/sp/Inventory.inl:HasHoldableSP",
           "commit": "0386afd17c4a",
-          "digest": "77ac41a896a8c934db9c7c1f7a952adacd1d9fcda4497e770b503dbda5f2ab44"
+          "digest": "4cf46e6d813835fc2dd66e27fdd019a8de01f627b1a2a1a7c84f29e967fd0a23"
         }
       ],
       "kind": "decision",
@@ -26148,7 +26148,7 @@
         {
           "target": "src/game/jkx/jk2mp/ArenaPickup.cpp:jkxArenaPickup::GetPhysicsToVisualTransform",
           "commit": "9572ac7b8c01",
-          "digest": "c11dd58aca00fc9c1716e0e749b2940ca7c2fc65835b35e1ffc4d5260aa4a337"
+          "digest": "5e67829cebd8f3c2e26cb23ee5fca45ee3d0728720065098525c3c0c38c071ad"
         },
         {
           "target": "src/game/jkx/jk2mp/ArenaPickup.cpp:jkxArenaPickup::Spawn",
@@ -58395,6 +58395,7 @@
         "force.trick"
       ],
       "weapon-g-m": [
+        "weapon.mine",
         "weapon.missile-impact",
         "weapon.mp-concussion",
         "weapon.mp-eweb",
@@ -58417,6 +58418,7 @@
         "weapon.switch"
       ],
       "world-t-z": [
+        "world.teleport-mover",
         "world.teleporter",
         "world.train-route",
         "world.turret-death",
@@ -58464,6 +58466,7 @@
       "world.shield-station": 2,
       "mission.autosave": 3,
       "world.ammo-station": 2,
+      "world.arena-fall": 2,
       "world.emplacement": 2,
       "force.throw": 2,
       "world.target-give": 2,

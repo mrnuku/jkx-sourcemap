@@ -1427,35 +1427,43 @@
           "excluded": "CG_Item rejects hidden pickups and draws icon or model effects without the MP inventory eligibility desaturation pass."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-unavailable-pickup",
+          "reference": "jkx-presentation-source-inventory.md#h16-inventory",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_GreyItem. CG_GreyItem - Desaturate a pickup that cannot benefit the observing Force alignment or state. jkxArenaPickup rotates its model and selects a pose. InhibitArenaPickup and PickupArenaItem reject disallowed grants but neither feeds a per-viewer greyscale choice into that draw path.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-unavailable-pickup",
+              "result": "split",
               "bindings": {
-                "cgame/cg_ents.c:CG_GreyItem": []
-              }
+                "cgame/cg_ents.c:CG_GreyItem": [
+                  "src/game/jkx/mp/Enlightenment.h:GreyEnlightenmentMP",
+                  "src/game/jkx/jk2mp/ArenaPickup.cpp:jkxArenaPickup::GetPhysicsToVisualTransform"
+                ]
+              },
+              "notes": "Show the opposite enlightenment alignment. Both arenas test only the viewed Force side for enlightenment, tint the model and use the original disabled images. A neutral viewer keeps the ordinary art.",
+              "evidence": "jkx-presentation-source-inventory.md#h16-inventory"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "jkxArenaPickup::RestoreItemPose restores mesh joints (9dc3a2a03). PickupArenaItem rejects unusable grants on the server, without passing a per-viewer grayscale eligibility decision to rendering.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-unavailable-pickup"
+              "result": "adapted",
+              "notes": "Both arenas test only the viewed Force side for enlightenment, tint the model and use the original disabled images. A neutral viewer keeps the ordinary art.",
+              "evidence": "jkx-presentation-source-inventory.md#h16-inventory"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "jkxArenaPickup rotates its model and selects a pose. InhibitArenaPickup and PickupArenaItem reject disallowed grants but neither feeds a per-viewer greyscale choice into that draw path.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-unavailable-pickup"
+              "result": "matched",
+              "notes": "Both arenas test only the viewed Force side for enlightenment, tint the model and use the original disabled images. A neutral viewer keeps the ordinary art.",
+              "evidence": "jkx-presentation-source-inventory.md#h16-inventory"
             }
           },
           "source": [
             "cgame/cg_ents.c:CG_GreyItem"
           ],
-          "notes": "CG_GreyItem - Desaturate a pickup that cannot benefit the observing Force alignment or state. jkxArenaPickup rotates its model and selects a pose. InhibitArenaPickup and PickupArenaItem reject disallowed grants but neither feeds a per-viewer greyscale choice into that draw path.",
-          "classification": "unresolved",
+          "notes": "CG_GreyItem - Desaturate a pickup that cannot benefit the observing Force alignment or state. jkxArenaPickup rotates its model and selects a pose. InhibitArenaPickup and PickupArenaItem reject disallowed grants but neither feeds a per-viewer greyscale choice into that draw path. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-unavailable-pickup. H16. Both arenas test only the viewed Force side for enlightenment, tint the model and use the original disabled images. A neutral viewer keeps the ordinary art.",
+          "classification": "common",
           "status": {
-            "rule": "missing"
-          }
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/mp/Enlightenment.h:GreyEnlightenmentMP",
+          "reviewed": [
+            "cgame/cg_ents.c:CG_GreyItem"
+          ],
+          "decisionOwner": "JKX"
         },
         "jk3sp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-unavailable-pickup",
@@ -1467,37 +1475,91 @@
           "excluded": "CG_Item rejects hidden pickups and draws icon or model effects without the MP inventory eligibility desaturation pass."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-unavailable-pickup",
+          "reference": "jkx-presentation-source-inventory.md#h16-inventory",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_GreyItem. CG_GreyItem - Desaturate a pickup that cannot benefit the observing Force alignment or state. jkxArenaPickup rotates its model and selects a pose. InhibitArenaPickup and PickupArenaItem reject disallowed grants but neither feeds a per-viewer greyscale choice into that draw path.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-unavailable-pickup",
+              "result": "split",
               "bindings": {
-                "cgame/cg_ents.c:CG_GreyItem": []
-              }
+                "cgame/cg_ents.c:CG_GreyItem": [
+                  "src/game/jkx/mp/Enlightenment.h:GreyEnlightenmentMP",
+                  "src/game/jkx/jk2mp/ArenaPickup.cpp:jkxArenaPickup::GetPhysicsToVisualTransform"
+                ]
+              },
+              "notes": "Show the opposite enlightenment alignment. Both arenas test only the viewed Force side for enlightenment, tint the model and use the original disabled images. A neutral viewer keeps the ordinary art.",
+              "evidence": "jkx-presentation-source-inventory.md#h16-inventory"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "jkxArenaPickup::RestoreItemPose restores mesh joints (9dc3a2a03). PickupArenaItem rejects unusable grants on the server, without passing a per-viewer grayscale eligibility decision to rendering.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-unavailable-pickup"
+              "result": "adapted",
+              "notes": "Both arenas test only the viewed Force side for enlightenment, tint the model and use the original disabled images. A neutral viewer keeps the ordinary art.",
+              "evidence": "jkx-presentation-source-inventory.md#h16-inventory"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "jkxArenaPickup rotates its model and selects a pose. InhibitArenaPickup and PickupArenaItem reject disallowed grants but neither feeds a per-viewer greyscale choice into that draw path.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-unavailable-pickup"
+              "result": "matched",
+              "notes": "Both arenas test only the viewed Force side for enlightenment, tint the model and use the original disabled images. A neutral viewer keeps the ordinary art.",
+              "evidence": "jkx-presentation-source-inventory.md#h16-inventory"
             }
           },
           "source": [
             "cgame/cg_ents.c:CG_GreyItem"
           ],
-          "notes": "CG_GreyItem - Desaturate a pickup that cannot benefit the observing Force alignment or state. jkxArenaPickup rotates its model and selects a pose. InhibitArenaPickup and PickupArenaItem reject disallowed grants but neither feeds a per-viewer greyscale choice into that draw path.",
-          "classification": "unresolved",
+          "notes": "CG_GreyItem - Desaturate a pickup that cannot benefit the observing Force alignment or state. jkxArenaPickup rotates its model and selects a pose. InhibitArenaPickup and PickupArenaItem reject disallowed grants but neither feeds a per-viewer greyscale choice into that draw path. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-unavailable-pickup. H16. Both arenas test only the viewed Force side for enlightenment, tint the model and use the original disabled images. A neutral viewer keeps the ordinary art.",
+          "classification": "common",
           "status": {
-            "rule": "missing"
-          }
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/mp/Enlightenment.h:GreyEnlightenmentMP",
+          "reviewed": [
+            "cgame/cg_ents.c:CG_GreyItem"
+          ],
+          "decisionOwner": "JKX"
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "unavailable-pickup",
+          "id": "presentation.unavailable-pickup.mp.h16",
+          "mode": "mp",
+          "label": "Show the opposite enlightenment alignment",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/Enlightenment.h:GreyEnlightenmentMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Show the opposite enlightenment alignment. Both arenas test only the viewed Force side for enlightenment, tint the model and use the original disabled images. A neutral viewer keeps the ordinary art.",
+                "evidence": "jkx-presentation-source-inventory.md#h16-inventory"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/Enlightenment.h","function":"jkx::GreyEnlightenmentMP","usr":"c:@N@jkx@F@GreyEnlightenmentMP#b#I#","kind":"Function","context":[],"line":6,"column":1,"endLine":8,"endColumn":2,"provisional":false,"fingerprint":"cc555c2f0367a53f0cae4c69c82fe4a814e85a6323b65cfb7bf859d2843a7109","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"dark","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk2mp/ArenaPickup.cpp:jkxArenaPickup::GetPhysicsToVisualTransform",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Show the opposite enlightenment alignment. Both arenas test only the viewed Force side for enlightenment, tint the model and use the original disabled images. A neutral viewer keeps the ordinary art.",
+                "evidence": "jkx-presentation-source-inventory.md#h16-inventory"
+              },
+              "descriptor": {"file":"src/game/jkx/jk2mp/ArenaPickup.cpp","function":"jkxArenaPickup::GetPhysicsToVisualTransform","usr":"c:@S@jkxArenaPickup@F@GetPhysicsToVisualTransform#&$@S@idVec3#&$@S@idMat3#","kind":"CXXMethod","context":[],"line":45,"column":1,"endLine":90,"endColumn":2,"provisional":false,"fingerprint":"86e5bf0601b0b2d495b164b63dee1955e2028e9999a9cba25ac1b4e7d8df1bfe","structure":"2ddecd6981f825e8c6d89c9e7b138e83709891a458546f25f3119e267de7743b","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"identity","usr":""},{"kind":"DeclRef","name":"dark","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"identity","usr":""},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"spectating","usr":"c:@S@idPlayer@FI@spectating"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"spectator","usr":"c:@S@idPlayer@FI@spectator"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"spectator","usr":"c:@S@idPlayer@FI@spectator"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"GetClientByNum","usr":"c:@S@idGameLocal@F@GetClientByNum#I#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"spectator","usr":"c:@S@idPlayer@FI@spectator"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"GreyEnlightenmentMP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"dark","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"Member","name":"customShader","usr":"c:@S@renderEntity_s@FI@customShader"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"grey","usr":""},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"prefix","usr":""},{"kind":"DeclRef","name":"dark","usr":""},{"kind":"Member","name":"simpleItem","usr":"c:@S@idItem@FI@simpleItem"},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"SHADERPARM_RED","usr":"c:RenderWorld.h@SHADERPARM_RED"},{"kind":"DeclRef","name":"grey","usr":""},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"SHADERPARM_GREEN","usr":"c:RenderWorld.h@SHADERPARM_GREEN"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"SHADERPARM_RED","usr":"c:RenderWorld.h@SHADERPARM_RED"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"SHADERPARM_BLUE","usr":"c:RenderWorld.h@SHADERPARM_BLUE"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"SHADERPARM_RED","usr":"c:RenderWorld.h@SHADERPARM_RED"},{"kind":"Member","name":"shaderParms","usr":"c:@S@renderEntity_s@FI@shaderParms"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"SHADERPARM_ALPHA","usr":"c:RenderWorld.h@SHADERPARM_ALPHA"},{"kind":"DeclRef","name":"grey","usr":""},{"kind":"Member","name":"simpleItem","usr":"c:@S@idItem@FI@simpleItem"},{"kind":"Member","name":"GetPhysicsToVisualTransform","usr":"c:@S@idItem@F@GetPhysicsToVisualTransform#&$@S@idVec3#&$@S@idMat3#"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"Icmpn","usr":"c:@S@idStr@F@Icmpn#*1C#I#1"},{"kind":"DeclRef","name":"item","usr":""},{"kind":"Member","name":"Zero","usr":"c:@S@idVec3@F@Zero#"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"Identity","usr":"c:@S@idMat3@F@Identity#"},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"DeclRef","name":"weapon","usr":""},{"kind":"Member","name":"spin","usr":"c:@S@idItem@FI@spin"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"number","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idMat3@F@operator=#&&$@S@idMat3#"},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idMat3@F@operator*#&1$@S@idMat3#1"},{"kind":"Member","name":"ToMat3","usr":"c:@S@idAngles@F@ToMat3#1"},{"kind":"DeclRef","name":"yaw","usr":""},{"kind":"Member","name":"Transpose","usr":"c:@S@idMat3@F@Transpose#1"},{"kind":"Member","name":"GetAxis","usr":"c:@S@idPhysics@F@GetAxis#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"weapon","usr":""},{"kind":"Member","name":"hModel","usr":"c:@S@renderEntity_s@FI@hModel"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec3@F@operator=#&1$@S@idVec3#"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#1"},{"kind":"Member","name":"GetCenter","usr":"c:@S@idBounds@F@GetCenter#1"},{"kind":"Member","name":"Bounds","usr":"c:@S@idRenderModel@F@Bounds#*1$@S@renderEntity_s#1"},{"kind":"Member","name":"hModel","usr":"c:@S@renderEntity_s@FI@hModel"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"renderEntity","usr":"c:@S@idEntity@FI@renderEntity"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"Cos","usr":"c:@S@idMath"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"scale","usr":""},{"kind":"DeclRef","name":"operator==","usr":"c:@F@operator==#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"item","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"operator==","usr":"c:@F@operator==#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"item","usr":""},{"kind":"DeclRef","name":"operator==","usr":"c:@F@operator==#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"item","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"operator==","usr":"c:@F@operator==#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"item","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"origin","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_ents.c:CG_GreyItem"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_ents.c:CG_GreyItem"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.use-hint",
