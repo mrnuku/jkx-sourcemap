@@ -6379,34 +6379,34 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-npc-source-inventory.md#n0-actor-initialization",
+          "reference": "jkx-npc-source-inventory.md#x4-mounted-poses-and-holds",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "NPC_BuildRandom. NPC_stats.cpp NPC_BuildRandom. Select a randomized appearance from eligible model and color choices. NPC_ParseParms explicitly recognizes random and assembles head, torso and legs. Kejim import uses fixed profiles. The cinematic spawn_variants lookup selects Academy cast instead.",
-              "evidence": "jkx-npc-source-inventory.md#implementation-npc-random-appearance",
+              "result": "blocked",
+              "notes": "NPC_BuildRandom. NPC_stats.cpp NPC_BuildRandom. Select a randomized appearance from eligible model and color choices. NPC_ParseParms explicitly recognizes random and assembles head, torso and legs. Kejim import uses fixed profiles. The cinematic spawn_variants lookup selects Academy cast instead. Earlier review jkx-npc-source-inventory.md#implementation-npc-random-appearance. X4 mounted poses. Native character import needs the absent segmented crew heads and bodies. Verify sex, reroll and torso color against authentic parts before allowing random spawns.",
+              "evidence": "jkx-npc-source-inventory.md#x4-mounted-poses-and-holds",
               "bindings": {
                 "game/NPC_stats.cpp:NPC_BuildRandom": []
               }
             },
             "callTree": {
-              "result": "missing",
-              "notes": "NPC_ParseParms can reach NPC_BuildRandom by console, but the shipped archives omit both the crew parts and the original fallback models. The OpenJK mouse fallback is a later change. No authored map or script request was found.",
-              "evidence": "jkx-npc-source-inventory.md#outcast-random-crew-dependency"
+              "result": "blocked",
+              "notes": "NPC_ParseParms can reach NPC_BuildRandom by console, but the shipped archives omit both the crew parts and the original fallback models. The OpenJK mouse fallback is a later change. No authored map or script request was found. Earlier review jkx-npc-source-inventory.md#outcast-random-crew-dependency. X4 mounted poses. Native character import needs the absent segmented crew heads and bodies. Verify sex, reroll and torso color against authentic parts before allowing random spawns.",
+              "evidence": "jkx-npc-source-inventory.md#x4-mounted-poses-and-holds"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "NPC_ParseParms can reach NPC_BuildRandom by console, but the shipped archives omit both the crew parts and the original fallback models. The OpenJK mouse fallback is a later change. No authored map or script request was found.",
-              "evidence": "jkx-npc-source-inventory.md#outcast-random-crew-dependency"
+              "result": "blocked",
+              "notes": "NPC_ParseParms can reach NPC_BuildRandom by console, but the shipped archives omit both the crew parts and the original fallback models. The OpenJK mouse fallback is a later change. No authored map or script request was found. Earlier review jkx-npc-source-inventory.md#outcast-random-crew-dependency. X4 mounted poses. Native character import needs the absent segmented crew heads and bodies. Verify sex, reroll and torso color against authentic parts before allowing random spawns.",
+              "evidence": "jkx-npc-source-inventory.md#x4-mounted-poses-and-holds"
             }
           },
           "source": [
             "game/NPC_stats.cpp:NPC_BuildRandom"
           ],
-          "notes": "The JK2SP random branch calls for legacy split crew heads and bodies. None of the four installed retail PK3s supplies that rig. Native model import owns the dependency. Check for the referenced meshes and skins before testing all sex, head and color draws.",
+          "notes": "The JK2SP random branch calls for legacy split crew heads and bodies. None of the four installed retail PK3s supplies that rig. Native model import owns the dependency. Check for the referenced meshes and skins before testing all sex, head and color draws. Earlier review jkx-npc-source-inventory.md#n0-actor-initialization. X4 mounted poses. Native character import needs the absent segmented crew heads and bodies. Verify sex, reroll and torso color against authentic parts before allowing random spawns.",
           "classification": "unresolved",
           "status": {
-            "rule": "missing"
+            "rule": "blocked"
           }
         },
         "jk2mp": {

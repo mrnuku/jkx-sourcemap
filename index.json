@@ -58396,6 +58396,7 @@
       "player.channel-holds": 2,
       "player.commands": 2,
       "player.force-jump": 2,
+      "combat.death": 2,
       "weapon.bryar": 2,
       "world.shader-remap": 2,
       "world.shield-station": 2,
