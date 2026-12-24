@@ -58001,6 +58001,7 @@
         "network.snapshot"
       ],
       "modes": [
+        "modes.map-rotation",
         "modes.master-saber",
         "modes.match-identity",
         "modes.match-vote",
@@ -58287,6 +58288,7 @@
         "systems.lifetime",
         "systems.save",
         "systems.server-commands",
+        "systems.spawn-shield",
         "systems.timer-cleanup",
         "systems.timer-expiry",
         "systems.trajectory-sampling",
