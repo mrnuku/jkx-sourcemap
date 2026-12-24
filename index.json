@@ -29316,7 +29316,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Pilot.inl:jkxNPC::PilotThrown",
           "commit": "8cf49b7ee8bf",
-          "digest": "8d5cd08ba1d8d414df915f6082eca2e8d383d7cb871fe8e81ba61a5daf7bac90"
+          "digest": "dd9725d0eb90aed0367a0e0820eeac5a263ffbd9099ef72906b7434e46929035"
         }
       ],
       "kind": "decision",
@@ -29401,7 +29401,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Speeder.inl:jkxMount::CollideJK3SP",
           "commit": "5607f1365148",
-          "digest": "662b372a650078e381622ce00037d8a00e6ed1511e0f02d8347266c4a91e35f1"
+          "digest": "3dce7bcb2b88b7b437559c01e9af7b292d1c6a0bc645c4592412b5d0db4f2716"
         }
       ],
       "kind": "decision",
@@ -40488,7 +40488,7 @@
         {
           "target": "src/game/jkx/sp/script/PropertyEvents.inl:idEntity::Event_SetActorUnsupported",
           "commit": "63af3d598d66",
-          "digest": "d7504519130eba02ad152fd1ac301e3e5cef283bf5033df216e67314d50825f0"
+          "digest": "5e43517ac6482bfd9832bbd144a23a84616094e7eefc90745c3352caccdda6c4"
         }
       ],
       "kind": "support",
@@ -41038,7 +41038,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::GetEyePosition",
           "commit": "2fb82fca550d",
-          "digest": "77cfbd9149860b9ebc4f12c4849264e244f654edbe5a0c6cfd6a9b441e98834b"
+          "digest": "c9f4da6d932f492ec4d119c2176b972580fedaff9fc2bac0a32c8dea0a9e8995"
         },
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::GetNominalShotRay",
@@ -58001,6 +58001,7 @@
         "network.snapshot"
       ],
       "modes": [
+        "modes.objective-award",
         "modes.objective-notice",
         "modes.power-duel",
         "modes.rank-refresh",
@@ -58076,6 +58077,7 @@
         "presentation.weapon-discharge"
       ],
       "vehicle": [
+        "vehicle.fighter-failure",
         "vehicle.fighter-landing",
         "vehicle.fighter-turn",
         "vehicle.flight-control",
