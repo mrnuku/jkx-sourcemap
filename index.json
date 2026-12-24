@@ -27797,7 +27797,7 @@
         {
           "target": "src/game/jkx/jk3mp/SiegeTarget.cpp:jkxSiegeTarget::Spawn",
           "commit": "09d498f34f4a",
-          "digest": "f531bfb02d039bc9a8680978562920c960ebecc7a700b7e6eeadd03ca5dcc783"
+          "digest": "275d2c4deed57669311d0456f574f61ce66b63f1221517ec903e7f41a33cb12d"
         }
       ],
       "responsibility": "modes.siege-round",
@@ -58094,6 +58094,7 @@
         "network.snapshot"
       ],
       "modes": [
+        "modes.rank-refresh",
         "modes.respawn",
         "modes.scoring",
         "modes.siege-round",

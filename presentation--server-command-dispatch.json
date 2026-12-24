@@ -2058,23 +2058,29 @@
         "jk3mp": {
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "Siege round and reinforcement clocks. No executable counterpart in this variant.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-siege",
+              "result": "mixed",
               "bindings": {
-                "cgame/cg_draw.c:CG_DrawSiegeTimer": [],
-                "cgame/cg_draw.c:CG_DrawSiegeDeathTimer": []
-              }
+                "cgame/cg_draw.c:CG_DrawSiegeTimer": [
+                  "src/game/jkx/jk3mp/hud/SiegeClock.inl:DrawSiegeClockJK3MP",
+                  "src/game/jkx/jk3mp/SiegeWave.inl:idMultiplayerGame::SiegeReinforcementJK3MP"
+                ],
+                "cgame/cg_draw.c:CG_DrawSiegeDeathTimer": [
+                  "src/game/jkx/jk3mp/hud/SiegeClock.inl:DrawSiegeClockJK3MP",
+                  "src/game/jkx/jk3mp/SiegeWave.inl:idMultiplayerGame::SiegeReinforcementJK3MP"
+                ]
+              },
+              "notes": "Siege round and reinforcement clock priority. Only Academy consumes the local spawn identity and match relative queue deadline before the timed team clock. The first switched round counts up, otherwise the limit counts down. Both use the original shared timer slot.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "Academy draws separate team timer and death timer menu items. Native DrawMatch only reads generic game and respawn clocks.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-siege"
+              "result": "adapted",
+              "notes": "Only Academy consumes the local spawn identity and match relative queue deadline before the timed team clock. The first switched round counts up, otherwise the limit counts down. Both use the original shared timer slot.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "No Siege team timer selection or reinforcement deadline binding. The general respawn number cannot establish either.",
-              "evidence": "jkx-presentation-source-inventory.md#presentation-siege"
+              "result": "matched",
+              "notes": "Only Academy consumes the local spawn identity and match relative queue deadline before the timed team clock. The first switched round counts up, otherwise the limit counts down. Both use the original shared timer slot.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             }
           },
           "source": [
@@ -2082,18 +2088,67 @@
             "cgame/cg_draw.c:CG_DrawSiegeDeathTimer"
           ],
           "classification": "exclusive",
-          "notes": "Academy MP admission and behavior require independent qualification.",
+          "notes": "Academy MP admission and behavior require independent qualification. Prior review at jkx-presentation-source-inventory.md#academy-multiplayer-specialization. H21. Only Academy consumes the local spawn identity and match relative queue deadline before the timed team clock. The first switched round counts up, otherwise the limit counts down. Both use the original shared timer slot.",
           "status": {
-            "clock": "missing",
-            "reinforcement": "missing"
+            "clock": "implemented",
+            "reinforcement": "implemented"
           },
-          "reference": "jkx-presentation-source-inventory.md#academy-multiplayer-specialization",
+          "reference": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays",
           "reviewed": [
             "cgame/cg_draw.c:CG_DrawSiegeTimer",
             "cgame/cg_draw.c:CG_DrawSiegeDeathTimer"
+          ],
+          "owner": "src/game/jkx/jk3mp/hud/SiegeClock.inl:DrawSiegeClockJK3MP",
+          "decisionOwner": "JKX",
+          "ownershipPlan": {
+            "owner": "JKX",
+            "confidence": "Confirmed",
+            "basis": "Only Academy consumes the local spawn identity and match relative queue deadline before the timed team clock. The first switched round counts up, otherwise the limit counts down. Both use the original shared timer slot."
+          }
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "siege",
+          "id": "presentation.siege.mp.h21",
+          "mode": "mp",
+          "label": "Siege round and reinforcement clock priority",
+          "relationship": "exclusive",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3mp/hud/SiegeClock.inl:DrawSiegeClockJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Siege round and reinforcement clock priority. Only Academy consumes the local spawn identity and match relative queue deadline before the timed team clock. The first switched round counts up, otherwise the limit counts down. Both use the original shared timer slot.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/hud/SiegeClock.inl","function":"DrawSiegeClockJK3MP","usr":"c:SiegeClock.inl@F@DrawSiegeClockJK3MP#&1$@S@idPlayer#f#","kind":"Function","context":[],"line":3,"column":1,"endLine":35,"endColumn":2,"provisional":false,"fingerprint":"8a4a258f2aba10754953562cc4ea12a3c4e8f158ead0ff8d3863bf2b9f4a093c","structure":"454a6fc4a09a140c437ebb7adc100efc34ff84e3d3b7e4141478970975158871","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"SiegeReinforcementJK3MP","usr":"c:@S@idMultiplayerGame@F@SiegeReinforcementJK3MP#&1$@S@idPlayer#1"},{"kind":"Member","name":"mpGame","usr":"c:@S@idGameLocal@FI@mpGame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"SiegeClockSecondsJK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"SiegeElapsedJK3MP","usr":"c:@S@idMultiplayerGame@F@SiegeElapsedJK3MP#1"},{"kind":"Member","name":"mpGame","usr":"c:@S@idGameLocal@FI@mpGame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetMatchLengthMsec","usr":"c:@S@idMultiplayerGame@F@GetMatchLengthMsec#"},{"kind":"Member","name":"mpGame","usr":"c:@S@idGameLocal@FI@mpGame"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"serverInfo","usr":"c:@S@idGameLocal@FI@serverInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetCVarInteger","usr":"c:@S@idCVarSystem@F@GetCVarInteger#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"DeclRef","name":"wave","usr":""},{"kind":"DeclRef","name":"seconds","usr":""},{"kind":"CXXConstruct","name":"idVec4","usr":""},{"kind":"DeclRef","name":"wave","usr":""},{"kind":"DeclRef","name":"MultiplayerResolveMapDecl","usr":"c:@F@MultiplayerResolveMapDecl#*1C#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"serverInfo","usr":"c:@S@idGameLocal@FI@serverInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"Member","name":"spectating","usr":"c:@S@idPlayer@FI@spectating"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"spectator","usr":"c:@S@idPlayer@FI@spectator"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"member","usr":""},{"kind":"Member","name":"spectating","usr":"c:@S@idPlayer@FI@spectating"},{"kind":"DeclRef","name":"member","usr":""},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"member","usr":""},{"kind":"DeclRef","name":"timed","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idVec4@F@operator=#&&$@S@idVec4#"},{"kind":"DeclRef","name":"color","usr":""},{"kind":"DeclRef","name":"timedViewer","usr":""},{"kind":"Member","name":"FindMaterial","usr":"c:@S@idDeclManager@F@FindMaterial#*1C#b#"},{"kind":"DeclRef","name":"declManager","usr":"c:@declManager"},{"kind":"DeclRef","name":"frame","usr":""},{"kind":"Member","name":"SetColor","usr":"c:@S@idRenderSystem@F@SetColor#&1$@S@idVec4#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"Member","name":"DrawStretchPic","usr":"c:@S@idRenderSystem@F@DrawStretchPic#f#f#f#f#f#f#f#f#*1$@S@idMaterial#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"top","usr":""},{"kind":"DeclRef","name":"frame","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/SiegeWave.inl:idMultiplayerGame::SiegeReinforcementJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Siege round and reinforcement clock priority. Only Academy consumes the local spawn identity and match relative queue deadline before the timed team clock. The first switched round counts up, otherwise the limit counts down. Both use the original shared timer slot.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/SiegeWave.inl","function":"idMultiplayerGame::SiegeReinforcementJK3MP","usr":"c:@S@idMultiplayerGame@F@SiegeReinforcementJK3MP#&1$@S@idPlayer#1","kind":"CXXMethod","context":[],"line":37,"column":1,"endLine":47,"endColumn":2,"provisional":false,"fingerprint":"35b11721d8c7bc8f07352ac8507c5a391346bb3f0af53f0aff6d270d25a6386b","structure":"9bb38ebfe552292d37d94e5fd872821c964e4650be7557b2f2238367d1590ca2","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"IsFakeClient","usr":"c:@S@idPlayer@F@IsFakeClient#1"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"spectating","usr":"c:@S@idPlayer@FI@spectating"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"wantSpectate","usr":"c:@S@idPlayer@FI@wantSpectate"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idCVar@F@GetString#1"},{"kind":"DeclRef","name":"g_siegeRecruits","usr":"c:SiegeWave.inl@g_siegeRecruits"},{"kind":"DeclRef","name":"recruits","usr":""},{"kind":"DeclRef","name":"FindText","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"recruits","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"Member","name":"GetSpawnId","usr":"c:@S@idGameLocal@F@GetSpawnId#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"viewer","usr":""}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "cgame/cg_draw.c:CG_DrawSiegeTimer"
+            },
+            {
+              "symbol": "cgame/cg_draw.c:CG_DrawSiegeDeathTimer"
+            }
           ]
         }
-      }
+      ]
     },
     {
       "id": "presentation.siege-class",
@@ -2131,35 +2186,79 @@
           "excluded": "the team and class contract requires GT_SIEGE in Academy MP."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-siege-class",
+          "reference": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "UI_OpenSiegeMenu_f, UI_FindCurrentSiegeTeamClass, UI_SetSiegeObjectiveGraphicPos, UI_SetSiegeTeams, UI_SiegeClassCnt, UI_SiegeClassNum, UI_SiegeInit, UI_SiegeSetCvarsForClass, UI_UpdateCvarsForClass, UI_UpdateSiegeObjectiveGraphics, UI_UpdateSiegeStatusIcons. UI_OpenSiegeMenu_f - Resolve class and team choices and refresh displayed equipment or objective indicators on selection. The Academy Classic HUD draws gameplay meters without a Siege class preview or team-to-class selection flow. Team spawn filtering does not supply these screens.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-siege-class",
+              "result": "mixed",
               "bindings": {
-                "ui/ui_atoms.c:UI_OpenSiegeMenu_f": [],
-                "ui/ui_main.c:UI_FindCurrentSiegeTeamClass": [],
-                "ui/ui_main.c:UI_SetSiegeObjectiveGraphicPos": [],
-                "ui/ui_main.c:UI_SetSiegeTeams": [],
-                "ui/ui_main.c:UI_SiegeClassCnt": [],
-                "ui/ui_main.c:UI_SiegeClassNum": [],
-                "ui/ui_main.c:UI_SiegeInit": [],
-                "ui/ui_main.c:UI_SiegeSetCvarsForClass": [],
-                "ui/ui_main.c:UI_UpdateCvarsForClass": [],
-                "ui/ui_main.c:UI_UpdateSiegeObjectiveGraphics": [],
-                "ui/ui_main.c:UI_UpdateSiegeStatusIcons": []
-              }
+                "ui/ui_atoms.c:UI_OpenSiegeMenu_f": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeInputJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DrawSiegePageJK3MP"
+                ],
+                "ui/ui_main.c:UI_FindCurrentSiegeTeamClass": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeInputJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DrawSiegePageJK3MP"
+                ],
+                "ui/ui_main.c:UI_SetSiegeObjectiveGraphicPos": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeInputJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DrawSiegePageJK3MP"
+                ],
+                "ui/ui_main.c:UI_SetSiegeTeams": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeInputJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DrawSiegePageJK3MP"
+                ],
+                "ui/ui_main.c:UI_SiegeClassCnt": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeInputJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DrawSiegePageJK3MP"
+                ],
+                "ui/ui_main.c:UI_SiegeClassNum": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeInputJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DrawSiegePageJK3MP"
+                ],
+                "ui/ui_main.c:UI_SiegeInit": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeInputJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DrawSiegePageJK3MP"
+                ],
+                "ui/ui_main.c:UI_SiegeSetCvarsForClass": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeInputJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DrawSiegePageJK3MP"
+                ],
+                "ui/ui_main.c:UI_UpdateCvarsForClass": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeInputJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DrawSiegePageJK3MP"
+                ],
+                "ui/ui_main.c:UI_UpdateSiegeObjectiveGraphics": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeInputJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DrawSiegePageJK3MP"
+                ],
+                "ui/ui_main.c:UI_UpdateSiegeStatusIcons": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeInputJK3MP",
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DrawSiegePageJK3MP"
+                ]
+              },
+              "notes": "Load team class slots and update objective graphics. Academy opens the original class page by console command. Bind both teams, objective positions and completion masks, class statistics and confirmation to native userinfo. Automatic entry and equipment feeders remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "The Classic match HUD exposes health, weapons and match data (827730f22). Neither team spawn filtering nor a loadout request supplies team-to-class browsing, eligibility and preview controls.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-siege-class"
+              "result": "adapted",
+              "notes": "Academy opens the original class page by console command. Bind both teams, objective positions and completion masks, class statistics and confirmation to native userinfo. Automatic entry and equipment feeders remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "The Academy Classic HUD draws gameplay meters without a Siege class preview or team-to-class selection flow. Team spawn filtering does not supply these screens.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-siege-class"
+              "result": "partial",
+              "notes": "Academy opens the original class page by console command. Bind both teams, objective positions and completion masks, class statistics and confirmation to native userinfo. Automatic entry and equipment feeders remain separate.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             }
           },
           "source": [
@@ -2175,13 +2274,113 @@
             "ui/ui_main.c:UI_UpdateSiegeObjectiveGraphics",
             "ui/ui_main.c:UI_UpdateSiegeStatusIcons"
           ],
-          "notes": "UI_OpenSiegeMenu_f - Resolve class and team choices and refresh displayed equipment or objective indicators on selection. The Academy Classic HUD draws gameplay meters without a Siege class preview or team-to-class selection flow. Team spawn filtering does not supply these screens.",
-          "classification": "unresolved",
+          "notes": "UI_OpenSiegeMenu_f - Resolve class and team choices and refresh displayed equipment or objective indicators on selection. The Academy Classic HUD draws gameplay meters without a Siege class preview or team-to-class selection flow. Team spawn filtering does not supply these screens. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-siege-class. H21. Academy opens the original class page by console command. Bind both teams, objective positions and completion masks, class statistics and confirmation to native userinfo. Automatic entry and equipment feeders remain separate.",
+          "classification": "exclusive",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+          "reviewed": [
+            "ui/ui_atoms.c:UI_OpenSiegeMenu_f",
+            "ui/ui_main.c:UI_FindCurrentSiegeTeamClass",
+            "ui/ui_main.c:UI_SetSiegeObjectiveGraphicPos",
+            "ui/ui_main.c:UI_SetSiegeTeams",
+            "ui/ui_main.c:UI_SiegeClassCnt",
+            "ui/ui_main.c:UI_SiegeClassNum",
+            "ui/ui_main.c:UI_SiegeInit",
+            "ui/ui_main.c:UI_SiegeSetCvarsForClass",
+            "ui/ui_main.c:UI_UpdateCvarsForClass",
+            "ui/ui_main.c:UI_UpdateSiegeObjectiveGraphics",
+            "ui/ui_main.c:UI_UpdateSiegeStatusIcons"
+          ],
+          "decisionOwner": "JKX",
+          "ownershipPlan": {
+            "owner": "JKX",
+            "confidence": "Confirmed",
+            "basis": "Academy opens the original class page by console command. Bind both teams, objective positions and completion masks, class statistics and confirmation to native userinfo. Automatic entry and equipment feeders remain separate."
           }
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "siege-class",
+          "id": "presentation.siege-class.mp.h21",
+          "mode": "mp",
+          "label": "Load team class slots and update objective graphics",
+          "relationship": "exclusive",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3mp/hud/SiegeMenu.inl:Cmd_OpenSiegeMenuJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Load team class slots and update objective graphics. Academy opens the original class page by console command. Bind both teams, objective positions and completion masks, class statistics and confirmation to native userinfo. Automatic entry and equipment feeders remain separate.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/hud/SiegeMenu.inl","function":"Cmd_OpenSiegeMenuJK3MP","usr":"c:SiegeMenu.inl@F@Cmd_OpenSiegeMenuJK3MP#&1$@S@idCmdArgs#","kind":"Function","context":[],"line":58,"column":1,"endLine":71,"endColumn":2,"provisional":false,"fingerprint":"e405e8ec0904ed55c70982212aa63f256a5d5807dc8e62e75cfdb40405aaf54c","structure":"fb09876444473f905bc30e6a01a84331430924c954e22d39fe5bc5bf486226a1","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"usercmdGen","usr":"c:@usercmdGen"},{"kind":"DeclRef","name":"SiegePageJK3MP","usr":"c:SiegeMenu.inl@F@SiegePageJK3MP#"},{"kind":"Member","name":"Argc","usr":"c:@S@idCmdArgs@F@Argc#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"Argv","usr":"c:@S@idCmdArgs@F@Argv#I#1"},{"kind":"DeclRef","name":"args","usr":""},{"kind":"DeclRef","name":"MultiplayerResolveMapDecl","usr":"c:@F@MultiplayerResolveMapDecl#*1C#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"serverInfo","usr":"c:@S@idGameLocal@FI@serverInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"SelectSiegeSideJK3MP","usr":"c:SiegeMenu.inl@F@SelectSiegeSideJK3MP#&1$@S@idDict#I#"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"Member","name":"InhibitUsercmd","usr":"c:@S@idUsercmdGen@F@InhibitUsercmd#$@EA@inhibit_t#b#"},{"kind":"DeclRef","name":"usercmdGen","usr":"c:@usercmdGen"},{"kind":"DeclRef","name":"INHIBIT_VOICE_MENU","usr":"c:@EA@inhibit_t@INHIBIT_VOICE_MENU"}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeInputJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Load team class slots and update objective graphics. Academy opens the original class page by console command. Bind both teams, objective positions and completion masks, class statistics and confirmation to native userinfo. Automatic entry and equipment feeders remain separate.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/hud/SiegeMenu.inl","function":"SiegeInputJK3MP","usr":"c:SiegeMenu.inl@F@SiegeInputJK3MP#I#","kind":"Function","context":[],"line":73,"column":1,"endLine":142,"endColumn":2,"provisional":false,"fingerprint":"9d0803103317a6db0df028804e7afcc24097077f909def590a85b3a88ba1a3dd","structure":"c58cf5ddebcaa47aebe9b21e774761f750c5aff777078faff748f7ed4ddb3f98","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"SiegePageJK3MP","usr":"c:SiegeMenu.inl@F@SiegePageJK3MP#"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_ESCAPE","usr":"c:@EA@keyNum_t@K_ESCAPE"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_MOUSE2","usr":"c:@EA@keyNum_t@K_MOUSE2"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY4","usr":"c:@EA@keyNum_t@K_JOY4"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_BACKSPACE","usr":"c:@EA@keyNum_t@K_BACKSPACE"},{"kind":"DeclRef","name":"MultiplayerResolveMapDecl","usr":"c:@F@MultiplayerResolveMapDecl#*1C#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"serverInfo","usr":"c:@S@idGameLocal@FI@serverInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_MOUSE1","usr":"c:@EA@keyNum_t@K_MOUSE1"},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_ENTER","usr":"c:@EA@keyNum_t@K_ENTER"},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"SelectSiegeSideJK3MP","usr":"c:SiegeMenu.inl@F@SelectSiegeSideJK3MP#&1$@S@idDict#I#"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"button","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"Member","name":"FindKey","usr":"c:@S@idDict@F@FindKey#*1C#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"goal","usr":""},{"kind":"DeclRef","name":"siegeGoalSide","usr":"c:SiegeMenu.inl@siegeGoalSide"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"siegePageGoal","usr":"c:SiegeMenu.inl@siegePageGoal"},{"kind":"DeclRef","name":"goal","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_TAB","usr":"c:@EA@keyNum_t@K_TAB"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY9","usr":"c:@EA@keyNum_t@K_JOY9"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_UPARROW","usr":"c:@EA@keyNum_t@K_UPARROW"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_DOWNARROW","usr":"c:@EA@keyNum_t@K_DOWNARROW"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY10","usr":"c:@EA@keyNum_t@K_JOY10"},{"kind":"DeclRef","name":"SelectSiegeSideJK3MP","usr":"c:SiegeMenu.inl@F@SelectSiegeSideJK3MP#&1$@S@idDict#I#"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"siegePageSide","usr":"c:SiegeMenu.inl@siegePageSide"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"button","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_LEFTARROW","usr":"c:@EA@keyNum_t@K_LEFTARROW"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_RIGHTARROW","usr":"c:@EA@keyNum_t@K_RIGHTARROW"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY11","usr":"c:@EA@keyNum_t@K_JOY11"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY12","usr":"c:@EA@keyNum_t@K_JOY12"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_LEFTARROW","usr":"c:@EA@keyNum_t@K_LEFTARROW"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY11","usr":"c:@EA@keyNum_t@K_JOY11"},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"button","usr":""},{"kind":"DeclRef","name":"siegePageClass","usr":"c:SiegeMenu.inl@siegePageClass"},{"kind":"DeclRef","name":"step","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"SiegeMenuSlotJK3MP","usr":"c:SiegeMenu.inl@F@SiegeMenuSlotJK3MP#&1$@S@idDict#I#I#I#"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"siegePageSide","usr":"c:SiegeMenu.inl@siegePageSide"},{"kind":"DeclRef","name":"button","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_MWHEELUP","usr":"c:@EA@keyNum_t@K_MWHEELUP"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_MWHEELDOWN","usr":"c:@EA@keyNum_t@K_MWHEELDOWN"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"siegePageGoal","usr":"c:SiegeMenu.inl@siegePageGoal"},{"kind":"DeclRef","name":"siegePageGoal","usr":"c:SiegeMenu.inl@siegePageGoal"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_MWHEELUP","usr":"c:@EA@keyNum_t@K_MWHEELUP"},{"kind":"Member","name":"FindKey","usr":"c:@S@idDict@F@FindKey#*1C#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"siegeGoalSide","usr":"c:SiegeMenu.inl@siegeGoalSide"},{"kind":"DeclRef","name":"siegePageGoal","usr":"c:SiegeMenu.inl@siegePageGoal"},{"kind":"DeclRef","name":"button","usr":""},{"kind":"DeclRef","name":"SiegeMenuSlotJK3MP","usr":"c:SiegeMenu.inl@F@SiegeMenuSlotJK3MP#&1$@S@idDict#I#I#I#"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"siegePageSide","usr":"c:SiegeMenu.inl@siegePageSide"},{"kind":"DeclRef","name":"button","usr":""},{"kind":"DeclRef","name":"button","usr":""},{"kind":"DeclRef","name":"siegePageClass","usr":"c:SiegeMenu.inl@siegePageClass"},{"kind":"DeclRef","name":"siegePageSlot","usr":"c:SiegeMenu.inl@siegePageSlot"},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"siegePageClass","usr":"c:SiegeMenu.inl@siegePageClass"},{"kind":"DeclRef","name":"button","usr":""},{"kind":"DeclRef","name":"siegePageSlot","usr":"c:SiegeMenu.inl@siegePageSlot"},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_ENTER","usr":"c:@EA@keyNum_t@K_ENTER"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_KP_ENTER","usr":"c:@EA@keyNum_t@K_KP_ENTER"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"K_JOY3","usr":"c:@EA@keyNum_t@K_JOY3"},{"kind":"DeclRef","name":"siegePageSlot","usr":"c:SiegeMenu.inl@siegePageSlot"},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"siegePageSide","usr":"c:SiegeMenu.inl@siegePageSide"},{"kind":"DeclRef","name":"siegePageSlot","usr":"c:SiegeMenu.inl@siegePageSlot"},{"kind":"DeclRef","name":"FindSiegeClassJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"siegePageSide","usr":"c:SiegeMenu.inl@siegePageSide"},{"kind":"Member","name":"operator const char *","usr":"c:@N@jkx@F@FindSiegeClassJK3MP#&1$@S@idDict#I#*1C#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"siegePageSlot","usr":"c:SiegeMenu.inl@siegePageSlot"},{"kind":"Member","name":"SetCVarString","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"Member","name":"operator const char *","usr":"c:@S@idCVarSystem@F@SetCVarString#*1C#S0_#I#"},{"kind":"DeclRef","name":"name","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/hud/SiegeMenu.inl:DrawSiegePageJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Load team class slots and update objective graphics. Academy opens the original class page by console command. Bind both teams, objective positions and completion masks, class statistics and confirmation to native userinfo. Automatic entry and equipment feeders remain separate.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/hud/SiegeMenu.inl","function":"DrawSiegePageJK3MP","usr":"c:SiegeMenu.inl@F@DrawSiegePageJK3MP#&1$@S@idDict#","kind":"Function","context":[],"line":173,"column":1,"endLine":276,"endColumn":2,"provisional":false,"fingerprint":"1a9136f7880ef8c5ef44a4c10f9bb640e3bc462b27c88de16eebfc6ca88f1738","structure":"e411f4defb4e01ac81d0ad6970cb11d5d95ca952e77f5756c8542af7b9c68dca","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"MultiplayerResolveMapDecl","usr":"c:@F@MultiplayerResolveMapDecl#*1C#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"serverInfo","usr":"c:@S@idGameLocal@FI@serverInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@GetUseUIViewportFor2D#1"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"Member","name":"SetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@SetUseUIViewportFor2D#b#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"CXXConstruct","name":"idVec4","usr":""},{"kind":"CXXConstruct","name":"idVec4","usr":""},{"kind":"CXXConstruct","name":"idVec4","usr":""},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"GetCVarInteger","usr":"c:@S@idCVarSystem@F@GetCVarInteger#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"prefix","usr":""},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"icon","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"icon","usr":""},{"kind":"DeclRef","name":"button","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"siegePageSide","usr":"c:SiegeMenu.inl@siegePageSide"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"dim","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"prefix","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"n","usr":""},{"kind":"Member","name":"FindKey","usr":"c:@S@idDict@F@FindKey#*1C#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@FindKey#*1C#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"goal","usr":""},{"kind":"DeclRef","name":"completed","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"siegeGoalSide","usr":"c:SiegeMenu.inl@siegeGoalSide"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"siegePageGoal","usr":"c:SiegeMenu.inl@siegePageGoal"},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"teamColor","usr":""},{"kind":"DeclRef","name":"done","usr":""},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"siegeGoalSide","usr":"c:SiegeMenu.inl@siegeGoalSide"},{"kind":"Member","name":"GetVec4","usr":"c:@S@idDict@F@GetVec4#*1C#S0_#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetVec4#*1C#S0_#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"goal","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"goal","usr":""},{"kind":"DeclRef","name":"done","usr":""},{"kind":"DeclRef","name":"highlighted","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"goal","usr":""},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"DeclRef","name":"image","usr":""},{"kind":"Member","name":"x","usr":"c:@S@idVec4@FI@x"},{"kind":"DeclRef","name":"rect","usr":""},{"kind":"Member","name":"y","usr":"c:@S@idVec4@FI@y"},{"kind":"DeclRef","name":"rect","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec4@FI@z"},{"kind":"DeclRef","name":"rect","usr":""},{"kind":"Member","name":"w","usr":"c:@S@idVec4@FI@w"},{"kind":"DeclRef","name":"rect","usr":""},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"highlighted","usr":""},{"kind":"DeclRef","name":"SiegeDescriptionJK3MP","usr":"c:SiegeMenu.inl@F@SiegeDescriptionJK3MP#*1C#f#f#f#I#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"goal","usr":""},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"goal","usr":""},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"siegePageSide","usr":"c:SiegeMenu.inl@siegePageSide"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"siegePageClass","usr":"c:SiegeMenu.inl@siegePageClass"},{"kind":"DeclRef","name":"active","usr":""},{"kind":"DeclRef","name":"siegePageSlot","usr":"c:SiegeMenu.inl@siegePageSlot"},{"kind":"DeclRef","name":"SiegeMenuSlotJK3MP","usr":"c:SiegeMenu.inl@F@SiegeMenuSlotJK3MP#&1$@S@idDict#I#I#I#"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"siegePageSide","usr":"c:SiegeMenu.inl@siegePageSide"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"prefix","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"siegePageSide","usr":"c:SiegeMenu.inl@siegePageSide"},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"base","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"SiegePictureJK3MP","usr":"c:SiegeMenu.inl@F@SiegePictureJK3MP#*1C#f#f#f#f#&1$@S@idVec4#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"active","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"active","usr":""},{"kind":"DeclRef","name":"active","usr":""},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"DeclRef","name":"dim","usr":""},{"kind":"DeclRef","name":"client","usr":""},{"kind":"Member","name":"numClients","usr":"c:@S@idGameLocal@FI@numClients"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"client","usr":""},{"kind":"Member","name":"GetClientByNum","usr":"c:@S@idGameLocal@F@GetClientByNum#I#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"client","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"wantSpectate","usr":"c:@S@idPlayer@FI@wantSpectate"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"siegePageSide","usr":"c:SiegeMenu.inl@siegePageSide"},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"Member","name":"GetUserInfo","usr":"c:@S@idPlayer@F@GetUserInfo#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"FindSiegeClassJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"siegePageSide","usr":"c:SiegeMenu.inl@siegePageSide"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"GetUserInfo","usr":"c:@S@idPlayer@F@GetUserInfo#"},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"chosen","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"siegePageSide","usr":"c:SiegeMenu.inl@siegePageSide"},{"kind":"DeclRef","name":"chosen","usr":""},{"kind":"DeclRef","name":"SiegeButtonClassJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"active","usr":""},{"kind":"DeclRef","name":"stat","usr":""},{"kind":"DeclRef","name":"stat","usr":""},{"kind":"DeclRef","name":"stat","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"fields","usr":""},{"kind":"DeclRef","name":"stat","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"fields","usr":""},{"kind":"DeclRef","name":"stat","usr":""},{"kind":"DeclRef","name":"SiegeDescriptionJK3MP","usr":"c:SiegeMenu.inl@F@SiegeDescriptionJK3MP#*1C#f#f#f#I#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"menu","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"Member","name":"SetColor","usr":"c:@S@idRenderSystem@F@SetColor#&1$@S@idVec4#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"colorWhite","usr":"c:@colorWhite"},{"kind":"Member","name":"SetUseUIViewportFor2D","usr":"c:@S@idRenderSystem@F@SetUseUIViewportFor2D#b#"},{"kind":"DeclRef","name":"renderSystem","usr":"c:@renderSystem"},{"kind":"DeclRef","name":"viewport","usr":""}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "ui/ui_atoms.c:UI_OpenSiegeMenu_f"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_FindCurrentSiegeTeamClass"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SetSiegeObjectiveGraphicPos"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SetSiegeTeams"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SiegeClassCnt"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SiegeClassNum"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SiegeInit"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_SiegeSetCvarsForClass"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_UpdateCvarsForClass"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_UpdateSiegeObjectiveGraphics"
+            },
+            {
+              "symbol": "ui/ui_main.c:UI_UpdateSiegeStatusIcons"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.siege-portrait",
@@ -2219,39 +2418,98 @@
           "excluded": "the team and class contract requires GT_SIEGE in Academy MP."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-siege-portrait",
+          "reference": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "BG_GetUIPortrait, BG_GetUIPortraitFile. The Siege class picker needs a selected class and a corresponding portrait resource.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-siege-portrait",
+              "result": "mixed",
               "bindings": {
-                "game/bg_saga.c:BG_GetUIPortrait": [],
-                "game/bg_saga.c:BG_GetUIPortraitFile": []
-              }
+                "game/bg_saga.c:BG_GetUIPortrait": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeMenuSlotJK3MP",
+                  "src/tools/q3converter/Q3TeamMenu.inl:SiegeScreenJK3MP"
+                ],
+                "game/bg_saga.c:BG_GetUIPortraitFile": [
+                  "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeMenuSlotJK3MP",
+                  "src/tools/q3converter/Q3TeamMenu.inl:SiegeScreenJK3MP"
+                ]
+              },
+              "notes": "Index team portrait by base class and ordinal. Use the selected team profile order within each base class. Preserve the authored portrait separately from the class icon and verify class identity on use.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "ReadAcademyScenery and SiegeSpawnRole handle team starts and objectives. The JK3MP Classic path has no Siege class preview or selected-class portrait request. Campaign dialogue heads use independent actor data.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-siege-portrait"
+              "result": "adapted",
+              "notes": "Use the selected team profile order within each base class. Preserve the authored portrait separately from the class icon and verify class identity on use.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "ReadAcademyScenery and SiegeSpawnRole handle team starts and objectives. The JK3MP Classic path has no Siege class preview or selected-class portrait request. Campaign dialogue heads use independent actor data.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-siege-portrait"
+              "result": "matched",
+              "notes": "Use the selected team profile order within each base class. Preserve the authored portrait separately from the class icon and verify class identity on use.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             }
           },
           "source": [
             "game/bg_saga.c:BG_GetUIPortrait",
             "game/bg_saga.c:BG_GetUIPortraitFile"
           ],
-          "notes": "ReadAcademyScenery and SiegeSpawnRole handle team starts and objectives. The JK3MP Classic path has no Siege class preview or selected-class portrait request. Campaign dialogue heads use independent actor data.",
-          "classification": "unresolved",
+          "notes": "ReadAcademyScenery and SiegeSpawnRole handle team starts and objectives. The JK3MP Classic path has no Siege class preview or selected-class portrait request. Campaign dialogue heads use independent actor data. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-siege-portrait. H21. Use the selected team profile order within each base class. Preserve the authored portrait separately from the class icon and verify class identity on use.",
+          "classification": "exclusive",
           "status": {
-            "rule": "missing"
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeMenuSlotJK3MP",
+          "reviewed": [
+            "game/bg_saga.c:BG_GetUIPortrait",
+            "game/bg_saga.c:BG_GetUIPortraitFile"
+          ],
+          "decisionOwner": "JKX",
+          "ownershipPlan": {
+            "owner": "JKX",
+            "confidence": "Confirmed",
+            "basis": "Use the selected team profile order within each base class. Preserve the authored portrait separately from the class icon and verify class identity on use."
           }
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "siege-portrait",
+          "id": "presentation.siege-portrait.mp.h21",
+          "mode": "mp",
+          "label": "Index team portrait by base class and ordinal",
+          "relationship": "exclusive",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3mp/hud/SiegeMenu.inl:SiegeMenuSlotJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Index team portrait by base class and ordinal. Use the selected team profile order within each base class. Preserve the authored portrait separately from the class icon and verify class identity on use.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/hud/SiegeMenu.inl","function":"SiegeMenuSlotJK3MP","usr":"c:SiegeMenu.inl@F@SiegeMenuSlotJK3MP#&1$@S@idDict#I#I#I#","kind":"Function","context":[],"line":22,"column":1,"endLine":37,"endColumn":2,"provisional":false,"fingerprint":"3c848717ee4b1459511510ec8c6da36c9a235a08a4ae5d2644d66befc3a4cf7d","structure":"b1cbb6db221794ae6f55dbf389eadb155433b19cafb8b7f84a5228023e70b006","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"button","usr":""},{"kind":"DeclRef","name":"button","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"after","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"SiegeButtonClassJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"button","usr":""},{"kind":"DeclRef","name":"slot","usr":""}]}
+            },
+            {
+              "symbol": "src/tools/q3converter/Q3TeamMenu.inl:SiegeScreenJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Index team portrait by base class and ordinal. Use the selected team profile order within each base class. Preserve the authored portrait separately from the class icon and verify class identity on use.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/tools/q3converter/Q3TeamMenu.inl","function":"SiegeScreenJK3MP","usr":"c:Q3TeamMenu.inl@F@SiegeScreenJK3MP#&I#S0_#&$@S@idStr#S1_#","kind":"Function","context":[],"line":109,"column":1,"endLine":196,"endColumn":2,"provisional":false,"fingerprint":"0db8d364af453846ed7cc3a752097ac443dda0e666f19082783d62f2c9efae9a","structure":"daf88695876912316a7164b5df6f95327600f9881ea3558284a03a7044dd5e97","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"maps","usr":""},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"bytes","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"materials","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"materials","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"team","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"materials","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"materials","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"n","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"materials","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"materials","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"materials","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"materials","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"w","usr":""},{"kind":"DeclRef","name":"h","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"w","usr":""},{"kind":"DeclRef","name":"w","usr":""},{"kind":"DeclRef","name":"h","usr":""},{"kind":"DeclRef","name":"h","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"x","usr":""},{"kind":"DeclRef","name":"y","usr":""},{"kind":"DeclRef","name":"w","usr":""},{"kind":"DeclRef","name":"h","usr":""},{"kind":"DeclRef","name":"defs","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"labels","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"keys","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"languages","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"language","usr":""},{"kind":"DeclRef","name":"headers","usr":""},{"kind":"DeclRef","name":"output","usr":""},{"kind":"DeclRef","name":"language","usr":""},{"kind":"DeclRef","name":"stats","usr":""},{"kind":"DeclRef","name":"output","usr":""},{"kind":"DeclRef","name":"language","usr":""},{"kind":"DeclRef","name":"output","usr":""},{"kind":"DeclRef","name":"output","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"language","usr":""},{"kind":"DeclRef","name":"output","usr":""},{"kind":"DeclRef","name":"output","usr":""}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "game/bg_saga.c:BG_GetUIPortrait"
+            },
+            {
+              "symbol": "game/bg_saga.c:BG_GetUIPortraitFile"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.siege-radar",
@@ -2289,39 +2547,98 @@
           "excluded": "the team and class contract requires GT_SIEGE in Academy MP."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-siege-radar",
+          "reference": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "SP_info_siege_radaricon, SiegeIconUse. SP_info_siege_radaricon - Expose or withdraw an authored objective radar marker on activation. ReadAcademyScenery accepts info_siege_objective and target_relay for Siege (09d498f34). The allowlist drops info_siege_radaricon before an activatable marker can be emitted.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-siege-radar",
+              "result": "mixed",
               "bindings": {
-                "game/g_saga.c:SP_info_siege_radaricon": [],
-                "game/g_saga.c:SiegeIconUse": []
-              }
+                "game/g_saga.c:SP_info_siege_radaricon": [
+                  "src/game/jkx/jk3mp/SiegeTarget.cpp:jkxSiegeTarget::SetRadar",
+                  "src/game/jkx/jk3mp/SiegeTarget.cpp:jkxSiegeTarget::OnRadar"
+                ],
+                "game/g_saga.c:SiegeIconUse": [
+                  "src/game/jkx/jk3mp/SiegeTarget.cpp:jkxSiegeTarget::SetRadar",
+                  "src/game/jkx/jk3mp/SiegeTarget.cpp:jkxSiegeTarget::OnRadar"
+                ]
+              },
+              "notes": "Toggle authored markers independently from goals. Only Academy Siege updates the marker visibility bit on use, independent of numbered objectives. Existing compiled maps need the new entity export. Check visibility after late join and round changes.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "The Siege entity allowlist accepts info_siege_objective and target_relay (09d498f34), without admitting info_siege_radaricon. No marker survives conversion for a client to activate or hide.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-siege-radar"
+              "result": "adapted",
+              "notes": "Only Academy Siege updates the marker visibility bit on use, independent of numbered objectives. Existing compiled maps need the new entity export. Check visibility after late join and round changes.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "ReadAcademyScenery accepts info_siege_objective and target_relay for Siege (09d498f34). The allowlist drops info_siege_radaricon before an activatable marker can be emitted.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-siege-radar"
+              "result": "partial",
+              "notes": "Only Academy Siege updates the marker visibility bit on use, independent of numbered objectives. Existing compiled maps need the new entity export. Check visibility after late join and round changes.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             }
           },
           "source": [
             "game/g_saga.c:SP_info_siege_radaricon",
             "game/g_saga.c:SiegeIconUse"
           ],
-          "notes": "SP_info_siege_radaricon - Expose or withdraw an authored objective radar marker on activation. ReadAcademyScenery accepts info_siege_objective and target_relay for Siege (09d498f34). The allowlist drops info_siege_radaricon before an activatable marker can be emitted.",
-          "classification": "unresolved",
+          "notes": "SP_info_siege_radaricon - Expose or withdraw an authored objective radar marker on activation. ReadAcademyScenery accepts info_siege_objective and target_relay for Siege (09d498f34). The allowlist drops info_siege_radaricon before an activatable marker can be emitted. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-siege-radar. H21. Only Academy Siege updates the marker visibility bit on use, independent of numbered objectives. Existing compiled maps need the new entity export. Check visibility after late join and round changes.",
+          "classification": "exclusive",
           "status": {
-            "rule": "missing"
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/jk3mp/SiegeTarget.cpp:jkxSiegeTarget::SetRadar",
+          "reviewed": [
+            "game/g_saga.c:SP_info_siege_radaricon",
+            "game/g_saga.c:SiegeIconUse"
+          ],
+          "decisionOwner": "JKX",
+          "ownershipPlan": {
+            "owner": "JKX",
+            "confidence": "Confirmed",
+            "basis": "Only Academy Siege updates the marker visibility bit on use, independent of numbered objectives. Existing compiled maps need the new entity export. Check visibility after late join and round changes."
           }
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "siege-radar",
+          "id": "presentation.siege-radar.mp.h21",
+          "mode": "mp",
+          "label": "Toggle authored markers independently from goals",
+          "relationship": "exclusive",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3mp/SiegeTarget.cpp:jkxSiegeTarget::SetRadar",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Toggle authored markers independently from goals. Only Academy Siege updates the marker visibility bit on use, independent of numbered objectives. Existing compiled maps need the new entity export. Check visibility after late join and round changes.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/SiegeTarget.cpp","function":"jkxSiegeTarget::SetRadar","usr":"c:@S@jkxSiegeTarget@F@SetRadar#b#","kind":"CXXMethod","context":[],"line":18,"column":1,"endLine":30,"endColumn":2,"provisional":false,"fingerprint":"506528f146e30b674925b64807a35176851fb381ec26eafd99facca888143363","structure":"917257c73fa5eff5f2775c6bce9fb58a0bf26b3c14d8d4e95e07b524dccc6234","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"visibleOnRadar","usr":"c:@S@jkxSiegeTarget@FI@visibleOnRadar"},{"kind":"DeclRef","name":"visible","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"SiegeJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"DeclRef","name":"g_siegeRadarIcons","usr":"c:SiegeTarget.cpp@g_siegeRadarIcons"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"g_siegeRadar1","usr":"c:SiegeTarget.cpp@g_siegeRadar1"},{"kind":"DeclRef","name":"g_siegeRadar2","usr":"c:SiegeTarget.cpp@g_siegeRadar2"},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"SetInteger","usr":"c:@S@idCVar@F@SetInteger#I#"},{"kind":"DeclRef","name":"mask","usr":""},{"kind":"DeclRef","name":"visible","usr":""},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"mask","usr":""},{"kind":"DeclRef","name":"bit","usr":""},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"mask","usr":""},{"kind":"DeclRef","name":"bit","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/SiegeTarget.cpp:jkxSiegeTarget::OnRadar",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Toggle authored markers independently from goals. Only Academy Siege updates the marker visibility bit on use, independent of numbered objectives. Existing compiled maps need the new entity export. Check visibility after late join and round changes.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/SiegeTarget.cpp","function":"jkxSiegeTarget::OnRadar","usr":"c:@S@jkxSiegeTarget@F@OnRadar#1","kind":"CXXMethod","context":[],"line":32,"column":1,"endLine":45,"endColumn":2,"provisional":false,"fingerprint":"86062d8bc3ed59cb3ffd705dd2f1c3df869909f61ace4df6ee596e4d20825838","structure":"748affc594b08e83c3450b88cfd70bbb949b703faeef74f53009c91a0543c9a3","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"g_siegeRadarIcons","usr":"c:SiegeTarget.cpp@g_siegeRadarIcons"},{"kind":"DeclRef","name":"marker","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"g_siegeRadar1","usr":"c:SiegeTarget.cpp@g_siegeRadar1"},{"kind":"DeclRef","name":"g_siegeRadar2","usr":"c:SiegeTarget.cpp@g_siegeRadar2"},{"kind":"Member","name":"GetCVarInteger","usr":"c:@S@idCVarSystem@F@GetCVarInteger#*1C#1"},{"kind":"DeclRef","name":"cvarSystem","usr":"c:@cvarSystem"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"ShowObjectiveJK3MP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"completed","usr":""},{"kind":"DeclRef","name":"mask","usr":""},{"kind":"DeclRef","name":"objective","usr":""}]}
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "game/g_saga.c:SP_info_siege_radaricon"
+            },
+            {
+              "symbol": "game/g_saga.c:SiegeIconUse"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

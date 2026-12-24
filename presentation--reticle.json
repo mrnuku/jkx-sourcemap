@@ -615,27 +615,36 @@
           "excluded": "GT_SAGA uses Outcast MP team data. Academy Siege has separate events."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-saga-config",
+          "reference": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CGSagaGetPairedValue, CGSagaGetValueGroup, CG_InitSagaMode. The Outcast map loader does not establish GT_SAGA level and team groups.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-saga-config",
+              "result": "mixed",
               "bindings": {
-                "cgame/cg_saga.c:CGSagaGetPairedValue": [],
-                "cgame/cg_saga.c:CGSagaGetValueGroup": [],
-                "cgame/cg_saga.c:CG_InitSagaMode": []
-              }
+                "cgame/cg_saga.c:CGSagaGetPairedValue": [
+                  "src/tools/q3converter/Q3Arena.cpp:ReadSaga",
+                  "src/tools/q3converter/Q3Arena.cpp:ReadMissionGroups"
+                ],
+                "cgame/cg_saga.c:CGSagaGetValueGroup": [
+                  "src/tools/q3converter/Q3Arena.cpp:ReadSaga",
+                  "src/tools/q3converter/Q3Arena.cpp:ReadMissionGroups"
+                ],
+                "cgame/cg_saga.c:CG_InitSagaMode": [
+                  "src/tools/q3converter/Q3Arena.cpp:ReadSaga",
+                  "src/tools/q3converter/Q3Arena.cpp:ReadMissionGroups"
+                ]
+              },
+              "notes": "Load the Outcast objective groups and quotes. Outcast conversion enforces the Saga size gate and selects its own legacy keys before both arena modes resolve named groups and numbered objectives. Check the original parser on malformed and absent groups.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "The JK2MP rules dispatch has no Saga mode or team-group importer. SiegeJK3MP reads Academy map metadata only, leaving Saga level configstrings without an owner.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-saga-config"
+              "result": "adapted",
+              "notes": "Outcast conversion enforces the Saga size gate and selects its own legacy keys before both arena modes resolve named groups and numbered objectives. Check the original parser on malformed and absent groups.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "The JK2MP rules dispatch has no Saga mode or team-group importer. SiegeJK3MP reads Academy map metadata only, leaving Saga level configstrings without an owner.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-saga-config"
+              "result": "partial",
+              "notes": "Outcast conversion enforces the Saga size gate and selects its own legacy keys before both arena modes resolve named groups and numbered objectives. Check the original parser on malformed and absent groups.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             }
           },
           "source": [
@@ -643,11 +652,18 @@
             "cgame/cg_saga.c:CGSagaGetValueGroup",
             "cgame/cg_saga.c:CG_InitSagaMode"
           ],
-          "notes": "The JK2MP rules dispatch has no Saga mode or team-group importer. SiegeJK3MP reads Academy map metadata only, leaving Saga level configstrings without an owner.",
-          "classification": "unresolved",
+          "notes": "The JK2MP rules dispatch has no Saga mode or team-group importer. SiegeJK3MP reads Academy map metadata only, leaving Saga level configstrings without an owner. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-saga-config. H21. Outcast conversion enforces the Saga size gate and selects its own legacy keys before both arena modes resolve named groups and numbered objectives. Check the original parser on malformed and absent groups.",
+          "classification": "exclusive",
           "status": {
-            "rule": "missing"
-          }
+            "rule": "partial"
+          },
+          "owner": "src/tools/q3converter/Q3Arena.cpp:ReadSaga",
+          "reviewed": [
+            "cgame/cg_saga.c:CGSagaGetPairedValue",
+            "cgame/cg_saga.c:CGSagaGetValueGroup",
+            "cgame/cg_saga.c:CG_InitSagaMode"
+          ],
+          "decisionOwner": "JKX"
         },
         "jk3sp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-saga-config",
@@ -667,7 +683,52 @@
           },
           "excluded": "GT_SAGA uses Outcast MP team data. Academy Siege has separate events."
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "saga-config",
+          "id": "presentation.saga-config.mp.h21",
+          "mode": "mp",
+          "label": "Load the Outcast objective groups and quotes",
+          "relationship": "exclusive",
+          "jkx": [
+            {
+              "symbol": "src/tools/q3converter/Q3Arena.cpp:ReadSaga",
+              "sharing": {
+                "variants": [
+                  "jk2mp"
+                ],
+                "notes": "Load the Outcast objective groups and quotes. Outcast conversion enforces the Saga size gate and selects its own legacy keys before both arena modes resolve named groups and numbered objectives. Check the original parser on malformed and absent groups. Only the Imperial and Rebel branch is part of this Saga mapping.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/tools/q3converter/Q3Arena.cpp","function":"q3converter::ReadSaga","usr":"c:@N@q3converter@F@ReadSaga#*1C#I#&$@N@q3converter@S@arena_t#","kind":"Function","context":[],"line":669,"column":1,"endLine":671,"endColumn":2,"provisional":false,"fingerprint":"0579bf1ecc15dccf1d2c873c48fa7a419c40788df609f2aac31337c543681e12","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"saga","usr":"c:@N@q3converter@S@arena_t@FI@saga"},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"ReadMissionGroups","usr":"c:Q3Arena.cpp@N@q3converter@F@ReadMissionGroups#*1C#I#&$@N@q3converter@S@arena_t#b#"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"arena","usr":""}]}
+            },
+            {
+              "symbol": "src/tools/q3converter/Q3Arena.cpp:ReadMissionGroups",
+              "sharing": {
+                "variants": [
+                  "jk2mp"
+                ],
+                "notes": "Load the Outcast objective groups and quotes. Outcast conversion enforces the Saga size gate and selects its own legacy keys before both arena modes resolve named groups and numbered objectives. Check the original parser on malformed and absent groups. Only the Imperial and Rebel branch is part of this Saga mapping.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/tools/q3converter/Q3Arena.cpp","function":"q3converter::ReadMissionGroups","usr":"c:Q3Arena.cpp@N@q3converter@F@ReadMissionGroups#*1C#I#&$@N@q3converter@S@arena_t#b#","kind":"Function","context":[],"line":485,"column":1,"endLine":663,"endColumn":2,"provisional":false,"fingerprint":"bc1e4633eabe9d117b5b931bacca06ab1f8b428f472764badcc9d51678b67773","structure":"fcb5d9526711f8a7d67a555b1cea1b98094493d508f98040e65f5702c2136541","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"memchr","usr":"c:@F@memchr"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"CXXConstruct","name":"idList","usr":""},{"kind":"Member","name":"SetNum","usr":"c:@ST>1#T@idList@F@SetNum#I#b#"},{"kind":"DeclRef","name":"input","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"memcpy","usr":"c:@F@memcpy"},{"kind":"Member","name":"Ptr","usr":"c:@ST>1#T@idList@F@Ptr#"},{"kind":"DeclRef","name":"input","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>1#T@idList@F@operator[]#I#"},{"kind":"DeclRef","name":"input","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"CXXConstruct","name":"siegeSide_t","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"Member","name":"name","usr":"c:@N@q3converter@S@siegeSide_t@FI@name"},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#*1C#"},{"kind":"Member","name":"name","usr":"c:@N@q3converter@S@siegeSide_t@FI@name"},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"DeclRef","name":"pass","usr":""},{"kind":"DeclRef","name":"pass","usr":""},{"kind":"CXXConstruct","name":"idLexer","usr":""},{"kind":"DeclRef","name":"arenaLexerFlags","usr":"c:Q3Arena.cpp@N@q3converter@aN@arenaLexerFlags"},{"kind":"DeclRef","name":"LEXFL_ONLYSTRINGS","usr":"c:@EA@lexerFlags_t@LEXFL_ONLYSTRINGS"},{"kind":"DeclRef","name":"LEXFL_ALLOWPATHNAMES","usr":"c:@EA@lexerFlags_t@LEXFL_ALLOWPATHNAMES"},{"kind":"Member","name":"LoadMemory","usr":"c:@S@idLexer@F@LoadMemory#*1C#I#S0_#I#"},{"kind":"DeclRef","name":"lexer","usr":""},{"kind":"Member","name":"Ptr","usr":"c:@ST>1#T@idList@F@Ptr#"},{"kind":"DeclRef","name":"input","usr":""},{"kind":"DeclRef","name":"length","usr":""},{"kind":"CXXConstruct","name":"idToken","usr":""},{"kind":"CXXConstruct","name":"idToken","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"ReadToken","usr":"c:@S@idLexer@F@ReadToken#*$@S@idToken#"},{"kind":"DeclRef","name":"lexer","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator==","usr":"c:@F@operator==#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"Clear","usr":"c:@S@idStr@F@Clear#"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"operator==","usr":"c:@F@operator==#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"ReadToken","usr":"c:@S@idLexer@F@ReadToken#*$@S@idToken#"},{"kind":"DeclRef","name":"lexer","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"operator==","usr":"c:@F@operator==#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"operator==","usr":"c:@F@operator==#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"pass","usr":""},{"kind":"DeclRef","name":"teams","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"teams","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"DeclRef","name":"pass","usr":""},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"Member","name":"present","usr":"c:@N@q3converter@S@siegeSide_t@FI@present"},{"kind":"DeclRef","name":"candidate","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"Member","name":"name","usr":"c:@N@q3converter@S@siegeSide_t@FI@name"},{"kind":"DeclRef","name":"candidate","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"candidate","usr":""},{"kind":"Member","name":"present","usr":"c:@N@q3converter@S@siegeSide_t@FI@present"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"Icmpn","usr":"c:@S@idStr@F@Icmpn#*1C#I#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"SiegeNumber","usr":"c:Q3Arena.cpp@N@q3converter@F@SiegeNumber#&1$@S@idStr#&I#"},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"present","usr":"c:@N@q3converter@S@siegeObjective_t@FI@present"},{"kind":"Member","name":"objectives","usr":"c:@N@q3converter@S@siegeSide_t@FI@objectives"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"Member","name":"objectives","usr":"c:@N@q3converter@S@siegeSide_t@FI@objectives"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"Member","name":"present","usr":"c:@N@q3converter@S@siegeObjective_t@FI@present"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"DeclRef","name":"SkipRavenGroup","usr":"c:@N@q3converter@F@SkipRavenGroup#&$@S@idLexer#"},{"kind":"DeclRef","name":"lexer","usr":""},{"kind":"DeclRef","name":"pass","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"mapGraphic","usr":"c:@N@q3converter@S@arena_t@FI@mapGraphic"},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"pass","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"SiegeNumber","usr":"c:Q3Arena.cpp@N@q3converter@F@SiegeNumber#&1$@S@idStr#&I#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"preround","usr":""},{"kind":"DeclRef","name":"pass","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"SiegeName","usr":"c:Q3Arena.cpp@N@q3converter@F@SiegeName#&1$@S@idStr#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"roundBegin","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"pass","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"name","usr":"c:@N@q3converter@S@siegeSide_t@FI@name"},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idStr@F@operator[]#I#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"SiegeName","usr":"c:Q3Arena.cpp@N@q3converter@F@SiegeName#&1$@S@idStr#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"mapIcon","usr":"c:@N@q3converter@S@siegeObjective_t@FI@mapIcon"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"doneMapIcon","usr":"c:@N@q3converter@S@siegeObjective_t@FI@doneMapIcon"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"litMapIcon","usr":"c:@N@q3converter@S@siegeObjective_t@FI@litMapIcon"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"mapPos","usr":"c:@N@q3converter@S@siegeObjective_t@FI@mapPos"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"description","usr":"c:@N@q3converter@S@siegeObjective_t@FI@description"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"graphic","usr":"c:@N@q3converter@S@siegeObjective_t@FI@graphic"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"DeclRef","name":"ReadMissionCue","usr":"c:Q3Arena.cpp@N@q3converter@F@ReadMissionCue#&$@S@idStr#&1S1_#b#"},{"kind":"Member","name":"message","usr":"c:@N@q3converter@S@siegeObjective_t@FI@message"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"sound","usr":"c:@N@q3converter@S@siegeObjective_t@FI@sound"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"sound","usr":"c:@N@q3converter@S@siegeObjective_t@FI@sound"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"SiegeName","usr":"c:Q3Arena.cpp@N@q3converter@F@SiegeName#&1$@S@idStr#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"target","usr":"c:@N@q3converter@S@siegeObjective_t@FI@target"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator!=","usr":"c:@F@operator!=#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"operator!=","usr":"c:@F@operator!=#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"operator!=","usr":"c:@F@operator!=#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"final","usr":"c:@N@q3converter@S@siegeObjective_t@FI@final"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"operator const char *","usr":"c:@N@q3converter@S@siegeObjective_t@FI@final"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"teamIcon","usr":"c:@N@q3converter@S@siegeSide_t@FI@teamIcon"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"ReadMissionCue","usr":"c:Q3Arena.cpp@N@q3converter@F@ReadMissionCue#&$@S@idStr#&1S1_#b#"},{"kind":"Member","name":"roundMessage","usr":"c:@N@q3converter@S@siegeSide_t@FI@roundMessage"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"roundSound","usr":"c:@N@q3converter@S@siegeSide_t@FI@roundSound"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"roundSound","usr":"c:@N@q3converter@S@siegeSide_t@FI@roundSound"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"attackers","usr":"c:@N@q3converter@S@siegeSide_t@FI@attackers"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"atoi","usr":"c:@F@atoi"},{"kind":"Member","name":"operator const char *","usr":"c:@N@q3converter@S@siegeSide_t@FI@attackers"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"SiegeName","usr":"c:Q3Arena.cpp@N@q3converter@F@SiegeName#&1$@S@idStr#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"theme","usr":"c:@N@q3converter@S@siegeSide_t@FI@theme"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"roundTarget","usr":"c:@N@q3converter@S@siegeSide_t@FI@roundTarget"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"value","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"SiegeNumber","usr":"c:Q3Arena.cpp@N@q3converter@F@SiegeNumber#&1$@S@idStr#&I#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"timed","usr":"c:@N@q3converter@S@siegeSide_t@FI@timed"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"SiegeNumber","usr":"c:Q3Arena.cpp@N@q3converter@F@SiegeNumber#&1$@S@idStr#&I#"},{"kind":"DeclRef","name":"value","usr":""},{"kind":"Member","name":"required","usr":"c:@N@q3converter@S@siegeSide_t@FI@required"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"depth","usr":""},{"kind":"Member","name":"HadError","usr":"c:@S@idLexer@F@HadError#1"},{"kind":"DeclRef","name":"lexer","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"Member","name":"name","usr":"c:@N@q3converter@S@siegeSide_t@FI@name"},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"Member","name":"name","usr":"c:@N@q3converter@S@siegeSide_t@FI@name"},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"Member","name":"Icmp","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"Member","name":"name","usr":"c:@N@q3converter@S@siegeSide_t@FI@name"},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"Member","name":"operator const char *","usr":"c:@S@idStr@F@Icmp#*1C#1"},{"kind":"Member","name":"name","usr":"c:@N@q3converter@S@siegeSide_t@FI@name"},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"saga","usr":""},{"kind":"Member","name":"present","usr":"c:@N@q3converter@S@siegeSide_t@FI@present"},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"IsEmpty","usr":"c:@S@idStr@F@IsEmpty#1"},{"kind":"Member","name":"theme","usr":"c:@N@q3converter@S@siegeSide_t@FI@theme"},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@q3converter@S@siegeSide_t@F@operator=#&1$@N@q3converter@S@siegeSide_t#"},{"kind":"Member","name":"sides","usr":"c:@N@q3converter@S@arena_t@FI@sides"},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@N@q3converter@S@siegeSide_t@F@operator=#&1$@N@q3converter@S@siegeSide_t#"},{"kind":"Member","name":"sides","usr":"c:@N@q3converter@S@arena_t@FI@sides"},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"sides","usr":""},{"kind":"Member","name":"preroundState","usr":"c:@N@q3converter@S@arena_t@FI@preroundState"},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"preround","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idStr@F@operator=#&1$@S@idStr#"},{"kind":"Member","name":"roundBeginTarget","usr":"c:@N@q3converter@S@arena_t@FI@roundBeginTarget"},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"roundBegin","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_saga.c:CGSagaGetPairedValue"
+            },
+            {
+              "symbol": "cgame/cg_saga.c:CGSagaGetValueGroup"
+            },
+            {
+              "symbol": "cgame/cg_saga.c:CG_InitSagaMode"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.saga-objective",
@@ -687,35 +748,42 @@
           "excluded": "GT_SAGA uses Outcast MP team data. Academy Siege has separate events."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-saga-objective",
+          "reference": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_SagaObjectiveCompleted. An Outcast Saga team objective notice requires the GT_SAGA level groups and authored completion event.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-saga-objective",
+              "result": "direct",
               "bindings": {
-                "cgame/cg_saga.c:CG_SagaObjectiveCompleted": []
-              }
+                "cgame/cg_saga.c:CG_SagaObjectiveCompleted": [
+                  "src/game/jkx/mp/ObjectiveNotice.inl:ObjectiveMessageMP"
+                ]
+              },
+              "notes": "Route the completed objective to each viewer. The winning side supplies the objective. The viewer selects its Imperial or Rebel message and sound. Both arenas consume the native center notice. Outcast uses console output and Academy uses a HUD message. Missing retail fallback samples remain silent.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "No Saga objective completion event is produced by JK2MP rules. The objective and relay dispatch in ReadAcademyScenery belongs to Academy Siege only and cannot publish Outcast team messages.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-saga-objective"
+              "result": "adapted",
+              "notes": "The winning side supplies the objective. The viewer selects its Imperial or Rebel message and sound. Both arenas consume the native center notice. Outcast uses console output and Academy uses a HUD message. Missing retail fallback samples remain silent.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "No Saga objective completion event is produced by JK2MP rules. The objective and relay dispatch in ReadAcademyScenery belongs to Academy Siege only and cannot publish Outcast team messages.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-saga-objective"
+              "result": "partial",
+              "notes": "The winning side supplies the objective. The viewer selects its Imperial or Rebel message and sound. Both arenas consume the native center notice. Outcast uses console output and Academy uses a HUD message. Missing retail fallback samples remain silent.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             }
           },
           "source": [
             "cgame/cg_saga.c:CG_SagaObjectiveCompleted"
           ],
-          "notes": "No Saga objective completion event is produced by JK2MP rules. The objective and relay dispatch in ReadAcademyScenery belongs to Academy Siege only and cannot publish Outcast team messages.",
-          "classification": "unresolved",
+          "notes": "No Saga objective completion event is produced by JK2MP rules. The objective and relay dispatch in ReadAcademyScenery belongs to Academy Siege only and cannot publish Outcast team messages. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-saga-objective. H21. The winning side supplies the objective. The viewer selects its Imperial or Rebel message and sound. Both arenas consume the native center notice. Outcast uses console output and Academy uses a HUD message. Missing retail fallback samples remain silent.",
+          "classification": "exclusive",
           "status": {
-            "rule": "missing"
-          }
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/mp/ObjectiveNotice.inl:ObjectiveMessageMP",
+          "reviewed": [
+            "cgame/cg_saga.c:CG_SagaObjectiveCompleted"
+          ],
+          "decisionOwner": "JKX"
         },
         "jk3sp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-saga-objective",
@@ -735,7 +803,35 @@
           },
           "excluded": "GT_SAGA uses Outcast MP team data. Academy Siege has separate events."
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "saga-objective",
+          "id": "presentation.saga-objective.mp.h21",
+          "mode": "mp",
+          "label": "Route the completed objective to each viewer",
+          "relationship": "exclusive",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/ObjectiveNotice.inl:ObjectiveMessageMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp"
+                ],
+                "notes": "Route the completed objective to each viewer. The winning side supplies the objective. The viewer selects its Imperial or Rebel message and sound. Both arenas consume the native center notice. Outcast uses console output and Academy uses a HUD message. Missing retail fallback samples remain silent. Only the Imperial and Rebel branch is part of this Saga mapping.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/ObjectiveNotice.inl","function":"jkx::ObjectiveMessageMP","usr":"c:ObjectiveNotice.inl@N@jkx@F@ObjectiveMessageMP#I#I#","kind":"Function","context":[],"line":4,"column":1,"endLine":44,"endColumn":2,"provisional":false,"fingerprint":"06ceb6e7aee00850a60455446871d420c24f471194ec6c0bb9221b8b10f816bc","structure":"38dd9071aad15e6368e7e9b1e7621fedebbd7a02d2d9ae0f03530e95c072750e","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"NoticeObjectiveMP","usr":"c:@N@jkx@F@NoticeObjectiveMP#I#"},{"kind":"DeclRef","name":"notice","usr":""},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"wantSpectate","usr":"c:@S@idPlayer@FI@wantSpectate"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"DeclRef","name":"team","usr":""},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"DeclRef","name":"team","usr":""},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"DeclRef","name":"notice","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"NoticeActivatorMP","usr":"c:@N@jkx@F@NoticeActivatorMP#I#"},{"kind":"DeclRef","name":"notice","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"MultiplayerResolveMapDecl","usr":"c:@F@MultiplayerResolveMapDecl#*1C#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"serverInfo","usr":"c:@S@idGameLocal@FI@serverInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"team","usr":""},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"DeclRef","name":"team","usr":""},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"won","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"won","usr":""},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"Member","name":"PlayShaderDirectly","usr":"c:@S@idSoundSystem@F@PlayShaderDirectly#I#*1C#I#"},{"kind":"DeclRef","name":"soundSystem","usr":"c:@soundSystem"},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"Icmpn","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"message","usr":""},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK2MP","usr":"c:@N@jkx@E@gameVariant_t"},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"CPARM_TEAM","usr":"c:@S@idMultiplayerGame"},{"kind":"DeclRef","name":"team","usr":""},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"CPARM_TEAM","usr":"c:@S@idMultiplayerGame"},{"kind":"DeclRef","name":"team","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_saga.c:CG_SagaObjectiveCompleted"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.saga-round",
@@ -755,35 +851,42 @@
           "excluded": "GT_SAGA uses Outcast MP team data. Academy Siege has separate events."
         },
         "jk2mp": {
-          "reference": "jkx-presentation-source-inventory.md#implementation-presentation-saga-round",
+          "reference": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "CG_SagaRoundOver. DrawMatch consumes native match state, without an Outcast Saga winning-team event or Saga round messages.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-saga-round",
+              "result": "direct",
               "bindings": {
-                "cgame/cg_saga.c:CG_SagaRoundOver": []
-              }
+                "cgame/cg_saga.c:CG_SagaRoundOver": [
+                  "src/game/jkx/mp/ObjectiveNotice.inl:ObjectiveMessageMP"
+                ]
+              },
+              "notes": "Route victory or defeat to each viewer. The viewer side supplies its own round group before win or loss selects the text and cue. Both arenas consume the native center notice. Outcast uses console output and Academy uses a HUD message. Missing retail fallback samples remain silent.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "callTree": {
-              "result": "missing",
-              "notes": "Q4 match completion reports native team scores. No JK2MP Saga round winner, loser text or per-team outcome state is produced. Academy Siege executes separately.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-saga-round"
+              "result": "adapted",
+              "notes": "The viewer side supplies its own round group before win or loss selects the text and cue. Both arenas consume the native center notice. Outcast uses console output and Academy uses a HUD message. Missing retail fallback samples remain silent.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Q4 match completion reports native team scores. No JK2MP Saga round winner, loser text or per-team outcome state is produced. Academy Siege executes separately.",
-              "evidence": "jkx-presentation-source-inventory.md#implementation-presentation-saga-round"
+              "result": "partial",
+              "notes": "The viewer side supplies its own round group before win or loss selects the text and cue. Both arenas consume the native center notice. Outcast uses console output and Academy uses a HUD message. Missing retail fallback samples remain silent.",
+              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
             }
           },
           "source": [
             "cgame/cg_saga.c:CG_SagaRoundOver"
           ],
-          "notes": "Q4 match completion reports native team scores. No JK2MP Saga round winner, loser text or per-team outcome state is produced. Academy Siege executes separately.",
-          "classification": "unresolved",
+          "notes": "Q4 match completion reports native team scores. No JK2MP Saga round winner, loser text or per-team outcome state is produced. Academy Siege executes separately. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-saga-round. H21. The viewer side supplies its own round group before win or loss selects the text and cue. Both arenas consume the native center notice. Outcast uses console output and Academy uses a HUD message. Missing retail fallback samples remain silent.",
+          "classification": "exclusive",
           "status": {
-            "rule": "missing"
-          }
+            "rule": "partial"
+          },
+          "owner": "src/game/jkx/mp/ObjectiveNotice.inl:ObjectiveMessageMP",
+          "reviewed": [
+            "cgame/cg_saga.c:CG_SagaRoundOver"
+          ],
+          "decisionOwner": "JKX"
         },
         "jk3sp": {
           "reference": "jkx-presentation-source-inventory.md#scope-presentation-saga-round",
@@ -803,7 +906,35 @@
           },
           "excluded": "GT_SAGA uses Outcast MP team data. Academy Siege has separate events."
         }
-      }
+      },
+      "blockMap": [
+        {
+          "subsystem": "presentation",
+          "responsibility": "saga-round",
+          "id": "presentation.saga-round.mp.h21",
+          "mode": "mp",
+          "label": "Route victory or defeat to each viewer",
+          "relationship": "exclusive",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/ObjectiveNotice.inl:ObjectiveMessageMP",
+              "sharing": {
+                "variants": [
+                  "jk2mp"
+                ],
+                "notes": "Route victory or defeat to each viewer. The viewer side supplies its own round group before win or loss selects the text and cue. Both arenas consume the native center notice. Outcast uses console output and Academy uses a HUD message. Missing retail fallback samples remain silent. Only the Imperial and Rebel branch is part of this Saga mapping.",
+                "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/ObjectiveNotice.inl","function":"jkx::ObjectiveMessageMP","usr":"c:ObjectiveNotice.inl@N@jkx@F@ObjectiveMessageMP#I#I#","kind":"Function","context":[],"line":4,"column":1,"endLine":44,"endColumn":2,"provisional":false,"fingerprint":"06ceb6e7aee00850a60455446871d420c24f471194ec6c0bb9221b8b10f816bc","structure":"38dd9071aad15e6368e7e9b1e7621fedebbd7a02d2d9ae0f03530e95c072750e","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"NoticeObjectiveMP","usr":"c:@N@jkx@F@NoticeObjectiveMP#I#"},{"kind":"DeclRef","name":"notice","usr":""},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"wantSpectate","usr":"c:@S@idPlayer@FI@wantSpectate"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"DeclRef","name":"team","usr":""},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"DeclRef","name":"team","usr":""},{"kind":"DeclRef","name":"TEAM_STROGG","usr":"c:@EA@team_t@TEAM_STROGG"},{"kind":"DeclRef","name":"notice","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"NoticeActivatorMP","usr":"c:@N@jkx@F@NoticeActivatorMP#I#"},{"kind":"DeclRef","name":"notice","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"MultiplayerResolveMapDecl","usr":"c:@F@MultiplayerResolveMapDecl#*1C#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"serverInfo","usr":"c:@S@idGameLocal@FI@serverInfo"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"team","usr":""},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"TEAM_MARINE","usr":"c:@EA@team_t@TEAM_MARINE"},{"kind":"DeclRef","name":"team","usr":""},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"local","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"won","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"side","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"map","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"viewer","usr":""},{"kind":"DeclRef","name":"won","usr":""},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"Member","name":"PlayShaderDirectly","usr":"c:@S@idSoundSystem@F@PlayShaderDirectly#I#*1C#I#"},{"kind":"DeclRef","name":"soundSystem","usr":"c:@soundSystem"},{"kind":"DeclRef","name":"sound","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"Icmpn","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"message","usr":""},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"message","usr":""},{"kind":"DeclRef","name":"message","usr":""},{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JK2MP","usr":"c:@N@jkx@E@gameVariant_t"},{"kind":"Member","name":"Printf","usr":"c:@S@idGameLocal@F@Printf#*1C.#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"text","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"DeclRef","name":"CPARM_TEAM","usr":"c:@S@idMultiplayerGame"},{"kind":"DeclRef","name":"team","usr":""},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"objective","usr":""},{"kind":"Member","name":"GetLocalizedString","usr":"c:@S@idCommon@F@GetLocalizedString#*1C#"},{"kind":"DeclRef","name":"common","usr":"c:@common"},{"kind":"DeclRef","name":"CPARM_TEAM","usr":"c:@S@idMultiplayerGame"},{"kind":"DeclRef","name":"team","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "cgame/cg_saga.c:CG_SagaRoundOver"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "presentation.save-list",
