@@ -34529,7 +34529,7 @@
         {
           "target": "src/game/jkx/jk3sp/weapon/Saber.inl:jkxWeaponSaber::AdjustAttackJK3",
           "commit": "723546bbb3d4",
-          "digest": "d636644ee6217e8fb4f65c21efc1fb3930077fab1015581d920e712619939473"
+          "digest": "7b947eeeef078eaeaeba6b5c745de5454eaecff9479fd8f191ddf1ffecc5eee0"
         },
         {
           "target": "src/game/jkx/jk3sp/weapon/SaberCombat.h:AttackMotionJK3",
@@ -58167,6 +58167,7 @@
         "bots.roster"
       ],
       "presentation": [
+        "presentation.client-config",
         "presentation.client-reset",
         "presentation.client-world",
         "presentation.concussion-beam",
@@ -58175,6 +58176,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.loading",
         "presentation.localized-token",
         "presentation.menu-bind",
         "presentation.menu-conditions",
@@ -58185,6 +58187,7 @@
         "presentation.muzzle-charge",
         "presentation.npc-client-lifetime",
         "presentation.overlay-order",
+        "presentation.screenshot-format",
         "presentation.selector-timing",
         "presentation.server-command-dispatch",
         "presentation.sight-reveal",
@@ -58349,6 +58352,7 @@
         "world.swept-triggers"
       ],
       "systems": [
+        "systems.client-end-frame",
         "systems.client-frame",
         "systems.cvar-registration",
         "systems.entity-parser",
