@@ -22368,7 +22368,7 @@
       "caller": "FormatUseScriptSwitch → jkxSetUseScript",
       "decision": "Restrict SET_USESCRIPT to converter-enabled crystal callbacks and a validated alternate function or disable request. This does not support arbitrary replacement of BSET_USE.",
       "proposal": true,
-      "digest": "ac352d2d5581eccd1ae71909baba87b69efdbb7d8922203d4de696258c535ce0"
+      "digest": "f9215174b32737abfd57c5689b95d6d5b0cab0a971f62eb021c96406fccceab5"
     },
     {
       "target": "src/game/jkx/jk3sp/script/Campaign.cpp:ForceStatus",
@@ -40365,7 +40365,7 @@
         {
           "target": "src/game/jkx/sp/script/AffectEvents.inl:idEntity::Event_InsertLoopClear",
           "commit": "63af3d598d66",
-          "digest": "2411d713d17139ca0069be77280a59bdba7a1f2bc26a76ca3ad8cb01e6fcdfaf"
+          "digest": "146b965a8a9f511da61e404cbb7fa64718a1bf1398918f286c1d2dfd99f5cff5"
         }
       ],
       "kind": "decision",
@@ -40722,7 +40722,7 @@
         {
           "target": "src/game/jkx/sp/script/VariableEvents.inl:ScriptVariable",
           "commit": "63af3d598d66",
-          "digest": "c049c01423f513aebe436b7860a70478ae15c0d7dc7947a169b50eafd0fd862f"
+          "digest": "85b5bbf9f3813ad493c554d93ba094c6cdbc8eb79a5812b71764593b19e3d8e1"
         }
       ],
       "kind": "support",
@@ -58251,6 +58251,7 @@
         "world.object-trajectory",
         "world.panel-turret",
         "world.pendulum",
+        "world.script-occupancy",
         "world.secret",
         "world.security-key",
         "world.security-key-grant",
@@ -58277,6 +58278,7 @@
         "systems.travel"
       ],
       "mission": [
+        "mission.actor-senses",
         "mission.actor-stats",
         "mission.actor-vitals",
         "mission.affect",
@@ -58294,6 +58296,7 @@
         "mission.model-playback",
         "mission.movement-orders",
         "mission.mover-interpolation",
+        "mission.named-removal",
         "mission.named-task",
         "mission.parameters",
         "mission.property-dispatch",
