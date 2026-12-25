@@ -1140,8 +1140,8 @@
                 "variants": [
                   "jk3mp"
                 ],
-                "notes": "X10 Damage via npc.walker-component-pain.mp.x103 in jk3mp. See impact, replica and effect dispatch in the inventory.",
-                "evidence": "jkx-npc-source-inventory.md#x10-impacts-and-damage"
+                "notes": "X10 Damage via npc.walker-component-pain.mp.x103 in jk3mp. See impact, replica and effect dispatch in the inventory. X10 keeps existing caller scope. Fighter overrides require Academy hulls, timed boundary scans are arena-only and jet steering stays on the specialist path.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-flight-and-recovery"
               }
             },
             {

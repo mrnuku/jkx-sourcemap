@@ -23457,7 +23457,7 @@
       "caller": "jkxNPC::StaffKnockdown",
       "decision": "Boba_StopKnockdown distinguishes flight from grounded responses. JKX rejects knockdown during flight, preserves active evasion and restores the crouch hull if a selected roll cannot acquire its clip. Academy MP has separate NPC_AI_Jedi logic.",
       "proposal": true,
-      "digest": "0b20d9cf6dc6d2aec32e8ba3726c490ec214b5e7bac0306adb09025abbfcdcaf"
+      "digest": "6b9b2cdb7f00d080f8d2c0d043b3f4c58906fcdc140c811610389b926165e62f"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::BobaTacticsSelect",
@@ -24977,7 +24977,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::BobaUpdate",
           "commit": "0ff0d321d28f",
-          "digest": "e8f034b7a5295c519612c305f05342eb39a2dc6285a0b84dbdaa475ed9e23ae4"
+          "digest": "6e2030cfe38de5b677d6d4c1383e1abaf24feea47e41ce1ebed95cd66b85dfba"
         }
       ],
       "kind": "decision",
@@ -25220,7 +25220,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::CheckJetJump",
           "commit": "d54677cdcce9",
-          "digest": "4e299eccb91e165d3282fa40780136931be4c1b113235a20df25406743db025e"
+          "digest": "e481be1388a3dceee7e044e508205c9384bf66f5384c238383c3afd07ab4fe35"
         }
       ],
       "kind": "decision",
@@ -25802,7 +25802,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::AdjustFlySpeed",
           "commit": "61b4a1e7fc1c",
-          "digest": "a6e969fb3bd2f91e02ea5bdf73fc509a11c6a11fad3348249e496a561c556627"
+          "digest": "3ab2f4679c11a010486f864a8c855a96080cba6130c0fa194ef62ecfda87e12f"
         }
       ],
       "kind": "mixed",
@@ -25887,7 +25887,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Troop.inl:jkxStormtrooper::StartReaction",
           "commit": "fb5e7df586c8",
-          "digest": "67a3379df8b5afb1e12b1362d9bbdead4b55aea14207a701f4cf5288faa10c75"
+          "digest": "dbe8549c5a9e3f9910f3678e10696d63959c6b7ba6ee801cfa3efe7ec472c586"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/Troop.inl:jkxStormtrooper::State_Reaction",
@@ -41038,7 +41038,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::GetEyePosition",
           "commit": "2fb82fca550d",
-          "digest": "8833fb55fec1635ed0679c5baa9863ac3c3462cf869cf489f96bb53ef6102612"
+          "digest": "c2f56722ebc53cc7cc357e3b860e328ad66e56550b0f2c78da711eac896bdbcc"
         },
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::GetNominalShotRay",
@@ -58058,6 +58058,7 @@
         "presentation.fighter-camera",
         "presentation.flight-sound",
         "presentation.goggles",
+        "presentation.impact",
         "presentation.inventory",
         "presentation.inventory-command",
         "presentation.inventory-strip",
@@ -58065,6 +58066,7 @@
         "presentation.lightning-arcs",
         "presentation.loading",
         "presentation.localized-token",
+        "presentation.menu-actions",
         "presentation.menu-bind",
         "presentation.menu-conditions",
         "presentation.menu-override",
@@ -58131,6 +58133,7 @@
         "npc.danger-response",
         "npc.enemy-assignment",
         "npc.fire-lane",
+        "npc.galak-laser",
         "npc.galak-movement",
         "npc.goal-stack",
         "npc.goal-test",
@@ -58283,6 +58286,7 @@
         "weapon.flechette-proximity"
       ],
       "jedi": [
+        "jedi.cloak",
         "jedi.combat-order",
         "jedi.confusion-cue",
         "jedi.deflect-cue",
@@ -58295,6 +58299,7 @@
         "jedi.hunt",
         "jedi.kata-choice",
         "jedi.parry-delay",
+        "jedi.resistance-cue",
         "jedi.scepter-beam-start",
         "jedi.scepter-contact",
         "jedi.scepter-slam",

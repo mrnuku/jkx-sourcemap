@@ -61,12 +61,12 @@
           "excluded": "Path-corner trains and moving models lack the scripted TieFighterThink bank and opportunistic fire decision. Pilot commands are a separate operation."
         },
         "jk3sp": {
-          "reference": "jkx-world-source-inventory.md#review-world-fighter-flyby",
+          "reference": "jkx-world-source-inventory.md#x10-flight-and-recovery",
           "reconciliation": {
             "structure": {
               "result": "split",
-              "notes": "Trace the reference decisions to src/game/jkx/sp/entity/Flyby.cpp:jkxFlyby::Spawn",
-              "evidence": "jkx-world-source-inventory.md#w8-scripted-flybys",
+              "notes": "Trace the reference decisions to src/game/jkx/sp/entity/Flyby.cpp:jkxFlyby::Spawn Earlier review jkx-world-source-inventory.md#w8-scripted-flybys. X10 Asset and mover owners need models/test/mikeg/tie_fighter.md3 and an authored mover to check bank and fire before movement.",
+              "evidence": "jkx-world-source-inventory.md#x10-flight-and-recovery",
               "bindings": {
                 "game/g_breakable.cpp:TieFighterThink": [
                   "src/game/jkx/sp/entity/Flyby.cpp:jkxFlyby::Spawn",
@@ -81,19 +81,19 @@
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Campaign flight conversion gates by alias, model and title. Outcast gives the passive X-wing a native mover with east and west tracks. Academy uses map fighter activation, not automatic test-model fire. Production scripts and audio exported for both titles.",
-              "evidence": "jkx-world-source-inventory.md#w8-flight-receivers-and-production-audio"
+              "notes": "Campaign flight conversion gates by alias, model and title. Outcast gives the passive X-wing a native mover with east and west tracks. Academy uses map fighter activation, not automatic test-model fire. Production scripts and audio exported for both titles. Earlier review jkx-world-source-inventory.md#w8-flight-receivers-and-production-audio. X10 Asset and mover owners need models/test/mikeg/tie_fighter.md3 and an authored mover to check bank and fire before movement.",
+              "evidence": "jkx-world-source-inventory.md#x10-flight-and-recovery"
             },
             "behavior": {
               "result": "partial",
-              "notes": "The ordinary fighter suppresses automatic fire. Destructive map fighters use paired shots. Byss player AFFECT and six tracks resolve. The separate per-frame mover in g_main still requires the unshipped models/test/mikeg/tie_fighter.md3 and an authored mover. Verify its autonomous think before movement when available.",
-              "evidence": "jkx-world-source-inventory.md#w8-flight-receivers-and-production-audio"
+              "notes": "The ordinary fighter suppresses automatic fire. Destructive map fighters use paired shots. Byss player AFFECT and six tracks resolve. The separate per-frame mover in g_main still requires the unshipped models/test/mikeg/tie_fighter.md3 and an authored mover. Verify its autonomous think before movement when available. Earlier review jkx-world-source-inventory.md#w8-flight-receivers-and-production-audio. X10 Asset and mover owners need models/test/mikeg/tie_fighter.md3 and an authored mover to check bank and fire before movement.",
+              "evidence": "jkx-world-source-inventory.md#x10-flight-and-recovery"
             }
           },
           "source": [
             "game/g_breakable.cpp:TieFighterThink"
           ],
-          "notes": "The ordinary fighter suppresses automatic fire. Destructive map fighters use paired shots. Byss player AFFECT and six tracks resolve. The separate per-frame mover in g_main still requires the unshipped models/test/mikeg/tie_fighter.md3 and an authored mover. Verify its autonomous think before movement when available.",
+          "notes": "The ordinary fighter suppresses automatic fire. Destructive map fighters use paired shots. Byss player AFFECT and six tracks resolve. The separate per-frame mover in g_main still requires the unshipped models/test/mikeg/tie_fighter.md3 and an authored mover. Verify its autonomous think before movement when available. Earlier review jkx-world-source-inventory.md#review-world-fighter-flyby. X10 Asset and mover owners need models/test/mikeg/tie_fighter.md3 and an authored mover to check bank and fire before movement.",
           "classification": "specialized",
           "status": {
             "rule": "partial"

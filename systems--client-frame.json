@@ -242,8 +242,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "CalculateRenderView requests OffsetThirdPersonView. Its clip branch traces and adjusts blocked camera positions in both campaign and match views. Private cameras and unclipped views bypass this adjustment. (c54fdfc3)",
-                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+                "notes": "CalculateRenderView requests OffsetThirdPersonView. Its clip branch traces and adjusts blocked camera positions in both campaign and match views. Private cameras and unclipped views bypass this adjustment. (c54fdfc3) X10 keeps existing caller scope. Fighter overrides require Academy hulls, timed boundary scans are arena-only and jet steering stays on the specialist path.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-flight-and-recovery"
               }
             }
           ],
@@ -279,8 +279,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "CalculateRenderView samples the presentation clock. Normal views use the same presentation time while demos and timedemos use simulation time. The paused-menu exception is SP only. (668c7c03d)",
-                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+                "notes": "CalculateRenderView samples the presentation clock. Normal views use the same presentation time while demos and timedemos use simulation time. The paused-menu exception is SP only. (668c7c03d) X10 keeps existing caller scope. Fighter overrides require Academy hulls, timed boundary scans are arena-only and jet steering stays on the specialist path.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-flight-and-recovery"
               }
             }
           ],
@@ -352,8 +352,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "CalculateRenderView requests OffsetThirdPersonView. Its clip branch traces and adjusts blocked camera positions in both campaign and match views. Private cameras and unclipped views bypass this adjustment. (c54fdfc3)",
-                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+                "notes": "CalculateRenderView requests OffsetThirdPersonView. Its clip branch traces and adjusts blocked camera positions in both campaign and match views. Private cameras and unclipped views bypass this adjustment. (c54fdfc3) X10 keeps existing caller scope. Fighter overrides require Academy hulls, timed boundary scans are arena-only and jet steering stays on the specialist path.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-flight-and-recovery"
               }
             }
           ],
@@ -389,8 +389,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "CalculateRenderView samples the presentation clock. Normal views use the same presentation time while demos and timedemos use simulation time. The paused-menu exception is SP only. (668c7c03d)",
-                "evidence": "jkx-implementation-sharing.md#presentation-and-client-services"
+                "notes": "CalculateRenderView samples the presentation clock. Normal views use the same presentation time while demos and timedemos use simulation time. The paused-menu exception is SP only. (668c7c03d) X10 keeps existing caller scope. Fighter overrides require Academy hulls, timed boundary scans are arena-only and jet steering stays on the specialist path.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-flight-and-recovery"
               }
             }
           ],

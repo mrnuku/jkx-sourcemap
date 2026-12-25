@@ -34,8 +34,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Autonomous enemy checks defer to CinematicOwnsBehavior for global, explicit order or passive actor cinematics. (fe51179e6) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
-                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
+                "notes": "Autonomous enemy checks defer to CinematicOwnsBehavior for global, explicit order or passive actor cinematics. (fe51179e6) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers. X10 keeps existing caller scope. Fighter overrides require Academy hulls, timed boundary scans are arena-only and jet steering stays on the specialist path.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-flight-and-recovery"
               }
             },
             {
