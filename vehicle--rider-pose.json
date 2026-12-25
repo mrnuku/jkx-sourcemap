@@ -1197,8 +1197,8 @@
                 "variants": [
                   "jk3sp"
                 ],
-                "notes": "X10 LinkVehicleCallbacks via vehicle.spawn-activation.sp.v0 in jk3sp. See actor, seat and local input dispatch in the inventory.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "X10 LinkVehicleCallbacks via vehicle.spawn-activation.sp.v0 in jk3sp. See actor, seat and local input dispatch in the inventory. X11 traced effect templates, birth, rendering, movement, speaker and replay callers through their title and mode gates.",
+                "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
               }
             },
             {

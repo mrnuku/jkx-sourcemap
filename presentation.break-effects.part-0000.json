@@ -7,25 +7,44 @@
 }],
 [["variants"],{
   "jk2sp": {
-    "reference": "jkx-presentation-source-inventory.md#h11-impacts",
+    "reference": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience",
     "reconciliation": {
-      "structure": "pending",
-      "callTree": "pending",
+      "structure": {
+        "result": "split",
+        "notes": "Previously pending. Traced CG_MiscModelExplosion through brush and model death to the effect bank. Earlier review jkx-presentation-source-inventory.md#x11-breakage-and-ambience. X11 Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+        "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience",
+        "bindings": {
+          "cgame/cg_effects.cpp:CG_MiscModelExplosion": [
+            "src/game/jkx/jk3mp/entity/BrushChunk.cpp:CampaignBreakExplosion",
+            "src/game/jkx/jk3mp/entity/BrushChunk.cpp:BreakSize",
+            "src/game/jkx/jk3mp/entity/BrushChunk.cpp:MiscModelExplosion",
+            "src/game/jkx/jk3mp/entity/ChunkPolicy.h:ChunkBursts",
+            "src/tools/q3converter/Q3Rotor.inl:ExportChunkBank",
+            "src/tools/q3converter/Q3RotorEffects.inl:RotorGraph",
+            "src/tools/q3converter/Q3RotorEffects.inl:RotorPrimitive"
+          ]
+        }
+      },
+      "callTree": {
+        "result": "adapted",
+        "notes": "Previously pending. Traced CG_MiscModelExplosion through brush and model death to the effect bank. Earlier review jkx-presentation-source-inventory.md#x11-breakage-and-ambience. X11 Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+        "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
+      },
       "behavior": {
-        "result": "partial",
-        "notes": "WriteCollisionMap distinguishes heavy, glass and thin breakables and emits the corresponding fx_break key. It does not reproduce the full debris material and size matrix.",
-        "evidence": "jkx-presentation-source-inventory.md#review-presentation-break-effects"
+        "result": "matched",
+        "notes": "WriteCollisionMap distinguishes heavy, glass and thin breakables and emits the corresponding fx_break key. It does not reproduce the full debris material and size matrix. Earlier review jkx-presentation-source-inventory.md#review-presentation-break-effects. X11 Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+        "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
       }
     },
     "source": [
       "cgame/cg_effects.cpp:CG_MiscModelExplosion"
     ],
-    "notes": "g_breakable calls CG_MiscModelExplosion for destruction bounds. WriteCollisionMap distinguishes heavy, glass and thin breakables and emits the corresponding fx_break key. It does not reproduce the full debris material and size matrix. Prior review at jkx-presentation-source-inventory.md#review-presentation-break-effects. H11. Glass is bound independently. World conversion must expose remaining material and size inputs before matching heavy, thin and custom explosions.",
-    "classification": "specialized",
+    "notes": "g_breakable calls CG_MiscModelExplosion for destruction bounds. WriteCollisionMap distinguishes heavy, glass and thin breakables and emits the corresponding fx_break key. It does not reproduce the full debris material and size matrix. Prior review at jkx-presentation-source-inventory.md#review-presentation-break-effects. H11. Glass is bound independently. World conversion must expose remaining material and size inputs before matching heavy, thin and custom explosions. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X11 Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+    "classification": "common",
     "status": {
-      "rule": "partial"
+      "rule": "implemented"
     },
-    "owner": "src/tools/q3converter/Q3Map.cpp:WriteCollisionMap",
+    "owner": "src/game/jkx/jk3mp/entity/BrushChunk.cpp:CampaignBreakExplosion",
     "decisionOwner": "JKX"
   },
   "jk2mp": {
@@ -38,68 +57,82 @@
     "excluded": "Outcast MP has surface explosions without the material-pair dispatcher."
   },
   "jk3sp": {
-    "reference": "jkx-presentation-source-inventory.md#h11-impacts",
+    "reference": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience",
     "reconciliation": {
       "structure": {
-        "result": "missing",
-        "notes": "CG_MiscModelExplosion. g_breakable sends absolute bounds and material to CG_MiscModelExplosion. ReadAcademyScenery marks supported breakables breakableNoExplosion. The map writer suppresses the generic heavy explosion rather than choosing an authored material and size effect.",
-        "evidence": "jkx-presentation-source-inventory.md#review-presentation-break-effects",
+        "result": "split",
+        "notes": "CG_MiscModelExplosion. g_breakable sends absolute bounds and material to CG_MiscModelExplosion. ReadAcademyScenery marks supported breakables breakableNoExplosion. The map writer suppresses the generic heavy explosion rather than choosing an authored material and size effect. Earlier review jkx-presentation-source-inventory.md#review-presentation-break-effects. X11 Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+        "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience",
         "bindings": {
-          "cgame/cg_effects.cpp:CG_MiscModelExplosion": []
+          "cgame/cg_effects.cpp:CG_MiscModelExplosion": [
+            "src/game/jkx/jk3mp/entity/BrushChunk.cpp:CampaignBreakExplosion",
+            "src/game/jkx/jk3mp/entity/BrushChunk.cpp:BreakSize",
+            "src/game/jkx/jk3mp/entity/BrushChunk.cpp:MiscModelExplosion",
+            "src/game/jkx/jk3mp/entity/ChunkPolicy.h:ChunkBursts",
+            "src/tools/q3converter/Q3Rotor.inl:ExportChunkBank",
+            "src/tools/q3converter/Q3RotorEffects.inl:RotorGraph",
+            "src/tools/q3converter/Q3RotorEffects.inl:RotorPrimitive"
+          ]
         }
       },
       "callTree": {
-        "result": "missing",
-        "notes": "ReadAcademyScenery marks supported breakables breakableNoExplosion. The map writer suppresses the generic blast without passing bounding dimensions and material to a client explosion selector.",
-        "evidence": "jkx-presentation-source-inventory.md#review-presentation-break-effects"
+        "result": "adapted",
+        "notes": "ReadAcademyScenery marks supported breakables breakableNoExplosion. The map writer suppresses the generic blast without passing bounding dimensions and material to a client explosion selector. Earlier review jkx-presentation-source-inventory.md#review-presentation-break-effects. X11 Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+        "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
       },
       "behavior": {
-        "result": "missing",
-        "notes": "ReadAcademyScenery marks supported breakables breakableNoExplosion. The map writer suppresses the generic heavy explosion rather than choosing an authored material and size effect.",
-        "evidence": "jkx-presentation-source-inventory.md#review-presentation-break-effects"
+        "result": "matched",
+        "notes": "ReadAcademyScenery marks supported breakables breakableNoExplosion. The map writer suppresses the generic heavy explosion rather than choosing an authored material and size effect. Earlier review jkx-presentation-source-inventory.md#review-presentation-break-effects. X11 Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+        "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
       }
     },
     "source": [
       "cgame/cg_effects.cpp:CG_MiscModelExplosion"
     ],
-    "notes": "g_breakable sends absolute bounds and material to CG_MiscModelExplosion. ReadAcademyScenery marks supported breakables breakableNoExplosion. The map writer suppresses the generic heavy explosion rather than choosing an authored material and size effect. Prior review at jkx-presentation-source-inventory.md#review-presentation-break-effects. H11. Glass is bound independently. World conversion must expose remaining material and size inputs before matching heavy, thin and custom explosions.",
-    "classification": "unresolved",
+    "notes": "g_breakable sends absolute bounds and material to CG_MiscModelExplosion. ReadAcademyScenery marks supported breakables breakableNoExplosion. The map writer suppresses the generic heavy explosion rather than choosing an authored material and size effect. Prior review at jkx-presentation-source-inventory.md#review-presentation-break-effects. H11. Glass is bound independently. World conversion must expose remaining material and size inputs before matching heavy, thin and custom explosions. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X11 Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+    "classification": "common",
     "status": {
-      "rule": "missing"
-    }
+      "rule": "implemented"
+    },
+    "owner": "src/game/jkx/jk3mp/entity/BrushChunk.cpp:CampaignBreakExplosion"
   },
   "jk3mp": {
-    "reference": "jkx-presentation-source-inventory.md#h11-impacts",
+    "reference": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience",
     "reconciliation": {
       "structure": {
         "result": "split",
+        "notes": "Relay Academy brush material and size to client debris. The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X11 Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+        "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience",
         "bindings": {
           "cgame/cg_effects.c:CG_MiscModelExplosion": [
             "src/game/jkx/jk3mp/entity/BrushChunk.cpp:jkx::BrushChunks",
-            "src/game/jkx/jk3mp/entity/BrushChunk.cpp:MiscModelExplosion"
+            "src/game/jkx/jk3mp/entity/BrushChunk.cpp:MiscModelExplosion",
+            "src/game/jkx/jk3mp/entity/BrushChunk.cpp:BreakSize",
+            "src/game/jkx/jk3mp/entity/ChunkPolicy.h:ChunkBursts",
+            "src/tools/q3converter/Q3Rotor.inl:ExportChunkBank",
+            "src/tools/q3converter/Q3RotorEffects.inl:RotorGraph",
+            "src/tools/q3converter/Q3RotorEffects.inl:RotorPrimitive"
           ]
-        },
-        "notes": "Relay Academy brush material and size to client debris. The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding.",
-        "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+        }
       },
       "callTree": {
         "result": "adapted",
-        "notes": "The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding.",
-        "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+        "notes": "The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X11 Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+        "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
       },
       "behavior": {
-        "result": "partial",
-        "notes": "The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding.",
-        "evidence": "jkx-presentation-source-inventory.md#h11-impacts"
+        "result": "matched",
+        "notes": "The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X11 Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+        "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
       }
     },
     "source": [
       "cgame/cg_effects.c:CG_MiscModelExplosion"
     ],
-    "notes": "cg_event decodes bounds, size and chunk type before CG_MiscModelExplosion. ReadAcademyScenery marks supported breakables breakableNoExplosion. The map writer suppresses the generic heavy explosion rather than choosing an authored material and size effect. Prior review at jkx-presentation-source-inventory.md#review-presentation-break-effects. H11. The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding.",
+    "notes": "cg_event decodes bounds, size and chunk type before CG_MiscModelExplosion. ReadAcademyScenery marks supported breakables breakableNoExplosion. The map writer suppresses the generic heavy explosion rather than choosing an authored material and size effect. Prior review at jkx-presentation-source-inventory.md#review-presentation-break-effects. H11. The Academy arena sends bounds, material and explosion size before removal. Client debris owns collision and bounce sounds. Check non-brush emitters and every material binding. Earlier review jkx-presentation-source-inventory.md#h11-impacts. X11 Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
     "classification": "specialized",
     "status": {
-      "rule": "partial"
+      "rule": "implemented"
     },
     "owner": "src/game/jkx/jk3mp/entity/BrushChunk.cpp:jkx::BrushChunks",
     "reviewed": [
@@ -118,7 +151,7 @@
 [["blockMap",0,"responsibility"],"break-effects"],
 [["blockMap",0,"id"],"presentation.break-effects.sp.review1"],
 [["blockMap",0,"mode"],"sp"],
-[["blockMap",0,"label"],"Review rule through WriteCollisionMap (JK2SP)"],
+[["blockMap",0,"label"],"Campaign destruction effects by material and size"],
 [["blockMap",0,"relationship"],"specialized"],
 [["blockMap",0,"jkx"],[
   {
@@ -130,6 +163,96 @@
       ],
       "notes": "WriteCollisionMap chooses heavy, glass and thin break effects for converted Outcast breakables. Academy tree and Siege profiles suppress these explosion choices. (35f5e2556) X1.1. The shared brush path exports a render midpoint for audio. Packed breakable lights are confined to SP and Academy MP. Existing world and mover dispatch stays intact. X1.4 follow-up. Campaign model siblings and the Outcast arena debris declaration stay distinct from ruined meshes and the Academy volume writer. X7 flags and objectives. Require an icon for independent Siege markers and read class counts from the installed side and slot. Campaign maps and unapproved loadout requests do not participate. X8 wake and pursue creatures. Resolve named creature aliases before authored type, require the actual rig and retain count, script ownership, health and turf. Other actors preserve the same one-shot and callback defaults. X11 traced scene dispatch through view submission and converter callers. Existing scopes stand except the secondary mover attachment now shared at entity spawn.",
       "evidence": "jkx-presentation-source-inventory.md#x11-scene-and-visibility"
+    }
+  },
+  {
+    "symbol": "src/game/jkx/jk3mp/entity/BrushChunk.cpp:CampaignBreakExplosion",
+    "descriptor": {"file":"src/game/jkx/jk3mp/entity/BrushChunk.cpp","function":"jkx::CampaignBreakExplosion","usr":"c:@N@jkx@F@CampaignBreakExplosion#&$@S@idEntity#b#","kind":"Function","context":[],"line":209,"column":1,"endLine":231,"endColumn":2,"provisional":false,"fingerprint":"5feac21f8d3780d470359ee84f2b48ae540072b06ada435b1d03fbcdbd0703ce","structure":"70f360bc16d7e852bebd99f78db2c1beba5103a8aa6836c602e2625ca52b9bcc","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isMultiplayer","usr":"c:@S@idGameLocal@FI@isMultiplayer"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetLocalPlayer","usr":"c:@S@idGameLocal@F@GetLocalPlayer#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"owner","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"Member","name":"FindEntityDef","usr":"c:@S@idGameLocal@F@FindEntityDef#*1C#b#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"media","usr":""},{"kind":"Member","name":"IsImplicit","usr":"c:@S@idDecl@F@IsImplicit#1"},{"kind":"DeclRef","name":"media","usr":""},{"kind":"Member","name":"material","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@material"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"owner","usr":""},{"kind":"DeclRef","name":"model","usr":""},{"kind":"DeclRef","name":"model","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@S@idBounds@F@operator=#&1$@S@idBounds#"},{"kind":"Member","name":"bounds","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@bounds"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"GetAbsBounds","usr":"c:@S@idPhysics@F@GetAbsBounds#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"owner","usr":""},{"kind":"Member","name":"explosion","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@explosion"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"ChunkSize","usr":"c:@N@jkx@F@ChunkSize#f#"},{"kind":"DeclRef","name":"BreakSize","usr":"c:BrushChunk.cpp@N@jkx@F@BreakSize#&1$@S@idBounds#"},{"kind":"Member","name":"bounds","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@bounds"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"effect","usr":"c:@N@jkx@S@chunkMedia_t@FI@effect"},{"kind":"DeclRef","name":"ChunkMedia","usr":"c:@N@jkx@F@ChunkMedia#$@N@jkx@E@chunkMaterial_t#I#b#"},{"kind":"Member","name":"material","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@material"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"explosion","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@explosion"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"material","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@material"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"SnowyRock","usr":"c:@N@jkx@E@chunkMaterial_t"},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"media","usr":""},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"CXXConstruct","name":"idRandom","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"owner","usr":""},{"kind":"DeclRef","name":"MiscModelExplosion","usr":"c:BrushChunk.cpp@aN@F@MiscModelExplosion#&1$@S@idDict#&1$@aN@S@debris_t#&$@S@idRandom#"},{"kind":"Member","name":"dict","usr":"c:@S@idDeclEntityDef@FI@dict"},{"kind":"DeclRef","name":"media","usr":""},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"cosmetic","usr":""}]},
+    "sharing": {
+      "variants": [
+        "jk2sp",
+        "jk3sp"
+      ],
+      "notes": "X11 CampaignBreakExplosion via presentation.break-effects.sp.review1 in jk2sp, jk3sp. Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+      "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
+    }
+  },
+  {
+    "symbol": "src/game/jkx/jk3mp/entity/BrushChunk.cpp:BreakSize",
+    "descriptor": {"file":"src/game/jkx/jk3mp/entity/BrushChunk.cpp","function":"jkx::BreakSize","usr":"c:BrushChunk.cpp@N@jkx@F@BreakSize#&1$@S@idBounds#","kind":"Function","context":[],"line":205,"column":1,"endLine":207,"endColumn":2,"provisional":false,"fingerprint":"dbca5e96d1f67b7c0945d19bee7dc9ede75009e3381a53f4e8a1b403e0ddf36f","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"Sqrt","usr":"c:@S@idMath"},{"kind":"DeclRef","name":"Sqrt","usr":"c:@S@idMath"},{"kind":"Member","name":"GetVolume","usr":"c:@S@idBounds@F@GetVolume#1"},{"kind":"DeclRef","name":"bounds","usr":""}]},
+    "sharing": {
+      "variants": [
+        "jk2sp",
+        "jk3sp",
+        "jk3mp"
+      ],
+      "notes": "X11 BreakSize via presentation.break-effects.sp.review1 in jk2sp, jk3sp, jk3mp. Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+      "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
+    }
+  },
+  {
+    "symbol": "src/game/jkx/jk3mp/entity/BrushChunk.cpp:MiscModelExplosion",
+    "descriptor": {"file":"src/game/jkx/jk3mp/entity/BrushChunk.cpp","function":"(anonymous namespace)::MiscModelExplosion","usr":"c:BrushChunk.cpp@aN@F@MiscModelExplosion#&1$@S@idDict#&1$@aN@S@debris_t#&$@S@idRandom#","kind":"Function","context":[],"line":52,"column":1,"endLine":66,"endColumn":2,"provisional":false,"fingerprint":"f603d99bcd6deb454f6369474d727426ae9e7f74146c847e3d8c19c0b92f320a","structure":"9b991639070f9a2747790affffeacc59b15f8382d0846df1a6ba82168d531b3f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"ChunkMedia","usr":"c:@N@jkx"},{"kind":"Member","name":"material","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@material"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"explosion","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@explosion"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"ChunkBursts","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"Member","name":"explosion","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@explosion"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"bursts","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"ChunkOrigin","usr":"c:BrushChunk.cpp@aN@F@ChunkOrigin#&1$@S@idBounds#&$@S@idRandom#"},{"kind":"Member","name":"bounds","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@bounds"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"DeclRef","name":"random","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"position","usr":""},{"kind":"Member","name":"GetCenter","usr":"c:@S@idBounds@F@GetCenter#1"},{"kind":"Member","name":"bounds","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@bounds"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"Normalize","usr":"c:@S@idVec3@F@Normalize#"},{"kind":"DeclRef","name":"direction","usr":""},{"kind":"Member","name":"Set","usr":"c:@S@idVec3@F@Set#f#f#f#"},{"kind":"DeclRef","name":"direction","usr":""},{"kind":"Member","name":"effect","usr":"c:@N@jkx@S@chunkMedia_t@FI@effect"},{"kind":"DeclRef","name":"ChunkMedia","usr":"c:@N@jkx"},{"kind":"Member","name":"material","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@material"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"explosion","usr":"c:BrushChunk.cpp@aN@S@debris_t@FI@explosion"},{"kind":"DeclRef","name":"debris","usr":""},{"kind":"Member","name":"RandomInt","usr":"c:@S@idRandom@F@RandomInt#I#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"DeclRef","name":"ClampInt","usr":"c:@S@idMath"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"DeclRef","name":"media","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"choices","usr":""},{"kind":"Member","name":"RandomInt","usr":"c:@S@idRandom@F@RandomInt#I#"},{"kind":"DeclRef","name":"random","usr":""},{"kind":"DeclRef","name":"choices","usr":""},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#&1$@S@idDict#*1C#&1$@S@idVec3#&1$@S@idMat3#b#S3_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"media","usr":""},{"kind":"DeclRef","name":"choice","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"choice","usr":""},{"kind":"DeclRef","name":"key","usr":""},{"kind":"DeclRef","name":"position","usr":""},{"kind":"Member","name":"ToMat3","usr":"c:@S@idVec3@F@ToMat3#1"},{"kind":"DeclRef","name":"direction","usr":""}]},
+    "sharing": {
+      "variants": [
+        "jk2sp",
+        "jk3sp",
+        "jk3mp"
+      ],
+      "notes": "X11 MiscModelExplosion via presentation.break-effects.sp.review1 in jk2sp, jk3sp, jk3mp. Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+      "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
+    }
+  },
+  {
+    "symbol": "src/game/jkx/jk3mp/entity/ChunkPolicy.h:ChunkBursts",
+    "descriptor": {"file":"src/game/jkx/jk3mp/entity/ChunkPolicy.h","function":"jkx::ChunkBursts","usr":"c:@N@jkx@F@ChunkBursts#&1$@N@jkx@S@chunkMedia_t#I#","kind":"Function","context":[],"line":85,"column":1,"endLine":87,"endColumn":2,"provisional":false,"fingerprint":"bcf21e110cf17b2488089f684373dc50e73010b695769b87c26d86e978f8d49e","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"effect","usr":"c:@N@jkx@S@chunkMedia_t@FI@effect"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"Member","name":"bursts","usr":"c:@N@jkx@S@chunkMedia_t@FI@bursts"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"DeclRef","name":"size","usr":""}]},
+    "sharing": {
+      "variants": [
+        "jk2sp",
+        "jk3sp",
+        "jk3mp"
+      ],
+      "notes": "X11 ChunkBursts via presentation.break-effects.sp.review1 in jk2sp, jk3sp, jk3mp. Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+      "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
+    }
+  },
+  {
+    "symbol": "src/tools/q3converter/Q3Rotor.inl:ExportChunkBank",
+    "descriptor": {"file":"src/tools/q3converter/Q3Rotor.inl","function":"ExportChunkBank","usr":"c:Q3Rotor.inl@F@ExportChunkBank#*1C#&1$@S@idStr#S1_#&I#k#&k#S4_#&$@S@idList>#S2_#b#","kind":"Function","context":[],"line":13,"column":1,"endLine":68,"endColumn":2,"provisional":false,"fingerprint":"eb8ecbfc4c5e6eeff615c2af92603f04283bd24cf2f3e7f76a4426093a97c280","structure":"78d2eb8854a34606eee023ed25123d7e9a21290c29f9f6ed87b5bb5a7d32ab8c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#*1C#&1$@S@idStr#"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"groups","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"held","usr":""},{"kind":"DeclRef","name":"owned","usr":""},{"kind":"DeclRef","name":"work","usr":""},{"kind":"DeclRef","name":"output","usr":""},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"source","usr":""},{"kind":"DeclRef","name":"owned","usr":""},{"kind":"DeclRef","name":"source","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"samples","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"root","usr":""},{"kind":"DeclRef","name":"sample","usr":""},{"kind":"DeclRef","name":"shader","usr":""},{"kind":"DeclRef","name":"sample","usr":""},{"kind":"DeclRef","name":"sounds","usr":""},{"kind":"DeclRef","name":"work","usr":""},{"kind":"DeclRef","name":"output","usr":""},{"kind":"DeclRef","name":"owned","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"sample","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"shader","usr":""},{"kind":"DeclRef","name":"root","usr":""},{"kind":"DeclRef","name":"def","usr":""},{"kind":"DeclRef","name":"work","usr":""},{"kind":"DeclRef","name":"output","usr":""},{"kind":"DeclRef","name":"owned","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#*1C#&1$@S@idStr#"},{"kind":"DeclRef","name":"root","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"sounds","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"sounds","usr":""},{"kind":"DeclRef","name":"output","usr":""},{"kind":"DeclRef","name":"owned","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#*1C#&1$@S@idStr#"},{"kind":"DeclRef","name":"root","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"DeclRef","name":"output","usr":""},{"kind":"DeclRef","name":"owned","usr":""}]},
+    "sharing": {
+      "variants": [
+        "jk2sp",
+        "jk3sp",
+        "jk3mp"
+      ],
+      "notes": "X11 ExportChunkBank via presentation.break-effects.sp.review1 in jk2sp, jk3sp, jk3mp. Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+      "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
+    }
+  },
+  {
+    "symbol": "src/tools/q3converter/Q3RotorEffects.inl:RotorGraph",
+    "descriptor": {"file":"src/tools/q3converter/Q3RotorEffects.inl","function":"RotorGraph","usr":"c:Q3RotorEffects.inl@F@RotorGraph#&I#*1C#&$@S@idDict#&$@S@idStr#b#","kind":"Function","context":[],"line":131,"column":1,"endLine":198,"endColumn":2,"provisional":false,"fingerprint":"af48900d2fee903d286f47f6e713bdccb5ee158ff2ed3d7098dc70a6b3593a47","structure":"c003af9ce69beae39a062d9158f8fa998348c7c1262e886e9afbd4153c82596f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"CXXConstruct","name":"idStr","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"leaf","usr":""},{"kind":"DeclRef","name":"source","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"choices","usr":""},{"kind":"DeclRef","name":"choices","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"leaf","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"leaf","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"choices","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"leaf","usr":""},{"kind":"DeclRef","name":"choices","usr":""},{"kind":"DeclRef","name":"k","usr":""},{"kind":"DeclRef","name":"choices","usr":""},{"kind":"DeclRef","name":"k","usr":""},{"kind":"CXXConstruct","name":"idStr","usr":""},{"kind":"DeclRef","name":"name","usr":""},{"kind":"DeclRef","name":"k","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"k","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"def","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"leaf","usr":""},{"kind":"DeclRef","name":"k","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#*1C#&1$@S@idStr#"},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"DeclRef","name":"k","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"count","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"choice","usr":""},{"kind":"DeclRef","name":"alternatives","usr":""},{"kind":"DeclRef","name":"choice","usr":""},{"kind":"DeclRef","name":"alternatives","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"DeclRef","name":"materials","usr":""},{"kind":"Member","name":"operator const char *","usr":""},{"kind":"DeclRef","name":"ref","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"ref","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"shaders","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"materials","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"materials","usr":""},{"kind":"DeclRef","name":"arena","usr":""},{"kind":"DeclRef","name":"shaders","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"effect","usr":""},{"kind":"Member","name":"c_str","usr":"c:@S@idStr@F@c_str#1"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"Member","name":"Length","usr":"c:@S@idStr@F@Length#1"},{"kind":"DeclRef","name":"fx","usr":""}]},
+    "sharing": {
+      "variants": [
+        "jk2sp",
+        "jk3sp",
+        "jk3mp"
+      ],
+      "notes": "X11 RotorGraph via presentation.break-effects.sp.review1 in jk2sp, jk3sp, jk3mp. Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+      "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
+    }
+  },
+  {
+    "symbol": "src/tools/q3converter/Q3RotorEffects.inl:RotorPrimitive",
+    "descriptor": {"file":"src/tools/q3converter/Q3RotorEffects.inl","function":"RotorPrimitive","usr":"c:Q3RotorEffects.inl@F@RotorPrimitive#&$@S@idStr#&1$@SA@shaderStage_t#I#&1S1_#b#","kind":"Function","context":[],"line":62,"column":1,"endLine":129,"endColumn":2,"provisional":false,"fingerprint":"8f0a1afaf970513b6625f8b9a01f4242d879037db451302ea154737c0538e869","structure":"235d45a381c7af108bc1212af79d278105a1bd23f370705ac5ebf21927b1d293","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"Min","usr":"c:@FT@>1#TMin#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"a","usr":""},{"kind":"DeclRef","name":"b","usr":""},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"a","usr":""},{"kind":"DeclRef","name":"b","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"path","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#&1$@S@idStr#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#S0_#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#*1C#&1$@S@idStr#"},{"kind":"DeclRef","name":"material","usr":""},{"kind":"DeclRef","name":"model","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#&1$@S@idStr#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#&1$@S@idStr#*1C#"},{"kind":"DeclRef","name":"operator+","usr":"c:@F@operator+#*1C#&1$@S@idStr#"},{"kind":"DeclRef","name":"path","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"text","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"size","usr":""},{"kind":"DeclRef","name":"size","usr":""},{"kind":"DeclRef","name":"size","usr":""},{"kind":"DeclRef","name":"size","usr":""},{"kind":"DeclRef","name":"size","usr":""},{"kind":"DeclRef","name":"size","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"j","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"angles","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"size","usr":""},{"kind":"DeclRef","name":"size","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"fx","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"stage","usr":""},{"kind":"DeclRef","name":"operator+=","usr":"c:@S@idStr@F@operator+=#*1C#"},{"kind":"DeclRef","name":"fx","usr":""}]},
+    "sharing": {
+      "variants": [
+        "jk2sp",
+        "jk3sp",
+        "jk3mp"
+      ],
+      "notes": "X11 RotorPrimitive via presentation.break-effects.sp.review1 in jk2sp, jk3sp, jk3mp. Select seven destruction graphs using material, measured size and burst count at the original brush or model death phase. Grate emitter variation remains with world.effects.",
+      "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
     }
   }
 ]],

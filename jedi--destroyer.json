@@ -279,8 +279,8 @@
                 "variants": [
                   "jk3mp"
                 ],
-                "notes": "X9 JediDestroyerLoopJK3MP via jedi.destroyer.mp.x9 in jk3mp. Actor dispatch and native execution traced separately.",
-                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
+                "notes": "X9 JediDestroyerLoopJK3MP via jedi.destroyer.mp.x9 in jk3mp. Actor dispatch and native execution traced separately. X11 traced effect templates, birth, rendering, movement, speaker and replay callers through their title and mode gates.",
+                "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
               }
             },
             {

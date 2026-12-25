@@ -378,8 +378,8 @@
                 "variants": [
                   "jk3mp"
                 ],
-                "notes": "X11 MarkSurfacesJK3MP via presentation.animated-prop.mp.h3 in jk3mp. Follow converted producer, entity and view guards for this decision. The native renderer retains submission.",
-                "evidence": "jkx-presentation-source-inventory.md#x11-scene-and-visibility"
+                "notes": "X11 MarkSurfacesJK3MP via presentation.animated-prop.mp.h3 in jk3mp. Follow converted producer, entity and view guards for this decision. The native renderer retains submission. X11 traced effect templates, birth, rendering, movement, speaker and replay callers through their title and mode gates.",
+                "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
               }
             },
             {

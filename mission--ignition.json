@@ -1836,8 +1836,8 @@
                 "variants": [
                   "jk2sp"
                 ],
-                "notes": "AI death invokes its callback and checks an explicit def_security_key. The Outcast key binding uses this branch. Other death and item handling are shared, without Academy message-based key transfer. (c54fdfc3e)",
-                "evidence": "jkx-implementation-sharing.md#campaign-scripting"
+                "notes": "AI death invokes its callback and checks an explicit def_security_key. The Outcast key binding uses this branch. Other death and item handling are shared, without Academy message-based key transfer. (c54fdfc3e) X11 traced effect templates, birth, rendering, movement, speaker and replay callers through their title and mode gates.",
+                "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
               }
             }
           ],

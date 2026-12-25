@@ -1434,12 +1434,12 @@
           "excluded": "MP fx_runner can play an authored effect. It does not own the activatable welder model, animation, spark sequence and associated sound."
         },
         "jk3sp": {
-          "reference": "jkx-world-source-inventory.md#implementation-world-welder",
+          "reference": "jkx-world-source-inventory.md#x11-breakage-and-ambience",
           "reconciliation": {
             "structure": {
               "result": "split",
-              "notes": "Trace the reference decisions to src/game/jkx/entity/Welder.cpp:jkxWelder::Spawn",
-              "evidence": "jkx-world-source-inventory.md#w8-campaign-machinery",
+              "notes": "Trace the reference decisions to src/game/jkx/entity/Welder.cpp:jkxWelder::Spawn Earlier review jkx-world-source-inventory.md#w8-campaign-machinery. X11 Machinery conversion needs the absent Academy welder model, bolt, audio and EFX. Compare the flash joint and damage after restoring dependencies.",
+              "evidence": "jkx-world-source-inventory.md#x11-breakage-and-ambience",
               "bindings": {
                 "game/g_misc.cpp:SP_misc_model_welder": [
                   "src/game/jkx/entity/Welder.cpp:jkxWelder::Spawn",
@@ -1458,13 +1458,13 @@
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Keep spawn, reactivation and pulse intervals distinct. Attach the nonblocking child and resolve the moving flash bolt for local effects and radius damage. Academy registers this behavior but lacks the stock rig, sound and EFX.",
-              "evidence": "jkx-world-source-inventory.md#w8-campaign-machinery"
+              "notes": "Keep spawn, reactivation and pulse intervals distinct. Attach the nonblocking child and resolve the moving flash bolt for local effects and radius damage. Academy registers this behavior but lacks the stock rig, sound and EFX. Earlier review jkx-world-source-inventory.md#w8-campaign-machinery. X11 Machinery conversion needs the absent Academy welder model, bolt, audio and EFX. Compare the flash joint and damage after restoring dependencies.",
+              "evidence": "jkx-world-source-inventory.md#x11-breakage-and-ambience"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Keep spawn, reactivation and pulse intervals distinct. Attach the nonblocking child and resolve the moving flash bolt for local effects and radius damage. Academy registers this behavior but lacks the stock rig, sound and EFX.",
-              "evidence": "jkx-world-source-inventory.md#w8-campaign-machinery"
+              "notes": "Keep spawn, reactivation and pulse intervals distinct. Attach the nonblocking child and resolve the moving flash bolt for local effects and radius damage. Academy registers this behavior but lacks the stock rig, sound and EFX. Earlier review jkx-world-source-inventory.md#w8-campaign-machinery. X11 Machinery conversion needs the absent Academy welder model, bolt, audio and EFX. Compare the flash joint and damage after restoring dependencies.",
+              "evidence": "jkx-world-source-inventory.md#x11-breakage-and-ambience"
             }
           },
           "source": [
@@ -1472,7 +1472,7 @@
             "game/g_misc.cpp:welder_think",
             "game/g_misc.cpp:welder_use"
           ],
-          "notes": "Keep spawn, reactivation and pulse intervals distinct. Attach the nonblocking child and resolve the moving flash bolt for local effects and radius damage. Academy registers this behavior but lacks the stock rig, sound and EFX.",
+          "notes": "Keep spawn, reactivation and pulse intervals distinct. Attach the nonblocking child and resolve the moving flash bolt for local effects and radius damage. Academy registers this behavior but lacks the stock rig, sound and EFX. Earlier review jkx-world-source-inventory.md#implementation-world-welder. X11 Machinery conversion needs the absent Academy welder model, bolt, audio and EFX. Compare the flash joint and damage after restoring dependencies.",
           "classification": "common",
           "status": {
             "rule": "partial"

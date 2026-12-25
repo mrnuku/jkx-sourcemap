@@ -23479,7 +23479,7 @@
       "commit": "845d5038e4fe",
       "caller": "jkxStormtrooper::BobaUpdate via AI_BobaRespawn",
       "decision": "Boba_Flee and Boba_Respawn drive the hidden interval. JKX samples moving opponents until the final three seconds. Failed return selection clears the reservation and flee state and schedules a one-second retry before showing the actor.",
-      "digest": "45cd40a9ff85a650b3c1c7640fb320f7ed2a0c22f560287b50e2a244f6861343"
+      "digest": "af685717566e0462239ea30aff6c81cb4f218d7e0ae939ab2ba34fd6b50aec7d"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::ReceiveBobaThrow",
@@ -23610,7 +23610,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "cc7c1a0ee31b6e1e7a44a7d0ae6492a218c4cbc4dd8fd10ba50dcaddd89bd149"
+      "digest": "19ebd2b3a0ad06bc5a09c95ed12242f98c804b51bfaf31f6b1bd31030046757b"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -58155,6 +58155,7 @@
         "npc.node-proximity",
         "npc.orders",
         "npc.pain",
+        "npc.pain-voice",
         "npc.patrol-order",
         "npc.portable-target",
         "npc.profile-parse",

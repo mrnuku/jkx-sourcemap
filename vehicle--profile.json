@@ -205,8 +205,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "X10 VehicleProfile via vehicle.profile.sp.1 in jk3sp, jk3mp. See actor, seat and local input dispatch in the inventory.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "X10 VehicleProfile via vehicle.profile.sp.1 in jk3sp, jk3mp. See actor, seat and local input dispatch in the inventory. X11 traced effect templates, birth, rendering, movement, speaker and replay callers through their title and mode gates.",
+                "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
               }
             }
           ],
@@ -290,8 +290,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "X10 VehicleProfile via vehicle.profile.mp.v1 in jk3sp, jk3mp. See actor, seat and local input dispatch in the inventory.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "X10 VehicleProfile via vehicle.profile.mp.v1 in jk3sp, jk3mp. See actor, seat and local input dispatch in the inventory. X11 traced effect templates, birth, rendering, movement, speaker and replay callers through their title and mode gates.",
+                "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
               }
             }
           ],

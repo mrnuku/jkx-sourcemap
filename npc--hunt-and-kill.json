@@ -1207,8 +1207,8 @@
                 "variants": [
                   "jk3mp"
                 ],
-                "notes": "Arena DeathFX runs once after targets at the authored offset. No campaign falling death. The native detonation remains a presentation dependency.",
-                "evidence": "jkx-npc-source-inventory.md#x8-deploy-sentries-and-seekers"
+                "notes": "Arena DeathFX runs once after targets at the authored offset. No campaign falling death. The native detonation remains a presentation dependency. X11 traced effect templates, birth, rendering, movement, speaker and replay callers through their title and mode gates.",
+                "evidence": "jkx-presentation-source-inventory.md#x11-breakage-and-ambience"
               },
               "descriptor": {"file":"src/game/jkx/ai/Interrogator.cpp","function":"jkxInterrogator::DeathJK3MP","usr":"c:@S@jkxInterrogator@F@DeathJK3MP#","kind":"CXXMethod","context":[],"line":242,"column":1,"endLine":244,"endColumn":2,"provisional":false,"fingerprint":"e9b9562215bb3fe2d006c4b43f5b0a68caa1d36a6aa51b5e6e31b1490feade1b","structure":"5c0693aa52ae384ee223e6729f5ab07f88340e82c283aa54e9a9f8c87574b348","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"DeathEffect","usr":"c:@S@jkxInterrogator@F@DeathEffect#"}]}
             },
