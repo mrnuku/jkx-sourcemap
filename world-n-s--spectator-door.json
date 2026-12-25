@@ -300,12 +300,12 @@
           "excluded": "target_laser_think aims a damaging beam at an enemy or along its direction. Neither MP light registry binds a tracking spotlight with spot-specific toggle behavior."
         },
         "jk3sp": {
-          "reference": "jkx-world-source-inventory.md#implementation-world-spotlight",
+          "reference": "jkx-world-source-inventory.md#x11-scene-and-visibility",
           "reconciliation": {
             "structure": {
               "result": "split",
-              "notes": "Trace the reference decisions to src/game/jkx/entity/Spotlight.cpp:jkxSpotlight::Spawn",
-              "evidence": "jkx-world-source-inventory.md#w8-searchlights-and-beacons",
+              "notes": "Trace the reference decisions to src/game/jkx/entity/Spotlight.cpp:jkxSpotlight::Spawn Earlier review jkx-world-source-inventory.md#w8-searchlights-and-beacons. X11 Q3SignalMedia needs the exact imp_mine spotlight MD3 and env/light_cone effect. Check the sweep and target2 trace when provided.",
+              "evidence": "jkx-world-source-inventory.md#x11-scene-and-visibility",
               "bindings": {
                 "game/g_turret.cpp:SP_misc_spotlight": [
                   "src/game/jkx/entity/Spotlight.cpp:jkxSpotlight::Spawn",
@@ -329,13 +329,13 @@
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Keep the 100 ms link delay and start-off gate, then trace 2048 units to solid surfaces every 50 ms. Fire target2 repeatedly only for a hit strictly within 140 units of the player. Academy retains the rule but lacks the spotlight model and env/light_cone effect.",
-              "evidence": "jkx-world-source-inventory.md#w8-searchlights-and-beacons"
+              "notes": "Keep the 100 ms link delay and start-off gate, then trace 2048 units to solid surfaces every 50 ms. Fire target2 repeatedly only for a hit strictly within 140 units of the player. Academy retains the rule but lacks the spotlight model and env/light_cone effect. Earlier review jkx-world-source-inventory.md#w8-searchlights-and-beacons. X11 Q3SignalMedia needs the exact imp_mine spotlight MD3 and env/light_cone effect. Check the sweep and target2 trace when provided.",
+              "evidence": "jkx-world-source-inventory.md#x11-scene-and-visibility"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Keep the 100 ms link delay and start-off gate, then trace 2048 units to solid surfaces every 50 ms. Fire target2 repeatedly only for a hit strictly within 140 units of the player. Academy retains the rule but lacks the spotlight model and env/light_cone effect.",
-              "evidence": "jkx-world-source-inventory.md#w8-searchlights-and-beacons"
+              "notes": "Keep the 100 ms link delay and start-off gate, then trace 2048 units to solid surfaces every 50 ms. Fire target2 repeatedly only for a hit strictly within 140 units of the player. Academy retains the rule but lacks the spotlight model and env/light_cone effect. Earlier review jkx-world-source-inventory.md#w8-searchlights-and-beacons. X11 Q3SignalMedia needs the exact imp_mine spotlight MD3 and env/light_cone effect. Check the sweep and target2 trace when provided.",
+              "evidence": "jkx-world-source-inventory.md#x11-scene-and-visibility"
             }
           },
           "source": [
@@ -344,7 +344,7 @@
             "game/g_turret.cpp:spotlight_think",
             "game/g_turret.cpp:spotlight_use"
           ],
-          "notes": "Keep the 100 ms link delay and start-off gate, then trace 2048 units to solid surfaces every 50 ms. Fire target2 repeatedly only for a hit strictly within 140 units of the player. Academy retains the rule but lacks the spotlight model and env/light_cone effect.",
+          "notes": "Keep the 100 ms link delay and start-off gate, then trace 2048 units to solid surfaces every 50 ms. Fire target2 repeatedly only for a hit strictly within 140 units of the player. Academy retains the rule but lacks the spotlight model and env/light_cone effect. Earlier review jkx-world-source-inventory.md#implementation-world-spotlight. X11 Q3SignalMedia needs the exact imp_mine spotlight MD3 and env/light_cone effect. Check the sweep and target2 trace when provided.",
           "classification": "common",
           "status": {
             "rule": "partial"

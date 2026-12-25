@@ -277,12 +277,12 @@
           "excluded": "The CG_NewParticleArea loop in cg_main.c is commented out and the server has no CS_PARTICLES writer. CG_ParticleSnow rendering alone cannot configure spawn-time weather."
         },
         "jk3sp": {
-          "reference": "jkx-world-source-inventory.md#implementation-world-weather",
+          "reference": "jkx-world-source-inventory.md#x11-scene-and-visibility",
           "reconciliation": {
             "structure": {
               "result": "mixed",
-              "notes": "Academy SP rain schedules source-indexed world events, outside rolls, close or positional thunder, traced strikes and global fog pulses. Missing haze artwork, acid exposure, wet saber and gust consumers remain separate dependencies. Both Academy modes consume the authored storm spark counts and impact response. The stock graph fixture verifies both bouncing groups and collision-free burst and steam.",
-              "evidence": "jkx-world-source-inventory.md#w8-lightning-spark-collision",
+              "notes": "Academy SP rain schedules source-indexed world events, outside rolls, close or positional thunder, traced strikes and global fog pulses. Missing haze artwork, acid exposure, wet saber and gust consumers remain separate dependencies. Both Academy modes consume the authored storm spark counts and impact response. The stock graph fixture verifies both bouncing groups and collision-free burst and steam. Earlier review jkx-world-source-inventory.md#w8-lightning-spark-collision. X11 Rain, wind, snow, storm and zones are retained. The Q3WeatherMedia cloud consumer awaits bhaze. Check both flag variants with the original asset.",
+              "evidence": "jkx-world-source-inventory.md#x11-scene-and-visibility",
               "bindings": {
                 "game/g_fx.cpp:SP_CreatePuffSystem": [
                   "src/game/jkx/entity/WeatherPolicy.h:WeatherPolicy"
@@ -328,13 +328,13 @@
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Academy SP torso selection and controlled NPC commands consume outdoor player-facing weather gusts, independently of renderer wind. Retain weapon and animation ownership, the authored map exception and the 400 ms torso-only blend. ExportLightningGraph reads the impact stages and RunnerImpact emits collision only for particles with physics.",
-              "evidence": "jkx-world-source-inventory.md#w8-lightning-spark-collision"
+              "notes": "Academy SP torso selection and controlled NPC commands consume outdoor player-facing weather gusts, independently of renderer wind. Retain weapon and animation ownership, the authored map exception and the 400 ms torso-only blend. ExportLightningGraph reads the impact stages and RunnerImpact emits collision only for particles with physics. Earlier review jkx-world-source-inventory.md#w8-lightning-spark-collision. X11 Rain, wind, snow, storm and zones are retained. The Q3WeatherMedia cloud consumer awaits bhaze. Check both flag variants with the original asset.",
+              "evidence": "jkx-world-source-inventory.md#x11-scene-and-visibility"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Academy SP torso selection and controlled NPC commands consume outdoor player-facing weather gusts, independently of renderer wind. Retain weapon and animation ownership, the authored map exception and the 400 ms torso-only blend. Cloud geometry is supported but the stock Academy archive lacks the referenced bhaze image. Both Academy modes consume the authored storm spark counts and impact response. The stock graph fixture verifies both bouncing groups and collision-free burst and steam.",
-              "evidence": "jkx-world-source-inventory.md#w8-lightning-spark-collision"
+              "notes": "Academy SP torso selection and controlled NPC commands consume outdoor player-facing weather gusts, independently of renderer wind. Retain weapon and animation ownership, the authored map exception and the 400 ms torso-only blend. Cloud geometry is supported but the stock Academy archive lacks the referenced bhaze image. Both Academy modes consume the authored storm spark counts and impact response. The stock graph fixture verifies both bouncing groups and collision-free burst and steam. Earlier review jkx-world-source-inventory.md#w8-lightning-spark-collision. X11 Rain, wind, snow, storm and zones are retained. The Q3WeatherMedia cloud consumer awaits bhaze. Check both flag variants with the original asset.",
+              "evidence": "jkx-world-source-inventory.md#x11-scene-and-visibility"
             }
           },
           "source": [
@@ -347,7 +347,7 @@
             "game/g_fx.cpp:fx_rain_think",
             "game/g_misc.cpp:SP_misc_weather_zone"
           ],
-          "notes": "Academy SP torso selection and controlled NPC commands consume outdoor player-facing weather gusts, independently of renderer wind. Retain weapon and animation ownership, the authored map exception and the 400 ms torso-only blend. Cloud geometry is supported but the stock Academy archive lacks the referenced bhaze image. Both Academy modes consume the authored storm spark counts and impact response. The stock graph fixture verifies both bouncing groups and collision-free burst and steam.",
+          "notes": "Academy SP torso selection and controlled NPC commands consume outdoor player-facing weather gusts, independently of renderer wind. Retain weapon and animation ownership, the authored map exception and the 400 ms torso-only blend. Cloud geometry is supported but the stock Academy archive lacks the referenced bhaze image. Both Academy modes consume the authored storm spark counts and impact response. The stock graph fixture verifies both bouncing groups and collision-free burst and steam. Earlier review jkx-world-source-inventory.md#implementation-world-weather. X11 Rain, wind, snow, storm and zones are retained. The Q3WeatherMedia cloud consumer awaits bhaze. Check both flag variants with the original asset.",
           "classification": "specialized",
           "status": {
             "rule": "partial"

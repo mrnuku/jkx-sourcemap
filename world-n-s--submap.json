@@ -27,12 +27,12 @@
           "excluded": "The Outcast worldspawn populates the primary BSP. Linking inline brush models or portal cameras does not parse a nested BSP entity string with transformed origins and targets."
         },
         "jk3sp": {
-          "reference": "jkx-world-source-inventory.md#implementation-world-submap",
+          "reference": "jkx-world-source-inventory.md#x11-scene-and-visibility",
           "reconciliation": {
             "structure": {
               "result": "mixed",
-              "notes": "Trace the reference decisions to src/tools/q3converter/Q3Submaps.inl:ExpandSubmaps",
-              "evidence": "jkx-world-source-inventory.md#w8-academy-submap-instances",
+              "notes": "Trace the reference decisions to src/tools/q3converter/Q3Submaps.inl:ExpandSubmaps Earlier review jkx-world-source-inventory.md#w8-academy-submap-instances. X11 World collision needs conditional child activation before mixed-filter hull conversion. Verify geometry and collision in both included and excluded runs.",
+              "evidence": "jkx-world-source-inventory.md#x11-scene-and-visibility",
               "bindings": {
                 "game/g_misc.cpp:SP_misc_bsp": [
                   "src/tools/q3converter/Q3Submaps.inl:ExpandSubmaps",
@@ -54,13 +54,13 @@
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Academy lit scenes expand authored misc_bsp instances before the ordinary brush and entity readers. Child world geometry uses yaw and translation while inline models retain local geometry and rebased model numbers. Campaign spawn positions receive translation only. Maintained MP rounds rotated points, scopes seven aliases and supplies the parent flag team. Raven MP disables registration. Recursive children and the separate procedural terrain producer remain unsupported.",
-              "evidence": "jkx-world-source-inventory.md#w8-academy-submap-instances"
+              "notes": "Academy lit scenes expand authored misc_bsp instances before the ordinary brush and entity readers. Child world geometry uses yaw and translation while inline models retain local geometry and rebased model numbers. Campaign spawn positions receive translation only. Maintained MP rounds rotated points, scopes seven aliases and supplies the parent flag team. Raven MP disables registration. Recursive children and the separate procedural terrain producer remain unsupported. Earlier review jkx-world-source-inventory.md#w8-academy-submap-instances. X11 World collision needs conditional child activation before mixed-filter hull conversion. Verify geometry and collision in both included and excluded runs.",
+              "evidence": "jkx-world-source-inventory.md#x11-scene-and-visibility"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Academy lit scenes expand authored misc_bsp instances before the ordinary brush and entity readers. Child world geometry uses yaw and translation while inline models retain local geometry and rebased model numbers. Campaign spawn positions receive translation only. Maintained MP rounds rotated points, scopes seven aliases and supplies the parent flag team. Raven MP disables registration. Conditional collision remains unresolved. During conversion, child world hulls are outside the original leaf lists. Both Academy modes scan those hulls once with the same opacity and work limits as parent brushes. The normal leaf traversal retains its original range. Campaign parsing resumes the parent after each nested placement. A nonzero scalar angle overrides inherited yaw. Excluded children preserve the model offset. Both modes bound distinct archive entries and parsing work. MP retains a single active child parser.",
-              "evidence": "jkx-world-source-inventory.md#w8-nested-campaign-submaps"
+              "notes": "Academy lit scenes expand authored misc_bsp instances before the ordinary brush and entity readers. Child world geometry uses yaw and translation while inline models retain local geometry and rebased model numbers. Campaign spawn positions receive translation only. Maintained MP rounds rotated points, scopes seven aliases and supplies the parent flag team. Raven MP disables registration. Conditional collision remains unresolved. During conversion, child world hulls are outside the original leaf lists. Both Academy modes scan those hulls once with the same opacity and work limits as parent brushes. The normal leaf traversal retains its original range. Campaign parsing resumes the parent after each nested placement. A nonzero scalar angle overrides inherited yaw. Excluded children preserve the model offset. Both modes bound distinct archive entries and parsing work. MP retains a single active child parser. Earlier review jkx-world-source-inventory.md#w8-nested-campaign-submaps. X11 World collision needs conditional child activation before mixed-filter hull conversion. Verify geometry and collision in both included and excluded runs.",
+              "evidence": "jkx-world-source-inventory.md#x11-scene-and-visibility"
             }
           },
           "source": [
@@ -70,7 +70,7 @@
             "game/g_spawn.cpp:G_SubBSPSpawnEntitiesFromString",
             "game/g_spawn.cpp:SP_bsp_worldspawn"
           ],
-          "notes": "Academy lit scenes expand authored misc_bsp instances before the ordinary brush and entity readers. Child world geometry uses yaw and translation while inline models retain local geometry and rebased model numbers. Campaign spawn positions receive translation only. Maintained MP rounds rotated points, scopes seven aliases and supplies the parent flag team. Raven MP disables registration. Conditional collision remains unresolved. During conversion, child world hulls are outside the original leaf lists. Both Academy modes scan those hulls once with the same opacity and work limits as parent brushes. The normal leaf traversal retains its original range. Campaign parsing resumes the parent after each nested placement. A nonzero scalar angle overrides inherited yaw. Excluded children preserve the model offset. Both modes bound distinct archive entries and parsing work. MP retains a single active child parser.",
+          "notes": "Academy lit scenes expand authored misc_bsp instances before the ordinary brush and entity readers. Child world geometry uses yaw and translation while inline models retain local geometry and rebased model numbers. Campaign spawn positions receive translation only. Maintained MP rounds rotated points, scopes seven aliases and supplies the parent flag team. Raven MP disables registration. Conditional collision remains unresolved. During conversion, child world hulls are outside the original leaf lists. Both Academy modes scan those hulls once with the same opacity and work limits as parent brushes. The normal leaf traversal retains its original range. Campaign parsing resumes the parent after each nested placement. A nonzero scalar angle overrides inherited yaw. Excluded children preserve the model offset. Both modes bound distinct archive entries and parsing work. MP retains a single active child parser. Earlier review jkx-world-source-inventory.md#implementation-world-submap. X11 World collision needs conditional child activation before mixed-filter hull conversion. Verify geometry and collision in both included and excluded runs.",
           "classification": "exclusive",
           "status": {
             "rule": "partial"
@@ -79,12 +79,12 @@
           "decisionOwner": "JKX"
         },
         "jk3mp": {
-          "reference": "jkx-world-source-inventory.md#implementation-world-submap",
+          "reference": "jkx-world-source-inventory.md#x11-scene-and-visibility",
           "reconciliation": {
             "structure": {
               "result": "mixed",
-              "notes": "Trace the reference decisions to src/tools/q3converter/Q3Submaps.inl:ExpandSubmaps",
-              "evidence": "jkx-world-source-inventory.md#w8-academy-submap-instances",
+              "notes": "Trace the reference decisions to src/tools/q3converter/Q3Submaps.inl:ExpandSubmaps Earlier review jkx-world-source-inventory.md#w8-academy-submap-instances. X11 World collision needs conditional child activation before mixed-filter hull conversion. Verify geometry and collision in both included and excluded runs.",
+              "evidence": "jkx-world-source-inventory.md#x11-scene-and-visibility",
               "bindings": {
                 "game/g_misc.c:SP_misc_bsp": [
                   "src/tools/q3converter/Q3Submaps.inl:ExpandSubmaps",
@@ -102,13 +102,13 @@
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Academy lit scenes expand authored misc_bsp instances before the ordinary brush and entity readers. Child world geometry uses yaw and translation while inline models retain local geometry and rebased model numbers. Campaign spawn positions receive translation only. Maintained MP rounds rotated points, scopes seven aliases and supplies the parent flag team. Raven MP disables registration. Recursive children and the separate procedural terrain producer remain unsupported.",
-              "evidence": "jkx-world-source-inventory.md#w8-academy-submap-instances"
+              "notes": "Academy lit scenes expand authored misc_bsp instances before the ordinary brush and entity readers. Child world geometry uses yaw and translation while inline models retain local geometry and rebased model numbers. Campaign spawn positions receive translation only. Maintained MP rounds rotated points, scopes seven aliases and supplies the parent flag team. Raven MP disables registration. Recursive children and the separate procedural terrain producer remain unsupported. Earlier review jkx-world-source-inventory.md#w8-academy-submap-instances. X11 World collision needs conditional child activation before mixed-filter hull conversion. Verify geometry and collision in both included and excluded runs.",
+              "evidence": "jkx-world-source-inventory.md#x11-scene-and-visibility"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Academy lit scenes expand authored misc_bsp instances before the ordinary brush and entity readers. Child world geometry uses yaw and translation while inline models retain local geometry and rebased model numbers. Campaign spawn positions receive translation only. Maintained MP rounds rotated points, scopes seven aliases and supplies the parent flag team. Raven MP disables registration. Conditional collision remains unresolved. During conversion, child world hulls are outside the original leaf lists. Both Academy modes scan those hulls once with the same opacity and work limits as parent brushes. The normal leaf traversal retains its original range. Campaign parsing resumes the parent after each nested placement. A nonzero scalar angle overrides inherited yaw. Excluded children preserve the model offset. Both modes bound distinct archive entries and parsing work. MP retains a single active child parser. Before model lookup and alias numbering the MP importer skips parents excluded in every published mode. A mixed decision fails conversion explicitly until hulls support runtime activation. Duel and Power Duel share one declaration.",
-              "evidence": "jkx-world-source-inventory.md#w8-arena-submap-eligibility"
+              "notes": "Academy lit scenes expand authored misc_bsp instances before the ordinary brush and entity readers. Child world geometry uses yaw and translation while inline models retain local geometry and rebased model numbers. Campaign spawn positions receive translation only. Maintained MP rounds rotated points, scopes seven aliases and supplies the parent flag team. Raven MP disables registration. Conditional collision remains unresolved. During conversion, child world hulls are outside the original leaf lists. Both Academy modes scan those hulls once with the same opacity and work limits as parent brushes. The normal leaf traversal retains its original range. Campaign parsing resumes the parent after each nested placement. A nonzero scalar angle overrides inherited yaw. Excluded children preserve the model offset. Both modes bound distinct archive entries and parsing work. MP retains a single active child parser. Before model lookup and alias numbering the MP importer skips parents excluded in every published mode. A mixed decision fails conversion explicitly until hulls support runtime activation. Duel and Power Duel share one declaration. Earlier review jkx-world-source-inventory.md#w8-arena-submap-eligibility. X11 World collision needs conditional child activation before mixed-filter hull conversion. Verify geometry and collision in both included and excluded runs.",
+              "evidence": "jkx-world-source-inventory.md#x11-scene-and-visibility"
             }
           },
           "source": [
@@ -117,7 +117,7 @@
             "game/g_spawn.c:HandleEntityAdjustment",
             "game/g_spawn.c:SP_bsp_worldspawn"
           ],
-          "notes": "Academy lit scenes expand authored misc_bsp instances before the ordinary brush and entity readers. Child world geometry uses yaw and translation while inline models retain local geometry and rebased model numbers. Campaign spawn positions receive translation only. Maintained MP rounds rotated points, scopes seven aliases and supplies the parent flag team. Raven MP disables registration. Conditional collision remains unresolved. During conversion, child world hulls are outside the original leaf lists. Both Academy modes scan those hulls once with the same opacity and work limits as parent brushes. The normal leaf traversal retains its original range. Campaign parsing resumes the parent after each nested placement. A nonzero scalar angle overrides inherited yaw. Excluded children preserve the model offset. Both modes bound distinct archive entries and parsing work. MP retains a single active child parser. Before model lookup and alias numbering the MP importer skips parents excluded in every published mode. A mixed decision fails conversion explicitly until hulls support runtime activation. Duel and Power Duel share one declaration.",
+          "notes": "Academy lit scenes expand authored misc_bsp instances before the ordinary brush and entity readers. Child world geometry uses yaw and translation while inline models retain local geometry and rebased model numbers. Campaign spawn positions receive translation only. Maintained MP rounds rotated points, scopes seven aliases and supplies the parent flag team. Raven MP disables registration. Conditional collision remains unresolved. During conversion, child world hulls are outside the original leaf lists. Both Academy modes scan those hulls once with the same opacity and work limits as parent brushes. The normal leaf traversal retains its original range. Campaign parsing resumes the parent after each nested placement. A nonzero scalar angle overrides inherited yaw. Excluded children preserve the model offset. Both modes bound distinct archive entries and parsing work. MP retains a single active child parser. Before model lookup and alias numbering the MP importer skips parents excluded in every published mode. A mixed decision fails conversion explicitly until hulls support runtime activation. Duel and Power Duel share one declaration. Earlier review jkx-world-source-inventory.md#implementation-world-submap. X11 World collision needs conditional child activation before mixed-filter hull conversion. Verify geometry and collision in both included and excluded runs.",
           "classification": "exclusive",
           "status": {
             "rule": "partial"
