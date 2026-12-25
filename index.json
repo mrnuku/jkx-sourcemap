@@ -58047,6 +58047,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.effect-curves",
         "presentation.effect-cylinder",
         "presentation.effect-delay",
         "presentation.effect-flash",
@@ -58163,6 +58164,7 @@
         "npc.sniper-patrol",
         "npc.spawn-flags",
         "npc.specialist-grenadier",
+        "npc.specialist-mutant",
         "npc.specialist-noghri",
         "npc.specialist-rancor",
         "npc.specialist-saber-droid",
@@ -58192,6 +58194,7 @@
         "player.flight-dispatch"
       ],
       "player-n-s": [
+        "player.paired-holds",
         "player.pose-bounds",
         "player.roll",
         "player.roll-command",
