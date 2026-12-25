@@ -1134,8 +1134,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "EndMove, weapon Think and bot decisions read the predicted saberAnimLevel through SaberStyle. Academy-specific spawn and paired style choices feed this same accessor. (b9b6668de) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X12 retained the active title and mode callers after tracing contact, endpoint, snapshot and presentation changes.",
-                "evidence": "jkx-world-source-inventory.md#x12-trajectories-and-triggers"
+                "notes": "EndMove, weapon Think and bot decisions read the predicted saberAnimLevel through SaberStyle. Academy-specific spawn and paired style choices feed this same accessor. (b9b6668de) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X12 retained the active title and mode callers after tracing contact, endpoint, snapshot and presentation changes. X0 follow-up checked mode and actor gates around grants, trigger use, death and inventory. Existing callers retain their title scope.",
+                "evidence": "jkx-weapon-source-inventory.md#x0-pickup-follow-up"
               }
             },
             {

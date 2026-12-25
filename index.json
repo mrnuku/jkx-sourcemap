@@ -21931,7 +21931,7 @@
       "caller": "idItem::GiveToPlayer",
       "decision": "The MP disarm pickup checks the original thrower lifetime and reclaim deadline, excludes dead and spectating players, restores the weapon bit and clamps added ammunition without reducing an existing over-cap reserve.",
       "proposal": true,
-      "digest": "20143fa2a6345591317960e72a6bd96c63796b290314a5a1591e144f2bf383f1"
+      "digest": "99f21ee5cc93a4f964ea8c6d8fc39ad182cac338d8a3afec302da0ffc98b86e7"
     },
     {
       "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::Killed",
@@ -29456,12 +29456,12 @@
         {
           "target": "src/game/jkx/weapon/ArsenalPickupPolicy.h:ArsenalPickupPolicy",
           "commit": "a24c49f245a3",
-          "digest": "e4a02b8f04c0be080d9c4414018e3e245adf9a91b0938cd6257bd97d09f7aa8c"
+          "digest": "1240948d317d79c2ae495213bb70aac1ce1ce95b424f7eb2f9fc9ca6982f26b3"
         },
         {
           "target": "src/game/jkx/weapon/ArsenalPickupPolicy.h:PlanArsenalPickup",
           "commit": "654019771da0",
-          "digest": "ac8c2fca36901085f6eed6c2d8325d40ac7545ef7914b40a092f06328970bc28"
+          "digest": "4ea6d2bd5092017edb0354b38159b94623b23ab10d7144594c7260231c07f02e"
         }
       ],
       "responsibility": "weapon.pickup",
@@ -58301,6 +58301,7 @@
         "jedi.hunt",
         "jedi.kata-choice",
         "jedi.parry-delay",
+        "jedi.rage-transition",
         "jedi.resistance-cue",
         "jedi.scepter-beam-start",
         "jedi.scepter-contact",

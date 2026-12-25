@@ -233,8 +233,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "evidence": "jkx-npc-source-inventory.md#n2-goals-routing-and-steering",
-                "notes": "Clear stamps goalTime and forgets the saved reference. Resolve a surviving visible previous entity by generation. Combat targets are assigned directly. No active caller of NPC_SetGoal pushes a temporary entity in these pins."
+                "evidence": "jkx-weapon-source-inventory.md#x0-pickup-follow-up",
+                "notes": "Clear stamps goalTime and forgets the saved reference. Resolve a surviving visible previous entity by generation. Combat targets are assigned directly. No active caller of NPC_SetGoal pushes a temporary entity in these pins. X0 follow-up checked mode and actor gates around grants, trigger use, death and inventory. Existing callers retain their title scope."
               },
               "descriptor": {"file":"src/game/jkx/sp/ai/Route.inl","function":"jkxNPC::ClearMoveGoalSP","usr":"c:@S@jkxNPC@F@ClearMoveGoalSP#","kind":"CXXMethod","context":[],"line":3,"column":1,"endLine":9,"endColumn":2,"provisional":false,"fingerprint":"386f592b7d6966f95453c4b2886b75188b96d76a6ebdc3d7d2c13ee0fb18b2f7","structure":"807aac4d4e56e6e489b9379b9d1847e46896fdbea402e203d1f5e2abbdccd483","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"ClearGoal","usr":"c:@N@jkx"},{"kind":"Member","name":"StopMove","usr":"c:@S@idAI@F@StopMove#$@EA@moveStatus_t#"},{"kind":"DeclRef","name":"MOVE_STATUS_DONE","usr":"c:@EA@moveStatus_t@MOVE_STATUS_DONE"},{"kind":"DeclRef","name":"previous","usr":""},{"kind":"Member","name":"scripted","usr":"c:@S@idAI@S@aiFlags_s@FI@scripted"},{"kind":"Member","name":"aifl","usr":"c:@S@idAI@FI@aifl"},{"kind":"Member","name":"MoveToEntity","usr":"c:@S@idAI@F@MoveToEntity#*$@S@idEntity#f#"},{"kind":"DeclRef","name":"previous","usr":""}]}
             }

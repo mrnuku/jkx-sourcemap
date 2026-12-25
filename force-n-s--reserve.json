@@ -304,8 +304,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "F9 traces campaign restore after spawn generations resolve, MP rewind at the acknowledged frame and defense before damage. Runtime qualification is recorded separately.",
-                "evidence": "jkx-force-source-inventory.md#f9-persistence-and-defense"
+                "notes": "F9 traces campaign restore after spawn generations resolve, MP rewind at the acknowledged frame and defense before damage. Runtime qualification is recorded separately. X0 follow-up checked mode and actor gates around grants, trigger use, death and inventory. Existing callers retain their title scope.",
+                "evidence": "jkx-weapon-source-inventory.md#x0-pickup-follow-up"
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"DeclRef","name":"CampaignReserveSP","usr":"c:@N@jkx"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""}],"endColumn":2,"endLine":8,"file":"src/game/jkx/sp/force/Powers.inl","fingerprint":"7a558de69313ab1eb7e7fa26389955fb40cf58100a3e5297d19f67a219439379","function":"ForceMaximumSP","guards":[],"kind":"Function","line":6,"provisional":false,"structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","usr":"c:Powers.inl@F@ForceMaximumSP#&1$@S@idEntity#"}
             }

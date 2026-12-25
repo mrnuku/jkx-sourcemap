@@ -254,8 +254,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "CheckCloak and AttackDecide identify the shadowtrooper npc_class, independent of title. (df8ef1b094d) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
-                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
+                "notes": "CheckCloak and AttackDecide identify the shadowtrooper npc_class, independent of title. (df8ef1b094d) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers. X0 follow-up checked mode and actor gates around grants, trigger use, death and inventory. Existing callers retain their title scope.",
+                "evidence": "jkx-weapon-source-inventory.md#x0-pickup-follow-up"
               }
             },
             {
