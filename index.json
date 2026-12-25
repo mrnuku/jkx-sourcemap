@@ -23378,7 +23378,7 @@
       "digest": "e66f2fcf5c7e16a09671809b9fe91062b09469d384a33f20a77b40943439bd42"
     },
     {
-      "target": "src/game/jkx/sp/ai/Seeker.cpp:SeekerPathToGoal",
+      "target": "src/game/jkx/sp/ai/Seeker.cpp:jkx::SeekerPathToGoal",
       "responsibility": "npc.specialist-seeker-ai",
       "variants": [
         "jk3sp"
@@ -23386,7 +23386,7 @@
       "commit": "49bea8c3ef16",
       "caller": "jkxSeeker::Think",
       "decision": "For a blocked personal seeker approach JKX replaces Seeker_Hunt and Seeker_FollowPlayer routing with a native fly path only between distinct reachable areas. A failed query leaves the direct goal unchanged.",
-      "digest": "60f975b3064f8c5ca4ff025a006417513ccf609c71153a63dd3d0d130b262cc8"
+      "digest": "0f68cd76e0fb11ae36ce2998b671e720b665c381620b911f883b596085caca4c"
     },
     {
       "target": "src/game/jkx/sp/ai/Seeker.cpp:jkxSeeker::FindEnemy",
@@ -23398,7 +23398,7 @@
       "caller": "jkxSeeker::Think",
       "decision": "Seeker_FindEnemy ranks visible hostiles by horizontal distance. JKX reacquires within 1024 units using strict three-dimensional distance and a 500 ms search deadline. This can change the choice between elevated and level targets.",
       "proposal": true,
-      "digest": "b70fe98f2fd76502fdb3ab1f38084540398164aefda14581d5a47ba086eadb50"
+      "digest": "6d5a4a3fe3d17ecc12ad4ceef5f7225f2deb5045de54d70138d104dcd3861f83"
     },
     {
       "target": "src/game/jkx/sp/ai/Seeker.cpp:jkxSeeker::Fire",
@@ -23410,7 +23410,7 @@
       "caller": "jkxSeeker::Think",
       "decision": "Seeker_Ranged and Seeker_Fire govern personal seeker shots. JKX starts a native projectile 15 units toward the target eye and spends one round with a 250 to 2500 ms delay only after successful creation. This excludes the separate MP device.",
       "proposal": true,
-      "digest": "fa9ca87c3f66f6676f16fa6f82ff92e983a487d88b7b6a183424cdc8f4dde49b"
+      "digest": "356b468ff10909f89f8a9ed0f458013fbb95fc2b4bb26eaff6b165d73fbd373b"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/BobaFett.inl:jkxStormtrooper::AdjustHealthByDamage",
@@ -23610,7 +23610,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "2136b0914f79c1e76c42d01bcf914b2c08b27a05a808fbb46412de624a042ac4"
+      "digest": "cc7c1a0ee31b6e1e7a44a7d0ae6492a218c4cbc4dd8fd10ba50dcaddd89bd149"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -25871,7 +25871,7 @@
         {
           "target": "src/game/jkx/sp/ai/Seeker.cpp:jkxSeeker::Visible",
           "commit": "c17f6d932ea0",
-          "digest": "aa09e407cb8c38f2cdd5d3bccd9166a629abc2e45ff2bc3b55a97d029535319a"
+          "digest": "e3c1761c43df9e439e3cc88ee632289418b8738ea0d3a57a9bc40d2b9d068e50"
         }
       ],
       "kind": "decision",
@@ -35603,7 +35603,7 @@
         {
           "target": "src/game/jkx/ai/Interrogator.cpp:jkxInterrogator::OnEnemyChange",
           "commit": "8a9354174928",
-          "digest": "27c4a7f5949854f16e0c529afd136e801cbd8c3ce616900bb8e8bb3e5ee4d4b5"
+          "digest": "aed7a78f0ef7a3dcd8fdec7fcb37afebb3920e0d1280b956f4f81479dd5a5327"
         }
       ],
       "responsibility": "npc.interrogator",
@@ -35619,7 +35619,7 @@
         {
           "target": "src/game/jkx/ai/Interrogator.cpp:jkxInterrogator::Spawn",
           "commit": "8a9354174928",
-          "digest": "521df06afcc9c2e970cb0b8db5fc5ed6c27f170e79b6d90b98666cbecd0a3c6a"
+          "digest": "58b860805df5c9d9aa6dfb6a4ca557090579a5b25e14eb0e788df9efdf26b15a"
         }
       ],
       "responsibility": "npc.interrogator",
@@ -38912,7 +38912,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Spawn",
           "commit": "483f82373007",
-          "digest": "8d16c9c7bb4d0589fb1d5908f63b72d7a01cce7f6585a86ce53388e1a435b0f9"
+          "digest": "b8dedd8858627fd1521dad11647abbd9971078c0eb040fd6a07d9687cfe52549"
         }
       ],
       "responsibility": "vehicle.pilot",
@@ -39672,7 +39672,7 @@
         {
           "target": "src/game/jkx/ai/Sentry.cpp:jkxSentry::OnDeath",
           "commit": "00eacaacab86",
-          "digest": "b38c76fa61f1a5a32309c5c21b4b2e6c369149cef4ef9beda58ddd61a08180bb"
+          "digest": "339209438042f5a2b6218b600bb895e5822ff0563995d2e8fb940f07918df10f"
         }
       ],
       "responsibility": "npc.flying-sentry",
@@ -39688,7 +39688,7 @@
         {
           "target": "src/game/jkx/ai/Sentry.cpp:jkxSentry::PlayClip",
           "commit": "43039e060af7",
-          "digest": "7426cd4ea6b499bb493bdddc473f176c32f4a682c4a4e25d4e07b4382d9c38f0"
+          "digest": "160d6fb743c23cc58e740ec10ddde264ed2283ab14fe435aad2cac8be014d9b1"
         },
         {
           "target": "src/game/jkx/ai/Sentry.cpp:jkxSentry::ResolveMuzzles",
@@ -39746,7 +39746,7 @@
         {
           "target": "src/game/jkx/ai/Sentry.cpp:jkxSentry::Spawn",
           "commit": "43039e060af7",
-          "digest": "0ff52893ad00267602a508c2cf26cd5a1c73db0493ba38e31db4022c9c5457a9"
+          "digest": "30304bb8c6d657ba4bb7caa56968b76bca940373adbbb299de4ba5f1c69b0c99"
         },
         {
           "target": "src/game/jkx/ai/Sentry.h:CheckActions",
@@ -58110,6 +58110,7 @@
         "vehicle.walker-weapon-switch"
       ],
       "npc": [
+        "npc.attack-admission",
         "npc.attack-delay",
         "npc.boba-flame",
         "npc.boba-knockdown",
@@ -58261,6 +58262,7 @@
         "weapon.concussion-sp",
         "weapon.demp",
         "weapon.disruptor",
+        "weapon.emplaced-fire",
         "weapon.eweb-fire",
         "weapon.explosive-destruction",
         "weapon.fire-definitions",
@@ -58327,6 +58329,7 @@
         "mission.alignment",
         "mission.animation-hold",
         "mission.area-portal",
+        "mission.captions",
         "mission.change-level",
         "mission.cleanup-damage",
         "mission.condition",
@@ -58467,6 +58470,7 @@
       "player.force-jump": 2,
       "combat.death": 2,
       "weapon.bryar": 2,
+      "jedi.spawn": 2,
       "world.shader-remap": 2,
       "world.shield-station": 2,
       "systems.client-end-frame": 2,
