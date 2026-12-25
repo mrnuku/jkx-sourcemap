@@ -2426,10 +2426,12 @@
           "excluded": "CG_Draw2D lacks Academy MP contact projection and the radar entity list. Force Sight and targeting use different views."
         },
         "jk3mp": {
-          "reference": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays",
+          "reference": "jkx-presentation-source-inventory.md#x7-flags-and-objectives",
           "reconciliation": {
             "structure": {
               "result": "mixed",
+              "notes": "Local team and mounted radar visibility. Living local team members and vehicle riders read visible actor snapshots, yaw, voice and objective masks. Missile guidance and asteroid alarms require replicated vehicle data. Earlier review jkx-presentation-source-inventory.md#h21-team-and-objective-displays. X7 flags and objectives. Team, moving vehicle and Siege projection verified in source. Vehicle snapshot owner must expose missile targeting and asteroid proximity. Exercise warning distances in the vehicle arena.",
+              "evidence": "jkx-presentation-source-inventory.md#x7-flags-and-objectives",
               "bindings": {
                 "cgame/cg_draw.c:CG_DrawRadar": [
                   "src/game/jkx/jk3mp/hud/SiegeRadar.inl:DrawSiegeRadarJK3MP",
@@ -2439,26 +2441,24 @@
                   "src/game/jkx/jk3mp/hud/SiegeRadar.inl:DrawSiegeRadarJK3MP",
                   "src/game/jkx/jk3mp/hud/SiegeRadar.inl:RadarMaterialJK3MP"
                 ]
-              },
-              "notes": "Local team and mounted radar visibility. Living local team members and vehicle riders read visible actor snapshots, yaw, voice and objective masks. Missile guidance and asteroid alarms require replicated vehicle data.",
-              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Living local team members and vehicle riders read visible actor snapshots, yaw, voice and objective masks. Missile guidance and asteroid alarms require replicated vehicle data.",
-              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              "notes": "Living local team members and vehicle riders read visible actor snapshots, yaw, voice and objective masks. Missile guidance and asteroid alarms require replicated vehicle data. Earlier review jkx-presentation-source-inventory.md#h21-team-and-objective-displays. X7 flags and objectives. Team, moving vehicle and Siege projection verified in source. Vehicle snapshot owner must expose missile targeting and asteroid proximity. Exercise warning distances in the vehicle arena.",
+              "evidence": "jkx-presentation-source-inventory.md#x7-flags-and-objectives"
             },
             "behavior": {
               "result": "partial",
-              "notes": "Living local team members and vehicle riders read visible actor snapshots, yaw, voice and objective masks. Missile guidance and asteroid alarms require replicated vehicle data.",
-              "evidence": "jkx-presentation-source-inventory.md#h21-team-and-objective-displays"
+              "notes": "Living local team members and vehicle riders read visible actor snapshots, yaw, voice and objective masks. Missile guidance and asteroid alarms require replicated vehicle data. Earlier review jkx-presentation-source-inventory.md#h21-team-and-objective-displays. X7 flags and objectives. Team, moving vehicle and Siege projection verified in source. Vehicle snapshot owner must expose missile targeting and asteroid proximity. Exercise warning distances in the vehicle arena.",
+              "evidence": "jkx-presentation-source-inventory.md#x7-flags-and-objectives"
             }
           },
           "source": [
             "cgame/cg_draw.c:CG_DrawRadar",
             "cgame/cg_ents.c:CG_AddRadarEnt"
           ],
-          "notes": "CG_DrawRadar - Project collected client radar entities relative to local view and radar range. DrawHUDJK3 and DrawMatch contain no contact collection and range-relative radar projection. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-radar. H21. Living local team members and vehicle riders read visible actor snapshots, yaw, voice and objective masks. Missile guidance and asteroid alarms require replicated vehicle data.",
+          "notes": "CG_DrawRadar - Project collected client radar entities relative to local view and radar range. DrawHUDJK3 and DrawMatch contain no contact collection and range-relative radar projection. Prior review at jkx-presentation-source-inventory.md#implementation-presentation-radar. H21. Living local team members and vehicle riders read visible actor snapshots, yaw, voice and objective masks. Missile guidance and asteroid alarms require replicated vehicle data. Earlier review jkx-presentation-source-inventory.md#h21-team-and-objective-displays. X7 flags and objectives. Team, moving vehicle and Siege projection verified in source. Vehicle snapshot owner must expose missile targeting and asteroid proximity. Exercise warning distances in the vehicle arena.",
           "classification": "exclusive",
           "status": {
             "rule": "partial"

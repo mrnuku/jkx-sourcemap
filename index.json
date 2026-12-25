@@ -21619,7 +21619,7 @@
       "caller": "jkxSiegeBrush::Damage",
       "decision": "Academy G_Damage filters objective hits. JKX rejects Bryar, DEMP and punch damage and whitelists damage definitions on heavy brushes. This does not implement the Siege heavy-melee class exception.",
       "proposal": true,
-      "digest": "5a0fd335be2dcc4aa5dd1b761bef2771cf73e0ecb67e912788e052756af58716"
+      "digest": "2cb38f6e1d69cc5ef69a8bb38d9e5429760a9d51af0dafb8ffaccaf55e051d34"
     },
     {
       "target": "src/game/jkx/mp/SiegeBrush.cpp:jkxSiegeBrush::Pain",
@@ -27744,7 +27744,7 @@
         {
           "target": "src/game/jkx/mp/SiegeBrush.cpp:jkxSiegeBrush::Damage",
           "commit": "d18648548df1",
-          "digest": "03bf6a8342a91edfd2a1c5d71bed43463f1fcb58b35d4d54b87135681487cdbc"
+          "digest": "0b56211f5b41536bc1ef469af113fc0a9dc612c91981e687238f79ae3d698630"
         }
       ],
       "responsibility": "modes.siege-brush-damage",
@@ -58047,6 +58047,7 @@
         "presentation.dials",
         "presentation.display-input",
         "presentation.disruptor-beam",
+        "presentation.effect-cylinder",
         "presentation.effect-delay",
         "presentation.effect-flash",
         "presentation.effect-player",
