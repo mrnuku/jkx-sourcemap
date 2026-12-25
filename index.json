@@ -23515,7 +23515,7 @@
       "caller": "idAI::Killed",
       "decision": "Outcast DeathFX handles mouse destruction. JKX clears remote control, collision and source aliases before activating the configured respawn target, then waits for the sound or one second before removal. This is separate from original spawner activation.",
       "proposal": true,
-      "digest": "c75356df8cfa4e87e0a6501c48c5a526fb261a2ff301ec68098dc7c4c8832035"
+      "digest": "38f0a786d9e55c5fbc1b3d0989d11ac34d38dab36f2b6953c08ce14b026378ae"
     },
     {
       "target": "src/game/jkx/ai/MouseDroid.cpp:jkxMouseDroid::Think",
@@ -23527,7 +23527,7 @@
       "caller": "idGameLocal::RunFrame via Think",
       "decision": "G_CheckMovingLoopingSounds follows movement intent. JKX keeps the motor running for commanded travel against an obstruction, including reverse camera input. Spinning alone does not count as travel.",
       "proposal": true,
-      "digest": "43fe4c7153c7e071d4daa505e6e8967b920586f371ec8a074a2b4c9d333e1083"
+      "digest": "c75f0365c8500c0088008e06b7844b0ea995f69ce51e43b80512b73e8ee32411"
     },
     {
       "target": "src/game/jkx/ai/ImperialProbe.cpp:jkxImperialProbe::AdjustFlySpeed",
@@ -23610,7 +23610,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "717b1e8e9ed5f27a798c976ce0ae1cf4e5faf7cbbcf9e17320f31d51cfee2fa1"
+      "digest": "7d928de5180f54e8480ac0233f9d377612ccc043c6df79dee8b855535734e5cf"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -35466,7 +35466,7 @@
         {
           "target": "src/game/jkx/ai/GroundDroid.cpp:jkxGroundDroid::DirectionalTurnToward",
           "commit": "0329f950c09a",
-          "digest": "f741268e6b4770d3452746d3cbb4658966dd9475dcc16d35f5737bbe77f77ff3"
+          "digest": "a6177db2ece255b7a340e2cb105c95872ab5ceb656cbd60c3e784d66595a440e"
         },
         {
           "target": "src/game/jkx/ai/GroundDroid.cpp:jkxGroundDroid::GroundSpeed",
@@ -37805,7 +37805,7 @@
         {
           "target": "src/game/jkx/ai/MouseDroid.cpp:jkxMouseDroid::Spawn",
           "commit": "8d649d1c3234",
-          "digest": "9b82f23035cc8f4209d20c15dbf970b979854541f4985a4e5e24e589afc3a15b"
+          "digest": "da4fb9e220569d6959ac18c96933209ca1751d0f2f18ba2d9b7e9cafa38b0d58"
         },
         {
           "target": "src/game/jkx/ai/MouseDroid.cpp:jkxMouseDroid::State_StaticPose",
@@ -39058,7 +39058,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::UpdateRunStatus",
           "commit": "63e156b96673",
-          "digest": "de253770154b0b310dfa842c364a69a7958fc096dadb347bbbff255eb5ef3db2"
+          "digest": "0d4e25cf793d6bd4c8ac862f261971b69a0749c52db971e44770e0903dc6dc32"
         }
       ],
       "responsibility": "npc.desired-speed",
@@ -58143,6 +58143,7 @@
         "npc.node-proximity",
         "npc.orders",
         "npc.pain",
+        "npc.portable-target",
         "npc.profile-parse",
         "npc.rancor-attack",
         "npc.rancor-contact",
@@ -58160,6 +58161,7 @@
         "npc.sniper-patrol",
         "npc.spawn-flags",
         "npc.specialist-grenadier",
+        "npc.specialist-noghri",
         "npc.specialist-rancor",
         "npc.specialist-saber-droid",
         "npc.specialist-sniper",
@@ -58188,6 +58190,7 @@
         "player.flight-dispatch"
       ],
       "player-n-s": [
+        "player.pose-bounds",
         "player.roll",
         "player.roll-command",
         "player.saber-gait",
@@ -58257,6 +58260,7 @@
         "weapon.concussion-sp",
         "weapon.demp",
         "weapon.disruptor",
+        "weapon.eweb-fire",
         "weapon.explosive-destruction",
         "weapon.fire-definitions",
         "weapon.flechette",
@@ -58322,6 +58326,7 @@
         "mission.alignment",
         "mission.animation-hold",
         "mission.area-portal",
+        "mission.change-level",
         "mission.cleanup-damage",
         "mission.condition",
         "mission.enemy-orders",
