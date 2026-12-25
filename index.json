@@ -37999,7 +37999,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::JumpClip",
           "commit": "3b9fbc31df47",
-          "digest": "6aeccc3ad14df4df6684e8df54e6000f724034770c71dd4d51bc6c306d258377"
+          "digest": "7d74fd6f65645345771342ca0ba13863a389d73b7c17ead370b7ceabc0307186"
         },
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::ClearJumpOrder",
@@ -38576,7 +38576,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Event_SetNamedEnemy",
           "commit": "27578ecdcd30",
-          "digest": "a785e5ca3334ee50a97f559ef68ebd445815a30e8f72b98e8a1560d9b5dab21c"
+          "digest": "b19d082225be682e7785c1b3867e0f9c07030a53fdc27d2faaf24f6e8df43fa1"
         }
       ],
       "responsibility": "npc.enemy-assignment",
@@ -39058,7 +39058,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::UpdateRunStatus",
           "commit": "63e156b96673",
-          "digest": "6c227c516e340cd3a131e58e809b5bcfd619af61f5d5e7eb5ba03c71e78bfa58"
+          "digest": "de253770154b0b310dfa842c364a69a7958fc096dadb347bbbff255eb5ef3db2"
         }
       ],
       "responsibility": "npc.desired-speed",
@@ -58108,6 +58108,7 @@
         "vehicle.walker-weapon-switch"
       ],
       "npc": [
+        "npc.boba-flame",
         "npc.boba-knockdown",
         "npc.boba-survival",
         "npc.boba-weapon",
@@ -58315,6 +58316,7 @@
         "mission.enemy-orders",
         "mission.equip-weapon",
         "mission.face-expression",
+        "mission.fire-policy",
         "mission.freeze",
         "mission.hand-props",
         "mission.ignition",
@@ -58326,6 +58328,7 @@
         "mission.mover-interpolation",
         "mission.named-removal",
         "mission.named-task",
+        "mission.objectives",
         "mission.parameters",
         "mission.property-dispatch",
         "mission.random",
@@ -58341,7 +58344,8 @@
         "mission.spawn-loops",
         "mission.squad-permission",
         "mission.task-dispatch",
-        "mission.trigger"
+        "mission.trigger",
+        "mission.wait"
       ],
       "player-t-z": [
         "player.walk-classification",
