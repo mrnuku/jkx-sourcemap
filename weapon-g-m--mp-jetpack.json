@@ -380,8 +380,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "NPC shot setup resolves the attached muzzle only in campaign play and rejects an unbound or hidden weapon. (6521766f1) X8 aim equip and fire. Academy campaign offhand depends on actual mounted equipment. Preserve shot and flash hand, cadence and animation. JK2 keeps single-hand defaults.",
-                "evidence": "jkx-npc-source-inventory.md#x8-aim-equip-and-fire"
+                "notes": "NPC shot setup resolves the attached muzzle only in campaign play and rejects an unbound or hidden weapon. (6521766f1) X8 aim equip and fire. Academy campaign offhand depends on actual mounted equipment. Preserve shot and flash hand, cadence and animation. JK2 keeps single-hand defaults. X8 actor dependency review confirmed the same dispatch and consumers.",
+                "evidence": "jkx-npc-source-inventory.md#x8-actor-dependency-review"
               }
             }
           ],

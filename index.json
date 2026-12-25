@@ -58111,6 +58111,7 @@
         "vehicle.walker-weapon-switch"
       ],
       "npc": [
+        "npc.animation-library",
         "npc.attack-admission",
         "npc.attack-delay",
         "npc.boba-flame",
@@ -58146,6 +58147,7 @@
         "npc.node-proximity",
         "npc.orders",
         "npc.pain",
+        "npc.patrol-order",
         "npc.portable-target",
         "npc.profile-parse",
         "npc.rancor-attack",
