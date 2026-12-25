@@ -58111,6 +58111,7 @@
         "vehicle.walker-weapon-switch"
       ],
       "npc": [
+        "npc.animation-events",
         "npc.animation-library",
         "npc.attack-admission",
         "npc.attack-delay",
@@ -58166,6 +58167,7 @@
         "npc.sniper-patrol",
         "npc.spawn-flags",
         "npc.specialist-grenadier",
+        "npc.specialist-mine-monster",
         "npc.specialist-mutant",
         "npc.specialist-noghri",
         "npc.specialist-rancor",
@@ -58287,6 +58289,7 @@
         "jedi.hunt",
         "jedi.kata-choice",
         "jedi.parry-delay",
+        "jedi.scepter-contact",
         "jedi.scepter-slam",
         "jedi.sith-recharge",
         "jedi.spawn",

@@ -257,8 +257,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Jedi combat updates the active power and reserve on the NPC before further power requests. (28023321c, d10fc8edb)",
-                "evidence": "jkx-implementation-sharing.md#campaign-simulation"
+                "notes": "Jedi combat updates the active power and reserve on the NPC before further power requests. (28023321c, d10fc8edb) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
               }
             },
             {
@@ -403,8 +403,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Jedi combat updates the active power and reserve on the NPC before further power requests. (28023321c, d10fc8edb)",
-                "evidence": "jkx-implementation-sharing.md#campaign-simulation"
+                "notes": "Jedi combat updates the active power and reserve on the NPC before further power requests. (28023321c, d10fc8edb) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
               }
             },
             {

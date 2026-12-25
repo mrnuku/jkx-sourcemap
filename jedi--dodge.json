@@ -407,36 +407,36 @@
           "reconciliation": {
             "structure": {
               "result": "split",
+              "notes": "Only reciprocal AI targeting yields the server opening. Test the airborne wall flip below 256, strict rear range, rank draws and directional thresholds. J5 must produce the server saber poses. Earlier review jkx-jedi-source-inventory.md#j3-strafing-retreat-and-jump-safety. X9.1 Reciprocal AI targeting feeds wall-flip and rear-opening commands after attack arbitration.",
+              "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents",
               "bindings": {
                 "game/NPC_AI_Jedi.c:Jedi_CheckEnemyMovement": [
                   "src/game/jkx/jk3mp/ai/JediMotion.inl:jkxNPC::JediCheckEnemyMovementJK3MP",
                   "src/game/jkx/ai/JediMotion.h:JediOpeningGoal",
                   "src/game/jkx/ai/JediMotionPolicy.h:JediOpeningPossible"
                 ]
-              },
-              "notes": "Only reciprocal AI targeting yields the server opening. Test the airborne wall flip below 256, strict rear range, rank draws and directional thresholds. J5 must produce the server saber poses.",
-              "evidence": "jkx-jedi-source-inventory.md#j3-strafing-retreat-and-jump-safety"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Only reciprocal AI targeting yields the server opening. Test the airborne wall flip below 256, strict rear range, rank draws and directional thresholds. J5 must produce the server saber poses.",
-              "evidence": "jkx-jedi-source-inventory.md#j3-strafing-retreat-and-jump-safety"
+              "notes": "Only reciprocal AI targeting yields the server opening. Test the airborne wall flip below 256, strict rear range, rank draws and directional thresholds. J5 must produce the server saber poses. Earlier review jkx-jedi-source-inventory.md#j3-strafing-retreat-and-jump-safety. X9.1 Reciprocal AI targeting feeds wall-flip and rear-opening commands after attack arbitration.",
+              "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Only reciprocal AI targeting yields the server opening. Test the airborne wall flip below 256, strict rear range, rank draws and directional thresholds. J5 must produce the server saber poses.",
-              "evidence": "jkx-jedi-source-inventory.md#j3-strafing-retreat-and-jump-safety"
+              "result": "matched",
+              "notes": "Only reciprocal AI targeting yields the server opening. Test the airborne wall flip below 256, strict rear range, rank draws and directional thresholds. J5 must produce the server saber poses. Earlier review jkx-jedi-source-inventory.md#j3-strafing-retreat-and-jump-safety. X9.1 Reciprocal AI targeting feeds wall-flip and rear-opening commands after attack arbitration.",
+              "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
             }
           },
           "source": [
             "game/NPC_AI_Jedi.c:Jedi_CheckEnemyMovement"
           ],
           "classification": "exclusive",
-          "notes": "Only reciprocal AI targeting yields the server opening. Test the airborne wall flip below 256, strict rear range, rank draws and directional thresholds. J5 must produce the server saber poses.",
+          "notes": "Only reciprocal AI targeting yields the server opening. Test the airborne wall flip below 256, strict rear range, rank draws and directional thresholds. J5 must produce the server saber poses. Earlier review jkx-jedi-source-inventory.md#j3-strafing-retreat-and-jump-safety. X9.1 Reciprocal AI targeting feeds wall-flip and rear-opening commands after attack arbitration.",
           "status": {
-            "decision": "partial"
+            "decision": "implemented"
           },
-          "reference": "jkx-jedi-source-inventory.md#j3-strafing-retreat-and-jump-safety",
+          "reference": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents",
           "reviewed": [
             "game/NPC_AI_Jedi.c:Jedi_CheckEnemyMovement"
           ],
@@ -533,8 +533,8 @@
                 "variants": [
                   "jk3mp"
                 ],
-                "evidence": "jkx-jedi-source-inventory.md#j3-strafing-retreat-and-jump-safety",
-                "notes": "Only reciprocal AI targeting yields the server opening. Test the airborne wall flip below 256, strict rear range, rank draws and directional thresholds. J5 must produce the server saber poses."
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents",
+                "notes": "Only reciprocal AI targeting yields the server opening. Test the airborne wall flip below 256, strict rear range, rank draws and directional thresholds. J5 must produce the server saber poses. X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers."
               },
               "descriptor": {"file":"src/game/jkx/jk3mp/ai/JediMotion.inl","function":"jkxNPC::JediCheckEnemyMovementJK3MP","usr":"c:@S@jkxNPC@F@JediCheckEnemyMovementJK3MP#&$@S@idEntity#f#","kind":"CXXMethod","context":[],"line":3,"column":1,"endLine":39,"endColumn":2,"provisional":false,"fingerprint":"3e47c0fb3d83a8143cae69b35ead2c2d4cbec9ca4e74302bb9c0d98f62b1f284","structure":"98850e97c8131e8672bbdb75f6bfaa9422501ed8326495c985aba59d655fa82a","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"DeclRef","name":"target","usr":""},{"kind":"DeclRef","name":"Type","usr":"c:@S@idAI"},{"kind":"Member","name":"GetEnemy","usr":"c:@S@idAI@F@GetEnemy#1"},{"kind":"DeclRef","name":"target","usr":""},{"kind":"DeclRef","name":"ForceClass","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"ForceClass","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"ForceClass","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"target","usr":""},{"kind":"Member","name":"AnimFullName","usr":"c:@S@idAnimBlend@F@AnimFullName#1"},{"kind":"Member","name":"CurrentAnim","usr":"c:@S@idAnimator@F@CurrentAnim#I#"},{"kind":"Member","name":"GetAnimator","usr":"c:@S@idAnimatedEntity@F@GetAnimator#"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"ANIMCHANNEL_LEGS","usr":"c:Anim.h@ANIMCHANNEL_LEGS"},{"kind":"DeclRef","name":"JediOpening","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"clip","usr":""},{"kind":"DeclRef","name":"attack","usr":""},{"kind":"DeclRef","name":"None","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"OutcastActorOrigin","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"OutcastActorOrigin","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec2@F@operator*#&1$@S@idVec2#1"},{"kind":"Member","name":"ToVec2","usr":"c:@S@idVec3@F@ToVec2#"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"enemyOrigin","usr":""},{"kind":"Member","name":"ToVec2","usr":"c:@S@idVec3@F@ToVec2#"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#"},{"kind":"Member","name":"viewAxis","usr":"c:@S@idActor@FI@viewAxis"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"JediOpeningPossible","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"attack","usr":""},{"kind":"DeclRef","name":"distance","usr":""},{"kind":"Member","name":"HasGroundContacts","usr":"c:@S@idPhysics@F@HasGroundContacts#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"front","usr":""},{"kind":"DeclRef","name":"JediYieldToAttack","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"attack","usr":""},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"jediForwardJK3MP","usr":"c:@S@jkxNPC@FI@jediForwardJK3MP"},{"kind":"Member","name":"jediRightJK3MP","usr":"c:@S@jkxNPC@FI@jediRightJK3MP"},{"kind":"Member","name":"jediUpJK3MP","usr":"c:@S@jkxNPC@FI@jediUpJK3MP"},{"kind":"Member","name":"jediChargeJK3MP","usr":"c:@S@jkxNPC@FI@jediChargeJK3MP"},{"kind":"CXXConstruct","name":"idVec3","usr":""},{"kind":"DeclRef","name":"JediOpeningGoal","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"attack","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"enemyOrigin","usr":""},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInteger","usr":"c:@S@idCVar@F@GetInteger#1"},{"kind":"DeclRef","name":"g_npcspskill","usr":"c:NPC.inl@g_npcspskill"},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"DeclRef","name":"dest","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"dest","usr":""},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"Member","name":"Normalize","usr":"c:@S@idVec3@F@Normalize#"},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"Member","name":"ToMat3","usr":"c:@S@idAngles@F@ToMat3#1"},{"kind":"Member","name":"current_yaw","usr":"c:@S@idMoveState@FI@current_yaw"},{"kind":"Member","name":"move","usr":"c:@S@idAI@FI@move"},{"kind":"Member","name":"jediForwardJK3MP","usr":"c:@S@jkxNPC@FI@jediForwardJK3MP"},{"kind":"DeclRef","name":"MoveCommandByte","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#1"},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"Member","name":"jediRightJK3MP","usr":"c:@S@jkxNPC@FI@jediRightJK3MP"},{"kind":"DeclRef","name":"MoveCommandByte","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#1"},{"kind":"DeclRef","name":"axis","usr":""},{"kind":"DeclRef","name":"dir","usr":""}]}
             },
@@ -751,8 +751,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "CheckForEnemy and FindFollowerEnemy rate a changed target once and schedule chatter. (78cf7d8526d)",
-                "evidence": "jkx-implementation-sharing.md#campaign-duels"
+                "notes": "CheckForEnemy and FindFollowerEnemy rate a changed target once and schedule chatter. (78cf7d8526d) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
               }
             },
             {
@@ -940,36 +940,37 @@
           "reconciliation": {
             "structure": {
               "result": "split",
+              "notes": "Patrol and follow share the roam deadline. Check shutdown below four or below six for Desann between decrements. Server victory still requires a dead target retained through hilt return. Earlier review jkx-jedi-source-inventory.md#j1-aggression-and-disengagement. X9.1 Roam and class thresholds now have a retained victim and victory consumer.",
+              "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents",
               "bindings": {
                 "game/NPC_AI_Jedi.c:Jedi_AggressionErosion": [
                   "src/game/jkx/jk3mp/ai/NPC.inl:jkxNPC::JediErosionJK3MP",
                   "src/game/jkx/ai/JediRoam.h:JediRefreshRoam",
-                  "src/game/jkx/ai/JediAggression.h:JediDeactivateAfterErosion"
+                  "src/game/jkx/ai/JediAggression.h:JediDeactivateAfterErosion",
+                  "src/game/jkx/jk3mp/ai/JediSpecial.inl:jkxNPC::JediVictoryJK3MP"
                 ]
-              },
-              "notes": "Patrol and follow share the roam deadline. Check shutdown below four or below six for Desann between decrements. Server victory still requires a dead target retained through hilt return.",
-              "evidence": "jkx-jedi-source-inventory.md#j1-aggression-and-disengagement"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Patrol and follow share the roam deadline. Check shutdown below four or below six for Desann between decrements. Server victory still requires a dead target retained through hilt return.",
-              "evidence": "jkx-jedi-source-inventory.md#j1-aggression-and-disengagement"
+              "notes": "Patrol and follow share the roam deadline. Check shutdown below four or below six for Desann between decrements. Server victory still requires a dead target retained through hilt return. Earlier review jkx-jedi-source-inventory.md#j1-aggression-and-disengagement. X9.1 Roam and class thresholds now have a retained victim and victory consumer.",
+              "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Patrol and follow share the roam deadline. Check shutdown below four or below six for Desann between decrements. Server victory still requires a dead target retained through hilt return.",
-              "evidence": "jkx-jedi-source-inventory.md#j1-aggression-and-disengagement"
+              "result": "matched",
+              "notes": "Patrol and follow share the roam deadline. Check shutdown below four or below six for Desann between decrements. Server victory still requires a dead target retained through hilt return. Earlier review jkx-jedi-source-inventory.md#j1-aggression-and-disengagement. X9.1 Roam and class thresholds now have a retained victim and victory consumer.",
+              "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
             }
           },
           "source": [
             "game/NPC_AI_Jedi.c:Jedi_AggressionErosion"
           ],
           "classification": "exclusive",
-          "notes": "Patrol and follow share the roam deadline. Check shutdown below four or below six for Desann between decrements. Server victory still requires a dead target retained through hilt return.",
+          "notes": "Patrol and follow share the roam deadline. Check shutdown below four or below six for Desann between decrements. Server victory still requires a dead target retained through hilt return. Earlier review jkx-jedi-source-inventory.md#j1-aggression-and-disengagement. X9.1 Roam and class thresholds now have a retained victim and victory consumer.",
           "status": {
-            "decision": "partial"
+            "decision": "implemented"
           },
-          "reference": "jkx-jedi-source-inventory.md#j1-aggression-and-disengagement",
+          "reference": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents",
           "reviewed": [
             "game/NPC_AI_Jedi.c:Jedi_AggressionErosion"
           ],
@@ -1016,8 +1017,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "ThinkNPC tracks a defeated opponent by spawn identity and allows enemy reconsideration during gloating. (31f96507440) X5 dialogue and voice routing. Academy melee Reborn and grounded Fett share delayed victory. Ordinary campaign speech retains its team clock. Only flagged allied Kyle gains the player exception.",
-                "evidence": "jkx-jedi-source-inventory.md#x5-dialogue-and-voice-routing"
+                "notes": "ThinkNPC tracks a defeated opponent by spawn identity and allows enemy reconsideration during gloating. (31f96507440) X5 dialogue and voice routing. Academy melee Reborn and grounded Fett share delayed victory. Ordinary campaign speech retains its team clock. Only flagged allied Kyle gains the player exception. X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
               }
             },
             {
@@ -1067,8 +1068,8 @@
                 "variants": [
                   "jk3mp"
                 ],
-                "evidence": "jkx-npc-source-inventory.md#x8-actor-dependency-review",
-                "notes": "Patrol and follow share the roam deadline. Check shutdown below four or below six for Desann between decrements. Server victory still requires a dead target retained through hilt return. X8 actor dependency review confirmed the same dispatch and consumers."
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents",
+                "notes": "Patrol and follow share the roam deadline. Check shutdown below four or below six for Desann between decrements. Server victory still requires a dead target retained through hilt return. X8 actor dependency review confirmed the same dispatch and consumers. X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers."
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"Member","name":"GetEnemy","usr":"c:@S@idAI@F@GetEnemy#1"},{"kind":"DeclRef","name":"amount","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"JediRefreshRoam","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.cpp@F@JediRandomJK3MP#I#"},{"kind":"DeclRef","name":"ArenaNPCSide","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Player","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"aggression","usr":""},{"kind":"DeclRef","name":"JediClampAggression","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"aggression","usr":""},{"kind":"DeclRef","name":"amount","usr":""},{"kind":"DeclRef","name":"friendly","usr":""},{"kind":"DeclRef","name":"desann","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"aggression","usr":""},{"kind":"DeclRef","name":"JediDeactivateAfterErosion","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"aggression","usr":""},{"kind":"DeclRef","name":"desann","usr":""},{"kind":"Member","name":"SaberActiveJK3MP","usr":"c:@S@jkxNPC@F@SaberActiveJK3MP#b#b#b#"}],"endColumn":2,"endLine":132,"file":"src/game/jkx/jk3mp/ai/NPC.inl","fingerprint":"e508443494449d5420562e0b4add75504aca1ac9ff61da62e82a2c2fa597dc1c","function":"jkxNPC::JediErosionJK3MP","guards":[],"kind":"CXXMethod","line":117,"provisional":false,"structure":"0283026c4f49b49333674ce71cb5f8df1253972f5170b37bbf0d68d4850114a0","usr":"c:@S@jkxNPC@F@JediErosionJK3MP#I#"}
             },
@@ -1097,6 +1098,17 @@
                 "notes": "Patrol and follow share the roam deadline. Check shutdown below four or below six for Desann between decrements. Server victory still requires a dead target retained through hilt return."
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"DeclRef","name":"aggression","usr":""},{"kind":"DeclRef","name":"aggression","usr":""},{"kind":"DeclRef","name":"desann","usr":""}],"endColumn":2,"endLine":17,"file":"src/game/jkx/ai/JediAggression.h","fingerprint":"5c2db80022c3b4d6ad858732687b7182fc1345d3345a9d1c13df8c617fdc063b","function":"jkx::JediDeactivateAfterErosion","guards":[],"kind":"Function","line":15,"provisional":false,"structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","usr":"c:@N@jkx@F@JediDeactivateAfterErosion#I#b#"}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/ai/JediSpecial.inl:jkxNPC::JediVictoryJK3MP",
+              "descriptor": {"file":"src/game/jkx/jk3mp/ai/JediSpecial.inl","function":"jkxNPC::JediVictoryJK3MP","usr":"c:@S@jkxNPC@F@JediVictoryJK3MP#b#","kind":"CXXMethod","context":[],"line":162,"column":1,"endLine":225,"endColumn":2,"provisional":false,"fingerprint":"7f4bae961ad520c88f7e655a4e488f01caf7f67fb2d4af651d42dd12f46bb905","structure":"d759462110c155f8044a4dc5590f160619da8cf934110e1c050cf09a71e99045","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"Member","name":"jediVictimJK3MP","usr":"c:@S@jkxNPC@FI@jediVictimJK3MP"},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"Member","name":"GetEnemy","usr":"c:@S@idAI@F@GetEnemy#1"},{"kind":"Member","name":"GetEnemy","usr":"c:@S@idAI@F@GetEnemy#1"},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"DeclRef","name":"ArenaNPCSide","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Player","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"operator=","usr":"c:@ST>1#T@idEntityPtr@F@operator=#*t0.0#"},{"kind":"Member","name":"jediVictimJK3MP","usr":"c:@S@jkxNPC@FI@jediVictimJK3MP"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"Member","name":"GetEyePosition","usr":"c:@S@idActor@F@GetEyePosition#1"},{"kind":"DeclRef","name":"OutcastActorOrigin","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"DeclRef","name":"JediVictoryWalkJK3MP","usr":"c:@N@jkx"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"LengthSqr","usr":"c:@S@idVec2@F@LengthSqr#1"},{"kind":"Member","name":"ToVec2","usr":"c:@S@idVec3@F@ToVec2#1"},{"kind":"DeclRef","name":"delta","usr":""},{"kind":"DeclRef","name":"fett","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"JediApproachVictoryJK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"walkTime","usr":""},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"walk","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"walkTime","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"step","usr":""},{"kind":"DeclRef","name":"Speak","usr":"c:@N@jkx"},{"kind":"Member","name":"AddVoiceEventJK3MP","usr":"c:@S@jkxNPC@F@AddVoiceEventJK3MP#*1C#I#I#b#"},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"world","usr":"c:@S@idGameLocal@FI@world"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"va","usr":"c:@F@va#*1C.#"},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"ArenaNPCSide","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"TimerDone","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"rank","usr":"c:@N@jkx@S@saberThrow_t@FI@rank"},{"kind":"Member","name":"jediFlightJK3MP","usr":"c:@S@jkxNPC@FI@jediFlightJK3MP"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"lit","usr":""},{"kind":"DeclRef","name":"flying","usr":""},{"kind":"Member","name":"JediErosionJK3MP","usr":"c:@S@jkxNPC@F@JediErosionJK3MP#I#"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"lit","usr":""},{"kind":"DeclRef","name":"flying","usr":""},{"kind":"DeclRef","name":"TimerDone","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@ST>1#T@idEntityPtr@F@operator=#*t0.0#"},{"kind":"Member","name":"jediVictimJK3MP","usr":"c:@S@jkxNPC@FI@jediVictimJK3MP"},{"kind":"DeclRef","name":"walk","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"JediPowerStartJK3MP","usr":"c:@S@jkxNPC@F@JediPowerStartJK3MP#*1C#"},{"kind":"DeclRef","name":"walk","usr":""},{"kind":"DeclRef","name":"fett","usr":""},{"kind":"DeclRef","name":"TimerDone","usr":"c:@N@jkx"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"MoveTo","usr":"c:@S@idAI@F@MoveTo#&1$@S@idVec3#f#"},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"Member","name":"idealRunning","usr":"c:@S@idMoveState@S@movementFlags_s@FI@idealRunning"},{"kind":"Member","name":"fl","usr":"c:@S@idMoveState@FI@fl"},{"kind":"Member","name":"move","usr":"c:@S@idAI@FI@move"},{"kind":"Member","name":"moveCommand","usr":"c:@S@idMoveState@FI@moveCommand"},{"kind":"Member","name":"move","usr":"c:@S@idAI@FI@move"},{"kind":"DeclRef","name":"MOVE_TO_ENEMY","usr":"c:@EA@aiMoveCommand_t@MOVE_TO_ENEMY"},{"kind":"Member","name":"moveCommand","usr":"c:@S@idMoveState@FI@moveCommand"},{"kind":"Member","name":"move","usr":"c:@S@idAI@FI@move"},{"kind":"DeclRef","name":"MOVE_TO_POSITION","usr":"c:@EA@aiMoveCommand_t@MOVE_TO_POSITION"},{"kind":"Member","name":"StopMove","usr":"c:@S@idAI@F@StopMove#$@EA@moveStatus_t#"},{"kind":"DeclRef","name":"MOVE_STATUS_DONE","usr":"c:@EA@moveStatus_t@MOVE_STATUS_DONE"},{"kind":"DeclRef","name":"operator=","usr":"c:@ST>1#T@idEntityPtr@F@operator=#*t0.0#"},{"kind":"Member","name":"jediFocusJK3MP","usr":"c:@S@jkxNPC@FI@jediFocusJK3MP"},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"Member","name":"TurnToward","usr":"c:@S@idAI@F@TurnToward#&1$@S@idVec3#"},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"PickEnemyJK3MP","usr":"c:@S@jkxNPC@F@PickEnemyJK3MP#"},{"kind":"DeclRef","name":"other","usr":""},{"kind":"Member","name":"SetEnemy","usr":"c:@S@idAI@F@SetEnemy#*$@S@idEntity#b#"},{"kind":"DeclRef","name":"other","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@ST>1#T@idEntityPtr@F@operator=#*t0.0#"},{"kind":"Member","name":"previousEnemyJK3MP","usr":"c:@S@jkxNPC@FI@previousEnemyJK3MP"},{"kind":"DeclRef","name":"victim","usr":""},{"kind":"DeclRef","name":"operator=","usr":"c:@ST>1#T@idEntityPtr@F@operator=#*t0.0#"},{"kind":"Member","name":"jediVictimJK3MP","usr":"c:@S@jkxNPC@FI@jediVictimJK3MP"},{"kind":"DeclRef","name":"operator=","usr":"c:@ST>1#T@idEntityPtr@F@operator=#*t0.0#"},{"kind":"Member","name":"jediFocusJK3MP","usr":"c:@S@jkxNPC@FI@jediFocusJK3MP"},{"kind":"DeclRef","name":"other","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"DeclRef","name":"JediRandomJK3MP","usr":"c:NPC.inl@F@JediRandomJK3MP#I#"}]},
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "X9.1 JediVictoryJK3MP through jedi.erosion.mp.j1 in the traced jk3mp decision paths. JK2MP does not dispatch arena Jedi.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
+              }
             }
           ],
           "jk3": [

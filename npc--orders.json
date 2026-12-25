@@ -326,8 +326,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Attack and CheckActions consult ProtectedOpponent before firing to protect surrendered or forced-march actors and honor authored NPC shot restrictions. (7358ae987) X8 aim equip and fire. Campaign script orders retain valid aim on invalid values. Distinguish the mounted Academy pistol, forced charging and protected opponents. Select Boba alternate before checking primary callbacks. Include Galak primary input.",
-                "evidence": "jkx-mission-source-inventory.md#x8-aim-equip-and-fire"
+                "notes": "Attack and CheckActions consult ProtectedOpponent before firing to protect surrendered or forced-march actors and honor authored NPC shot restrictions. (7358ae987) X8 aim equip and fire. Campaign script orders retain valid aim on invalid values. Distinguish the mounted Academy pistol, forced charging and protected opponents. Select Boba alternate before checking primary callbacks. Include Galak primary input. X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
               }
             },
             {
@@ -388,8 +388,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Attack and CheckActions consult ProtectedOpponent before firing to protect surrendered or forced-march actors and honor authored NPC shot restrictions. (7358ae987) X8 aim equip and fire. Campaign script orders retain valid aim on invalid values. Distinguish the mounted Academy pistol, forced charging and protected opponents. Select Boba alternate before checking primary callbacks. Include Galak primary input.",
-                "evidence": "jkx-mission-source-inventory.md#x8-aim-equip-and-fire"
+                "notes": "Attack and CheckActions consult ProtectedOpponent before firing to protect surrendered or forced-march actors and honor authored NPC shot restrictions. (7358ae987) X8 aim equip and fire. Campaign script orders retain valid aim on invalid values. Distinguish the mounted Academy pistol, forced charging and protected opponents. Select Boba alternate before checking primary callbacks. Include Galak primary input. X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
               }
             }
           ],

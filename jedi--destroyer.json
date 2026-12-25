@@ -155,8 +155,8 @@
                 "variants": [
                   "jk3sp"
                 ],
-                "notes": "Destroyer combat latches Rage and its looping sound once, then faces the opponent and checks commitment range. (3fca9b02af0)",
-                "evidence": "jkx-implementation-sharing.md#combat-and-equipment-boundaries"
+                "notes": "Destroyer combat latches Rage and its looping sound once, then faces the opponent and checks commitment range. (3fca9b02af0) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
               }
             },
             {
@@ -166,8 +166,8 @@
                 "variants": [
                   "jk3sp"
                 ],
-                "notes": "Jedi dispatch requires Academy Reborn class, melee equipment and the cultist_destroyer type together. (3fca9b02af0)",
-                "evidence": "jkx-implementation-sharing.md#combat-and-equipment-boundaries"
+                "notes": "Jedi dispatch requires Academy Reborn class, melee equipment and the cultist_destroyer type together. (3fca9b02af0) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
               }
             },
             {
@@ -177,8 +177,8 @@
                 "variants": [
                   "jk3sp"
                 ],
-                "notes": "Jedi AI processes ongoing Academy specials before ordinary combat, including Destroyer completion and scepter timing. (aafb2c14292) X1.1. The Academy hold starts and stops a separate 50 ms flash pulse without gating scepter damage.",
-                "evidence": "jkx-presentation-source-inventory.md#x1-effect-scheduling"
+                "notes": "Jedi AI processes ongoing Academy specials before ordinary combat, including Destroyer completion and scepter timing. (aafb2c14292) X1.1. The Academy hold starts and stops a separate 50 ms flash pulse without gating scepter damage. X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
               }
             },
             {

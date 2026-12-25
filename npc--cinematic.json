@@ -34,8 +34,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Autonomous enemy checks defer to CinematicOwnsBehavior for global, explicit order or passive actor cinematics. (fe51179e6)",
-                "evidence": "jkx-implementation-sharing.md#campaign-actors"
+                "notes": "Autonomous enemy checks defer to CinematicOwnsBehavior for global, explicit order or passive actor cinematics. (fe51179e6) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
               }
             },
             {
