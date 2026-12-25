@@ -40065,7 +40065,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::InvestigationDestination",
           "commit": "3a28bd81a465",
-          "digest": "2bf018a445acdb5c2f18364dad47ada7c6aa5a27ec7fa9f4a0a14a43c273135b"
+          "digest": "833795f4baeb7f340c0d1b30c0c16fe877cb1c553ac6a670d46a12098d4267a2"
         }
       ],
       "responsibility": "npc.investigate",
@@ -58174,6 +58174,7 @@
         "npc.sniper-obstruction",
         "npc.sniper-patrol",
         "npc.spawn-flags",
+        "npc.specialist-dispatch",
         "npc.specialist-grenadier",
         "npc.specialist-mine-monster",
         "npc.specialist-mutant",
@@ -58361,6 +58362,7 @@
         "mission.freeze",
         "mission.hand-props",
         "mission.ignition",
+        "mission.letterbox",
         "mission.location",
         "mission.loop",
         "mission.model-frames",
@@ -58499,11 +58501,11 @@
       "weapon.disruptor": 2,
       "jedi.spawn": 2,
       "world.shader-remap": 2,
-      "world.shield-station": 2,
+      "world.shield-station": 3,
       "systems.client-end-frame": 2,
       "mission.autosave": 4,
       "mission.property-dispatch": 2,
-      "world.ammo-station": 2,
+      "world.ammo-station": 3,
       "world.arena-fall": 2,
       "world.emplacement": 2,
       "force.throw": 2,

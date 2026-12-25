@@ -1930,8 +1930,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Point selection calls RouteToFreePoint to reject occupied positions and require native AAS reachability. This is a runtime route check rather than graph initialization. (1e712b729) X8 investigate and form squads. Choose reachable squad cover around the enemy on the Academy server. Retain the campaign origin rule. Release stale claims on interruption and honor retreat arrival before the deadline. X10 keeps existing caller scope. Fighter overrides require Academy hulls, timed boundary scans are arena-only and jet steering stays on the specialist path.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-flight-and-recovery"
+                "notes": "Point selection calls RouteToFreePoint to reject occupied positions and require native AAS reachability. This is a runtime route check rather than graph initialization. (1e712b729) X8 investigate and form squads. Choose reachable squad cover around the enemy on the Academy server. Retain the campaign origin rule. Release stale claims on interruption and honor retreat arrival before the deadline. X10 keeps existing caller scope. Fighter overrides require Academy hulls, timed boundary scans are arena-only and jet steering stays on the specialist path. X12 retained the active title and mode callers after tracing contact, endpoint, snapshot and presentation changes.",
+                "evidence": "jkx-world-source-inventory.md#x12-trajectories-and-triggers"
               }
             }
           ],
@@ -1961,8 +1961,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Point selection calls RouteToFreePoint to reject occupied positions and require native AAS reachability. This is a runtime route check rather than graph initialization. (1e712b729) X8 investigate and form squads. Choose reachable squad cover around the enemy on the Academy server. Retain the campaign origin rule. Release stale claims on interruption and honor retreat arrival before the deadline. X10 keeps existing caller scope. Fighter overrides require Academy hulls, timed boundary scans are arena-only and jet steering stays on the specialist path.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-flight-and-recovery"
+                "notes": "Point selection calls RouteToFreePoint to reject occupied positions and require native AAS reachability. This is a runtime route check rather than graph initialization. (1e712b729) X8 investigate and form squads. Choose reachable squad cover around the enemy on the Academy server. Retain the campaign origin rule. Release stale claims on interruption and honor retreat arrival before the deadline. X10 keeps existing caller scope. Fighter overrides require Academy hulls, timed boundary scans are arena-only and jet steering stays on the specialist path. X12 retained the active title and mode callers after tracing contact, endpoint, snapshot and presentation changes.",
+                "evidence": "jkx-world-source-inventory.md#x12-trajectories-and-triggers"
               }
             }
           ],

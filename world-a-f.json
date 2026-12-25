@@ -593,8 +593,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Both campaign relays run BSET_USE before setting all matching receivers. Direct SET_INACTIVE changes the current owner. Inactive receivers can be reactivated without use. Academy MP calls the same state owner from the server target.",
-                "evidence": "jkx-world-source-inventory.md#activation-state-dispatch"
+                "notes": "Both campaign relays run BSET_USE before setting all matching receivers. Direct SET_INACTIVE changes the current owner. Inactive receivers can be reactivated without use. Academy MP calls the same state owner from the server target. X12 retained the active title and mode callers after tracing contact, endpoint, snapshot and presentation changes.",
+                "evidence": "jkx-world-source-inventory.md#x12-trajectories-and-triggers"
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"Member","name":"gameTitle","usr":"c:@S@idGameLocal@FI@gameTitle"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"TITLE_UNSET","usr":"c:@N@jkx"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"SupportsInactiveFlag","usr":"c:Activation.inl@F@SupportsInactiveFlag#&1$@S@idEntity#"}],"endColumn":2,"endLine":10,"file":"src/game/jkx/entity/Activation.inl","fingerprint":"25ffe1e0e258dd777b2564b7c14f87cd395d824a063792e6241c8c3e782e1fda","function":"idEntity::IsUseInactive","guards":[],"kind":"CXXMethod","line":8,"provisional":false,"structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","usr":"c:@S@idEntity@F@IsUseInactive#1"}
             }
@@ -706,8 +706,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Both campaign relays run BSET_USE before setting all matching receivers. Direct SET_INACTIVE changes the current owner. Inactive receivers can be reactivated without use. All Academy multiplayer modes accept converted activation targets and toggle matching receivers on the server. ICARUS direct SET and BSET_USE callbacks still require an MP script owner. Existing score and autosave handling remains after callback admission.",
-                "evidence": "jkx-world-source-inventory.md#activation-state-dispatch"
+                "notes": "Both campaign relays run BSET_USE before setting all matching receivers. Direct SET_INACTIVE changes the current owner. Inactive receivers can be reactivated without use. All Academy multiplayer modes accept converted activation targets and toggle matching receivers on the server. ICARUS direct SET and BSET_USE callbacks still require an MP script owner. Existing score and autosave handling remains after callback admission. X12 retained the active title and mode callers after tracing contact, endpoint, snapshot and presentation changes.",
+                "evidence": "jkx-world-source-inventory.md#x12-trajectories-and-triggers"
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"Member","name":"gameTitle","usr":"c:@S@idGameLocal@FI@gameTitle"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"TITLE_UNSET","usr":"c:@N@jkx"},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"SupportsInactiveFlag","usr":"c:Activation.inl@F@SupportsInactiveFlag#&1$@S@idEntity#"}],"endColumn":2,"endLine":10,"file":"src/game/jkx/entity/Activation.inl","fingerprint":"25ffe1e0e258dd777b2564b7c14f87cd395d824a063792e6241c8c3e782e1fda","function":"idEntity::IsUseInactive","guards":[],"kind":"CXXMethod","line":8,"provisional":false,"structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","usr":"c:@S@idEntity@F@IsUseInactive#1"}
             },

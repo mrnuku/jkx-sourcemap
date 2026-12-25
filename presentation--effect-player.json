@@ -1431,8 +1431,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Client effect Stop releases or winds down an existing render effect and its sound on the rendering side independently of network origin. (c54fdfc3e)",
-                "evidence": "jkx-implementation-sharing.md#simulation-and-lifecycle"
+                "notes": "Client effect Stop releases or winds down an existing render effect and its sound on the rendering side independently of network origin. (c54fdfc3e) X12 retained the active title and mode callers after tracing contact, endpoint, snapshot and presentation changes.",
+                "evidence": "jkx-world-source-inventory.md#x12-trajectories-and-triggers"
               }
             }
           ],
@@ -1482,8 +1482,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Client effect Stop releases or winds down an existing render effect and its sound on the rendering side independently of network origin. (c54fdfc3e)",
-                "evidence": "jkx-implementation-sharing.md#simulation-and-lifecycle"
+                "notes": "Client effect Stop releases or winds down an existing render effect and its sound on the rendering side independently of network origin. (c54fdfc3e) X12 retained the active title and mode callers after tracing contact, endpoint, snapshot and presentation changes.",
+                "evidence": "jkx-world-source-inventory.md#x12-trajectories-and-triggers"
               }
             }
           ],

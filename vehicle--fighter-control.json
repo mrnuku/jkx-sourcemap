@@ -529,8 +529,8 @@
                 "variants": [
                   "jk3mp"
                 ],
-                "notes": "X10 ForceHeadingJK3MP via vehicle.fighter-control.mp.v6 in jk3mp. See fighter and airborne NPC dispatch in the inventory.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-flight-and-recovery"
+                "notes": "X10 ForceHeadingJK3MP via vehicle.fighter-control.mp.v6 in jk3mp. See fighter and airborne NPC dispatch in the inventory. X12 retained the active title and mode callers after tracing contact, endpoint, snapshot and presentation changes.",
+                "evidence": "jkx-world-source-inventory.md#x12-trajectories-and-triggers"
               }
             }
           ],
