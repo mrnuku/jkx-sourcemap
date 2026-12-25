@@ -58383,6 +58383,7 @@
         "mission.random",
         "mission.remote-view",
         "mission.render-flags",
+        "mission.score-start",
         "mission.score-threat",
         "mission.selection",
         "mission.sequence-dispatch",
