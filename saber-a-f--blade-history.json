@@ -295,8 +295,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "PresentBlade, lock transitions and hilt loss clear past samples so a discontinuity cannot trace a false sweep. (6b376dd8676) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "PresentBlade, lock transitions and hilt loss clear past samples so a discontinuity cannot trace a false sweep. (6b376dd8676) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. Q6 rechecked the direct endpoint. Keep eligibility, power cost, channel and looping. Lightning now uses the title weapons/force/lightning2 sample.",
+                "evidence": "jkx-presentation-source-inventory.md#q6-gameplay-sound-bindings"
               }
             },
             {
@@ -401,8 +401,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "PresentBlade, lock transitions and hilt loss clear past samples so a discontinuity cannot trace a false sweep. (6b376dd8676) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "PresentBlade, lock transitions and hilt loss clear past samples so a discontinuity cannot trace a false sweep. (6b376dd8676) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. Q6 rechecked the direct endpoint. Keep eligibility, power cost, channel and looping. Lightning now uses the title weapons/force/lightning2 sample.",
+                "evidence": "jkx-presentation-source-inventory.md#q6-gameplay-sound-bindings"
               }
             },
             {

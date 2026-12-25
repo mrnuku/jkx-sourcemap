@@ -1984,8 +1984,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Impact, kill and explosion events enter idProjectile::Explode once, then apply immediate or delayed radius damage. MP syncPhysics retention affects network lifetime separately from shared mine and pack detonation. (2db74a348)",
-                "evidence": "jkx-implementation-sharing.md#multiplayer-weapons"
+                "notes": "Impact, kill and explosion events enter idProjectile::Explode once, then apply immediate or delayed radius damage. MP syncPhysics retention affects network lifetime separately from shared mine and pack detonation. (2db74a348) Q6 rechecked the direct endpoint. Preserve reflect direction, contact and the three-way draw. Select weapons/blaster by owner.",
+                "evidence": "jkx-presentation-source-inventory.md#q6-gameplay-sound-bindings"
               }
             },
             {

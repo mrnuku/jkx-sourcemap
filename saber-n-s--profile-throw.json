@@ -935,8 +935,8 @@
                 "variants": [
                   "jk3sp"
                 ],
-                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases",
-                "notes": "Campaign evaluates both flag groups. Academy MP uses primary blade and light suppression. Wall sparks and confirmed hits are evaluated separately from visibility. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers."
+                "notes": "Campaign evaluates both flag groups. Academy MP uses primary blade and light suppression. Wall sparks and confirmed hits are evaluated separately from visibility. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers. Q6 rechecked the direct endpoint. Preserve reflect direction, contact and the three-way draw. Select weapons/blaster by owner.",
+                "evidence": "jkx-presentation-source-inventory.md#q6-gameplay-sound-bindings"
               },
               "descriptor": {"file":"src/game/jkx/weapon/SaberMoveController.cpp","function":"(anonymous namespace)::ClashFlashSP","usr":"c:SaberMoveController.cpp@aN@F@ClashFlashSP#&1$@S@idActor#I#","kind":"Function","context":[],"line":1764,"column":1,"endLine":1767,"endColumn":2,"provisional":false,"fingerprint":"b1d33f6a68c36c46c7f04731257c4cc256693202f0c755d056d9f14a91dc9fbf","structure":"f3321ddba89ef7e596dfbf2b3e7de254368a1659403f2e9dcce436cc08f1d4bc","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"SaberMediaProfile","usr":"c:@N@jkx@F@SaberMediaProfile#&1$@S@idActor#I#"},{"kind":"DeclRef","name":"owner","usr":""},{"kind":"DeclRef","name":"index","usr":""},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"Member","name":"GetBool","usr":"c:@S@idDict@F@GetBool#*1C#S0_#1"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"DeclRef","name":"ImpactGroup2JK3","usr":"c:SaberImpact.inl@N@jkx@F@ImpactGroup2JK3#&1$@S@idDict#I#"},{"kind":"DeclRef","name":"profile","usr":""},{"kind":"DeclRef","name":"index","usr":""}]}
             }

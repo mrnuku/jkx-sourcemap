@@ -58226,6 +58226,7 @@
         "saber.bolt-guard",
         "saber.bounce",
         "saber.catch",
+        "saber.contact",
         "saber.damage-fx",
         "saber.dead-hilt",
         "saber.deflect",
@@ -58233,6 +58234,7 @@
         "saber.flip"
       ],
       "saber-g-m": [
+        "saber.inverted-attack",
         "saber.kata",
         "saber.leap-override",
         "saber.liquid",

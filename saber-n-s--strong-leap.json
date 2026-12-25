@@ -345,8 +345,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "StartSpecial applies velocity and EndMove restores it on replay. LaunchSaberAttack updates jump height for aerial moves and skips that bookkeeping for the lunge. (b0ec2b3f4)",
-                "evidence": "jkx-implementation-sharing.md#multiplayer-weapons"
+                "notes": "StartSpecial applies velocity and EndMove restores it on replay. LaunchSaberAttack updates jump height for aerial moves and skips that bookkeeping for the lunge. (b0ec2b3f4) Q6 rechecked the direct endpoint. Keep the accepted special, launch and jump channel. Use the wielder title for the Kyle jump cue.",
+                "evidence": "jkx-presentation-source-inventory.md#q6-gameplay-sound-bindings"
               }
             }
           ],
