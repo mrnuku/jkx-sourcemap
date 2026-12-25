@@ -22513,7 +22513,7 @@
       "caller": "WriteIcarusBody → removeNamedTarget",
       "decision": "REMOVE resolves self or every matching source_targetname, protects player and world, disables AAS obstacles and hides actors before delayed removal. The translator rejects Raven enemy removal.",
       "proposal": true,
-      "digest": "f069592dc7543270948273ab71bb4f7730da7a4a039be518ac7e39d7f5bd3192"
+      "digest": "ac6a33684dc474579d48c89bd44a4f425ceb735b3f73921be7894b86bd7b4551"
     },
     {
       "target": "src/game/jkx/sp/script/TargetEvents.inl:idEntity::Event_Kill",
@@ -23181,7 +23181,7 @@
       "commit": "e4998693fb75",
       "caller": "WaitingForOrder",
       "decision": "Only living, noncinematic nonsaber actors obey forced_march. A leader changes whether the order is a wait.",
-      "digest": "68aee57edee5032befeb45bca61a3985db9f6518ad1fb156fa9f9a868583f0a6"
+      "digest": "63dad60eef0f5fbc4499dbfa546bd2dad521167706bf37ab1eec21ad0947128d"
     },
     {
       "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::FollowerHoldsFire",
@@ -25717,7 +25717,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Kothos.inl:jkxJedi::UpdateTwinsJK3",
           "commit": "522ec254680c",
-          "digest": "50e7add956a49a88ed2873f7a62f2328e231c77385927cd5250a6b4a7a1973d3"
+          "digest": "ed9669fc01e3b374c18231a3affa79d34da7eb8dc5b12f2fcdff5eb72be3aca0"
         }
       ],
       "kind": "decision",
@@ -35782,7 +35782,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::AdjustHealthByDamage",
           "commit": "522ec254680c",
-          "digest": "f25d5ebb687ad3161f6fcd920538f0864a93ea956f8bf32a7f45504ec5eca6a1"
+          "digest": "70c90296b864118d92d6e1bb317b1abce16fba3d31e20e4dec1dacbcfc5cb839"
         }
       ],
       "responsibility": "npc.specialist-kothos",
@@ -36055,7 +36055,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::CanGuardHeldBlade",
           "commit": "3b394cc226d9",
-          "digest": "d49f4105e21517e2b0de755f8da718fc5a6b290cb6f713417cce4e3b092bb5a5"
+          "digest": "c81eac88d44a73344c346418067afe155f76ca8fb12074ba31480c0c18d6542e"
         }
       ],
       "responsibility": "saber.parry",
@@ -36705,7 +36705,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::ReceiveForceThrow",
           "commit": "c92cd3f94a66",
-          "digest": "9a9fcb24f538131e54f9e3d989d0c6b6eb02ac42ca866ffc9f880686d92ae62d"
+          "digest": "74dda8c4c2b9ce9e32d945219eac5a2599ecce4e4efeb8a72d9f421c03b64e1c"
         }
       ],
       "responsibility": "force.throw",
@@ -38895,7 +38895,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::SetActorWidth",
           "commit": "27578ecdcd30",
-          "digest": "294eb78248ee9d140266d51845f2e2001d059928f494ee32c59b7a91e610fe78"
+          "digest": "0fce7f025d836e063b9a20172015b5ba4054ca9429eb71c09f9a77c547d86780"
         }
       ],
       "responsibility": "mission.actor-stats",
@@ -58121,6 +58121,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.jet-cycle",
         "npc.jet-jump",
         "npc.jump-order",
         "npc.leader",
@@ -58135,6 +58136,7 @@
         "npc.node-proximity",
         "npc.orders",
         "npc.pain",
+        "npc.profile-parse",
         "npc.rancor-attack",
         "npc.rancor-contact",
         "npc.rancor-pursuit",
@@ -58149,6 +58151,7 @@
         "npc.sniper-patrol",
         "npc.spawn-flags",
         "npc.specialist-grenadier",
+        "npc.specialist-saber-droid",
         "npc.specialist-sniper",
         "npc.start-weapons",
         "npc.track-shoot",
@@ -58225,6 +58228,7 @@
         "combat.death-pose",
         "combat.detach",
         "combat.hit-region",
+        "combat.npc-pain-pose",
         "combat.overmax-decay",
         "combat.pain",
         "combat.radius",
@@ -58248,6 +58252,7 @@
         "weapon.flechette-proximity"
       ],
       "jedi": [
+        "jedi.combat-order",
         "jedi.confusion-cue",
         "jedi.deflect-cue",
         "jedi.destroyer",
@@ -58296,6 +58301,7 @@
         "systems.travel"
       ],
       "mission": [
+        "mission.actor-heading",
         "mission.actor-relocation",
         "mission.actor-senses",
         "mission.actor-stats",
@@ -58304,10 +58310,12 @@
         "mission.alignment",
         "mission.animation-hold",
         "mission.area-portal",
+        "mission.cleanup-damage",
         "mission.condition",
         "mission.enemy-orders",
         "mission.equip-weapon",
         "mission.face-expression",
+        "mission.freeze",
         "mission.hand-props",
         "mission.ignition",
         "mission.location",
@@ -58439,6 +58447,7 @@
       "world.shield-station": 2,
       "systems.client-end-frame": 2,
       "mission.autosave": 4,
+      "mission.property-dispatch": 2,
       "world.ammo-station": 2,
       "world.arena-fall": 2,
       "world.emplacement": 2,
