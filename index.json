@@ -23339,7 +23339,7 @@
       "caller": "idActor::Damage",
       "decision": "NPC_Howler_Pain distinguishes berserk immunity, low-health flight or berserk, retreat and running. JKX lets script ownership preempt an autonomous reaction and cancels attack, howl and movement before playing pain.",
       "proposal": true,
-      "digest": "6bad04bfcb6b3ef9ceb91f075dbca5b444fc16b00d036c04797634dc4bbdff59"
+      "digest": "330165f2f5262f056b190d0bc6dc2165ed093ae66dc2befa1aefd5add497a69e"
     },
     {
       "target": "src/game/jkx/jk3sp/ai/Howler.cpp:jkxHowler::SpeakHowler",
@@ -23375,7 +23375,7 @@
       "caller": "jkxHowler::Attack",
       "decision": "Howler_TryDamage traces a forward bite or extends a tongue segment by 16 units. JKX uses the bounds center or Tongue01 and Tongue08, rejects same-species hits and requires both tongue joints. The dormant retail knockdown parameter is unused by these calls.",
       "proposal": true,
-      "digest": "e66f2fcf5c7e16a09671809b9fe91062b09469d384a33f20a77b40943439bd42"
+      "digest": "53ef30354384e25d8db3b5ddbe3573ac5848bca6b4d8544381880f9b6f82a9e5"
     },
     {
       "target": "src/game/jkx/sp/ai/Seeker.cpp:jkx::SeekerPathToGoal",
@@ -58401,6 +58401,7 @@
         "weapon.mp-jetpack"
       ],
       "weapon-t-z": [
+        "weapon.tusken-staff",
         "weapon.usability"
       ],
       "weapon-n-s": [
@@ -58465,6 +58466,7 @@
     "fragments": {
       "modes.siege-class": 2,
       "presentation.break-effects": 2,
+      "npc.trooper-profile": 2,
       "player.channel-holds": 2,
       "player.commands": 2,
       "player.force-jump": 2,
