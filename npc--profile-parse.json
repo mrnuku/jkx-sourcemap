@@ -232,8 +232,8 @@
                 "variants": [
                   "jk2sp"
                 ],
-                "notes": "Outcast shuttle, security and Imperial exporters call ReadTrooperRank for the requested profile before emitting rank fields. (c12a02c95) H26 review. e9d30d814 adds the multiplayer parameter to NPCProfileFields. The default remains false for campaign profile emission and the existing rank and title inputs are unchanged. Q6 rechecked the direct endpoint. The converter dependency changes reflect the Q1 .inl extraction in 58f87fa95 and Q6 optional comparison at existing sound calls. Call order, ordinary output ownership and title selection are unchanged. Kejim Base retains its security panel and resolves its key through the retail item binding in 50fb3ed55. Starting weapons and direct sound export remain unchanged.",
-                "evidence": "jkx-presentation-source-inventory.md#q6-retail-voice-and-scene-audio"
+                "notes": "Outcast shuttle, security and Imperial exporters call ReadTrooperRank for the requested profile before emitting rank fields. (c12a02c95) H26 review. e9d30d814 adds the multiplayer parameter to NPCProfileFields. The default remains false for campaign profile emission and the existing rank and title inputs are unchanged. Q6 rechecked the direct endpoint. The converter dependency changes reflect the Q1 .inl extraction in 58f87fa95 and Q6 optional comparison at existing sound calls. Call order, ordinary output ownership and title selection are unchanged. Kejim Base retains its security panel and resolves its key through the retail item binding in 50fb3ed55. Starting weapons and direct sound export remain unchanged. Q6 rechecked the direct endpoint. Preserve the panel pass, failure and key acquisition triggers. Bind each to its retail member. Preserve the bryar_primary shader and bind the actual retail fire sample.",
+                "evidence": "jkx-presentation-source-inventory.md#q6-arsenal-and-equipment-audio"
               }
             }
           ],
