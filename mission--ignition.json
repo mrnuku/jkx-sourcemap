@@ -177,8 +177,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Player SET_SABERACTIVE and ToggleSaber reject a dead owner or unheld blade. State changes stop the swing, update blade travel and clear the trail on shutdown. (b66bbbc98)",
-                "evidence": "jkx-implementation-sharing.md#campaign-scripting"
+                "notes": "Player SET_SABERACTIVE and ToggleSaber reject a dead owner or unheld blade. State changes stop the swing, update blade travel and clear the trail on shutdown. (b66bbbc98) X11 traced view submission, variant and follow guards, relic cues and effect dispatch. Existing entry scopes retained.",
+                "evidence": "jkx-presentation-source-inventory.md#x11-camera-and-overlays"
               }
             },
             {

@@ -24698,7 +24698,7 @@
         {
           "target": "src/game/jkx/jk2sp/camera/MouseCamera.cpp:jkxMouseCamera::GetViewParms",
           "commit": "1544a58551ef",
-          "digest": "e6d22193fce9600b742a7f94723f247c0e02af077690a7e98a38fa8afd93cd9d"
+          "digest": "0c5cc5377200d6d1eeb1be4e321dd56994172a7de7bb76123eddcb0cb7af0b43"
         },
         {
           "target": "src/game/jkx/jk2sp/camera/MouseCamera.cpp:jkxMouseCamera::Initialize",
@@ -28171,7 +28171,7 @@
         {
           "target": "src/game/jkx/mp/Player.cpp:jkxMultiplayerPlayer::~jkxMultiplayerPlayer",
           "commit": "1d370b52f9eb",
-          "digest": "b7a7916e382a4f11dd8762f2f231106d04a20343a79fce28a958da90627f8a13"
+          "digest": "a3499fbb6191fd305200b7b7456796b92f7b2cccc5c77fe47eaf958deecad11e"
         }
       ],
       "responsibility": "force.lightning",

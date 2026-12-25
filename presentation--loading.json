@@ -653,8 +653,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "The multiplayer subclass calls idPlayer::ReadFromSnapshot before Academy extensions. The base rebinds weapon world and view spawn IDs together, compares old and new health and gates death sound and damage feedback on snapshot age. (c54fdfc3e)",
-                "evidence": "jkx-implementation-sharing.md#multiplayer-presentation"
+                "notes": "The multiplayer subclass calls idPlayer::ReadFromSnapshot before Academy extensions. The base rebinds weapon world and view spawn IDs together, compares old and new health and gates death sound and damage feedback on snapshot age. (c54fdfc3e) X11 traced view submission, variant and follow guards, relic cues and effect dispatch. Existing entry scopes retained.",
+                "evidence": "jkx-presentation-source-inventory.md#x11-camera-and-overlays"
               }
             }
           ],

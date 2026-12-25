@@ -236,8 +236,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "SingleView calls DrawSubtitles as part of the shared player view. The campaigns supply different spoken assets and captions upstream. (c54fdfc3e) X2.1. Damage presentation separates view feedback from native recoil. Campaigns consume aggregated pain. Arena victims and spectators use transient events. X6 overlays and menu data. Keep receiver-local score release separate from match and camera layers. Shared alpha preserves native deadlines and guards arena time rewind. Campaign scripts and captions precede ordinary status. X6 media and session layers. Sequence existing Classic overlays by camera, zoom, pause and mode. Retain the current viewer and owner of each status or vote, preserving the stock path and postprocessing.",
-                "evidence": "jkx-presentation-source-inventory.md#x6-media-and-session-layers"
+                "notes": "SingleView calls DrawSubtitles as part of the shared player view. The campaigns supply different spoken assets and captions upstream. (c54fdfc3e) X2.1. Damage presentation separates view feedback from native recoil. Campaigns consume aggregated pain. Arena victims and spectators use transient events. X6 overlays and menu data. Keep receiver-local score release separate from match and camera layers. Shared alpha preserves native deadlines and guards arena time rewind. Campaign scripts and captions precede ordinary status. X6 media and session layers. Sequence existing Classic overlays by camera, zoom, pause and mode. Retain the current viewer and owner of each status or vote, preserving the stock path and postprocessing. X11 traced view submission, variant and follow guards, relic cues and effect dispatch. Existing entry scopes retained.",
+                "evidence": "jkx-presentation-source-inventory.md#x11-camera-and-overlays"
               }
             }
           ],
@@ -288,8 +288,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "SingleView calls DrawSubtitles as part of the shared player view. The campaigns supply different spoken assets and captions upstream. (c54fdfc3e) X2.1. Damage presentation separates view feedback from native recoil. Campaigns consume aggregated pain. Arena victims and spectators use transient events. X6 overlays and menu data. Keep receiver-local score release separate from match and camera layers. Shared alpha preserves native deadlines and guards arena time rewind. Campaign scripts and captions precede ordinary status. X6 media and session layers. Sequence existing Classic overlays by camera, zoom, pause and mode. Retain the current viewer and owner of each status or vote, preserving the stock path and postprocessing.",
-                "evidence": "jkx-presentation-source-inventory.md#x6-media-and-session-layers"
+                "notes": "SingleView calls DrawSubtitles as part of the shared player view. The campaigns supply different spoken assets and captions upstream. (c54fdfc3e) X2.1. Damage presentation separates view feedback from native recoil. Campaigns consume aggregated pain. Arena victims and spectators use transient events. X6 overlays and menu data. Keep receiver-local score release separate from match and camera layers. Shared alpha preserves native deadlines and guards arena time rewind. Campaign scripts and captions precede ordinary status. X6 media and session layers. Sequence existing Classic overlays by camera, zoom, pause and mode. Retain the current viewer and owner of each status or vote, preserving the stock path and postprocessing. X11 traced view submission, variant and follow guards, relic cues and effect dispatch. Existing entry scopes retained.",
+                "evidence": "jkx-presentation-source-inventory.md#x11-camera-and-overlays"
               }
             }
           ],
