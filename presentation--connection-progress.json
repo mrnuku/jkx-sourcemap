@@ -1093,8 +1093,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "Think, client prediction and snapshot death transitions call UpdateDeathSkin. It schedules removal, advances sinking only on new frames and clears corpse state on revival. SP requires the explicit test switch. (c54fdfc3e)",
-                "evidence": "jkx-implementation-sharing.md#multiplayer-presentation"
+                "notes": "Think, client prediction and snapshot death transitions call UpdateDeathSkin. It schedules removal, advances sinking only on new frames and clears corpse state on revival. SP requires the explicit test switch. (c54fdfc3e) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               }
             }
           ],

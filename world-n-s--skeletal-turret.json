@@ -918,8 +918,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "SpawnEntityDef resolves defaults, type and entity construction in every variant. SP NPCs use actor lifetime for their state rather than a separate client slot. (c54fdfc3e, a54056865) X5 script registration and ordered dispatch. Keep the initial alias even when replacing or removing a callback. Startup removal releases the receiver. Other SDK lifetime paths retain their existing policy.",
-                "evidence": "jkx-mission-source-inventory.md#x5-script-registration-and-ordered-dispatch"
+                "notes": "SpawnEntityDef resolves defaults, type and entity construction in every variant. SP NPCs use actor lifetime for their state rather than a separate client slot. (c54fdfc3e, a54056865) X5 script registration and ordered dispatch. Keep the initial alias even when replacing or removing a callback. Startup removal releases the receiver. Other SDK lifetime paths retain their existing policy. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               }
             }
           ],
@@ -955,8 +955,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "SpawnEntityDef resolves defaults, type and entity construction in every variant. SP NPCs use actor lifetime for their state rather than a separate client slot. (c54fdfc3e, a54056865) X5 script registration and ordered dispatch. Keep the initial alias even when replacing or removing a callback. Startup removal releases the receiver. Other SDK lifetime paths retain their existing policy.",
-                "evidence": "jkx-mission-source-inventory.md#x5-script-registration-and-ordered-dispatch"
+                "notes": "SpawnEntityDef resolves defaults, type and entity construction in every variant. SP NPCs use actor lifetime for their state rather than a separate client slot. (c54fdfc3e, a54056865) X5 script registration and ordered dispatch. Keep the initial alias even when replacing or removing a callback. Startup removal releases the receiver. Other SDK lifetime paths retain their existing policy. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               }
             }
           ],

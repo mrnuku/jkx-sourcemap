@@ -153,8 +153,8 @@
                 "variants": [
                   "jk3sp"
                 ],
-                "notes": "RunPrePhysics routes the legacy walker to DriveATST. Only configured Academy seats run ProcessMoveCommandsJK3 for speed, turbo and hover decisions. (c301ff1c0, 561f52496)",
-                "evidence": "jkx-implementation-sharing.md#player-and-campaign-boundaries"
+                "notes": "RunPrePhysics routes the legacy walker to DriveATST. Only configured Academy seats run ProcessMoveCommandsJK3 for speed, turbo and hover decisions. (c301ff1c0, 561f52496) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               }
             }
           ],

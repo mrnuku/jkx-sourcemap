@@ -178,8 +178,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "UpdateAnimState admits a campaign body or a living network player. Both select locomotion and torso clips. MP additionally consumes replicated state and Academy SP specializes saber-ready poses. (5ddd9d74a, abc7b9e54) X4 mounted poses. Academy arena grapple sync uses server start and current life on both channels. A competing animation can break a submitted pair. Shift the rider obstruction clock during pause. Preserve ordinary gait, attack and respawn decisions.",
-                "evidence": "jkx-player-source-inventory.md#x4-mounted-poses-and-holds"
+                "notes": "UpdateAnimState admits a campaign body or a living network player. Both select locomotion and torso clips. MP additionally consumes replicated state and Academy SP specializes saber-ready poses. (5ddd9d74a, abc7b9e54) X4 mounted poses. Academy arena grapple sync uses server start and current life on both channels. A competing animation can break a submitted pair. Shift the rider obstruction clock during pause. Preserve ordinary gait, attack and respawn decisions. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               }
             },
             {
@@ -293,8 +293,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "UpdateAnimState admits a campaign body or a living network player. Both select locomotion and torso clips. MP additionally consumes replicated state and Academy SP specializes saber-ready poses. (5ddd9d74a, abc7b9e54) X4 mounted poses. Academy arena grapple sync uses server start and current life on both channels. A competing animation can break a submitted pair. Shift the rider obstruction clock during pause. Preserve ordinary gait, attack and respawn decisions.",
-                "evidence": "jkx-player-source-inventory.md#x4-mounted-poses-and-holds"
+                "notes": "UpdateAnimState admits a campaign body or a living network player. Both select locomotion and torso clips. MP additionally consumes replicated state and Academy SP specializes saber-ready poses. (5ddd9d74a, abc7b9e54) X4 mounted poses. Academy arena grapple sync uses server start and current life on both channels. A competing animation can break a submitted pair. Shift the rider obstruction clock during pause. Preserve ordinary gait, attack and respawn decisions. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               }
             },
             {
@@ -411,8 +411,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "UpdateAnimState admits a campaign body or a living network player. Both select locomotion and torso clips. MP additionally consumes replicated state and Academy SP specializes saber-ready poses. (5ddd9d74a, abc7b9e54) X4 mounted poses. Academy arena grapple sync uses server start and current life on both channels. A competing animation can break a submitted pair. Shift the rider obstruction clock during pause. Preserve ordinary gait, attack and respawn decisions.",
-                "evidence": "jkx-player-source-inventory.md#x4-mounted-poses-and-holds"
+                "notes": "UpdateAnimState admits a campaign body or a living network player. Both select locomotion and torso clips. MP additionally consumes replicated state and Academy SP specializes saber-ready poses. (5ddd9d74a, abc7b9e54) X4 mounted poses. Academy arena grapple sync uses server start and current life on both channels. A competing animation can break a submitted pair. Shift the rider obstruction clock during pause. Preserve ordinary gait, attack and respawn decisions. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               }
             },
             {

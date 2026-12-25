@@ -198,8 +198,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "Both MP variants sample primary at spawn and preserve a held press veto until the underlying command releases it. The prediction baseline retains the existing rejection bit. Power, equipment and style initialization are unchanged.",
-                "evidence": "jkx-modes-source-inventory.md#held-respawn-press"
+                "notes": "Both MP variants sample primary at spawn and preserve a held press veto until the underlying command releases it. The prediction baseline retains the existing rejection bit. Power, equipment and style initialization are unchanged. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"Member","name":"IsFakeClient","usr":"c:@S@idPlayer@F@IsFakeClient#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"usercmds","usr":"c:@S@idGameLocal@FI@usercmds"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"buttons","usr":"c:@S@usercmd_t@FI@buttons"},{"kind":"Member","name":"usercmds","usr":"c:@S@idGameLocal@FI@usercmds"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"BUTTON_ATTACK","usr":"c:UsercmdGen.h@BUTTON_ATTACK"}],"endColumn":2,"endLine":795,"file":"src/game/jkx/mp/Player.cpp","fingerprint":"f23b1d0d53b353c30ed1e9c98130e2f555050386d82baf9e2c5aaff16734f12a","function":"PrimaryHeldMP","guards":[],"kind":"Function","line":792,"provisional":false,"structure":"f3321ddba89ef7e596dfbf2b3e7de254368a1659403f2e9dcce436cc08f1d4bc","usr":"c:Player.cpp@F@PrimaryHeldMP#&1$@S@idPlayer#"}
             },
@@ -391,8 +391,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "Both MP variants sample primary at spawn and preserve a held press veto until the underlying command releases it. The prediction baseline retains the existing rejection bit. Power, equipment and style initialization are unchanged.",
-                "evidence": "jkx-modes-source-inventory.md#held-respawn-press"
+                "notes": "Both MP variants sample primary at spawn and preserve a held press veto until the underlying command releases it. The prediction baseline retains the existing rejection bit. Power, equipment and style initialization are unchanged. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"Member","name":"IsFakeClient","usr":"c:@S@idPlayer@F@IsFakeClient#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"Member","name":"usercmds","usr":"c:@S@idGameLocal@FI@usercmds"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"buttons","usr":"c:@S@usercmd_t@FI@buttons"},{"kind":"Member","name":"usercmds","usr":"c:@S@idGameLocal@FI@usercmds"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"slot","usr":""},{"kind":"DeclRef","name":"BUTTON_ATTACK","usr":"c:UsercmdGen.h@BUTTON_ATTACK"}],"endColumn":2,"endLine":795,"file":"src/game/jkx/mp/Player.cpp","fingerprint":"f23b1d0d53b353c30ed1e9c98130e2f555050386d82baf9e2c5aaff16734f12a","function":"PrimaryHeldMP","guards":[],"kind":"Function","line":792,"provisional":false,"structure":"f3321ddba89ef7e596dfbf2b3e7de254368a1659403f2e9dcce436cc08f1d4bc","usr":"c:Player.cpp@F@PrimaryHeldMP#&1$@S@idPlayer#"}
             },

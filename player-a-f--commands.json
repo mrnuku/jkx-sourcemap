@@ -412,8 +412,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "WalkMove and AirMove select the octant from filtered axes, easing pure lateral input one octant toward forward on release. Campaigns retain the separate backwards-run latch. Multiplayer folds diagonal leg yaw and applies the Outcast-only torso offset. X4 poses. Preserve Outcast Motion and arena deadband. Academy campaign samples the pelvis for mode three. Academy arena tracks eligible nonvehicle NPCs by spawn ID.",
-                "evidence": "jkx-presentation-source-inventory.md#x4-actor-poses"
+                "notes": "WalkMove and AirMove select the octant from filtered axes, easing pure lateral input one octant toward forward on release. Campaigns retain the separate backwards-run latch. Multiplayer folds diagonal leg yaw and applies the Outcast-only torso offset. X4 poses. Preserve Outcast Motion and arena deadband. Academy campaign samples the pelvis for mode three. Academy arena tracks eligible nonvehicle NPCs by spawn ID. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               }
             },
             {
@@ -493,8 +493,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "WalkMove and AirMove select the octant from filtered axes, easing pure lateral input one octant toward forward on release. Campaigns retain the separate backwards-run latch. Multiplayer folds diagonal leg yaw and applies the Outcast-only torso offset. X4 poses. Preserve Outcast Motion and arena deadband. Academy campaign samples the pelvis for mode three. Academy arena tracks eligible nonvehicle NPCs by spawn ID.",
-                "evidence": "jkx-presentation-source-inventory.md#x4-actor-poses"
+                "notes": "WalkMove and AirMove select the octant from filtered axes, easing pure lateral input one octant toward forward on release. Campaigns retain the separate backwards-run latch. Multiplayer folds diagonal leg yaw and applies the Outcast-only torso offset. X4 poses. Preserve Outcast Motion and arena deadband. Academy campaign samples the pelvis for mode three. Academy arena tracks eligible nonvehicle NPCs by spawn ID. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               }
             },
             {

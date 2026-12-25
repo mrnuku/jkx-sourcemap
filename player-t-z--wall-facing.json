@@ -568,8 +568,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Move halves gravity and clears movement for campaign slowMoFall or a qualifying MP wall run. Only MP tests the 500 ms threshold. The parent excludes Outcast SP. (41410aa59, d7a1a050a)",
-                "evidence": "jkx-implementation-sharing.md#player-and-campaign-boundaries"
+                "notes": "Move halves gravity and clears movement for campaign slowMoFall or a qualifying MP wall run. Only MP tests the 500 ms threshold. The parent excludes Outcast SP. (41410aa59, d7a1a050a) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               }
             }
           ],

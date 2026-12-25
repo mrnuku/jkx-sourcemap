@@ -1595,8 +1595,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Think calls PresentBlade for held sabers. Missing sockets or hidden weapons clear the blade. A submerged base disables an active saber on a fresh tick before travel and clipping. (654019771da)",
-                "evidence": "jkx-implementation-sharing.md#saber-combat"
+                "notes": "Think calls PresentBlade for held sabers. Missing sockets or hidden weapons clear the blade. A submerged base disables an active saber on a fresh tick before travel and clipping. (654019771da) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               }
             },
             {
@@ -1695,8 +1695,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Think calls PresentBlade for held sabers. Missing sockets or hidden weapons clear the blade. A submerged base disables an active saber on a fresh tick before travel and clipping. (654019771da)",
-                "evidence": "jkx-implementation-sharing.md#saber-combat"
+                "notes": "Think calls PresentBlade for held sabers. Missing sockets or hidden weapons clear the blade. A submerged base disables an active saber on a fresh tick before travel and clipping. (654019771da) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
               }
             },
             {

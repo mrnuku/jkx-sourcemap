@@ -21999,7 +21999,7 @@
       "commit": "22410ad553a4",
       "caller": "jkxMount::AnimalDefault",
       "decision": "NPC_AnimalUpdateLeader uses separate join and leave distances. JKX keeps a valid previous unoccupied leader through 1000 units or seeks an unscripted leader within 800 using native live actor references.",
-      "digest": "58861b9e814d8c2c31ec0ca30b7bef0dea90e1520b865bbf46f592d16139b9bc"
+      "digest": "124721d6297b01e9cfeb0f95c2d866ff121e26cbd65c40ab8b140fb4a49b33e3"
     },
     {
       "target": "src/game/jkx/jk3sp/vehicle/Movement.h:VehicleTurboReadyJK3",
@@ -22044,7 +22044,7 @@
       "commit": "8cf49b7ee8bf",
       "caller": "jkxMount::RunPrePhysics",
       "decision": "G_CanJumpToEnemyVeh checks relative alignment, side, speed and height. JKX picks the nearest eligible enemy pilot with the throwee animation and rejects locked, frozen, flipped, scripted or still-boarding mounts.",
-      "digest": "8028fa6590dcf66665ce9b3c2bffa341bb4b34c613a638a37c12972a42947b67"
+      "digest": "f0770826a896213f80f04e918258f88e4461736d1d90d61f9994457fcc1b24b3"
     },
     {
       "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::UpdateWeapons",
@@ -29034,7 +29034,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Animal.inl:AnimalSeparation",
           "commit": "d7b1f6448c83",
-          "digest": "7b5950e0c1b43a48692f66d7579aad750c26c38d65e9facb22ca309a478c8ebc"
+          "digest": "4b2ee7d436b48a85aca442adc80780e5ab95e808e0cc8b38ecf1284f801aae3f"
         }
       ],
       "kind": "decision",
@@ -29066,7 +29066,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Animal.inl:jkxMount::AnimalDefault",
           "commit": "22410ad553a4",
-          "digest": "f14494200a7be5b8af98a6f10ea5adbbecf047288a5c964ae327234808188ad1"
+          "digest": "3c3f2b63e69e0ce6268978ecb9367eb50da956cc5ae9c6ec4fff18e30fc4730a"
         },
         {
           "target": "src/game/jkx/jk3sp/vehicle/Movement.h:AnimalReaction",
@@ -29114,7 +29114,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Transfer.inl:jkxMount::Event_Transfer",
           "commit": "8cf49b7ee8bf",
-          "digest": "b67fd36de75c3a095a7867700e95b26906f38e84fec2632bf49a5ca0ce392846"
+          "digest": "b04f4184a732bce28b9e6742e6aeb03a6fee2190df45e595eec0a85d1679244b"
         }
       ],
       "kind": "decision",
@@ -29316,7 +29316,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Pilot.inl:jkxNPC::PilotThrown",
           "commit": "8cf49b7ee8bf",
-          "digest": "dd9725d0eb90aed0367a0e0820eeac5a263ffbd9099ef72906b7434e46929035"
+          "digest": "495e1710f7b38fba2942c5cc8f0b253f952e8851fe5428b5b97e49600665f163"
         }
       ],
       "kind": "decision",
@@ -33668,7 +33668,7 @@
         {
           "target": "src/game/jkx/weapon/WeaponSaber.cpp:jkxWeaponSaber::RiderAttack",
           "commit": "8649e198cb41",
-          "digest": "8ee65ef7a2d1b5e64d5dcce0a4fb2dc6499c2848c1d38ddd61f55a2501eb6620"
+          "digest": "a2cdf6322da0267eb493a47d861ed097c64aa97d8be7d1a318ac615268c44f14"
         }
       ],
       "responsibility": "vehicle.speeder",
@@ -40756,7 +40756,7 @@
         {
           "target": "src/game/jkx/sp/vehicle/Walker.inl:jkxMount::ATSTPatrol",
           "commit": "5c87c6802567",
-          "digest": "1a14f066ad132e225492d9d6cd04c39dab7af8d4ae443a39a08a8023696329b7"
+          "digest": "3f2a2749fe71ed060a2cbacd40dd41babc4960bb0c0040eb32956b7104535cf8"
         }
       ],
       "kind": "decision",
@@ -40954,7 +40954,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::AttachRiders",
           "commit": "add26cedc9df",
-          "digest": "22d51ba248a7467f332fce6a9eff0993f1c87e542b5a3609905459efaedaed37"
+          "digest": "f129105517ea1298eb2632b38ea428f43b8d144933ac61cff05d02df2def279d"
         }
       ],
       "kind": "decision",
@@ -40988,7 +40988,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::Event_DeathUpdate",
           "commit": "12e3b5bf3b81",
-          "digest": "3d0a06334ac8747b1161e4de3e5c72b9072572b3cea57a4c9f088042414bea51"
+          "digest": "3c8c327697ad18f45e83065f9a39f1b15cb0f262c80dae8f097cabbc79ec4df4"
         }
       ],
       "kind": "mixed",
@@ -41130,7 +41130,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::Think",
           "commit": "2fb82fca550d",
-          "digest": "950e1da1ffec05404a084a979f20b2d1c5cf01c6fee1bcf79fd896aeb2c545dd"
+          "digest": "c1b673f1f7bb00ee55cc658f1606dedef1216918f277c977bb9d017830de1105"
         }
       ],
       "kind": "mixed",
@@ -58100,6 +58100,7 @@
         "presentation.weapon-discharge"
       ],
       "vehicle": [
+        "vehicle.fighter-boarding",
         "vehicle.fighter-control",
         "vehicle.fighter-failure",
         "vehicle.fighter-landing",
@@ -58480,12 +58481,14 @@
       "network.command-replay": 2,
       "modes.siege-class": 2,
       "presentation.break-effects": 2,
+      "npc.creature-profile": 2,
       "npc.trooper-profile": 2,
       "player.channel-holds": 2,
       "player.commands": 2,
       "player.force-jump": 2,
       "combat.death": 2,
       "weapon.bryar": 2,
+      "weapon.disruptor": 2,
       "jedi.spawn": 2,
       "world.shader-remap": 2,
       "world.shield-station": 2,
