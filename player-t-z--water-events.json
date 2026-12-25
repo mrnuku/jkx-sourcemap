@@ -176,8 +176,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "UpdateLiquid tracks water transitions outside noclip and spectator state. The authority and client branches separate splash emission from delivery. (2912b60bd, d06a09d55) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "UpdateLiquid tracks water transitions outside noclip and spectator state. The authority and client branches separate splash emission from delivery. (2912b60bd, d06a09d55) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             },
             {
@@ -238,8 +238,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "UpdateLiquid tracks water transitions outside noclip and spectator state. The authority and client branches separate splash emission from delivery. (2912b60bd, d06a09d55) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "UpdateLiquid tracks water transitions outside noclip and spectator state. The authority and client branches separate splash emission from delivery. (2912b60bd, d06a09d55) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             },
             {

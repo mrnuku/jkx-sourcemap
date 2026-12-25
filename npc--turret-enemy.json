@@ -72,34 +72,34 @@
           "decisionOwner": "JKX"
         },
         "jk3mp": {
-          "reference": "jkx-npc-source-inventory.md#n17-specialist-dispatch-and-bosses",
+          "reference": "jkx-npc-source-inventory.md#x10-mounted-weapon-control",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "Jedi_Attack. jkxEmplaced hands control to a gunner.",
-              "evidence": "jkx-npc-source-inventory.md#implementation-npc-turret-enemy",
+              "result": "inactive",
+              "notes": "Jedi_Attack. jkxEmplaced hands control to a gunner. Earlier review jkx-npc-source-inventory.md#implementation-npc-turret-enemy. X10 Inactive. Raven and OpenJK require a PAS entity with WP_TURRET. MP deploys sentryGun, so no owner transfer runs.",
+              "evidence": "jkx-npc-source-inventory.md#x10-mounted-weapon-control",
               "bindings": {
                 "game/NPC_AI_Jedi.c:Jedi_Attack": []
               }
             },
             "callTree": {
-              "result": "missing",
-              "notes": "Jedi_Attack explicitly switches from a depleted PAS to a valid turret activator. Mounted player control is independent of this enemy handoff. JKX rejects MP in jkxCinematicSpawner::Event_Activate before combat_spawn (6521766f1), with no separate server NPC dispatch.",
-              "evidence": "jkx-npc-source-inventory.md#implementation-npc-turret-enemy"
+              "result": "inactive",
+              "notes": "Jedi_Attack explicitly switches from a depleted PAS to a valid turret activator. Mounted player control is independent of this enemy handoff. JKX rejects MP in jkxCinematicSpawner::Event_Activate before combat_spawn (6521766f1), with no separate server NPC dispatch. Earlier review jkx-npc-source-inventory.md#implementation-npc-turret-enemy. X10 Inactive. Raven and OpenJK require a PAS entity with WP_TURRET. MP deploys sentryGun, so no owner transfer runs.",
+              "evidence": "jkx-npc-source-inventory.md#x10-mounted-weapon-control"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Jedi_Attack explicitly switches from a depleted PAS to a valid turret activator. Mounted player control is independent of this enemy handoff. JKX rejects MP in jkxCinematicSpawner::Event_Activate before combat_spawn (6521766f1), with no separate server NPC dispatch.",
-              "evidence": "jkx-npc-source-inventory.md#implementation-npc-turret-enemy"
+              "result": "inactive",
+              "notes": "Jedi_Attack explicitly switches from a depleted PAS to a valid turret activator. Mounted player control is independent of this enemy handoff. JKX rejects MP in jkxCinematicSpawner::Event_Activate before combat_spawn (6521766f1), with no separate server NPC dispatch. Earlier review jkx-npc-source-inventory.md#implementation-npc-turret-enemy. X10 Inactive. Raven and OpenJK require a PAS entity with WP_TURRET. MP deploys sentryGun, so no owner transfer runs.",
+              "evidence": "jkx-npc-source-inventory.md#x10-mounted-weapon-control"
             }
           },
           "source": [
             "game/NPC_AI_Jedi.c:Jedi_Attack"
           ],
-          "notes": "No retail MP PAS producer sets WP_TURRET. J8 must check the actual deployable identity and the dead turret owner transfer before enabling retargeting.",
+          "notes": "No retail MP PAS producer sets WP_TURRET. J8 must check the actual deployable identity and the dead turret owner transfer before enabling retargeting. Earlier review jkx-npc-source-inventory.md#n17-specialist-dispatch-and-bosses. X10 Inactive. Raven and OpenJK require a PAS entity with WP_TURRET. MP deploys sentryGun, so no owner transfer runs.",
           "classification": "unresolved",
           "status": {
-            "rule": "missing"
+            "rule": "inactive"
           }
         }
       },

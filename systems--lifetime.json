@@ -279,8 +279,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Entity pointer dereference compares the saved spawn identity with the current slot generation before returning the occupant. (c54fdfc3e, 7dc44fe9e) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9.2 preserved title and mode dispatch through attack, speed and reaction consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "Entity pointer dereference compares the saved spawn identity with the current slot generation before returning the occupant. (c54fdfc3e, 7dc44fe9e) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9.2 preserved title and mode dispatch through attack, speed and reaction consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             }
           ],
@@ -376,8 +376,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Entity pointer dereference compares the saved spawn identity with the current slot generation before returning the occupant. (c54fdfc3e, 7dc44fe9e) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9.2 preserved title and mode dispatch through attack, speed and reaction consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "Entity pointer dereference compares the saved spawn identity with the current slot generation before returning the occupant. (c54fdfc3e, 7dc44fe9e) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9.2 preserved title and mode dispatch through attack, speed and reaction consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             }
           ],
@@ -515,8 +515,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "SpawnEntityDef resolves defaults, type and entity construction in every variant. SP NPCs use actor lifetime for their state rather than a separate client slot. (c54fdfc3e, a54056865) X5 script registration and ordered dispatch. Keep the initial alias even when replacing or removing a callback. Startup removal releases the receiver. Other SDK lifetime paths retain their existing policy. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "SpawnEntityDef resolves defaults, type and entity construction in every variant. SP NPCs use actor lifetime for their state rather than a separate client slot. (c54fdfc3e, a54056865) X5 script registration and ordered dispatch. Keep the initial alias even when replacing or removing a callback. Startup removal releases the receiver. Other SDK lifetime paths retain their existing policy. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             }
           ],

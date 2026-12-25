@@ -145,8 +145,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "The Academy fighter guard admits campaign pilots and the arena server. Local MP replay reuses movement after seat validation. Other mount families bypass this flight decision. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "The Academy fighter guard admits campaign pilots and the arena server. Local MP replay reuses movement after seat validation. Other mount families bypass this flight decision. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"}],"endColumn":2,"endLine":6,"file":"src/game/jkx/vehicle/Flight.inl","fingerprint":"b10e56ac03a672f2e05d4cf189af5dc3f550c9aa82e8d81ccc68853b7ca52dd2","function":"jkxMount::Fighter","guards":[],"kind":"CXXMethod","line":4,"provisional":false,"structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","usr":"c:@S@jkxMount@F@Fighter#1"}
             },
@@ -205,8 +205,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "The Academy fighter guard admits campaign pilots and the arena server. Local MP replay reuses movement after seat validation. Other mount families bypass this flight decision. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "The Academy fighter guard admits campaign pilots and the arena server. Local MP replay reuses movement after seat validation. Other mount families bypass this flight decision. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"}],"endColumn":2,"endLine":6,"file":"src/game/jkx/vehicle/Flight.inl","fingerprint":"b10e56ac03a672f2e05d4cf189af5dc3f550c9aa82e8d81ccc68853b7ca52dd2","function":"jkxMount::Fighter","guards":[],"kind":"CXXMethod","line":4,"provisional":false,"structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","usr":"c:@S@jkxMount@F@Fighter#1"}
             },

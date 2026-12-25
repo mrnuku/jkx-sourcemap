@@ -355,36 +355,36 @@
       },
       "variants": {
         "jk2sp": {
-          "reference": "jkx-presentation-source-inventory.md#h15-meters",
+          "reference": "jkx-presentation-source-inventory.md#x10-mounted-weapon-control",
           "reconciliation": {
             "structure": {
               "result": "direct",
+              "notes": "Stationary gun health and protection. Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views. Earlier review jkx-presentation-source-inventory.md#h15-meters. X10 Use the campaign health owner and title-specific normalization. Check mounted HUD with a damaged and protected gun.",
+              "evidence": "jkx-presentation-source-inventory.md#x10-mounted-weapon-control",
               "bindings": {
                 "cgame/cg_draw.cpp:CG_DrawCustomHealthHud": [
                   "src/game/jkx/sp/hud/Vehicle.inl:jkxClassicHud::DrawClassicEmplaced"
                 ]
-              },
-              "notes": "Stationary gun health and protection. Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views.",
-              "evidence": "jkx-presentation-source-inventory.md#h15-meters"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views.",
-              "evidence": "jkx-presentation-source-inventory.md#h15-meters"
+              "notes": "Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views. Earlier review jkx-presentation-source-inventory.md#h15-meters. X10 Use the campaign health owner and title-specific normalization. Check mounted HUD with a damaged and protected gun.",
+              "evidence": "jkx-presentation-source-inventory.md#x10-mounted-weapon-control"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views.",
-              "evidence": "jkx-presentation-source-inventory.md#h15-meters"
+              "result": "matched",
+              "notes": "Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views. Earlier review jkx-presentation-source-inventory.md#h15-meters. X10 Use the campaign health owner and title-specific normalization. Check mounted HUD with a damaged and protected gun.",
+              "evidence": "jkx-presentation-source-inventory.md#x10-mounted-weapon-control"
             }
           },
           "source": [
             "cgame/cg_draw.cpp:CG_DrawCustomHealthHud"
           ],
-          "notes": "EF_LOCKED_TO_WEAPON selects the Outcast emplaced display. DrawHUD calls DrawClassicEmplaced for the stationary seat. It chooses the damageable gun health or the player health fallback. Authored maximum and damage updates require verification. Prior review at jkx-presentation-source-inventory.md#review-presentation-emplaced-health. H15. Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views.",
+          "notes": "EF_LOCKED_TO_WEAPON selects the Outcast emplaced display. DrawHUD calls DrawClassicEmplaced for the stationary seat. It chooses the damageable gun health or the player health fallback. Authored maximum and damage updates require verification. Prior review at jkx-presentation-source-inventory.md#review-presentation-emplaced-health. H15. Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views. Earlier review jkx-presentation-source-inventory.md#h15-meters. X10 Use the campaign health owner and title-specific normalization. Check mounted HUD with a damaged and protected gun.",
           "classification": "parameterized",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "reviewed": [
             "cgame/cg_draw.cpp:CG_DrawCustomHealthHud"
@@ -402,10 +402,12 @@
           "excluded": "No dedicated mounted health bar in Outcast MP CG_Draw2D."
         },
         "jk3sp": {
-          "reference": "jkx-presentation-source-inventory.md#h15-meters",
+          "reference": "jkx-presentation-source-inventory.md#x10-mounted-weapon-control",
           "reconciliation": {
             "structure": {
               "result": "merged",
+              "notes": "Stationary gun health and protection. Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views. Earlier review jkx-presentation-source-inventory.md#h15-meters. X10 Use the campaign health owner and title-specific normalization. Check mounted HUD with a damaged and protected gun.",
+              "evidence": "jkx-presentation-source-inventory.md#x10-mounted-weapon-control",
               "bindings": {
                 "cgame/cg_draw.cpp:CG_DrawEmplacedGunHealth": [
                   "src/game/jkx/sp/hud/Vehicle.inl:jkxClassicHud::DrawClassicEmplaced"
@@ -413,29 +415,27 @@
                 "cgame/cg_draw.cpp:CG_DrawEmplacedGunHud": [
                   "src/game/jkx/sp/hud/Vehicle.inl:jkxClassicHud::DrawClassicEmplaced"
                 ]
-              },
-              "notes": "Stationary gun health and protection. Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views.",
-              "evidence": "jkx-presentation-source-inventory.md#h15-meters"
+              }
             },
             "callTree": {
               "result": "adapted",
-              "notes": "Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views.",
-              "evidence": "jkx-presentation-source-inventory.md#h15-meters"
+              "notes": "Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views. Earlier review jkx-presentation-source-inventory.md#h15-meters. X10 Use the campaign health owner and title-specific normalization. Check mounted HUD with a damaged and protected gun.",
+              "evidence": "jkx-presentation-source-inventory.md#x10-mounted-weapon-control"
             },
             "behavior": {
-              "result": "partial",
-              "notes": "Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views.",
-              "evidence": "jkx-presentation-source-inventory.md#h15-meters"
+              "result": "matched",
+              "notes": "Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views. Earlier review jkx-presentation-source-inventory.md#h15-meters. X10 Use the campaign health owner and title-specific normalization. Check mounted HUD with a damaged and protected gun.",
+              "evidence": "jkx-presentation-source-inventory.md#x10-mounted-weapon-control"
             }
           },
           "source": [
             "cgame/cg_draw.cpp:CG_DrawEmplacedGunHealth",
             "cgame/cg_draw.cpp:CG_DrawEmplacedGunHud"
           ],
-          "notes": "jkxEmplaced::Spawn (7c0f2a830) removes non-Outcast SP or network placements before health publication. Neither the Academy gun nor the E-Web supplies the mounted health data for Classic. Prior review at jkx-presentation-source-inventory.md#review-presentation-emplaced-health. H15. Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views.",
+          "notes": "jkxEmplaced::Spawn (7c0f2a830) removes non-Outcast SP or network placements before health publication. Neither the Academy gun nor the E-Web supplies the mounted health data for Classic. Prior review at jkx-presentation-source-inventory.md#review-presentation-emplaced-health. H15. Both campaign seats use the rider for a protected gun. Outcast normalizes a vulnerable seat to its own maximum while Academy retains player maximum. Verify exact frame art in mounted views. Earlier review jkx-presentation-source-inventory.md#h15-meters. X10 Use the campaign health owner and title-specific normalization. Check mounted HUD with a damaged and protected gun.",
           "classification": "parameterized",
           "status": {
-            "rule": "partial"
+            "rule": "implemented"
           },
           "reviewed": [
             "cgame/cg_draw.cpp:CG_DrawEmplacedGunHealth",

@@ -124,8 +124,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Projectile launch applies initial physics, collision and fuse settings. SP rolling projectiles use the campaign launch context. This shared setup alone does not establish proximity detonation. (c54fdfc3e, f77e84035)",
-                "evidence": "jkx-implementation-sharing.md#simulation-and-lifecycle"
+                "notes": "Projectile launch applies initial physics, collision and fuse settings. SP rolling projectiles use the campaign launch context. This shared setup alone does not establish proximity detonation. (c54fdfc3e, f77e84035) X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             },
             {

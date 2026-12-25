@@ -131,8 +131,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "UpdateAnimState admits a campaign body or a living network player. Both select locomotion and torso clips. MP additionally consumes replicated state and Academy SP specializes saber-ready poses. (5ddd9d74a, abc7b9e54) X4 mounted poses. Academy arena grapple sync uses server start and current life on both channels. A competing animation can break a submitted pair. Shift the rider obstruction clock during pause. Preserve ordinary gait, attack and respawn decisions. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "UpdateAnimState admits a campaign body or a living network player. Both select locomotion and torso clips. MP additionally consumes replicated state and Academy SP specializes saber-ready poses. (5ddd9d74a, abc7b9e54) X4 mounted poses. Academy arena grapple sync uses server start and current life on both channels. A competing animation can break a submitted pair. Shift the rider obstruction clock during pause. Preserve ordinary gait, attack and respawn decisions. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             },
             {
@@ -698,8 +698,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "AdjustBodyAngles takes the SP player_body lumbar path and returns. Network players use native pose and lean handling, including the replicated view. (c54fdfc3e, 22159d559) X4 poses. Preserve Outcast Motion and arena deadband. Academy campaign samples the pelvis for mode three. Academy arena tracks eligible nonvehicle NPCs by spawn ID. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "AdjustBodyAngles takes the SP player_body lumbar path and returns. Network players use native pose and lean handling, including the replicated view. (c54fdfc3e, 22159d559) X4 poses. Preserve Outcast Motion and arena deadband. Academy campaign samples the pelvis for mode three. Academy arena tracks eligible nonvehicle NPCs by spawn ID. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             },
             {

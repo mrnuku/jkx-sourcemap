@@ -716,8 +716,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "F1 follows the campaign tap and held-channel split and the arena replay latch. MP checks suppression and active ranks before early movement exits. SP debits no longer invent a one-second lockout. Recovery remains title-specific. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "F1 follows the campaign tap and held-channel split and the arena replay latch. MP checks suppression and active ranks before early movement exits. SP debits no longer invent a one-second lockout. Recovery remains title-specific. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"Member","name":"Delete","usr":"c:@S@idDict@F@Delete#*1C#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"forceConsoleBinding","usr":"c:@S@idPlayer@FI@forceConsoleBinding"},{"kind":"Member","name":"forceGivenButton","usr":"c:@S@idPlayer@FI@forceGivenButton"},{"kind":"Member","name":"forceJumpRequested","usr":"c:@S@idPlayer@FI@forceJumpRequested"}],"endColumn":2,"endLine":214,"file":"src/game/jkx/gamesys/PlayerForce.inl","fingerprint":"0fbe5505b27c4d7cfe166be5bba1798da8e05f01d1ff7a8e0ae1393d4e886b33","function":"idPlayer::ReleaseJK2ForceBinding","guards":[],"kind":"CXXMethod","line":209,"provisional":false,"structure":"5c0693aa52ae384ee223e6729f5ab07f88340e82c283aa54e9a9f8c87574b348","usr":"c:@S@idPlayer@F@ReleaseJK2ForceBinding#"}
             },

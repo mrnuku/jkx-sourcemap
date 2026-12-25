@@ -40954,7 +40954,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::AttachRiders",
           "commit": "add26cedc9df",
-          "digest": "f129105517ea1298eb2632b38ea428f43b8d144933ac61cff05d02df2def279d"
+          "digest": "139f2f95832fef5affad7a6c54a923e26c4672dee29bb7717f577dac81bde9b5"
         }
       ],
       "kind": "decision",
@@ -41021,7 +41021,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::FireVehicleWeapon",
           "commit": "6d7c414b96f3",
-          "digest": "3a0b8e24cd810a9512536a93c05abe5c57558e22914bc02a2fd2cd5489b2cf70"
+          "digest": "c0be0ed6ea3cfbe2d960b178b7489e1c6a13fad12542d6ea043721e1c482a702"
         }
       ],
       "kind": "decision",
@@ -58195,6 +58195,7 @@
       "player-a-f": [
         "player.channel-holds",
         "player.collision-impact",
+        "player.command-sequence",
         "player.commands",
         "player.duck",
         "player.flight",

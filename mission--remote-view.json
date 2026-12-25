@@ -248,8 +248,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "A private mouse camera receives player input until timeout or a new control request ends possession. (63af3d598) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "A private mouse camera receives player input until timeout or a new control request ends possession. (63af3d598) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             }
           ],

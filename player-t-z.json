@@ -1265,8 +1265,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "UpdateWeapon processes campaign use input and repeat gating before ordinary weapon control. (c54fdfc3e, 33c532fd1) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "UpdateWeapon processes campaign use input and repeat gating before ordinary weapon control. (c54fdfc3e, 33c532fd1) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             },
             {
@@ -1560,8 +1560,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "UpdateViewAngles applies command angles and forced facing. The emplaced clamp explicitly requires the SP Force world and a mounted jkxEmplaced. (c54fdfc3e, 22159d559) X8 capture and release victims. Verify reciprocal spawn IDs and actual holder bind. Distinguish hand and jaw channels and campaign offsets from arena bind view. Keep unrelated movement and impulse dispatch unchanged. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "UpdateViewAngles applies command angles and forced facing. The emplaced clamp explicitly requires the SP Force world and a mounted jkxEmplaced. (c54fdfc3e, 22159d559) X8 capture and release victims. Verify reciprocal spawn IDs and actual holder bind. Distinguish hand and jaw channels and campaign offsets from arena bind view. Keep unrelated movement and impulse dispatch unchanged. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             }
           ],
@@ -1606,8 +1606,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "UpdateViewAngles applies command angles and forced facing. The emplaced clamp explicitly requires the SP Force world and a mounted jkxEmplaced. (c54fdfc3e, 22159d559) X8 capture and release victims. Verify reciprocal spawn IDs and actual holder bind. Distinguish hand and jaw channels and campaign offsets from arena bind view. Keep unrelated movement and impulse dispatch unchanged. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "UpdateViewAngles applies command angles and forced facing. The emplaced clamp explicitly requires the SP Force world and a mounted jkxEmplaced. (c54fdfc3e, 22159d559) X8 capture and release victims. Verify reciprocal spawn IDs and actual holder bind. Distinguish hand and jaw channels and campaign offsets from arena bind view. Keep unrelated movement and impulse dispatch unchanged. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             },
             {
@@ -1619,8 +1619,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Both titles in both modes use bit 12 for Use rather than native absolute tracked aim. Player view and delta updates preserve the authored pitch component on server and replay. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "Both titles in both modes use bit 12 for Use rather than native absolute tracked aim. Player view and delta updates preserve the authored pitch component on server and replay. X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"Member","name":"GameVariant","usr":"c:@S@idGameLocal@F@GameVariant#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"NONE","usr":"c:@N@jkx"},{"kind":"Member","name":"buttons","usr":"c:@S@usercmd_t@FI@buttons"},{"kind":"DeclRef","name":"cmd","usr":""},{"kind":"DeclRef","name":"BUTTON_VRAIM","usr":"c:UsercmdGen.h@BUTTON_VRAIM"}],"endColumn":2,"endLine":150,"file":"src/game/Player.cpp","fingerprint":"aff8850eb1711d5e144fb194b480aa8a4804a0d1a0c87c2a33c0c2d100f616a9","function":"CommandHasTrackedAim","guards":[],"kind":"Function","line":148,"provisional":false,"structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","usr":"c:Player.cpp@F@CommandHasTrackedAim#&1$@S@usercmd_t#"}
             }
@@ -1666,8 +1666,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Forced facing and ordinary angle updates use native SetViewAngles and synchronize command offsets across all variants. (22159d559, 1c7d64f16) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers.",
-                "evidence": "jkx-vehicle-source-inventory.md#x10-boarding-and-control"
+                "notes": "Forced facing and ordinary angle updates use native SetViewAngles and synchronize command offsets across all variants. (22159d559, 1c7d64f16) X10 mount preserved title and mode dispatch through pilot, rider and mounted input consumers. X10 mount preserved title and mode dispatch through the mounted weapon and turret consumers.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-mounted-weapon-control"
               }
             },
             {
