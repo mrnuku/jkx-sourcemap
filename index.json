@@ -25373,7 +25373,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Troop.inl:jkxStormtrooper::TrooperThinkJK3",
           "commit": "3692097243ea",
-          "digest": "5a70280c9fb7d0f6ee50de2c093b5ad6142d8651425c8b0b394b67a034201de1"
+          "digest": "5f397fbb56ff56326e798f4677f6dfc52c62e2cd6cb02fe4bd8d7c4e4f46485f"
         }
       ],
       "kind": "decision",
@@ -38493,7 +38493,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Event_CaptureGoal",
           "commit": "1a1ad6c99d44",
-          "digest": "5e6c08d103038e9f38c83125a20a8ac1a43e857892b37a4f08d82a3e38bb22cd"
+          "digest": "3304a84f99b65b74d7238dcea2169b394bad36dbf3fb9e5961e777705e1dcc66"
         }
       ],
       "responsibility": "mission.navigation",
@@ -58122,6 +58122,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.investigation-scan",
         "npc.jet-cycle",
         "npc.jet-jump",
         "npc.jump-order",
@@ -58274,6 +58275,7 @@
         "world.object-trajectory",
         "world.panel-turret",
         "world.pendulum",
+        "world.rotating",
         "world.script-occupancy",
         "world.secret",
         "world.security-key",
@@ -58328,6 +58330,7 @@
         "mission.mover-interpolation",
         "mission.named-removal",
         "mission.named-task",
+        "mission.navigation",
         "mission.objectives",
         "mission.parameters",
         "mission.property-dispatch",
