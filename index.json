@@ -23610,7 +23610,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "7d928de5180f54e8480ac0233f9d377612ccc043c6df79dee8b855535734e5cf"
+      "digest": "2136b0914f79c1e76c42d01bcf914b2c08b27a05a808fbb46412de624a042ac4"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -25818,12 +25818,12 @@
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::FlyStartJK3",
           "commit": "74952fda3e92",
-          "digest": "ac99e8b6d6d4953649185bef84168aebb745b4ae626f8cc8a4b034c6d4b9d7f2"
+          "digest": "874f7637fabd9b467911621a082099503cb095d9bebfd7663982331fb81e06d7"
         },
         {
           "target": "src/game/jkx/jk3sp/ai/RocketTrooper.inl:jkxStormtrooper::FlyStopJK3",
           "commit": "74952fda3e92",
-          "digest": "3f664c947f8580a4392a4e959623d0fa781d9100a6b25ed700f5bb2ee9b6a98a"
+          "digest": "1844f47146f107678f73a4984ccf546d5dfa70e363d91f9b1d64ae431d54374b"
         }
       ],
       "kind": "decision",
@@ -58120,6 +58120,7 @@
         "npc.confusion-speech",
         "npc.corpse-removal",
         "npc.creature-profile",
+        "npc.cultist-profile",
         "npc.danger-response",
         "npc.enemy-assignment",
         "npc.fire-lane",
