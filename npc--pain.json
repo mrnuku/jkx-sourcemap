@@ -275,8 +275,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "The Jedi pain override consumes the classified hit and evaluates friendly damage before changing its combat reaction. (aa6289e47)",
-                "evidence": "jkx-implementation-sharing.md#campaign-actors"
+                "notes": "The Jedi pain override consumes the classified hit and evaluates friendly damage before changing its combat reaction. (aa6289e47) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             }
           ],

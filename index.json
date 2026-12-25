@@ -36412,7 +36412,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::JumpOffGroundActor",
           "commit": "c57666a5ca55",
-          "digest": "4e677d5e879632cef64b258608039816ab22f4ddf3d9737260312a17fa65b113"
+          "digest": "1e8098af0241a497180c7f418ab561ea2e706b5057ee43ea2b77b3cf9756c2e8"
         },
         {
           "target": "src/game/jkx/ai/JediTactics.h:JediJumpOffDirection",
@@ -37486,7 +37486,7 @@
         {
           "target": "src/game/jkx/ai/JediTactics.h:JediLandingKnockdown",
           "commit": "c57666a5ca55",
-          "digest": "d1b38a2449094be9741a14bcb2444a406069e9642517153d940d874182ec10b0"
+          "digest": "40866b6c4c339ef1b75abb7e46bc649da167061364055434ede404d8f65c532e"
         }
       ],
       "responsibility": "jedi.support-jump",
@@ -38248,12 +38248,12 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::ControlCommand",
           "commit": "970317aaeec1",
-          "digest": "b647012d1679cb9781621ca574cb18aee0be242e4d49f075711699208502539e"
+          "digest": "1cff69021318ea7338c473e61d0c112186d4eae68bc5ed5babbc5f9f3f649c18"
         },
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::EndControl",
           "commit": "970317aaeec1",
-          "digest": "b7521803259688aa5fa2c4d23a85a47020f9ad134b6c1174089130d584486780"
+          "digest": "e4b636a3bcdb248581e28340c5d5d312fb0534f681506b6f1f5259cb13674607"
         }
       ],
       "responsibility": "mission.remote-view",
@@ -58289,6 +58289,7 @@
         "jedi.hunt",
         "jedi.kata-choice",
         "jedi.parry-delay",
+        "jedi.scepter-beam-start",
         "jedi.scepter-contact",
         "jedi.scepter-slam",
         "jedi.sith-recharge",
@@ -58451,6 +58452,7 @@
         "saber.style-persistence"
       ],
       "player-g-m": [
+        "player.local-events",
         "player.look",
         "player.monster-capture",
         "player.movement-trace",
@@ -58472,6 +58474,7 @@
       ]
     },
     "fragments": {
+      "network.command-replay": 2,
       "modes.siege-class": 2,
       "presentation.break-effects": 2,
       "npc.trooper-profile": 2,

@@ -234,8 +234,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "PlayEffect resolves the effect and creates a client effect where a local renderer exists. MP additionally handles broadcast and dedicated-server suppression. (c54fdfc3e, ff03938aa)",
-                "evidence": "jkx-implementation-sharing.md#simulation-and-lifecycle"
+                "notes": "PlayEffect resolves the effect and creates a client effect where a local renderer exists. MP additionally handles broadcast and dedicated-server suppression. (c54fdfc3e, ff03938aa) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {
@@ -322,8 +322,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "PlayEffect resolves the effect and creates a client effect where a local renderer exists. MP additionally handles broadcast and dedicated-server suppression. (c54fdfc3e, ff03938aa)",
-                "evidence": "jkx-implementation-sharing.md#simulation-and-lifecycle"
+                "notes": "PlayEffect resolves the effect and creates a client effect where a local renderer exists. MP additionally handles broadcast and dedicated-server suppression. (c54fdfc3e, ff03938aa) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {
@@ -388,8 +388,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "PlayEffect resolves the effect and creates a client effect where a local renderer exists. MP additionally handles broadcast and dedicated-server suppression. (c54fdfc3e, ff03938aa)",
-                "evidence": "jkx-implementation-sharing.md#simulation-and-lifecycle"
+                "notes": "PlayEffect resolves the effect and creates a client effect where a local renderer exists. MP additionally handles broadcast and dedicated-server suppression. (c54fdfc3e, ff03938aa) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {

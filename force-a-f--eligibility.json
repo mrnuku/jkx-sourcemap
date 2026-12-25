@@ -251,8 +251,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "The campaign power entry points call CanUseJK2Force for actor eligibility in both SP titles. (751590e89)",
-                "evidence": "jkx-implementation-sharing.md#campaign-simulation"
+                "notes": "The campaign power entry points call CanUseJK2Force for actor eligibility in both SP titles. (751590e89) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {
@@ -328,8 +328,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "The campaign power entry points call CanUseJK2Force for actor eligibility in both SP titles. (751590e89)",
-                "evidence": "jkx-implementation-sharing.md#campaign-simulation"
+                "notes": "The campaign power entry points call CanUseJK2Force for actor eligibility in both SP titles. (751590e89) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {

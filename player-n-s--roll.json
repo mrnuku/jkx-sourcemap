@@ -248,8 +248,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "The campaign roll request chooses a directional pose and tests its path before committing. (239778498, 5ddd9d74a) X4 event dispatch and animation cues. Both campaign players dispatch voice and body after roll acceptance. Academy forced rolls use the same event once. Clearance and hold length are unchanged.",
-                "evidence": "jkx-presentation-source-inventory.md#x4-event-dispatch-and-animation-cues"
+                "notes": "The campaign roll request chooses a directional pose and tests its path before committing. (239778498, 5ddd9d74a) X4 event dispatch and animation cues. Both campaign players dispatch voice and body after roll acceptance. Academy forced rolls use the same event once. Clearance and hold length are unchanged. X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {

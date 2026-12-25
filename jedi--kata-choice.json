@@ -779,8 +779,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Pain and JumpOffGroundActor classify the weapon and attacker before choosing a response. Desann identity uses Academy class or Outcast definition. (708481b576b)",
-                "evidence": "jkx-implementation-sharing.md#campaign-duels"
+                "notes": "Pain and JumpOffGroundActor classify the weapon and attacker before choosing a response. Desann identity uses Academy class or Outcast definition. (708481b576b) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {
@@ -828,8 +828,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Pain and JumpOffGroundActor classify the weapon and attacker before choosing a response. Desann identity uses Academy class or Outcast definition. (708481b576b)",
-                "evidence": "jkx-implementation-sharing.md#campaign-duels"
+                "notes": "Pain and JumpOffGroundActor classify the weapon and attacker before choosing a response. Desann identity uses Academy class or Outcast definition. (708481b576b) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {

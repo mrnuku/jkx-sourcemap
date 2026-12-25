@@ -982,8 +982,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "ApplyImpulseCommand consumes useBinocularsImpulse through UseBinoculars before handling bacta or style selection. (f18c209da)",
-                "evidence": "jkx-implementation-sharing.md#multiplayer-weapons"
+                "notes": "ApplyImpulseCommand consumes useBinocularsImpulse through UseBinoculars before handling bacta or style selection. (f18c209da) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {

@@ -608,8 +608,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "Move queries slow fall only for an active side run with a resolved animation and more than 500 ms remaining. (6ba1c12a9)",
-                "evidence": "jkx-implementation-sharing.md#multiplayer-simulation"
+                "notes": "Move queries slow fall only for an active side run with a resolved animation and more than 500 ms remaining. (6ba1c12a9) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             }
           ],

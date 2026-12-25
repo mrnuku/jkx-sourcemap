@@ -234,8 +234,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "BodyLegClip uses lateral command activity in both modes. With neither input, SP stops immediately and MP tests residual horizontal speed. (dac7ec084, 2a1f9d7b2)",
-                "evidence": "jkx-implementation-sharing.md#simulation-and-lifecycle"
+                "notes": "BodyLegClip uses lateral command activity in both modes. With neither input, SP stops immediately and MP tests residual horizontal speed. (dac7ec084, 2a1f9d7b2) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {
@@ -262,8 +262,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Movement feeds BobCycle with ground contact and horizontal velocity. Losing ground resets phase. MP also excludes spectators and adjusts zoom behavior. (c54fdfc3e, a6b0b2008)",
-                "evidence": "jkx-implementation-sharing.md#simulation-and-lifecycle"
+                "notes": "Movement feeds BobCycle with ground contact and horizontal velocity. Losing ground resets phase. MP also excludes spectators and adjusts zoom behavior. (c54fdfc3e, a6b0b2008) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {
@@ -381,8 +381,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "BodyLegClip uses lateral command activity in both modes. With neither input, SP stops immediately and MP tests residual horizontal speed. (dac7ec084, 2a1f9d7b2)",
-                "evidence": "jkx-implementation-sharing.md#simulation-and-lifecycle"
+                "notes": "BodyLegClip uses lateral command activity in both modes. With neither input, SP stops immediately and MP tests residual horizontal speed. (dac7ec084, 2a1f9d7b2) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {
@@ -409,8 +409,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Movement feeds BobCycle with ground contact and horizontal velocity. Losing ground resets phase. MP also excludes spectators and adjusts zoom behavior. (c54fdfc3e, a6b0b2008)",
-                "evidence": "jkx-implementation-sharing.md#simulation-and-lifecycle"
+                "notes": "Movement feeds BobCycle with ground contact and horizontal velocity. Losing ground resets phase. MP also excludes spectators and adjusts zoom behavior. (c54fdfc3e, a6b0b2008) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {

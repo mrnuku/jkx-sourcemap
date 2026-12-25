@@ -335,8 +335,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "ApplyImpulseCommand cycles the predicted style on both MP variants. Academy requires a saber equipped and handles paired styles separately before ordinary cycling. (d7d1675e4) X0. The Academy generic item path observes the selectable tag exclusion for jetpacks. X8 deploy sentries and seekers. The authoritative holdable impulse uses an NPC only in Academy Siege when requested. Preserve normal drone lifetimes and rejection in both arena titles.",
-                "evidence": "jkx-weapon-source-inventory.md#x8-deploy-sentries-and-seekers"
+                "notes": "ApplyImpulseCommand cycles the predicted style on both MP variants. Academy requires a saber equipped and handles paired styles separately before ordinary cycling. (d7d1675e4) X0. The Academy generic item path observes the selectable tag exclusion for jetpacks. X8 deploy sentries and seekers. The authoritative holdable impulse uses an NPC only in Academy Siege when requested. Preserve normal drone lifetimes and rejection in both arena titles. X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {

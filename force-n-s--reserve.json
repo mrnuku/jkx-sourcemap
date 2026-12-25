@@ -348,8 +348,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "The campaign regeneration tick observes the recovery deadline and power ceiling before crediting energy. (2d81aaaa9)",
-                "evidence": "jkx-implementation-sharing.md#campaign-simulation"
+                "notes": "The campaign regeneration tick observes the recovery deadline and power ceiling before crediting energy. (2d81aaaa9) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {
@@ -459,8 +459,8 @@
                 "variants": [
                   "jk2mp"
                 ],
-                "notes": "Move invokes BeginMove for both titles. Command suppression and held jump drain share execution. Outcast resets the regeneration clock from now while Academy calls RegenerateForceJK3MP with a duel-aware interval. (985cfba13, 1a39ed21c) X4 event dispatch and animation cues. Only Academy arena triggers use timed console contact. Maintain life and held input gates, pause clocks and release on cancellation. Existing campaign and ordinary trigger dispatch stays intact.",
-                "evidence": "jkx-player-source-inventory.md#x4-event-dispatch-and-animation-cues"
+                "notes": "Move invokes BeginMove for both titles. Command suppression and held jump drain share execution. Outcast resets the regeneration clock from now while Academy calls RegenerateForceJK3MP with a duel-aware interval. (985cfba13, 1a39ed21c) X4 event dispatch and animation cues. Only Academy arena triggers use timed console contact. Maintain life and held input gates, pause clocks and release on cancellation. Existing campaign and ordinary trigger dispatch stays intact. X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {
@@ -665,8 +665,8 @@
                 "variants": [
                   "jk3mp"
                 ],
-                "notes": "Move invokes BeginMove for both titles. Command suppression and held jump drain share execution. Outcast resets the regeneration clock from now while Academy calls RegenerateForceJK3MP with a duel-aware interval. (985cfba13, 1a39ed21c) X4 event dispatch and animation cues. Only Academy arena triggers use timed console contact. Maintain life and held input gates, pause clocks and release on cancellation. Existing campaign and ordinary trigger dispatch stays intact.",
-                "evidence": "jkx-player-source-inventory.md#x4-event-dispatch-and-animation-cues"
+                "notes": "Move invokes BeginMove for both titles. Command suppression and held jump drain share execution. Outcast resets the regeneration clock from now while Academy calls RegenerateForceJK3MP with a duel-aware interval. (985cfba13, 1a39ed21c) X4 event dispatch and animation cues. Only Academy arena triggers use timed console contact. Maintain life and held input gates, pause clocks and release on cancellation. Existing campaign and ordinary trigger dispatch stays intact. X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {

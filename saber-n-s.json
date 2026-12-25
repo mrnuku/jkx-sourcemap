@@ -1850,8 +1850,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "BindPose and SubmitBlade classify full-body specials and style-sensitive transitions before animation or damage selection. (4dee173ce3b)",
-                "evidence": "jkx-implementation-sharing.md#campaign-duels"
+                "notes": "BindPose and SubmitBlade classify full-body specials and style-sensitive transitions before animation or damage selection. (4dee173ce3b) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {

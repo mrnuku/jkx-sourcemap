@@ -2056,8 +2056,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "ApplyImpulseCommand handles useBactaImpulse by calling UseMedPack and returning before other impulses in both multiplayer titles. (c6e43600f)",
-                "evidence": "jkx-implementation-sharing.md#multiplayer-weapons"
+                "notes": "ApplyImpulseCommand handles useBactaImpulse by calling UseMedPack and returning before other impulses in both multiplayer titles. (c6e43600f) X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
               }
             },
             {
