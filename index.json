@@ -22294,7 +22294,7 @@
       "caller": "idPlayer::DrawHUD",
       "decision": "Use the mount title for the combined rider and AT-ST health fraction or Academy vehicle gauges. The Academy turbo strip tests elapsed recharge. Compare CG_DrawVehicleHud separately from driver physics.",
       "proposal": true,
-      "digest": "752f73b74feed852bae57cd83afab7e752ad27d5727a07899c3c578b7fa64b57"
+      "digest": "797e9a11d1d35545116a9c23ea20c6a6fcceebf147ba9a560cde8bd4e788a4e2"
     },
     {
       "target": "src/game/jkx/sp/hud/Vehicle.inl:jkxClassicHud::DrawClassicEmplaced",
@@ -29401,7 +29401,7 @@
         {
           "target": "src/game/jkx/jk3sp/vehicle/Speeder.inl:jkxMount::CollideJK3SP",
           "commit": "5607f1365148",
-          "digest": "3dce7bcb2b88b7b437559c01e9af7b292d1c6a0bc645c4592412b5d0db4f2716"
+          "digest": "2ecef39310a2d0437859f958b1761c2b45072f4959929437c2d2f19f4c8b8d6f"
         }
       ],
       "kind": "decision",
@@ -40773,7 +40773,7 @@
         {
           "target": "src/game/jkx/sp/vehicle/Walker.inl:jkxMount::Damage",
           "commit": "62ddccb1a4f7",
-          "digest": "c1eac30e62d8d6fb9b96ee87a76323f5843f28ff9de69a7a3e01e9df5d7b6db3"
+          "digest": "a59cb90f90e5d50eef03e84b63fd96e4b6c627f577aad1e248423658f4f901b8"
         }
       ],
       "kind": "mixed",
@@ -40988,7 +40988,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::Event_DeathUpdate",
           "commit": "12e3b5bf3b81",
-          "digest": "3c8c327697ad18f45e83065f9a39f1b15cb0f262c80dae8f097cabbc79ec4df4"
+          "digest": "311abb6cbcd61548189abcf085c17100deba339e892e1fc8fbd72aefc79c7da9"
         }
       ],
       "kind": "mixed",
@@ -41021,7 +41021,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::FireVehicleWeapon",
           "commit": "6d7c414b96f3",
-          "digest": "c0be0ed6ea3cfbe2d960b178b7489e1c6a13fad12542d6ea043721e1c482a702"
+          "digest": "368e54bdcf1fce91f4d168aa82f8ed5b72a1665e41d38b7c917cc11bab03a862"
         }
       ],
       "kind": "decision",
@@ -41130,7 +41130,7 @@
         {
           "target": "src/game/jkx/vehicle/Mount.cpp:jkxMount::Think",
           "commit": "2fb82fca550d",
-          "digest": "c1b673f1f7bb00ee55cc658f1606dedef1216918f277c977bb9d017830de1105"
+          "digest": "963012ab8931440e125d447277cb8d0d1cf30cf423eaea91d0604202034d46e4"
         }
       ],
       "kind": "mixed",
@@ -58100,6 +58100,7 @@
         "presentation.weapon-discharge"
       ],
       "vehicle": [
+        "vehicle.ejection",
         "vehicle.fighter-boarding",
         "vehicle.fighter-control",
         "vehicle.fighter-failure",

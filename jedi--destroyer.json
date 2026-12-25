@@ -323,8 +323,8 @@
                 "variants": [
                   "jk3mp"
                 ],
-                "notes": "X9 ReplayEquipmentJK3MP via jedi.destroyer.mp.x9 in jk3mp. Actor dispatch and native execution traced separately.",
-                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
+                "notes": "X9 ReplayEquipmentJK3MP via jedi.destroyer.mp.x9 in jk3mp. Actor dispatch and native execution traced separately. X10 mount preserved title and mode dispatch through impact, feedback and seat consumers. Existing player, weapon and debris dispatch is retained.",
+                "evidence": "jkx-vehicle-source-inventory.md#x10-impacts-and-damage"
               }
             },
             {
