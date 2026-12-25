@@ -58233,6 +58233,7 @@
         "saber.flip"
       ],
       "saber-g-m": [
+        "saber.kata",
         "saber.leap-override",
         "saber.liquid",
         "saber.lock-entry",
