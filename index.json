@@ -23610,7 +23610,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "e4bd901cb19313ebb21b178306f14ddd91aa7417536fbd1127666145b6c3dc3f"
+      "digest": "717b1e8e9ed5f27a798c976ce0ae1cf4e5faf7cbbcf9e17320f31d51cfee2fa1"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -38070,7 +38070,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::GetWatchPoint",
           "commit": "27578ecdcd30",
-          "digest": "abbf456928970d2306289c356ec67f548979fe742d149bd6487726c3f7cfc930"
+          "digest": "7d4e0d91bafceb2f6864b3f2c7238c7567ab5b924be302e463d8b214d3852d95"
         }
       ],
       "responsibility": "mission.look",
@@ -38912,7 +38912,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Spawn",
           "commit": "483f82373007",
-          "digest": "185120e5efd435058826342a5a864372822ba49e27010a17156f28baf296263c"
+          "digest": "8d16c9c7bb4d0589fb1d5908f63b72d7a01cce7f6585a86ce53388e1a435b0f9"
         }
       ],
       "responsibility": "vehicle.pilot",
@@ -39092,7 +39092,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:SniperFaceEnemyJK3",
           "commit": "c78e75408160",
-          "digest": "5ea82a80389bc33a4ed49adc71437a7640fcb6493a5c5aa586e1ced8e3c9416b"
+          "digest": "af80df600f02efa5a87788f657f59db93999e2ffdaa0c7f2b227102535e1cfd7"
         }
       ],
       "responsibility": "npc.specialist-sniper",
@@ -39201,7 +39201,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::PerformAction",
           "commit": "ba2611d76daa",
-          "digest": "0e64cd28c7bbdfb94ecba1bcc61bf57d8757d70c87d8bb7a3bcae661d44f088b"
+          "digest": "21fe1d843c878f3e5354af4b9db4f7c1e336883801ac6791d6fd5d88a2199c30"
         }
       ],
       "responsibility": "weapon.npc-fire",
@@ -39235,7 +39235,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::Event_Attack",
           "commit": "ba2611d76daa",
-          "digest": "61813e671c743e14844a60bd8653d371e53b5045cf5d7894af4ad45e4b6fe6c1"
+          "digest": "d812fc7b77f00f41658737a90ec4d32c2a20672f7d60f37853af2e4e8482d21d"
         }
       ],
       "responsibility": "weapon.npc-fire",
@@ -39252,12 +39252,12 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::Event_CombatE11Shot",
           "commit": "ba2611d76daa",
-          "digest": "b8461b7e89e91a500e107001c08a0a0c7178a5ab690030424c67fc18aec6ccf2"
+          "digest": "808a9f53e235d151bbfc07fbadae469c5b25b701f5c5ab736b3473a1de4ab4da"
         },
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::Event_ScriptedE11Shot",
           "commit": "ba2611d76daa",
-          "digest": "6a2319bb8d0b2d1a24a37fc417a1231c527b47b22e0b24b7f5d3a255481d4075"
+          "digest": "61b14826b81d762ec753740c7deb53c0538a7873d22f850e61d9283b0ce74a15"
         }
       ],
       "responsibility": "weapon.npc-fire",
@@ -58088,6 +58088,7 @@
         "presentation.screenshot-format",
         "presentation.selector-timing",
         "presentation.server-command-dispatch",
+        "presentation.siege-class",
         "presentation.siege-radar",
         "presentation.sight-reveal",
         "presentation.state-transition",
@@ -58109,6 +58110,7 @@
         "vehicle.walker-weapon-switch"
       ],
       "npc": [
+        "npc.attack-delay",
         "npc.boba-flame",
         "npc.boba-knockdown",
         "npc.boba-survival",
@@ -58123,6 +58125,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.hunt-and-kill",
         "npc.investigate",
         "npc.investigation-scan",
         "npc.jet-cycle",
@@ -58145,6 +58148,7 @@
         "npc.rancor-contact",
         "npc.rancor-pursuit",
         "npc.reactive-gaze",
+        "npc.saboteur-cloak",
         "npc.scout",
         "npc.scout-arrival",
         "npc.search",
@@ -58156,6 +58160,7 @@
         "npc.sniper-patrol",
         "npc.spawn-flags",
         "npc.specialist-grenadier",
+        "npc.specialist-rancor",
         "npc.specialist-saber-droid",
         "npc.specialist-sniper",
         "npc.start-weapons",
@@ -58380,6 +58385,7 @@
       "weapon-g-m": [
         "weapon.mine",
         "weapon.missile-impact",
+        "weapon.mounted-fx",
         "weapon.mp-concussion",
         "weapon.mp-eweb",
         "weapon.mp-holdable-grant",
