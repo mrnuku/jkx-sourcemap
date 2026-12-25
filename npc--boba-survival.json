@@ -122,8 +122,8 @@
                 "variants": [
                   "jk3sp"
                 ],
-                "notes": "The Academy Duelists converter uses InfantryDefinition to emit boba_undying for boba_fett, which the damage override consumes. (3f9abcee3) X4 actor scale and arena receivers. Campaign profile percentages preserve source order and existing saber lock spacing. Unscaled humanoids take size from modelScale. Multiplayer and pre-scaled rigs retain their previous conversion. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
-                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
+                "notes": "The Academy Duelists converter uses InfantryDefinition to emit boba_undying for boba_fett, which the damage override consumes. (3f9abcee3) X4 actor scale and arena receivers. Campaign profile percentages preserve source order and existing saber lock spacing. Unscaled humanoids take size from modelScale. Multiplayer and pre-scaled rigs retain their previous conversion. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers. Q6 rechecked the direct endpoint. The duelist profile now emits and verifies its sound dependencies via DuelistSounds. Existing profile keys and loop flags remain intact.",
+                "evidence": "jkx-presentation-source-inventory.md#q6-academy-audio"
               }
             },
             {

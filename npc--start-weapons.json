@@ -154,8 +154,8 @@
                 "variants": [
                   "jk3sp"
                 ],
-                "notes": "Duelists invokes DuelistDefinition to encode the converted actor role, rig and authored loadout. (fee5363f8ef) X2.1. Academy profiles bind the sndjedi bank or retain explicit silence. Outcast keeps its own voice declarations. X4 actor scale and arena receivers. Campaign profile percentages preserve source order and existing saber lock spacing. Unscaled humanoids take size from modelScale. Multiplayer and pre-scaled rigs retain their previous conversion. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers. X0 follow-up checked mode and actor gates around grants, trigger use, death and inventory. Existing callers retain their title scope.",
-                "evidence": "jkx-weapon-source-inventory.md#x0-pickup-follow-up"
+                "notes": "Duelists invokes DuelistDefinition to encode the converted actor role, rig and authored loadout. (fee5363f8ef) X2.1. Academy profiles bind the sndjedi bank or retain explicit silence. Outcast keeps its own voice declarations. X4 actor scale and arena receivers. Campaign profile percentages preserve source order and existing saber lock spacing. Unscaled humanoids take size from modelScale. Multiplayer and pre-scaled rigs retain their previous conversion. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers. X0 follow-up checked mode and actor gates around grants, trigger use, death and inventory. Existing callers retain their title scope. Q6 rechecked the direct endpoint. The duelist profile now emits and verifies its sound dependencies via DuelistSounds. Existing profile keys and loop flags remain intact.",
+                "evidence": "jkx-presentation-source-inventory.md#q6-academy-audio"
               }
             }
           ],
