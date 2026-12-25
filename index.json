@@ -38425,7 +38425,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::EquipBlaster",
           "commit": "385cab88b3d4",
-          "digest": "fd145eed3457aa5e42fa4eedbe8c2e1b64fee0da6f27cfaf2b305e48ab064530"
+          "digest": "5aa80470b13da2558749711e361e5d42260fbfd13786359b46b0e02a82b4cf48"
         }
       ],
       "responsibility": "npc.weapon-recovery",
@@ -38912,7 +38912,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::Spawn",
           "commit": "483f82373007",
-          "digest": "a841a30d01544db4ad59d5e5cc8b60c1278d69dba70cebf5a5ca8c26a73453de"
+          "digest": "185120e5efd435058826342a5a864372822ba49e27010a17156f28baf296263c"
         }
       ],
       "responsibility": "vehicle.pilot",
@@ -39108,7 +39108,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:idAI::UpdateAimSpine",
           "commit": "679858f098eb",
-          "digest": "368415a9a11a06a0f7f282288c9429451934c3945be90de23efd3e3d5c66270c"
+          "digest": "52f401f04152d0b62539ace0f000d2b0fa124bef6daaa7e9d2d8caa68e095d7a"
         }
       ],
       "responsibility": "npc.aim",
@@ -39179,7 +39179,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::UpdateWeaponPresentation",
           "commit": "ba2611d76daa",
-          "digest": "057a66391c0a08f435e96977b06922798394a21c0eeb2a1841b5243c4499bdf6"
+          "digest": "1bb2e711995d807f29a8dcd9e9a123f2fdd16eb492ecd7017241601b31f54c91"
         }
       ],
       "responsibility": "weapon.npc-charge",
@@ -39201,7 +39201,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::PerformAction",
           "commit": "ba2611d76daa",
-          "digest": "991d6ae384305ed6496c505c5647f43aa70efa31fdfb6e68e7acdf57941d35ce"
+          "digest": "0e64cd28c7bbdfb94ecba1bcc61bf57d8757d70c87d8bb7a3bcae661d44f088b"
         }
       ],
       "responsibility": "weapon.npc-fire",
@@ -39218,7 +39218,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::EnsureWeaponAttachment",
           "commit": "ba2611d76daa",
-          "digest": "4dad003d612bad66fe83d25eb1aff815fe8a9db53b522f73c02bc71d287f7c39"
+          "digest": "d4cabbb2fb847dab676aacb563fd10b129980e0bada797a9a99f6e80471b3b58"
         }
       ],
       "responsibility": "weapon.muzzle",
@@ -39235,7 +39235,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::Event_Attack",
           "commit": "ba2611d76daa",
-          "digest": "76a23fd0037ed557004f274c683babdac360b44d1bd84852b2d7e8fc9060230f"
+          "digest": "61813e671c743e14844a60bd8653d371e53b5045cf5d7894af4ad45e4b6fe6c1"
         }
       ],
       "responsibility": "weapon.npc-fire",
@@ -39252,7 +39252,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::Event_CombatE11Shot",
           "commit": "ba2611d76daa",
-          "digest": "52e17078dc3baea2be91e528e5a02049a321a37ad111237527c7befb5d73ab55"
+          "digest": "b8461b7e89e91a500e107001c08a0a0c7178a5ab690030424c67fc18aec6ccf2"
         },
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::Event_ScriptedE11Shot",
@@ -39274,7 +39274,7 @@
         {
           "target": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::Event_WeaponChargeFire",
           "commit": "ba2611d76daa",
-          "digest": "b573720813b8f718789b2f6b6c4efb33761d70dc20b4a8aacea927fc297e59ab"
+          "digest": "0863f945c5b8d2acf1e3ae6ed008cf30a7d5ec10a61c756ecbe06d4613eae55f"
         }
       ],
       "responsibility": "weapon.npc-charge",
@@ -40048,7 +40048,7 @@
         {
           "target": "src/game/jkx/ai/Stormtrooper.cpp:jkxStormtrooper::CheckActions",
           "commit": "0ff0d321d28f",
-          "digest": "763bef156343d13edc0d91313e45d8945d5edbc57e8593be1f56cca1bc6cfef9"
+          "digest": "8d9a5b556ac5cc84d52b09ac66385b31380fa2e5b558ac767500230fce5421c6"
         }
       ],
       "responsibility": "npc.specialist-dispatch",
@@ -58088,6 +58088,7 @@
         "presentation.screenshot-format",
         "presentation.selector-timing",
         "presentation.server-command-dispatch",
+        "presentation.siege-radar",
         "presentation.sight-reveal",
         "presentation.state-transition",
         "presentation.step-camera",
@@ -58122,6 +58123,7 @@
         "npc.fire-lane",
         "npc.goal-stack",
         "npc.goal-test",
+        "npc.investigate",
         "npc.investigation-scan",
         "npc.jet-cycle",
         "npc.jet-jump",
@@ -58143,6 +58145,7 @@
         "npc.rancor-contact",
         "npc.rancor-pursuit",
         "npc.reactive-gaze",
+        "npc.scout",
         "npc.scout-arrival",
         "npc.search",
         "npc.seeker-fire",
@@ -58249,6 +58252,7 @@
         "weapon.concussion-sp",
         "weapon.demp",
         "weapon.disruptor",
+        "weapon.explosive-destruction",
         "weapon.fire-definitions",
         "weapon.flechette",
         "weapon.flechette-proximity"
@@ -58385,6 +58389,7 @@
         "weapon.usability"
       ],
       "weapon-n-s": [
+        "weapon.pickup-respawn",
         "weapon.pickup-touch",
         "weapon.portable-shield",
         "weapon.powerup-expiry",
