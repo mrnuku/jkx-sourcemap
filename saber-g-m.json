@@ -4198,8 +4198,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "ResolveContacts tests the guard and style-dependent knockdown chance before choosing a fall or disarm. (d87daab9cd5)",
-                "evidence": "jkx-implementation-sharing.md#campaign-duels"
+                "notes": "ResolveContacts tests the guard and style-dependent knockdown chance before choosing a fall or disarm. (d87daab9cd5) X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             },
             {

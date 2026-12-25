@@ -928,8 +928,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "FaceDuelOpponent and GetWatchPoint mirror a valid rear target across the eyes while respecting scripted ownership. (a4746a059d3) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
-                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
+                "notes": "FaceDuelOpponent and GetWatchPoint mirror a valid rear target across the eyes while respecting scripted ownership. (a4746a059d3) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             },
             {

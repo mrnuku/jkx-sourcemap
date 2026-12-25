@@ -1676,8 +1676,8 @@
                 "variants": [
                   "jk3sp"
                 ],
-                "notes": "NPC Think admits a pilot only under AcademyBehavior after checking life and cinematic and scripted ownership. (67af848fa)",
-                "evidence": "jkx-implementation-sharing.md#player-and-campaign-boundaries"
+                "notes": "NPC Think admits a pilot only under AcademyBehavior after checking life and cinematic and scripted ownership. (67af848fa) X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             }
           ]

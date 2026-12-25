@@ -286,8 +286,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Weapon Think and SP ThinkNPC advance the pair. Clients predict pose only, the authority updates pressure and releases, and JK3SP grab windows are separate. (7d05a5d0b5f) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
-                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
+                "notes": "Weapon Think and SP ThinkNPC advance the pair. Clients predict pose only, the authority updates pressure and releases, and JK3SP grab windows are separate. (7d05a5d0b5f) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             }
           ],
@@ -651,8 +651,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Weapon Think and SP ThinkNPC advance the pair. Clients predict pose only, the authority updates pressure and releases, and JK3SP grab windows are separate. (7d05a5d0b5f) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
-                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
+                "notes": "Weapon Think and SP ThinkNPC advance the pair. Clients predict pose only, the authority updates pressure and releases, and JK3SP grab windows are separate. (7d05a5d0b5f) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             }
           ],
@@ -765,8 +765,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Weapon Think and SP ThinkNPC advance the pair. Clients predict pose only, the authority updates pressure and releases, and JK3SP grab windows are separate. (7d05a5d0b5f) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers.",
-                "evidence": "jkx-jedi-source-inventory.md#x9-track-and-approach-opponents"
+                "notes": "Weapon Think and SP ThinkNPC advance the pair. Clients predict pose only, the authority updates pressure and releases, and JK3SP grab windows are separate. (7d05a5d0b5f) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             },
             {

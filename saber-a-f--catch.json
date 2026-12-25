@@ -1534,8 +1534,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Accepted contacts and MP SaberClash events store the flash position and stamp the local client or simulation clock. (1fde7d76038)",
-                "evidence": "jkx-implementation-sharing.md#saber-combat"
+                "notes": "Accepted contacts and MP SaberClash events store the flash position and stamp the local client or simulation clock. (1fde7d76038) X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             },
             {
@@ -1599,8 +1599,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Accepted contacts and MP SaberClash events store the flash position and stamp the local client or simulation clock. (1fde7d76038)",
-                "evidence": "jkx-implementation-sharing.md#saber-combat"
+                "notes": "Accepted contacts and MP SaberClash events store the flash position and stamp the local client or simulation clock. (1fde7d76038) X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             },
             {

@@ -656,8 +656,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "Script weapon events enter Attack and dispatch campaign weapons by attack identity. The Tusken rifle branch consumes Academy equipment only. (95d93b942)",
-                "evidence": "jkx-implementation-sharing.md#campaign-actors"
+                "notes": "Script weapon events enter Attack and dispatch campaign weapons by attack identity. The Tusken rifle branch consumes Academy equipment only. (95d93b942) X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             },
             {

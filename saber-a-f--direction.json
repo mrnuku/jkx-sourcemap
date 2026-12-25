@@ -1166,8 +1166,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "ResolveContacts derives disarm velocity from the view axes and attack quadrants when a guard breaks. (7c4f9f20d29)",
-                "evidence": "jkx-implementation-sharing.md#campaign-duels"
+                "notes": "ResolveContacts derives disarm velocity from the view axes and attack quadrants when a guard breaks. (7c4f9f20d29) X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             },
             {

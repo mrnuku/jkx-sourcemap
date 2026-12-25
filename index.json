@@ -25536,7 +25536,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::StartSpecialJK3",
           "commit": "aafb2c142927",
-          "digest": "aec01c4d281146a5991db3e91a90d6f6ce7cb1dd0d8676c5296b0d919b147b05"
+          "digest": "e9fbf9762169275e6aa4ff1809e4beb2a99c2c2765e086b216cdf5eb396aecb1"
         }
       ],
       "kind": "decision",
@@ -25552,7 +25552,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/JediSpecial.inl:jkxJedi::ScepterDamageJK3",
           "commit": "aafb2c142927",
-          "digest": "11b51393047610b8bc12a00ca1500e57b833c52b0e3537585a17b9d3710b42c9"
+          "digest": "9a3b279cba1ac8531b83036b4e1f68e9c44f9b34f0359e2721e2cd4e62290d16"
         }
       ],
       "kind": "decision",
@@ -25717,7 +25717,7 @@
         {
           "target": "src/game/jkx/jk3sp/ai/Kothos.inl:jkxJedi::UpdateTwinsJK3",
           "commit": "522ec254680c",
-          "digest": "ed9669fc01e3b374c18231a3affa79d34da7eb8dc5b12f2fcdff5eb72be3aca0"
+          "digest": "18662ef143bf640bbda73bd30549ca35991024ad167e74e0ad9b80974e24756f"
         }
       ],
       "kind": "decision",
@@ -36795,7 +36795,7 @@
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::Restore",
           "commit": "991deebed6c5",
-          "digest": "1d083d3b45fb588ff430bf12de0d00734d4d1c8977ba9288976ed33c373a3ad7"
+          "digest": "f4a7092bd75f9115fb325d5a9890e174c607d365e52ba5447ce1c85a04d76a0f"
         },
         {
           "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::Save",
@@ -58089,6 +58089,7 @@
         "presentation.screenshot-format",
         "presentation.selector-timing",
         "presentation.server-command-dispatch",
+        "presentation.shield-surface",
         "presentation.siege-class",
         "presentation.siege-radar",
         "presentation.sight-reveal",
@@ -58128,6 +58129,7 @@
         "npc.danger-response",
         "npc.enemy-assignment",
         "npc.fire-lane",
+        "npc.galak-movement",
         "npc.goal-stack",
         "npc.goal-test",
         "npc.hunt-and-kill",
@@ -58269,6 +58271,7 @@
         "weapon.concussion-sp",
         "weapon.demp",
         "weapon.disruptor",
+        "weapon.droid-melee",
         "weapon.emplaced-fire",
         "weapon.eweb-fire",
         "weapon.explosive-destruction",

@@ -1,0 +1,523 @@
+{
+  "responsibilities": [
+    {
+      "id": "weapon.droid-melee",
+      "area": "weapon",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Apply droid melee timing"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-weapon-source-inventory.md#implementation-weapon-droid-melee",
+          "reconciliation": {
+            "structure": {
+              "result": "split",
+              "notes": "Trace the reference decisions to src/game/jkx/weapon/WeaponMelee.cpp:jkx::DroidMeleeSP",
+              "evidence": "jkx-weapon-source-inventory.md#a6-melee-and-specialist-weapons",
+              "bindings": {
+                "game/bg_pmove.cpp:PM_DroidMelee": [
+                  "src/game/jkx/weapon/WeaponMelee.cpp:jkx::DroidMeleeSP",
+                  "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::StartMeleeSP",
+                  "src/game/jkx/sp/weapon/Melee.h:MeleeDelaySP",
+                  "src/game/jkx/sp/weapon/Melee.h:MeleeDamageSP"
+                ]
+              }
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "StartMeleeSP derives five droid identities from the actor. They skip ordinary first-hit delay and random scaling, including the repeat contact path.",
+              "evidence": "jkx-weapon-source-inventory.md#a6-melee-and-specialist-weapons"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "StartMeleeSP derives five droid identities from the actor. They skip ordinary first-hit delay and random scaling, including the repeat contact path.",
+              "evidence": "jkx-weapon-source-inventory.md#a6-melee-and-specialist-weapons"
+            }
+          },
+          "source": [
+            "game/bg_pmove.cpp:PM_DroidMelee"
+          ],
+          "notes": "StartMeleeSP derives five droid identities from the actor. They skip ordinary first-hit delay and random scaling, including the repeat contact path.",
+          "classification": "common",
+          "status": {
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/weapon/WeaponMelee.cpp:jkx::DroidMeleeSP",
+          "decisionOwner": "JKX"
+        },
+        "jk2mp": {
+          "reference": "jkx-weapon-source-inventory.md#scope-weapon-droid-melee",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": "pending"
+          },
+          "excluded": "multiplayer uses a separate command and inventory path from SP."
+        },
+        "jk3sp": {
+          "reference": "jkx-weapon-source-inventory.md#implementation-weapon-droid-melee",
+          "reconciliation": {
+            "structure": {
+              "result": "split",
+              "notes": "Trace the reference decisions to src/game/jkx/weapon/WeaponMelee.cpp:jkx::DroidMeleeSP",
+              "evidence": "jkx-weapon-source-inventory.md#a6-melee-and-specialist-weapons",
+              "bindings": {
+                "game/bg_pmove.cpp:PM_DroidMelee": [
+                  "src/game/jkx/weapon/WeaponMelee.cpp:jkx::DroidMeleeSP",
+                  "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::StartMeleeSP",
+                  "src/game/jkx/sp/weapon/Melee.h:MeleeDelaySP",
+                  "src/game/jkx/sp/weapon/Melee.h:MeleeDamageSP"
+                ]
+              }
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "StartMeleeSP derives five droid identities from the actor. They skip ordinary first-hit delay and random scaling, including the repeat contact path.",
+              "evidence": "jkx-weapon-source-inventory.md#a6-melee-and-specialist-weapons"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "StartMeleeSP derives five droid identities from the actor. They skip ordinary first-hit delay and random scaling, including the repeat contact path.",
+              "evidence": "jkx-weapon-source-inventory.md#a6-melee-and-specialist-weapons"
+            }
+          },
+          "source": [
+            "game/bg_pmove.cpp:PM_DroidMelee"
+          ],
+          "notes": "StartMeleeSP derives five droid identities from the actor. They skip ordinary first-hit delay and random scaling, including the repeat contact path.",
+          "classification": "common",
+          "status": {
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/weapon/WeaponMelee.cpp:jkx::DroidMeleeSP",
+          "decisionOwner": "JKX"
+        },
+        "jk3mp": {
+          "reference": "jkx-weapon-source-inventory.md#scope-weapon-droid-melee",
+          "reconciliation": {
+            "structure": "pending",
+            "callTree": "pending",
+            "behavior": "pending"
+          },
+          "excluded": "multiplayer uses a separate command and inventory path from SP."
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "weapon",
+          "responsibility": "droid-melee",
+          "id": "weapon.droid-melee.sp.1",
+          "mode": "sp",
+          "label": "Apply droid melee timing",
+          "relationship": "common",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/weapon/WeaponMelee.cpp:jkx::DroidMeleeSP",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "A6 follows FireWeapon into campaign melee and class timing, both MP baton hulls and shock, Academy class punches, gas immunity and concussion contacts. Authority owns damage and native traces. The held victim path needs Wampa capture state.",
+                "evidence": "jkx-weapon-source-inventory.md#a6-melee-and-specialist-weapons"
+              },
+              "descriptor": {"file":"src/game/jkx/weapon/WeaponMelee.cpp","function":"jkx::DroidMeleeSP","usr":"c:@N@jkx@F@DroidMeleeSP#&1$@S@idActor#","kind":"Function","context":[],"line":32,"column":1,"endLine":39,"endColumn":2,"provisional":false,"fingerprint":"310cc9df51b895e01361cadcb651bff85c50b4241bc83d4761dc75364b62296f","structure":"f3321ddba89ef7e596dfbf2b3e7de254368a1659403f2e9dcce436cc08f1d4bc","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"DeclRef","name":"Icmp","usr":"c:@S@idStr"},{"kind":"DeclRef","name":"kind","usr":""},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"Type","usr":"c:@S@jkxImperialProbe"},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"Type","usr":"c:@S@jkxSentry"},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"DeclRef","name":"actor","usr":""},{"kind":"DeclRef","name":"Type","usr":"c:@S@jkxInterrogator"}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/NPC_Weapon.cpp:jkxNPC::StartMeleeSP",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "A6 follows FireWeapon into campaign melee and class timing, both MP baton hulls and shock, Academy class punches, gas immunity and concussion contacts. Authority owns damage and native traces. The held victim path needs Wampa capture state.",
+                "evidence": "jkx-weapon-source-inventory.md#a6-melee-and-specialist-weapons"
+              },
+              "descriptor": {"file":"src/game/jkx/ai/NPC_Weapon.cpp","function":"jkxNPC::StartMeleeSP","usr":"c:@S@jkxNPC@F@StartMeleeSP#*1C#b#","kind":"CXXMethod","context":[],"line":468,"column":1,"endLine":504,"endColumn":2,"provisional":false,"fingerprint":"6752d9e93c7498032e03e6966a6663204f26e20bf8ba8b6dc3126548d22baa45","structure":"8b2ef44be7df9832954b2d08c2727f660169ad854d86f9d39b48ac9291869160","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"rifle","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"DeclRef","name":"TimedLockedChannelJK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"ANIMCHANNEL_TORSO","usr":"c:Anim.h@ANIMCHANNEL_TORSO"},{"kind":"Member","name":"CinematicDirectFire","usr":"c:@S@jkxNPC@F@CinematicDirectFire#1"},{"kind":"DeclRef","name":"Melee","usr":"c:@S@jkxWeaponMelee"},{"kind":"DeclRef","name":"rifle","usr":""},{"kind":"Member","name":"InfantryMuzzle","usr":"c:@S@jkxNPC@F@InfantryMuzzle#*1C#"},{"kind":"DeclRef","name":"attackName","usr":""},{"kind":"Member","name":"GetEyePosition","usr":"c:@S@idActor@F@GetEyePosition#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#"},{"kind":"Member","name":"viewAxis","usr":"c:@S@idActor@FI@viewAxis"},{"kind":"DeclRef","name":"rifle","usr":""},{"kind":"DeclRef","name":"DroidMeleeSP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"rifle","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"Member","name":"GetAnim","usr":"c:@S@idAnimator@F@GetAnim#*1C#1"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"DeclRef","name":"staffMoves","usr":"c:NPC_Weapon.cpp@staffMoves"},{"kind":"Member","name":"RandomInt","usr":"c:@S@idRandom@F@RandomInt#I#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"PickMeleeAnimSP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"droid","usr":""},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"Member","name":"PlayAnim","usr":"c:@S@idAnimState@F@PlayAnim#I#"},{"kind":"Member","name":"torsoAnim","usr":"c:@S@idActor@FI@torsoAnim"},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"droid","usr":""},{"kind":"Member","name":"crouching","usr":"c:@S@idMoveState@S@movementFlags_s@FI@crouching"},{"kind":"Member","name":"fl","usr":"c:@S@idMoveState@FI@fl"},{"kind":"Member","name":"move","usr":"c:@S@idAI@FI@move"},{"kind":"DeclRef","name":"operator==","usr":"c:@S@idVec3@F@operator==#&1$@S@idVec3#1"},{"kind":"Member","name":"GetLinearVelocity","usr":"c:@S@idPhysics@F@GetLinearVelocity#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"vec3_origin","usr":""},{"kind":"Member","name":"PlayAnim","usr":"c:@S@idAnimState@F@PlayAnim#I#"},{"kind":"Member","name":"legsAnim","usr":"c:@S@idActor@FI@legsAnim"},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"MeleeDelaySP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"droid","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"DeclRef","name":"MeleeDurationSP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"pose","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"deadline","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"Max","usr":"c:@FT@>1#TMax#t0.0#S0_#S0_#"},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"DeclRef","name":"hold","usr":""},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#$@S@idEventArg#"},{"kind":"DeclRef","name":"AI_MeleeContact","usr":"c:@AI_MeleeContact"},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"CXXConstruct","name":"idEventArg","usr":""},{"kind":"DeclRef","name":"attackName","usr":""},{"kind":"DeclRef","name":"Melee","usr":"c:@S@jkxWeaponMelee"},{"kind":"DeclRef","name":"rifle","usr":""},{"kind":"Member","name":"InfantryMuzzle","usr":"c:@S@jkxNPC@F@InfantryMuzzle#*1C#"},{"kind":"DeclRef","name":"attackName","usr":""},{"kind":"Member","name":"GetEyePosition","usr":"c:@S@idActor@F@GetEyePosition#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#"},{"kind":"Member","name":"viewAxis","usr":"c:@S@idActor@FI@viewAxis"}]}
+            },
+            {
+              "symbol": "src/game/jkx/sp/weapon/Melee.h:MeleeDelaySP",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "A6 follows FireWeapon into campaign melee and class timing, both MP baton hulls and shock, Academy class punches, gas immunity and concussion contacts. Authority owns damage and native traces. The held victim path needs Wampa capture state.",
+                "evidence": "jkx-weapon-source-inventory.md#a6-melee-and-specialist-weapons"
+              },
+              "descriptor": {"file":"src/game/jkx/sp/weapon/Melee.h","function":"jkx::MeleeDelaySP","usr":"c:@N@jkx@F@MeleeDelaySP#b#I#I#","kind":"Function","context":[],"line":27,"column":1,"endLine":29,"endColumn":2,"provisional":false,"fingerprint":"ff4d85d4d92abaec988a7795b39a417e8debed76f60630eb063d681fc541cd52","structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"droid","usr":""},{"kind":"DeclRef","name":"debounce","usr":""},{"kind":"DeclRef","name":"now","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/sp/weapon/Melee.h:MeleeDamageSP",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "A6 follows FireWeapon into campaign melee and class timing, both MP baton hulls and shock, Academy class punches, gas immunity and concussion contacts. Authority owns damage and native traces. The held victim path needs Wampa capture state.",
+                "evidence": "jkx-weapon-source-inventory.md#a6-melee-and-specialist-weapons"
+              },
+              "descriptor": {"file":"src/game/jkx/sp/weapon/Melee.h","function":"jkx::MeleeDamageSP","usr":"c:@N@jkx@F@MeleeDamageSP#b#b#b#b#I#I#","kind":"Function","context":[],"line":21,"column":1,"endLine":25,"endColumn":2,"provisional":false,"fingerprint":"c9f8277f6c85e44f4de08b34930098dcdd0bff8154789b560a9664044c4e75f2","structure":"367dcfe155fe1ca1ab561c5864b5cdacfce52836240e003942d7ba75d57b420a","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"skill","usr":""},{"kind":"DeclRef","name":"droid","usr":""},{"kind":"DeclRef","name":"player","usr":""},{"kind":"DeclRef","name":"alternate","usr":""},{"kind":"DeclRef","name":"roll","usr":""},{"kind":"DeclRef","name":"base","usr":""},{"kind":"DeclRef","name":"scale","usr":""},{"kind":"DeclRef","name":"heavy","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "game/bg_pmove.cpp:PM_DroidMelee"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "game/bg_pmove.cpp:PM_DroidMelee"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weapon.emplaced-damage",
+      "area": "weapon",
+      "weight": 1,
+      "outcomes": {
+        "rule": "Damage or destroy an emplaced gun"
+      },
+      "variants": {
+        "jk2sp": {
+          "reference": "jkx-weapon-source-inventory.md#implementation-weapon-emplaced-damage",
+          "reconciliation": {
+            "structure": {
+              "result": "mixed",
+              "bindings": {
+                "game/g_weapon.cpp:emplaced_blow": [
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Pain",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Killed",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Event_Blow"
+                ],
+                "game/g_weapon.cpp:emplaced_gun_die": [
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Pain",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Killed",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Event_Blow"
+                ],
+                "game/g_weapon.cpp:emplaced_gun_pain": [
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Pain",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Killed",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Event_Blow"
+                ]
+              },
+              "notes": "Trace the reference decisions to src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage",
+              "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Both campaigns damage the non-client gun even from the seated team. Pain runs targets with owner revalidation. Lethal hits stop firing immediately and queue the chair blast.",
+              "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "Both campaigns damage the non-client gun even from the seated team. Pain runs targets with owner revalidation. Lethal hits stop firing immediately and queue the chair blast.",
+              "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+            }
+          },
+          "source": [
+            "game/g_weapon.cpp:emplaced_blow",
+            "game/g_weapon.cpp:emplaced_gun_die",
+            "game/g_weapon.cpp:emplaced_gun_pain"
+          ],
+          "notes": "Both campaigns damage the non-client gun even from the seated team. Pain runs targets with owner revalidation. Lethal hits stop firing immediately and queue the chair blast.",
+          "classification": "specialized",
+          "status": {
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage",
+          "decisionOwner": "JKX"
+        },
+        "jk2mp": {
+          "reference": "jkx-weapon-source-inventory.md#implementation-weapon-emplaced-damage",
+          "reconciliation": {
+            "structure": {
+              "result": "split",
+              "notes": "Trace the reference decisions to src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::Killed",
+              "evidence": "jkx-world-source-inventory.md#w6-arena-operators",
+              "bindings": {
+                "game/g_weapon.c:emplaced_gun_die": [
+                  "src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::Killed",
+                  "src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::UpdateDamage"
+                ],
+                "game/g_weapon.c:emplaced_gun_pain": [
+                  "src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::Damage"
+                ]
+              }
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Server damage dismounts the user and arms the delayed blast. Its strict deadline prevents same-frame detonation. Damaged presentation follows the authoritative state.",
+              "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "Server damage dismounts the user and arms the delayed blast. Its strict deadline prevents same-frame detonation. Damaged presentation follows the authoritative state.",
+              "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+            }
+          },
+          "source": [
+            "game/g_weapon.c:emplaced_gun_die",
+            "game/g_weapon.c:emplaced_gun_pain"
+          ],
+          "notes": "Server damage dismounts the user and arms the delayed blast. Its strict deadline prevents same-frame detonation. Damaged presentation follows the authoritative state.",
+          "classification": "specialized",
+          "status": {
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::Killed",
+          "decisionOwner": "JKX"
+        },
+        "jk3sp": {
+          "reference": "jkx-weapon-source-inventory.md#implementation-weapon-emplaced-damage",
+          "reconciliation": {
+            "structure": {
+              "result": "mixed",
+              "notes": "Trace the reference decisions to src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage",
+              "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch",
+              "bindings": {
+                "game/g_emplaced.cpp:emplaced_blow": [
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Pain",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Killed",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Event_Blow"
+                ],
+                "game/g_emplaced.cpp:emplaced_gun_die": [
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Pain",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Killed",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Event_Blow"
+                ],
+                "game/g_emplaced.cpp:emplaced_gun_pain": [
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Pain",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Killed",
+                  "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Event_Blow"
+                ]
+              }
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Both campaigns damage the non-client gun even from the seated team. Pain runs targets with owner revalidation. Lethal hits stop firing immediately and queue the chair blast.",
+              "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "Both campaigns damage the non-client gun even from the seated team. Pain runs targets with owner revalidation. Lethal hits stop firing immediately and queue the chair blast.",
+              "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+            }
+          },
+          "source": [
+            "game/g_emplaced.cpp:emplaced_blow",
+            "game/g_emplaced.cpp:emplaced_gun_die",
+            "game/g_emplaced.cpp:emplaced_gun_pain"
+          ],
+          "notes": "Both campaigns damage the non-client gun even from the seated team. Pain runs targets with owner revalidation. Lethal hits stop firing immediately and queue the chair blast.",
+          "classification": "specialized",
+          "status": {
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage",
+          "decisionOwner": "JKX"
+        },
+        "jk3mp": {
+          "reference": "jkx-weapon-source-inventory.md#implementation-weapon-emplaced-damage",
+          "reconciliation": {
+            "structure": {
+              "result": "split",
+              "notes": "Trace the reference decisions to src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::Killed",
+              "evidence": "jkx-world-source-inventory.md#w6-arena-operators",
+              "bindings": {
+                "game/g_weapon.c:emplaced_gun_die": [
+                  "src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::Killed",
+                  "src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::UpdateDamage"
+                ],
+                "game/g_weapon.c:emplaced_gun_pain": [
+                  "src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::Damage"
+                ]
+              }
+            },
+            "callTree": {
+              "result": "adapted",
+              "notes": "Server damage dismounts the user and arms the delayed blast. Its strict deadline prevents same-frame detonation. Damaged presentation follows the authoritative state.",
+              "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+            },
+            "behavior": {
+              "result": "matched",
+              "notes": "Server damage dismounts the user and arms the delayed blast. Its strict deadline prevents same-frame detonation. Damaged presentation follows the authoritative state.",
+              "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+            }
+          },
+          "source": [
+            "game/g_weapon.c:emplaced_gun_die",
+            "game/g_weapon.c:emplaced_gun_pain"
+          ],
+          "notes": "Server damage dismounts the user and arms the delayed blast. Its strict deadline prevents same-frame detonation. Damaged presentation follows the authoritative state.",
+          "classification": "specialized",
+          "status": {
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::Killed",
+          "decisionOwner": "JKX"
+        }
+      },
+      "blockMap": [
+        {
+          "subsystem": "weapon",
+          "responsibility": "emplaced-damage",
+          "id": "weapon.emplaced-damage.sp.owner1",
+          "mode": "sp",
+          "label": "Damage or destroy an emplaced gun in both campaigns",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage",
+              "descriptor": {"file":"src/game/jkx/vehicle/Emplaced.cpp","function":"jkxEmplaced::Damage","usr":"c:@S@jkxEmplaced@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#","kind":"CXXMethod","context":[],"line":304,"column":1,"endLine":312,"endColumn":2,"provisional":false,"fingerprint":"e5d4a76aeef01a7fa5f46268874d8a81ae8d996649509c07b1469ac0a5a2239e","structure":"9b6a8c3a8035b82239fb9852cdaa72f47070b51ea080d3b27b487bc3d438ff5f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"Damage","usr":"c:@S@idEntity@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#"},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"DeclRef","name":"damageScale","usr":""},{"kind":"DeclRef","name":"location","usr":""}]},
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.",
+                "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+              }
+            },
+            {
+              "symbol": "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Pain",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.",
+                "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+              },
+              "descriptor": {"file":"src/game/jkx/vehicle/Emplaced.cpp","function":"jkxEmplaced::Pain","usr":"c:@S@jkxEmplaced@F@Pain#*$@S@idEntity#S0_#I#&1$@S@idVec3#I#","kind":"CXXMethod","context":[],"line":314,"column":1,"endLine":324,"endColumn":2,"provisional":false,"fingerprint":"651c506e431b05b37f16e0e7e25d8534ce852ba6df5836ea44a26b3ec4aaf4e7","structure":"bf6985be05e6a3b130117cbeeb9d180807e4f30a6b50e15be00006c9285747c3","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"DeclRef","name":"BreakableTarget","usr":"c:@N@jkx"},{"kind":"Member","name":"GetDriver","usr":"c:@S@rvVehiclePosition@F@GetDriver#1"},{"kind":"Member","name":"GetPosition","usr":"c:@S@rvVehicle@F@GetPosition#I#"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"BreakableBehavior","usr":"c:@N@jkx"}]}
+            },
+            {
+              "symbol": "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Killed",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.",
+                "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+              },
+              "descriptor": {"file":"src/game/jkx/vehicle/Emplaced.cpp","function":"jkxEmplaced::Killed","usr":"c:@S@jkxEmplaced@F@Killed#*$@S@idEntity#S0_#I#&1$@S@idVec3#I#","kind":"CXXMethod","context":[],"line":326,"column":1,"endLine":347,"endColumn":2,"provisional":false,"fingerprint":"10d4154fc7df80ca3025adf4b616c25e9e4f90696597b3ef5537803348503263","structure":"d5e3886fac0b0ab4765b57bed63849d3f0b618d7927c8fd6f103ca858e02c253","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"usable","usr":"c:@S@idEntity@S@entityFlags_s@FI@usable"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"CycleAnim","usr":"c:@S@idAnimator@F@CycleAnim#I#I#I#I#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"DeclRef","name":"ANIMCHANNEL_ALL","usr":"c:Anim.h@ANIMCHANNEL_ALL"},{"kind":"Member","name":"GetAnim","usr":"c:@S@idAnimator@F@GetAnim#*1C#1"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"ForceUpdate","usr":"c:@S@idAnimator@F@ForceUpdate#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"Member","name":"UpdateVisuals","usr":"c:@S@idEntity@F@UpdateVisuals#"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"GetSpawnId","usr":"c:@S@idGameLocal@F@GetSpawnId#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"EmplacedBlastDelay","usr":"c:@N@jkx"},{"kind":"Member","name":"EWeb","usr":"c:@S@jkxEmplaced@F@EWeb#1"},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#"},{"kind":"DeclRef","name":"EV_EmplacedBlow","usr":"c:Emplaced.cpp@EV_EmplacedBlow"},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"Member","name":"Event_Blow","usr":"c:@S@jkxEmplaced@F@Event_Blow#"}]}
+            },
+            {
+              "symbol": "src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Event_Blow",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp"
+                ],
+                "notes": "A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.",
+                "evidence": "jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"
+              },
+              "descriptor": {"file":"src/game/jkx/vehicle/Emplaced.cpp","function":"jkxEmplaced::Event_Blow","usr":"c:@S@jkxEmplaced@F@Event_Blow#","kind":"CXXMethod","context":[],"line":349,"column":1,"endLine":403,"endColumn":2,"provisional":false,"fingerprint":"fd0d507f50555ce730a77fac1c4aa9f843e207f52795b932245f4ea2c1a0cdba","structure":"b2837ed78cd100d52b6bc38a9bea81e0946a0af87b2c928d8189e4a28f731dcf","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"Member","name":"SetSpawnId","usr":"c:@ST>1#T@idEntityPtr@F@SetSpawnId#I#"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetDriver","usr":"c:@S@rvVehiclePosition@F@GetDriver#1"},{"kind":"Member","name":"GetPosition","usr":"c:@S@rvVehicle@F@GetPosition#I#"},{"kind":"Member","name":"SetShaderParm","usr":"c:@S@idEntity@F@SetShaderParm#I#f#"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"Member","name":"ProcessEvent","usr":"c:@S@idClass@F@ProcessEvent#*1$@S@idEventDef#$@S@idEventArg#"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"AI_PostExitVehicle","usr":"c:@AI_PostExitVehicle"},{"kind":"CXXConstruct","name":"idEventArg","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"rider","usr":""},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"Type","usr":"c:@S@idPlayer"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"Member","name":"GetLinearVelocity","usr":"c:@S@idPhysics@F@GetLinearVelocity#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#1"},{"kind":"Member","name":"GetAxis","usr":"c:@S@idPhysics@F@GetAxis#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"SetLinearVelocity","usr":"c:@S@idPhysics@F@SetLinearVelocity#&1$@S@idVec3#I#"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"ApplyDamage","usr":"c:@S@idActor@F@ApplyDamage#*$@S@idEntity#S0_#&1$@S@idVec3#I#I#"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"INVALID_JOINT","usr":"c:@E@jointHandle_t@INVALID_JOINT"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"BreakableTarget","usr":"c:@N@jkx"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"ExplosionDamage","usr":"c:@S@idGameLocal@F@ExplosionDamage#&$@S@idEntity#*S1_#S2_#*1C#&1$@S@idVec3#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"Member","name":"EWeb","usr":"c:@S@jkxEmplaced@F@EWeb#1"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"broken","usr":""},{"kind":"Member","name":"SetModel","usr":"c:@S@idAnimatedEntity@F@SetModel#*1C#"},{"kind":"DeclRef","name":"broken","usr":""},{"kind":"CXXConstruct","name":"idAngles","usr":""},{"kind":"Member","name":"yaw","usr":"c:@S@idAngles@FI@yaw"},{"kind":"DeclRef","name":"bent","usr":""},{"kind":"Member","name":"pitch","usr":"c:@S@idAngles@FI@pitch"},{"kind":"DeclRef","name":"bent","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"roll","usr":"c:@S@idAngles@FI@roll"},{"kind":"DeclRef","name":"bent","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetJointAxis","usr":"c:@S@idAnimator@F@SetJointAxis#$@E@jointHandle_t#$@EA@jointModTransform_t#&1$@S@idMat3#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"Member","name":"mDriverJoint","usr":"c:@S@rvVehiclePosition@FI@mDriverJoint"},{"kind":"Member","name":"GetPosition","usr":"c:@S@rvVehicle@F@GetPosition#I#"},{"kind":"DeclRef","name":"JOINTMOD_WORLD","usr":"c:@EA@jointModTransform_t@JOINTMOD_WORLD"},{"kind":"Member","name":"ToMat3","usr":"c:@S@idAngles@F@ToMat3#1"},{"kind":"DeclRef","name":"bent","usr":""},{"kind":"Member","name":"ForceUpdate","usr":"c:@S@idAnimator@F@ForceUpdate#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"Member","name":"UpdateVisuals","usr":"c:@S@idEntity@F@UpdateVisuals#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#&1$@S@idDict#*1C#&1$@S@idVec3#&1$@S@idMat3#b#S3_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"mat3_identity","usr":"c:@mat3_identity"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#"},{"kind":"DeclRef","name":"EV_EmplacedSmoke","usr":"c:Emplaced.cpp@EV_EmplacedSmoke"},{"kind":"DeclRef","name":"BreakableBehavior","usr":"c:@N@jkx"}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "game/g_weapon.cpp:emplaced_blow"
+            },
+            {
+              "symbol": "game/g_weapon.cpp:emplaced_gun_die"
+            },
+            {
+              "symbol": "game/g_weapon.cpp:emplaced_gun_pain"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "game/g_emplaced.cpp:emplaced_blow"
+            },
+            {
+              "symbol": "game/g_emplaced.cpp:emplaced_gun_die"
+            },
+            {
+              "symbol": "game/g_emplaced.cpp:emplaced_gun_pain"
+            }
+          ],
+          "history": [
+            {"notes":"A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.","evidence":"jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch","impacts":[],"previous":[{"file":"src/game/jkx/vehicle/Emplaced.cpp","function":"jkxEmplaced::Damage","usr":"c:@S@jkxEmplaced@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#","kind":"CXXMethod","context":[],"line":123,"column":1,"endLine":134,"endColumn":2,"provisional":false,"fingerprint":"523ee870ecf65eed0e7ce540176ce3c8ea2b7bf5011520e301b58ba8a68edcf9","structure":"bf6985be05e6a3b130117cbeeb9d180807e4f30a6b50e15be00006c9285747c3","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"GetDriver","usr":"c:@S@rvVehiclePosition@F@GetDriver#1"},{"kind":"Member","name":"GetPosition","usr":"c:@S@rvVehicle@F@GetPosition#I#"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"Type","usr":"c:@S@idActor"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"Member","name":"Damage","usr":"c:@S@idEntity@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#"},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"DeclRef","name":"damageScale","usr":""},{"kind":"DeclRef","name":"location","usr":""}]}],"previousSharing":[{"block":"weapon.emplaced-damage.sp.owner1","target":1,"symbol":"src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage","review":{"variants":["jk2sp"],"notes":"Emplacement damage rejects a friendly attacker while occupied. Emplacement activation requires the Outcast campaign. (654019771da)","evidence":"jkx-implementation-sharing.md#combat-and-equipment-boundaries"}}]},
+            {"notes":"A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.","evidence":"jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch","impacts":[{"id":"weapon.emplaced-damage","variant":"jk2sp","chain":["weapon.emplaced-damage.sp.owner1"],"axes":["behavior","callTree","structure"],"runtime":true},{"id":"weapon.emplaced-damage","variant":"jk3sp","chain":["weapon.emplaced-damage.sp.owner1"],"axes":["behavior","callTree","structure"],"runtime":true},{"id":"weapon.eweb-damage","variant":"jk3sp","chain":["weapon.emplaced-damage.sp.owner1","weapon.eweb-damage.sp.1"],"axes":["behavior","callTree"],"runtime":true}],"previous":[{"file":"src/game/jkx/vehicle/Emplaced.cpp","function":"jkxEmplaced::Damage","usr":"c:@S@jkxEmplaced@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#","kind":"CXXMethod","context":[],"line":123,"column":1,"endLine":134,"endColumn":2,"provisional":false,"fingerprint":"523ee870ecf65eed0e7ce540176ce3c8ea2b7bf5011520e301b58ba8a68edcf9","structure":"bf6985be05e6a3b130117cbeeb9d180807e4f30a6b50e15be00006c9285747c3","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"GetDriver","usr":"c:@S@rvVehiclePosition@F@GetDriver#1"},{"kind":"Member","name":"GetPosition","usr":"c:@S@rvVehicle@F@GetPosition#I#"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"Type","usr":"c:@S@idActor"},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"team","usr":"c:@S@idActor@FI@team"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"Member","name":"Damage","usr":"c:@S@idEntity@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#"},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"DeclRef","name":"damageScale","usr":""},{"kind":"DeclRef","name":"location","usr":""}]},{"file":"src/game/jkx/vehicle/Emplaced.cpp","function":"jkxEmplaced::Pain","usr":"c:@S@jkxEmplaced@F@Pain#*$@S@idEntity#S0_#I#&1$@S@idVec3#I#","kind":"CXXMethod","context":[],"line":314,"column":1,"endLine":324,"endColumn":2,"provisional":false,"fingerprint":"651c506e431b05b37f16e0e7e25d8534ce852ba6df5836ea44a26b3ec4aaf4e7","structure":"bf6985be05e6a3b130117cbeeb9d180807e4f30a6b50e15be00006c9285747c3","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"DeclRef","name":"BreakableTarget","usr":"c:@N@jkx"},{"kind":"Member","name":"GetDriver","usr":"c:@S@rvVehiclePosition@F@GetDriver#1"},{"kind":"Member","name":"GetPosition","usr":"c:@S@rvVehicle@F@GetPosition#I#"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"BreakableBehavior","usr":"c:@N@jkx"}]},{"file":"src/game/jkx/vehicle/Emplaced.cpp","function":"jkxEmplaced::Killed","usr":"c:@S@jkxEmplaced@F@Killed#*$@S@idEntity#S0_#I#&1$@S@idVec3#I#","kind":"CXXMethod","context":[],"line":326,"column":1,"endLine":347,"endColumn":2,"provisional":false,"fingerprint":"10d4154fc7df80ca3025adf4b616c25e9e4f90696597b3ef5537803348503263","structure":"d5e3886fac0b0ab4765b57bed63849d3f0b618d7927c8fd6f103ca858e02c253","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"usable","usr":"c:@S@idEntity@S@entityFlags_s@FI@usable"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"CycleAnim","usr":"c:@S@idAnimator@F@CycleAnim#I#I#I#I#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"DeclRef","name":"ANIMCHANNEL_ALL","usr":"c:Anim.h@ANIMCHANNEL_ALL"},{"kind":"Member","name":"GetAnim","usr":"c:@S@idAnimator@F@GetAnim#*1C#1"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"ForceUpdate","usr":"c:@S@idAnimator@F@ForceUpdate#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"Member","name":"UpdateVisuals","usr":"c:@S@idEntity@F@UpdateVisuals#"},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"GetSpawnId","usr":"c:@S@idGameLocal@F@GetSpawnId#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"EmplacedBlastDelay","usr":"c:@N@jkx"},{"kind":"Member","name":"EWeb","usr":"c:@S@jkxEmplaced@F@EWeb#1"},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#"},{"kind":"DeclRef","name":"EV_EmplacedBlow","usr":"c:Emplaced.cpp@EV_EmplacedBlow"},{"kind":"DeclRef","name":"delay","usr":""},{"kind":"Member","name":"Event_Blow","usr":"c:@S@jkxEmplaced@F@Event_Blow#"}]},{"file":"src/game/jkx/vehicle/Emplaced.cpp","function":"jkxEmplaced::Event_Blow","usr":"c:@S@jkxEmplaced@F@Event_Blow#","kind":"CXXMethod","context":[],"line":349,"column":1,"endLine":403,"endColumn":2,"provisional":false,"fingerprint":"fd0d507f50555ce730a77fac1c4aa9f843e207f52795b932245f4ea2c1a0cdba","structure":"b2837ed78cd100d52b6bc38a9bea81e0946a0af87b2c928d8189e4a28f731dcf","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"Member","name":"SetSpawnId","usr":"c:@ST>1#T@idEntityPtr@F@SetSpawnId#I#"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"GetDriver","usr":"c:@S@rvVehiclePosition@F@GetDriver#1"},{"kind":"Member","name":"GetPosition","usr":"c:@S@rvVehicle@F@GetPosition#I#"},{"kind":"Member","name":"SetShaderParm","usr":"c:@S@idEntity@F@SetShaderParm#I#f#"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"CXXConstruct","name":"idEntityPtr","usr":""},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"Member","name":"SetInt","usr":"c:@S@idDict@F@SetInt#*1C#I#"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"Member","name":"ProcessEvent","usr":"c:@S@idClass@F@ProcessEvent#*1$@S@idEventDef#$@S@idEventArg#"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"AI_PostExitVehicle","usr":"c:@AI_PostExitVehicle"},{"kind":"CXXConstruct","name":"idEventArg","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"rider","usr":""},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"Type","usr":"c:@S@idPlayer"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"Member","name":"GetLinearVelocity","usr":"c:@S@idPhysics@F@GetLinearVelocity#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"operator*","usr":"c:@S@idVec3@F@operator*#f#1"},{"kind":"DeclRef","name":"operator[]","usr":"c:@S@idMat3@F@operator[]#I#1"},{"kind":"Member","name":"GetAxis","usr":"c:@S@idPhysics@F@GetAxis#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"z","usr":"c:@S@idVec3@FI@z"},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"SetLinearVelocity","usr":"c:@S@idPhysics@F@SetLinearVelocity#&1$@S@idVec3#I#"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"ApplyDamage","usr":"c:@S@idActor@F@ApplyDamage#*$@S@idEntity#S0_#&1$@S@idVec3#I#I#"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"velocity","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"driver","usr":""},{"kind":"DeclRef","name":"INVALID_JOINT","usr":"c:@E@jointHandle_t@INVALID_JOINT"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"BreakableTarget","usr":"c:@N@jkx"},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"CXXConstruct","name":"idVec3","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"ExplosionDamage","usr":"c:@S@idGameLocal@F@ExplosionDamage#&$@S@idEntity#*S1_#S2_#*1C#&1$@S@idVec3#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"GetEntity","usr":"c:@ST>1#T@idEntityPtr@F@GetEntity#1"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"Member","name":"EWeb","usr":"c:@S@jkxEmplaced@F@EWeb#1"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"broken","usr":""},{"kind":"Member","name":"SetModel","usr":"c:@S@idAnimatedEntity@F@SetModel#*1C#"},{"kind":"DeclRef","name":"broken","usr":""},{"kind":"CXXConstruct","name":"idAngles","usr":""},{"kind":"Member","name":"yaw","usr":"c:@S@idAngles@FI@yaw"},{"kind":"DeclRef","name":"bent","usr":""},{"kind":"Member","name":"pitch","usr":"c:@S@idAngles@FI@pitch"},{"kind":"DeclRef","name":"bent","usr":""},{"kind":"Member","name":"GetFloat","usr":"c:@S@idDict@F@GetFloat#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"roll","usr":"c:@S@idAngles@FI@roll"},{"kind":"DeclRef","name":"bent","usr":""},{"kind":"Member","name":"CRandomFloat","usr":"c:@S@idRandom@F@CRandomFloat#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"SetJointAxis","usr":"c:@S@idAnimator@F@SetJointAxis#$@E@jointHandle_t#$@EA@jointModTransform_t#&1$@S@idMat3#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"Member","name":"mDriverJoint","usr":"c:@S@rvVehiclePosition@FI@mDriverJoint"},{"kind":"Member","name":"GetPosition","usr":"c:@S@rvVehicle@F@GetPosition#I#"},{"kind":"DeclRef","name":"JOINTMOD_WORLD","usr":"c:@EA@jointModTransform_t@JOINTMOD_WORLD"},{"kind":"Member","name":"ToMat3","usr":"c:@S@idAngles@F@ToMat3#1"},{"kind":"DeclRef","name":"bent","usr":""},{"kind":"Member","name":"ForceUpdate","usr":"c:@S@idAnimator@F@ForceUpdate#"},{"kind":"Member","name":"animator","usr":"c:@S@idAnimatedEntity@FI@animator"},{"kind":"Member","name":"UpdateVisuals","usr":"c:@S@idEntity@F@UpdateVisuals#"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#&1$@S@idDict#*1C#&1$@S@idVec3#&1$@S@idMat3#b#S3_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"mat3_identity","usr":"c:@mat3_identity"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"PostEventMS","usr":"c:@S@idClass@F@PostEventMS#*1$@S@idEventDef#I#"},{"kind":"DeclRef","name":"EV_EmplacedSmoke","usr":"c:Emplaced.cpp@EV_EmplacedSmoke"},{"kind":"DeclRef","name":"BreakableBehavior","usr":"c:@N@jkx"}]}],"previousSharing":[{"block":"weapon.emplaced-damage.sp.owner1","target":1,"symbol":"src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Damage","review":{"variants":["jk2sp","jk3sp"],"notes":"A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.","evidence":"jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"}},{"block":"weapon.emplaced-damage.sp.owner1","target":2,"symbol":"src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Pain","review":{"variants":["jk2sp","jk3sp"],"notes":"A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.","evidence":"jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"}},{"block":"weapon.emplaced-damage.sp.owner1","target":3,"symbol":"src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Killed","review":{"variants":["jk2sp","jk3sp"],"notes":"A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.","evidence":"jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"}},{"block":"weapon.emplaced-damage.sp.owner1","target":4,"symbol":"src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Event_Blow","review":{"variants":["jk2sp","jk3sp"],"notes":"A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.","evidence":"jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"}},{"block":"weapon.eweb-damage.sp.1","target":1,"symbol":"src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Pain","review":{"variants":["jk3sp"],"notes":"A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.","evidence":"jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"}},{"block":"weapon.eweb-damage.sp.1","target":2,"symbol":"src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Killed","review":{"variants":["jk3sp"],"notes":"A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.","evidence":"jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"}},{"block":"weapon.eweb-damage.sp.1","target":3,"symbol":"src/game/jkx/vehicle/Emplaced.cpp:jkxEmplaced::Event_Blow","review":{"variants":["jk3sp"],"notes":"A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.","evidence":"jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch"}}]}
+          ]
+        },
+        {
+          "subsystem": "weapon",
+          "responsibility": "emplaced-damage",
+          "id": "weapon.emplaced-damage.mp.w6",
+          "mode": "mp",
+          "label": "Warn before detonation and restart eligible guns",
+          "relationship": "specialized",
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::Killed",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Both MP guns suppress hand weapon use, preserve the previous equipment and release on backward input or a fresh use press. Outcast uses a weapon-time gate and local yaw limit. Academy uses the hand state, gun constraint and unsupported height. Arena ownership follows spawn identity and life. The Academy MP E-Web is a server-issued Siege holdable. Its own snapshot carries the position, aim, life and animation. Acquisition requires the missing Siege class inventory producer before ordinary players can deploy one.",
+                "evidence": "jkx-world-source-inventory.md#w6-arena-operators"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/vehicle/ArenaEmplaced.cpp","function":"jkxArenaEmplaced::Killed","usr":"c:@S@jkxArenaEmplaced@F@Killed#*$@S@idEntity#S0_#I#&1$@S@idVec3#I#","kind":"CXXMethod","context":[],"line":281,"column":1,"endLine":289,"endColumn":2,"provisional":false,"fingerprint":"0e83e03a70ee79f0e48da200bebce53902da11f45c8a50e7deb68d7db0df9310","structure":"9b6a8c3a8035b82239fb9852cdaa72f47070b51ea080d3b27b487bc3d438ff5f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"warningUntil","usr":"c:@S@jkxArenaEmplaced@FI@warningUntil"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"warningUntil","usr":"c:@S@jkxArenaEmplaced@FI@warningUntil"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"respawnTime","usr":"c:@S@jkxArenaEmplaced@FI@respawnTime"}]}
+            },
+            {
+              "symbol": "src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::UpdateDamage",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Both MP guns suppress hand weapon use, preserve the previous equipment and release on backward input or a fresh use press. Outcast uses a weapon-time gate and local yaw limit. Academy uses the hand state, gun constraint and unsupported height. Arena ownership follows spawn identity and life. The Academy MP E-Web is a server-issued Siege holdable. Its own snapshot carries the position, aim, life and animation. Acquisition requires the missing Siege class inventory producer before ordinary players can deploy one.",
+                "evidence": "jkx-world-source-inventory.md#w6-arena-operators"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/vehicle/ArenaEmplaced.cpp","function":"jkxArenaEmplaced::UpdateDamage","usr":"c:@S@jkxArenaEmplaced@F@UpdateDamage#","kind":"CXXMethod","context":[],"line":291,"column":1,"endLine":317,"endColumn":2,"provisional":false,"fingerprint":"3de7921183cd79cb13e78e667362e09806c1edc44a5fc450b4dfe331d4abcce8","structure":"3c7af9c6b1a4206793c2f01034c77dc3ccf38f491614e62d5b3718a1fa1265a7","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"respawnTime","usr":"c:@S@jkxArenaEmplaced@FI@respawnTime"},{"kind":"Member","name":"respawnTime","usr":"c:@S@jkxArenaEmplaced@FI@respawnTime"},{"kind":"DeclRef","name":"EmplacedRespawnMP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"canRespawn","usr":"c:@S@jkxArenaEmplaced@FI@canRespawn"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"respawnTime","usr":"c:@S@jkxArenaEmplaced@FI@respawnTime"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"EmplacedHealthMP","usr":"c:@N@jkx"},{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"warningUntil","usr":"c:@S@jkxArenaEmplaced@FI@warningUntil"},{"kind":"Member","name":"smokeUntil","usr":"c:@S@jkxArenaEmplaced@FI@smokeUntil"},{"kind":"CXXConstruct","name":"idVec3","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"ToMat3","usr":"c:@S@idVec3@F@ToMat3#1"},{"kind":"DeclRef","name":"EmplacedBlastDueMP","usr":"c:@N@jkx"},{"kind":"Member","name":"warningUntil","usr":"c:@S@jkxArenaEmplaced@FI@warningUntil"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"warningUntil","usr":"c:@S@jkxArenaEmplaced@FI@warningUntil"},{"kind":"Member","name":"smokeUntil","usr":"c:@S@jkxArenaEmplaced@FI@smokeUntil"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"RandomInt","usr":"c:@S@idRandom@F@RandomInt#I#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#&1$@S@idDict#*1C#&1$@S@idVec3#&1$@S@idMat3#b#S3_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"up","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"Member","name":"ExplosionDamage","usr":"c:@S@idGameLocal@F@ExplosionDamage#&$@S@idEntity#*S1_#S2_#*1C#&1$@S@idVec3#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"smokeUntil","usr":"c:@S@jkxArenaEmplaced@FI@smokeUntil"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"nextSmoke","usr":"c:@S@jkxArenaEmplaced@FI@nextSmoke"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#&1$@S@idDict#*1C#&1$@S@idVec3#&1$@S@idMat3#b#S3_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"up","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"Member","name":"nextSmoke","usr":"c:@S@jkxArenaEmplaced@FI@nextSmoke"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"RandomInt","usr":"c:@S@idRandom@F@RandomInt#I#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"}]}
+            },
+            {
+              "symbol": "src/game/jkx/mp/vehicle/ArenaEmplaced.cpp:jkxArenaEmplaced::Damage",
+              "sharing": {
+                "variants": [
+                  "jk2mp",
+                  "jk3mp"
+                ],
+                "notes": "Both MP guns suppress hand weapon use, preserve the previous equipment and release on backward input or a fresh use press. Outcast uses a weapon-time gate and local yaw limit. Academy uses the hand state, gun constraint and unsupported height. Arena ownership follows spawn identity and life. The Academy MP E-Web is a server-issued Siege holdable. Its own snapshot carries the position, aim, life and animation. Acquisition requires the missing Siege class inventory producer before ordinary players can deploy one.",
+                "evidence": "jkx-world-source-inventory.md#w6-arena-operators"
+              },
+              "descriptor": {"file":"src/game/jkx/mp/vehicle/ArenaEmplaced.cpp","function":"jkxArenaEmplaced::Damage","usr":"c:@S@jkxArenaEmplaced@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#","kind":"CXXMethod","context":[],"line":272,"column":1,"endLine":279,"endColumn":2,"provisional":false,"fingerprint":"710bb4faa6b2bb6f58b8272e657a6f37bb36edc8beb52643998d1f675724c98e","structure":"9b6a8c3a8035b82239fb9852cdaa72f47070b51ea080d3b27b487bc3d438ff5f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"ProtectedBrush","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"Damage","usr":"c:@S@idEntity@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#"},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"DeclRef","name":"damageScale","usr":""},{"kind":"DeclRef","name":"location","usr":""}]}
+            }
+          ],
+          "jk2": [
+            {
+              "symbol": "game/g_weapon.c:emplaced_gun_die"
+            },
+            {
+              "symbol": "game/g_weapon.c:emplaced_gun_pain"
+            }
+          ],
+          "jk3": [
+            {
+              "symbol": "game/g_weapon.c:emplaced_gun_die"
+            },
+            {
+              "symbol": "game/g_weapon.c:emplaced_gun_pain"
+            }
+          ],
+          "history": [
+            {"notes":"A8 traces NPC attack requests, charge cancellation, bot laser dispatch and mounted weapons. Both campaign titles share the actor firing path. Arena gun damage, timing and tag-based presentation remain server-owned with Academy-specific recoil and E-Web rules.","evidence":"jkx-weapon-source-inventory.md#a8-operator-and-weapon-dispatch","impacts":[{"id":"weapon.emplaced-damage","variant":"jk2mp","chain":["weapon.emplaced-damage.mp.w6"],"axes":["behavior","callTree"],"runtime":true},{"id":"weapon.emplaced-damage","variant":"jk3mp","chain":["weapon.emplaced-damage.mp.w6"],"axes":["behavior","callTree"],"runtime":true}],"previous":[{"file":"src/game/jkx/mp/vehicle/ArenaEmplaced.cpp","function":"jkxArenaEmplaced::Killed","usr":"c:@S@jkxArenaEmplaced@F@Killed#*$@S@idEntity#S0_#I#&1$@S@idVec3#I#","kind":"CXXMethod","context":[],"line":222,"column":1,"endLine":230,"endColumn":2,"provisional":false,"fingerprint":"0e83e03a70ee79f0e48da200bebce53902da11f45c8a50e7deb68d7db0df9310","structure":"9b6a8c3a8035b82239fb9852cdaa72f47070b51ea080d3b27b487bc3d438ff5f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"warningUntil","usr":"c:@S@jkxArenaEmplaced@FI@warningUntil"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"warningUntil","usr":"c:@S@jkxArenaEmplaced@FI@warningUntil"},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"respawnTime","usr":"c:@S@jkxArenaEmplaced@FI@respawnTime"}]},{"file":"src/game/jkx/mp/vehicle/ArenaEmplaced.cpp","function":"jkxArenaEmplaced::UpdateDamage","usr":"c:@S@jkxArenaEmplaced@F@UpdateDamage#","kind":"CXXMethod","context":[],"line":232,"column":1,"endLine":258,"endColumn":2,"provisional":false,"fingerprint":"f307a431047f9cf30faef4c93e12e2974ea6b3f9759b8224712518333bfb351f","structure":"3c7af9c6b1a4206793c2f01034c77dc3ccf38f491614e62d5b3718a1fa1265a7","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"Member","name":"respawnTime","usr":"c:@S@jkxArenaEmplaced@FI@respawnTime"},{"kind":"Member","name":"respawnTime","usr":"c:@S@jkxArenaEmplaced@FI@respawnTime"},{"kind":"DeclRef","name":"EmplacedRespawnMP","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"canRespawn","usr":"c:@S@jkxArenaEmplaced@FI@canRespawn"},{"kind":"Member","name":"GetInt","usr":"c:@S@idDict@F@GetInt#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"Member","name":"respawnTime","usr":"c:@S@jkxArenaEmplaced@FI@respawnTime"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"health","usr":"c:@S@idEntity@FI@health"},{"kind":"DeclRef","name":"EmplacedHealthMP","usr":"c:@N@jkx"},{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"warningUntil","usr":"c:@S@jkxArenaEmplaced@FI@warningUntil"},{"kind":"Member","name":"smokeUntil","usr":"c:@S@jkxArenaEmplaced@FI@smokeUntil"},{"kind":"CXXConstruct","name":"idVec3","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"Member","name":"ToMat3","usr":"c:@S@idVec3@F@ToMat3#1"},{"kind":"Member","name":"warningUntil","usr":"c:@S@jkxArenaEmplaced@FI@warningUntil"},{"kind":"Member","name":"warningUntil","usr":"c:@S@jkxArenaEmplaced@FI@warningUntil"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"warningUntil","usr":"c:@S@jkxArenaEmplaced@FI@warningUntil"},{"kind":"Member","name":"smokeUntil","usr":"c:@S@jkxArenaEmplaced@FI@smokeUntil"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"RandomInt","usr":"c:@S@idRandom@F@RandomInt#I#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#&1$@S@idDict#*1C#&1$@S@idVec3#&1$@S@idMat3#b#S3_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"up","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"Member","name":"ExplosionDamage","usr":"c:@S@idGameLocal@F@ExplosionDamage#&$@S@idEntity#*S1_#S2_#*1C#&1$@S@idVec3#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"GetString","usr":"c:@S@idDict@F@GetString#*1C#S0_#1"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"Member","name":"smokeUntil","usr":"c:@S@jkxArenaEmplaced@FI@smokeUntil"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"nextSmoke","usr":"c:@S@jkxArenaEmplaced@FI@nextSmoke"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"PlayEffect","usr":"c:@S@idGameLocal@F@PlayEffect#&1$@S@idDict#*1C#&1$@S@idVec3#&1$@S@idMat3#b#S3_#b#b#$@EA@effectCategory_t#&1$@S@idVec4#"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"spawnArgs","usr":"c:@S@idEntity@FI@spawnArgs"},{"kind":"DeclRef","name":"operator+","usr":"c:@S@idVec3@F@operator+#&1$@S@idVec3#1"},{"kind":"DeclRef","name":"origin","usr":""},{"kind":"DeclRef","name":"up","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"Member","name":"nextSmoke","usr":"c:@S@jkxArenaEmplaced@FI@nextSmoke"},{"kind":"DeclRef","name":"now","usr":""},{"kind":"Member","name":"RandomInt","usr":"c:@S@idRandom@F@RandomInt#I#"},{"kind":"Member","name":"random","usr":"c:@S@idGameLocal@FI@random"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"}]},{"file":"src/game/jkx/mp/vehicle/ArenaEmplaced.cpp","function":"jkxArenaEmplaced::Damage","usr":"c:@S@jkxArenaEmplaced@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#","kind":"CXXMethod","context":[],"line":213,"column":1,"endLine":220,"endColumn":2,"provisional":false,"fingerprint":"710bb4faa6b2bb6f58b8272e657a6f37bb36edc8beb52643998d1f675724c98e","structure":"9b6a8c3a8035b82239fb9852cdaa72f47070b51ea080d3b27b487bc3d438ff5f","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"Member","name":"isClient","usr":"c:@S@idGameLocal@FI@isClient"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"Member","name":"takedamage","usr":"c:@S@idEntity@S@entityFlags_s@FI@takedamage"},{"kind":"Member","name":"fl","usr":"c:@S@idEntity@FI@fl"},{"kind":"Member","name":"GetGameTitle","usr":"c:@S@idEntity@F@GetGameTitle#1"},{"kind":"DeclRef","name":"GAME_JK3","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"ProtectedBrush","usr":"c:@N@jkx"},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"Member","name":"Damage","usr":"c:@S@idEntity@F@Damage#*$@S@idEntity#S0_#&1$@S@idVec3#*1C#f#I#"},{"kind":"DeclRef","name":"inflictor","usr":""},{"kind":"DeclRef","name":"attacker","usr":""},{"kind":"DeclRef","name":"dir","usr":""},{"kind":"DeclRef","name":"damageDefName","usr":""},{"kind":"DeclRef","name":"damageScale","usr":""},{"kind":"DeclRef","name":"location","usr":""}]}]}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -279,8 +279,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Entity pointer dereference compares the saved spawn identity with the current slot generation before returning the occupant. (c54fdfc3e, 7dc44fe9e) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
-                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
+                "notes": "Entity pointer dereference compares the saved spawn identity with the current slot generation before returning the occupant. (c54fdfc3e, 7dc44fe9e) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9.2 preserved title and mode dispatch through attack, speed and reaction consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             }
           ],
@@ -376,8 +376,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "Entity pointer dereference compares the saved spawn identity with the current slot generation before returning the occupant. (c54fdfc3e, 7dc44fe9e) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9.2 preserved title and mode dispatch through attack, speed and reaction consumers.",
-                "evidence": "jkx-jedi-source-inventory.md#x9-react-and-counter"
+                "notes": "Entity pointer dereference compares the saved spawn identity with the current slot generation before returning the occupant. (c54fdfc3e, 7dc44fe9e) X9.1 preserved title and mode dispatch through shared ambush, movement and profile consumers. X9.2 preserved title and mode dispatch through attack, speed and reaction consumers. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             }
           ],

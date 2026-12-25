@@ -122,8 +122,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "ResolveContacts invokes PredictAttackBounce on client blades, checking a due positive sweep and guard eligibility before recording a predicted hit, parry or clash. (fb587ebb5) Reviewed PredictAttackBounce and the affected callers at 19ab639eb. The input, actor and missile gates retain the prior dispatch and costs.",
-                "evidence": "jkx-weapon-source-inventory.md#a9-weapon-caller-review"
+                "notes": "ResolveContacts invokes PredictAttackBounce on client blades, checking a due positive sweep and guard eligibility before recording a predicted hit, parry or clash. (fb587ebb5) Reviewed PredictAttackBounce and the affected callers at 19ab639eb. The input, actor and missile gates retain the prior dispatch and costs. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             },
             {
@@ -482,8 +482,8 @@
                   "jk2sp",
                   "jk3sp"
                 ],
-                "notes": "ResolveContacts converts a broken guard into a directional broken parry using the current guard and a draw for the upper branch. (7d05a5d0b5f)",
-                "evidence": "jkx-implementation-sharing.md#campaign-duels"
+                "notes": "ResolveContacts converts a broken guard into a directional broken parry using the current guard and a draw for the upper branch. (7d05a5d0b5f) X9 boss preserved title and mode dispatch through boss, actor shock and media consumers.",
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases"
               }
             }
           ]

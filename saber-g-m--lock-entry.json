@@ -400,8 +400,8 @@
                 "variants": [
                   "jk3mp"
                 ],
-                "evidence": "jkx-saber-source-inventory.md#s7-locks-and-finishing-reactions",
-                "notes": "Separate body and blade thresholds, mutual private opponents and Power Duel exclusion. Resolve paired orientation before committing."
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases",
+                "notes": "Separate body and blade thresholds, mutual private opponents and Power Duel exclusion. Resolve paired orientation before committing. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers."
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":1,"context":[],"dependencies":[{"kind":"DeclRef","name":"damage","usr":""},{"kind":"DeclRef","name":"reciprocal","usr":""},{"kind":"DeclRef","name":"otherDamage","usr":""},{"kind":"DeclRef","name":"body","usr":""},{"kind":"DeclRef","name":"special","usr":""},{"kind":"DeclRef","name":"otherSpecial","usr":""}],"endColumn":2,"endLine":21,"file":"src/game/jkx/weapon/SaberEntry.h","fingerprint":"000d10cd614b777f69b403c330f89b8b6a68aa8f2729961539e8df2b645fd970","function":"jkx::LockTraceJK3MP","guards":[],"kind":"Function","line":18,"provisional":false,"structure":"05ead7ed2615c8d83d95de52cd86b96a6ad50d1fb93429708c8892837cabb94c","usr":"c:@N@jkx@F@LockTraceJK3MP#f#b#f#b#b#b#"}
             },
@@ -411,8 +411,8 @@
                 "variants": [
                   "jk3mp"
                 ],
-                "evidence": "jkx-saber-source-inventory.md#s7-locks-and-finishing-reactions",
-                "notes": "Separate body and blade thresholds, mutual private opponents and Power Duel exclusion. Resolve paired orientation before committing."
+                "evidence": "jkx-jedi-source-inventory.md#x9-resolve-boss-phases",
+                "notes": "Separate body and blade thresholds, mutual private opponents and Power Duel exclusion. Resolve paired orientation before committing. X9 boss preserved title and mode dispatch through boss, actor shock and media consumers."
               },
               "descriptor": {"after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","column":22,"context":[],"dependencies":[{"kind":"DeclRef","name":"body","usr":""},{"kind":"DeclRef","name":"draw","usr":""},{"kind":"DeclRef","name":"factor","usr":""},{"kind":"DeclRef","name":"defense","usr":""},{"kind":"DeclRef","name":"offense","usr":""},{"kind":"DeclRef","name":"draw","usr":""},{"kind":"DeclRef","name":"factor","usr":""},{"kind":"DeclRef","name":"draw","usr":""},{"kind":"DeclRef","name":"factor","usr":""}],"endColumn":2,"endLine":33,"file":"src/game/jkx/weapon/SaberEntry.h","fingerprint":"388af44b457b3085ea3ebf4345acb3729647a3dec2bfaaf07b47e57f8133ae96","function":"jkx::LockChanceJK3MP","guards":[],"kind":"Function","line":25,"provisional":false,"structure":"7acb741708d7b1bfb3454efd7681e3cbd4713f40c3e72b1ea6042cbba14402fa","usr":"c:@N@jkx@FT@>1#TLockChanceJK3MP#b#I#I#I#t0.0#b#"}
             }
