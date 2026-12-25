@@ -23610,7 +23610,7 @@
       "commit": "2f656ea6c93c",
       "caller": "idAI death dispatch",
       "decision": "Force exit from a JKX mount and restore charm before the first-death guard. Academy local-player kill statistics use the restored team and count only hostile victims.",
-      "digest": "8e412c443a05d765c6f792cf9791cf9eb2e9803afd0bf9d7bf3ce1b2a210c3e0"
+      "digest": "e4bd901cb19313ebb21b178306f14ddd91aa7417536fbd1127666145b6c3dc3f"
     },
     {
       "target": "src/game/jkx/ai/Jedi.cpp:jkxJedi::OnDeath",
@@ -38070,7 +38070,7 @@
         {
           "target": "src/game/jkx/ai/NPC.cpp:jkxNPC::GetWatchPoint",
           "commit": "27578ecdcd30",
-          "digest": "74a7b0cdfbc15316548cc9d36394ec76f84a326d6789243e9e49f170ecf2211e"
+          "digest": "abbf456928970d2306289c356ec67f548979fe742d149bd6487726c3f7cfc930"
         }
       ],
       "responsibility": "mission.look",
@@ -39855,7 +39855,7 @@
         {
           "target": "src/game/jkx/ai/Squad.cpp:jkxNPC::RouteToFreePoint",
           "commit": "1e712b72947c",
-          "digest": "d8fab41e1e200bd0caf8eb32041fd1286fc05c1154b32198f4e49a457204500a"
+          "digest": "0f22d42c27b7733b5c493de95f09641ae6491708eb8a69c0f95d55001090aaab"
         }
       ],
       "responsibility": "npc.reserve",
@@ -40181,7 +40181,7 @@
         {
           "target": "src/game/jkx/ai/StormtrooperTactics.h:SleepShuffle",
           "commit": "d4f896c11f44",
-          "digest": "39b9dd61c7f31671e1aad263989c86e74ea5ad1d3f441ba813ad40cad23b7228"
+          "digest": "6b13add9b80a18d8c0b58f67f9e177db0b40e13099011353ddf11be96322bb5f"
         }
       ],
       "responsibility": "npc.orders",
@@ -40250,7 +40250,7 @@
         {
           "target": "src/game/jkx/ai/Waypoints.cpp:FleeWaypointEdge",
           "commit": "301e37c0907f",
-          "digest": "ff182b21704d8c0f95884a4b441ef282e0ea7fc5980fadbd63467799258f6b21"
+          "digest": "a0525991e56687ee3cb7da1cd0615201b36b5f4e1d6322eb973accb8667ec1b0"
         }
       ],
       "responsibility": "npc.flee",

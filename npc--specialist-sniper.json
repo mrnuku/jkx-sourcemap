@@ -964,36 +964,48 @@
           "decisionOwner": "JKX"
         },
         "jk3mp": {
-          "reference": "jkx-npc-source-inventory.md#n6-squads-formations-and-reservations",
+          "reference": "jkx-npc-source-inventory.md#x8-investigate-and-form-squads",
           "reconciliation": {
             "structure": {
-              "result": "missing",
-              "notes": "Blocked on Academy MP enemy infantry conversion and server dispatch. Wampa, Rancor and R5 bypass enemy squad decisions. Check two eligible team members and check stable ordering and nearest buddy on equal costs.",
-              "evidence": "jkx-npc-source-inventory.md#n6-squads-formations-and-reservations",
+              "result": "split",
+              "notes": "Blocked on Academy MP enemy infantry conversion and server dispatch. Wampa, Rancor and R5 bypass enemy squad decisions. Check two eligible team members and check stable ordering and nearest buddy on equal costs. Earlier review jkx-npc-source-inventory.md#n6-squads-formations-and-reservations. X8 investigate and form squads. Preserve stable member order under the original equal endpoint cost quirk and query the nearest buddy on demand.",
+              "evidence": "jkx-npc-source-inventory.md#x8-investigate-and-form-squads",
               "bindings": {
-                "game/NPC_AI_Utils.c:AI_SetClosestBuddy": [],
-                "game/NPC_AI_Utils.c:AI_SortGroupByPathCostToEnemy": []
+                "game/NPC_AI_Utils.c:AI_SetClosestBuddy": [
+                  "src/game/jkx/ai/Squad.cpp:squad_t::ClosestBuddy"
+                ],
+                "game/NPC_AI_Utils.c:AI_SortGroupByPathCostToEnemy": [
+                  "src/game/jkx/jk3mp/ai/Group.inl:CombatSquadJK3MP",
+                  "src/game/jkx/jk3mp/ai/Group.inl:AddMemberJK3MP"
+                ]
               }
             },
             "callTree": {
-              "result": "missing",
-              "notes": "Blocked on Academy MP enemy infantry conversion and server dispatch. Wampa, Rancor and R5 bypass enemy squad decisions. Check two eligible team members and check stable ordering and nearest buddy on equal costs.",
-              "evidence": "jkx-npc-source-inventory.md#n6-squads-formations-and-reservations"
+              "result": "adapted",
+              "notes": "Blocked on Academy MP enemy infantry conversion and server dispatch. Wampa, Rancor and R5 bypass enemy squad decisions. Check two eligible team members and check stable ordering and nearest buddy on equal costs. Earlier review jkx-npc-source-inventory.md#n6-squads-formations-and-reservations. X8 investigate and form squads. Preserve stable member order under the original equal endpoint cost quirk and query the nearest buddy on demand.",
+              "evidence": "jkx-npc-source-inventory.md#x8-investigate-and-form-squads"
             },
             "behavior": {
-              "result": "missing",
-              "notes": "Blocked on Academy MP enemy infantry conversion and server dispatch. Wampa, Rancor and R5 bypass enemy squad decisions. Check two eligible team members and check stable ordering and nearest buddy on equal costs.",
-              "evidence": "jkx-npc-source-inventory.md#n6-squads-formations-and-reservations"
+              "result": "matched",
+              "notes": "Blocked on Academy MP enemy infantry conversion and server dispatch. Wampa, Rancor and R5 bypass enemy squad decisions. Check two eligible team members and check stable ordering and nearest buddy on equal costs. Earlier review jkx-npc-source-inventory.md#n6-squads-formations-and-reservations. X8 investigate and form squads. Preserve stable member order under the original equal endpoint cost quirk and query the nearest buddy on demand.",
+              "evidence": "jkx-npc-source-inventory.md#x8-investigate-and-form-squads"
             }
           },
           "source": [
             "game/NPC_AI_Utils.c:AI_SetClosestBuddy",
             "game/NPC_AI_Utils.c:AI_SortGroupByPathCostToEnemy"
           ],
-          "notes": "Blocked on Academy MP enemy infantry conversion and server dispatch. Wampa, Rancor and R5 bypass enemy squad decisions. Check two eligible team members and check stable ordering and nearest buddy on equal costs.",
-          "classification": "unresolved",
+          "notes": "Blocked on Academy MP enemy infantry conversion and server dispatch. Wampa, Rancor and R5 bypass enemy squad decisions. Check two eligible team members and check stable ordering and nearest buddy on equal costs. Earlier review jkx-npc-source-inventory.md#n6-squads-formations-and-reservations. X8 investigate and form squads. Preserve stable member order under the original equal endpoint cost quirk and query the nearest buddy on demand.",
+          "classification": "specialized",
           "status": {
-            "rule": "missing"
+            "rule": "implemented"
+          },
+          "owner": "src/game/jkx/jk3mp/ai/Group.inl:CombatSquadJK3MP",
+          "decisionOwner": "JKX",
+          "ownershipPlan": {
+            "owner": "JKX",
+            "confidence": "Confirmed",
+            "basis": "Preserve stable member order under the original equal endpoint cost quirk and query the nearest buddy on demand."
           }
         }
       },
@@ -1057,6 +1069,59 @@
             },
             {
               "symbol": "game/AI_Utils.cpp:AI_SortGroupByPathCostToEnemy"
+            }
+          ]
+        },
+        {
+          "id": "npc.squad-order.mp.x83",
+          "subsystem": "npc",
+          "responsibility": "squad-order",
+          "mode": "mp",
+          "label": "Preserve stable member order under the original equal endpoint cost quirk and query the nearest buddy on demand",
+          "relationship": "exclusive",
+          "jk3": [
+            {
+              "symbol": "game/NPC_AI_Utils.c:AI_SetClosestBuddy"
+            },
+            {
+              "symbol": "game/NPC_AI_Utils.c:AI_SortGroupByPathCostToEnemy"
+            }
+          ],
+          "jkx": [
+            {
+              "symbol": "src/game/jkx/jk3mp/ai/Group.inl:CombatSquadJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Preserve stable member order under the original equal endpoint cost quirk and query the nearest buddy on demand.",
+                "evidence": "jkx-npc-source-inventory.md#x8-investigate-and-form-squads"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/ai/Group.inl","function":"jkx::CombatSquadJK3MP","usr":"c:@N@jkx@F@CombatSquadJK3MP#&$@S@jkxNPC#","kind":"Function","context":[],"line":242,"column":1,"endLine":294,"endColumn":2,"provisional":false,"fingerprint":"df8b1e7eb7574a85370bd502f1303e8cb1f0eb2f47685660488cbee76c3fe87e","structure":"3863e25ab904269c095214ea8f10bbb66c2c678cf9410849b4933867044545e9","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"SquadActorJK3MP","usr":"c:Group.inl@N@jkx@F@SquadActorJK3MP#&1$@S@jkxNPC#"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"SquadEligibleJK3MP","usr":"c:Group.inl@N@jkx@F@SquadEligibleJK3MP#&1$@S@jkxNPC#"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"MemberSquadJK3MP","usr":"c:Group.inl@N@jkx@F@MemberSquadJK3MP#&1$@S@jkxNPC#"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"CurrentSquadJK3MP","usr":"c:@N@jkx@F@CurrentSquadJK3MP#&1$@S@jkxNPC#"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"enemy","usr":""},{"kind":"Member","name":"IsType","usr":"c:@S@idClass@F@IsType#*1$@S@idTypeInfo#1"},{"kind":"DeclRef","name":"enemy","usr":""},{"kind":"DeclRef","name":"Type","usr":"c:@S@idActor"},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"enemy","usr":""},{"kind":"DeclRef","name":"self","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"enemy","usr":""},{"kind":"Member","name":"GetSpawnId","usr":"c:@S@idGameLocal@F@GetSpawnId#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"enemy","usr":""},{"kind":"DeclRef","name":"available","usr":""},{"kind":"DeclRef","name":"available","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"target","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"Member","name":"GetSpawnId","usr":"c:@S@idGameLocal@F@GetSpawnId#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"enemy","usr":""},{"kind":"Member","name":"time","usr":"c:@S@idGameLocal@FI@time"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"enemy","usr":""},{"kind":"DeclRef","name":"enemy","usr":""},{"kind":"DeclRef","name":"vec3_origin","usr":"c:@vec3_origin"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"num_entities","usr":"c:@S@idGameLocal@FI@num_entities"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"entities","usr":"c:@S@idGameLocal@FI@entities"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"Member","name":"GetInstance","usr":"c:@S@idEntity@F@GetInstance#1"},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"entity","usr":""},{"kind":"DeclRef","name":"MemberSquadJK3MP","usr":"c:Group.inl@N@jkx@F@MemberSquadJK3MP#&1$@S@jkxNPC#"},{"kind":"DeclRef","name":"member","usr":""},{"kind":"DeclRef","name":"SquadAcceptsJK3MP","usr":"c:Group.inl@N@jkx@F@SquadAcceptsJK3MP#&1$@N@jk2@S@squad_t#&$@S@jkxNPC#*$@S@idEntity#"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"member","usr":""},{"kind":"DeclRef","name":"enemy","usr":""},{"kind":"DeclRef","name":"AddMemberJK3MP","usr":"c:Group.inl@N@jkx@F@AddMemberJK3MP#&$@N@jk2@S@squad_t#&$@S@jkxNPC#"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"member","usr":""},{"kind":"DeclRef","name":"group","usr":""},{"kind":"Member","name":"GetSpawnId","usr":"c:@S@idGameLocal@F@GetSpawnId#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"self","usr":""},{"kind":"DeclRef","name":"group","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/jk3mp/ai/Group.inl:AddMemberJK3MP",
+              "sharing": {
+                "variants": [
+                  "jk3mp"
+                ],
+                "notes": "Preserve stable member order under the original equal endpoint cost quirk and query the nearest buddy on demand.",
+                "evidence": "jkx-npc-source-inventory.md#x8-investigate-and-form-squads"
+              },
+              "descriptor": {"file":"src/game/jkx/jk3mp/ai/Group.inl","function":"jkx::AddMemberJK3MP","usr":"c:Group.inl@N@jkx@F@AddMemberJK3MP#&$@N@jk2@S@squad_t#&$@S@jkxNPC#","kind":"Function","context":[],"line":157,"column":1,"endLine":160,"endColumn":2,"provisional":false,"fingerprint":"18533177fe96a90b80914d93e6dd01d9f2424975e5ce9b35753da86cab57a663","structure":"5c0693aa52ae384ee223e6729f5ab07f88340e82c283aa54e9a9f8c87574b348","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"group","usr":""},{"kind":"Member","name":"GetSpawnId","usr":"c:@S@idGameLocal@F@GetSpawnId#*1$@S@idEntity#1"},{"kind":"DeclRef","name":"gameLocal","usr":"c:@gameLocal"},{"kind":"DeclRef","name":"member","usr":""},{"kind":"DeclRef","name":"CountMemberJK3MP","usr":"c:Group.inl@N@jkx@F@CountMemberJK3MP#&$@N@jk2@S@squad_t#&$@S@jkxNPC#"},{"kind":"DeclRef","name":"group","usr":""},{"kind":"DeclRef","name":"member","usr":""}]}
+            },
+            {
+              "symbol": "src/game/jkx/ai/Squad.cpp:squad_t::ClosestBuddy",
+              "sharing": {
+                "variants": [
+                  "jk2sp",
+                  "jk3sp",
+                  "jk3mp"
+                ],
+                "notes": "Campaign and Academy server infantry share this operation. Preserve stable member order under the original equal endpoint cost quirk and query the nearest buddy on demand.",
+                "evidence": "jkx-npc-source-inventory.md#x8-investigate-and-form-squads"
+              },
+              "descriptor": {"file":"src/game/jkx/ai/Squad.cpp","function":"jk2::squad_t::ClosestBuddy","usr":"c:@N@jk2@S@squad_t@F@ClosestBuddy#&1$@S@idEntity#1","kind":"CXXMethod","context":[],"line":116,"column":1,"endLine":127,"endColumn":2,"provisional":false,"fingerprint":"7c8345167a553bbda6b0c93c68276e97f203670b2f0ded88c320f9a935755d44","structure":"b476edde291baba9faa8bfa9c4acd7f2c3145f587674800b372641e41f7b26e7","before":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","after":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","guards":[],"dependencies":[{"kind":"DeclRef","name":"i","usr":""},{"kind":"Member","name":"Num","usr":"c:@ST>2#T#NI@idStaticList@F@Num#1"},{"kind":"Member","name":"members","usr":"c:@N@jk2@S@squad_t@FI@members"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"Resolve","usr":"c:Squad.cpp@N@jk2@aN@F@Resolve#I#"},{"kind":"DeclRef","name":"operator[]","usr":"c:@ST>2#T#NI@idStaticList@F@operator[]#I#1"},{"kind":"Member","name":"members","usr":"c:@N@jk2@S@squad_t@FI@members"},{"kind":"DeclRef","name":"i","usr":""},{"kind":"DeclRef","name":"other","usr":""},{"kind":"DeclRef","name":"ClosestSquadBuddy","usr":"c:@N@jkx"},{"kind":"Member","name":"LengthSqr","usr":"c:@S@idVec3@F@LengthSqr#1"},{"kind":"DeclRef","name":"operator-","usr":"c:@S@idVec3@F@operator-#&1$@S@idVec3#1"},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"member","usr":""},{"kind":"Member","name":"GetOrigin","usr":"c:@S@idPhysics@F@GetOrigin#I#1"},{"kind":"Member","name":"GetPhysics","usr":"c:@S@idEntity@F@GetPhysics#1"},{"kind":"DeclRef","name":"other","usr":""},{"kind":"Member","name":"entityNumber","usr":"c:@S@idEntity@FI@entityNumber"},{"kind":"DeclRef","name":"other","usr":""}]}
             }
           ]
         }
