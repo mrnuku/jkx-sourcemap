@@ -785,8 +785,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "X11 WriteMoverModel via presentation.mover-model.sp.h3 in jk2sp, jk2mp, jk3sp, jk3mp. Converted brush cue and client binding share the mover pose. Academy-only scale and angle branches remain mode-specific.",
-                "evidence": "jkx-presentation-source-inventory.md#x11-scene-and-visibility"
+                "notes": "X11 WriteMoverModel via presentation.mover-model.sp.h3 in jk2sp, jk2mp, jk3sp, jk3mp. Converted brush cue and client binding share the mover pose. Academy-only scale and angle branches remain mode-specific. Q6 rechecked the direct endpoint. Reviewed db55ec200. The runner emits shader_frames for the authored frame flag. This is separate from chunk selection and changes no breakable dispatch. Installed SP binds the 32 published debris slots before map choice. Standalone and MP still convert the scene bank. The four grate choices resolve under the same owner as their caller. Original particle ordering and draws are unchanged.",
+                "evidence": "jkx-world-source-inventory.md#q6-title-effect-banks"
               }
             },
             {
@@ -799,8 +799,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "X11 WriteMoverAttachment via presentation.mover-model.sp.h3 in jk2sp, jk2mp, jk3sp, jk3mp. Converted brush cue and client binding share the mover pose. Academy-only scale and angle branches remain mode-specific.",
-                "evidence": "jkx-presentation-source-inventory.md#x11-scene-and-visibility"
+                "notes": "X11 WriteMoverAttachment via presentation.mover-model.sp.h3 in jk2sp, jk2mp, jk3sp, jk3mp. Converted brush cue and client binding share the mover pose. Academy-only scale and angle branches remain mode-specific. Q6 rechecked the direct endpoint. Reviewed db55ec200. The runner emits shader_frames for the authored frame flag. This is separate from chunk selection and changes no breakable dispatch. Installed SP binds the 32 published debris slots before map choice. Standalone and MP still convert the scene bank. The four grate choices resolve under the same owner as their caller. Original particle ordering and draws are unchanged.",
+                "evidence": "jkx-world-source-inventory.md#q6-title-effect-banks"
               }
             },
             {
@@ -948,8 +948,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "X11 WriteMoverModel via presentation.mover-model.mp.h3 in jk2sp, jk2mp, jk3sp, jk3mp. Converted brush cue and client binding share the mover pose. Academy-only scale and angle branches remain mode-specific.",
-                "evidence": "jkx-presentation-source-inventory.md#x11-scene-and-visibility"
+                "notes": "X11 WriteMoverModel via presentation.mover-model.mp.h3 in jk2sp, jk2mp, jk3sp, jk3mp. Converted brush cue and client binding share the mover pose. Academy-only scale and angle branches remain mode-specific. Q6 rechecked the direct endpoint. Reviewed db55ec200. The runner emits shader_frames for the authored frame flag. This is separate from chunk selection and changes no breakable dispatch. Installed SP binds the 32 published debris slots before map choice. Standalone and MP still convert the scene bank. The four grate choices resolve under the same owner as their caller. Original particle ordering and draws are unchanged.",
+                "evidence": "jkx-world-source-inventory.md#q6-title-effect-banks"
               }
             },
             {
@@ -962,8 +962,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "X11 WriteMoverAttachment via presentation.mover-model.mp.h3 in jk2sp, jk2mp, jk3sp, jk3mp. Converted brush cue and client binding share the mover pose. Academy-only scale and angle branches remain mode-specific.",
-                "evidence": "jkx-presentation-source-inventory.md#x11-scene-and-visibility"
+                "notes": "X11 WriteMoverAttachment via presentation.mover-model.mp.h3 in jk2sp, jk2mp, jk3sp, jk3mp. Converted brush cue and client binding share the mover pose. Academy-only scale and angle branches remain mode-specific. Q6 rechecked the direct endpoint. Reviewed db55ec200. The runner emits shader_frames for the authored frame flag. This is separate from chunk selection and changes no breakable dispatch. Installed SP binds the 32 published debris slots before map choice. Standalone and MP still convert the scene bank. The four grate choices resolve under the same owner as their caller. Original particle ordering and draws are unchanged.",
+                "evidence": "jkx-world-source-inventory.md#q6-title-effect-banks"
               }
             },
             {
