@@ -551,8 +551,8 @@
                   "jk2mp",
                   "jk3mp"
                 ],
-                "notes": "Game startup and manager reset shut down slots and clear nav and population state for either roster. Native character tables remain separate from converted profiles. (22159d559)",
-                "evidence": "jkx-implementation-sharing.md#multiplayer-bots-and-modes"
+                "notes": "Game startup and manager reset shut down slots and clear nav and population state for either roster. Native character tables remain separate from converted profiles. (22159d559) Q9 rechecked the direct endpoint. Both title sound folders register under fs_game jkx before InitConsoleCommands and map dispatch. DECL_SOUND is the only new dependency. No cvar defaults, bot lifetime, command, UI or mode predicates changed.",
+                "evidence": "jkx-systems-source-inventory.md#q9-title-sound-declarations"
               }
             }
           ],

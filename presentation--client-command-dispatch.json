@@ -239,8 +239,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "InitConsoleCommands installs command handlers during game initialization. Invocation checks and authority remain with individual handlers. (c54fdfc3e, 22159d559) X6 character and control editing. The five retail direct Force commands enter their active runtime owner. The MP branch submits native impulses instead of entering the SP-only world gate. No new server commands. X7 commands and announcements. Validate the followed view and recipient generation, sanitize typed messages and recheck delayed orders. Native registration retains mode restrictions.",
-                "evidence": "jkx-presentation-source-inventory.md#x7-commands-and-announcements"
+                "notes": "InitConsoleCommands installs command handlers during game initialization. Invocation checks and authority remain with individual handlers. (c54fdfc3e, 22159d559) X6 character and control editing. The five retail direct Force commands enter their active runtime owner. The MP branch submits native impulses instead of entering the SP-only world gate. No new server commands. X7 commands and announcements. Validate the followed view and recipient generation, sanitize typed messages and recheck delayed orders. Native registration retains mode restrictions. Q9 rechecked the direct endpoint. Both title sound folders register under fs_game jkx before InitConsoleCommands and map dispatch. DECL_SOUND is the only new dependency. No cvar defaults, bot lifetime, command, UI or mode predicates changed.",
+                "evidence": "jkx-systems-source-inventory.md#q9-title-sound-declarations"
               }
             }
           ],
@@ -317,8 +317,8 @@
                   "jk3sp",
                   "jk3mp"
                 ],
-                "notes": "InitConsoleCommands installs command handlers during game initialization. Invocation checks and authority remain with individual handlers. (c54fdfc3e, 22159d559) X6 character and control editing. The five retail direct Force commands enter their active runtime owner. The MP branch submits native impulses instead of entering the SP-only world gate. No new server commands. X7 commands and announcements. Validate the followed view and recipient generation, sanitize typed messages and recheck delayed orders. Native registration retains mode restrictions.",
-                "evidence": "jkx-presentation-source-inventory.md#x7-commands-and-announcements"
+                "notes": "InitConsoleCommands installs command handlers during game initialization. Invocation checks and authority remain with individual handlers. (c54fdfc3e, 22159d559) X6 character and control editing. The five retail direct Force commands enter their active runtime owner. The MP branch submits native impulses instead of entering the SP-only world gate. No new server commands. X7 commands and announcements. Validate the followed view and recipient generation, sanitize typed messages and recheck delayed orders. Native registration retains mode restrictions. Q9 rechecked the direct endpoint. Both title sound folders register under fs_game jkx before InitConsoleCommands and map dispatch. DECL_SOUND is the only new dependency. No cvar defaults, bot lifetime, command, UI or mode predicates changed.",
+                "evidence": "jkx-systems-source-inventory.md#q9-title-sound-declarations"
               }
             }
           ],
